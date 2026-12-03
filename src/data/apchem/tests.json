@@ -135,9 +135,14 @@
   {
     "id": "semester-1-final",
     "title": "Semester 1 Final",
-    "date": "2026-12-07",
+    "date": "2026-12-15",
     "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "sections": [],
+    "exclude": [
+      "apchem-08-lattice-energy-equation", "apchem-08-lattice-largest", "apchem-08-lattice-smallest", "apchem-08-lattice-lif-kf",
+      "apchem-08-lattice-rank-na2o", "apchem-08-coulomb-double-charge", "apchem-08-why-nacl-forms", "apchem-08-mgo-second-ea",
+      "apchem-08-ionic-frq"
+    ],
     "handouts": [
       { "title": "AP Chemistry equation sheet", "url": "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf" }
     ],
@@ -152,7 +157,7 @@
         { "id": "ch5", "label": "Energy, heat and work, enthalpy, calorimetry, and Hess's law", "count": 5, "match": { "chapters": [5] }, "minCalculations": 2, "maxCalculations": 3 },
         { "id": "ch6", "label": "Light and photons, the Bohr model, quantum numbers, and electron configurations", "count": 5, "match": { "chapters": [6] }, "maxCalculations": 2 },
         { "id": "ch7", "label": "Periodic trends", "count": 4, "match": { "chapters": [7], "sections": ["7.2", "7.3", "7.4", "7.5"] }, "maxCalculations": 1 },
-        { "id": "ch8", "label": "Bond types, electronegativity, lattice and bond energies, Lewis structures, and resonance", "count": 5, "match": { "chapters": [8] }, "maxCalculations": 1 },
+        { "id": "ch8", "label": "Bond types, electronegativity, bond energies, Lewis structures, and resonance", "count": 5, "match": { "chapters": [8] }, "maxCalculations": 1 },
         { "id": "ch9", "label": "Shapes, polarity, hybridization, and molecular orbitals", "count": 5, "match": { "chapters": [9] } },
         { "id": "ch10", "label": "Gas laws, gas stoichiometry, partial pressures, kinetic-molecular theory, and real gases", "count": 5, "match": { "chapters": [10] }, "minCalculations": 2, "maxCalculations": 3 }
       ],

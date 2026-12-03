@@ -83,8 +83,9 @@ final's own review sheet comes before those of the chapter tests it covers.
 
 `exclude` (optional) lists question ids in the test's chapters and sections that the test doesn't
 cover, such as AP-only material the teacher left out. They're left out of the test page, the "Class
-test" practice filter, and the practice exam. The Chapters 8–9 test excludes its lattice-energy
-questions this way, and a unit test fails if one of the remaining questions asks about lattice energy.
+test" practice filter, and the practice exam. The Chapters 8–9 test and the Semester 1 final
+exclude the lattice-energy questions this way, and a unit test fails if one of their remaining
+questions asks about lattice energy.
 
 `handouts` (optional) lists what students get with the test, such as an equation sheet:
 

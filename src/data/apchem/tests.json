@@ -147,21 +147,18 @@
       { "title": "AP Chemistry equation sheet", "url": "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf" }
     ],
     "exam": {
-      "mcqPoints": 2,
-      "tentative": true,
+      "mcqPoints": 1.5,
       "sections": [
-        { "id": "ch1", "label": "Measurement, significant figures, density, and matter", "count": 4, "match": { "chapters": [1] }, "minCalculations": 1, "maxCalculations": 2 },
-        { "id": "ch2", "label": "Atomic laws, historical experiments, atoms, the periodic table, and naming", "count": 5, "match": { "chapters": [2] }, "maxCalculations": 1 },
-        { "id": "ch3", "label": "Moles, percent composition, formulas, balancing, and limiting reactants", "count": 6, "match": { "chapters": [3] }, "minCalculations": 3, "maxCalculations": 4 },
-        { "id": "ch4", "label": "Electrolytes, precipitation, acids and bases, redox, and solution calculations", "count": 6, "match": { "chapters": [4] }, "minCalculations": 2, "maxCalculations": 3 },
-        { "id": "ch5", "label": "Energy, heat and work, enthalpy, calorimetry, and Hess's law", "count": 5, "match": { "chapters": [5] }, "minCalculations": 2, "maxCalculations": 3 },
-        { "id": "ch6", "label": "Light and photons, the Bohr model, quantum numbers, and electron configurations", "count": 5, "match": { "chapters": [6] }, "maxCalculations": 2 },
-        { "id": "ch7", "label": "Periodic trends", "count": 4, "match": { "chapters": [7], "sections": ["7.2", "7.3", "7.4", "7.5"] }, "maxCalculations": 1 },
-        { "id": "ch8", "label": "Bond types, electronegativity, bond energies, Lewis structures, and resonance", "count": 5, "match": { "chapters": [8] }, "maxCalculations": 1 },
-        { "id": "ch9", "label": "Shapes, polarity, hybridization, and molecular orbitals", "count": 5, "match": { "chapters": [9] } },
-        { "id": "ch10", "label": "Gas laws, gas stoichiometry, partial pressures, kinetic-molecular theory, and real gases", "count": 5, "match": { "chapters": [10] }, "minCalculations": 2, "maxCalculations": 3 }
+        { "id": "basics", "label": "Basic chemistry: matter, measurement, the periodic table, ions, and naming, with simple calculations", "count": 8, "match": { "chapters": [1, 2], "sections": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "2.5", "2.6", "2.7", "2.8", "2.9"] }, "minCalculations": 2, "maxCalculations": 4 },
+        { "id": "solutions", "label": "Solutions: electrolytes, precipitation, acids and bases, redox, molarity, and titration", "count": 7, "match": { "chapters": [4] }, "minCalculations": 2, "maxCalculations": 3 },
+        { "id": "atoms", "label": "Atoms and their energy: atomic structure, protons, neutrons, and electrons, light, the Bohr model, and electron configurations", "count": 9, "match": { "chapters": [2, 6], "sections": ["2.1", "2.2", "2.3", "2.4", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "6.9"] }, "minCalculations": 2, "maxCalculations": 3 },
+        { "id": "stoichiometry", "label": "Stoichiometry: moles, formulas, balancing, and limiting reactants", "count": 6, "match": { "chapters": [3] }, "minCalculations": 3, "maxCalculations": 4 },
+        { "id": "thermo", "label": "Thermochemistry: energy, enthalpy, calorimetry, and Hess's law", "count": 6, "match": { "chapters": [5] }, "minCalculations": 2, "maxCalculations": 3 },
+        { "id": "trends", "label": "Periodic trends", "count": 7, "match": { "chapters": [7], "sections": ["7.2", "7.3", "7.4", "7.5"] }, "maxCalculations": 1 },
+        { "id": "bonding", "label": "Bonding: Lewis structures, 3D shapes, and other Chapter 8–9 concepts", "count": 8, "match": { "chapters": [8, 9] }, "maxCalculations": 1 },
+        { "id": "gases", "label": "Gases: gas laws, gas stoichiometry, partial pressures, kinetic-molecular theory, and real gases", "count": 9, "match": { "chapters": [10] }, "minCalculations": 3, "maxCalculations": 5 }
       ],
-      "frq": { "count": 2, "points": 20 }
+      "frq": { "count": 2, "points": 14 }
     }
   }
 ]

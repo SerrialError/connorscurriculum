@@ -330,6 +330,15 @@ describe('drawing the Chapters 8–9 quiz', () => {
 describe('apchem: the Semester 1 final practice exam', () => {
   const test = getSubjectData('apchem').tests.find((t) => t.id === 'semester-1-final')!;
 
+  // The format the teacher announced: 60 multiple choice at 1.5 points each, and FRQs worth 14.
+  it('is 60 multiple choice at 1.5 points each plus 14 FRQ points, 104 in all', () => {
+    expect(mcqCount(test.exam!)).toBe(60);
+    expect(test.exam!.mcqPoints).toBe(1.5);
+    expect(test.exam!.frq.points).toBe(14);
+    expect(test.exam!.tentative).toBeFalsy();
+    expect(examMax(test.exam!)).toBe(104);
+  });
+
   it('leaves out lattice energy, and excludes only questions that exist', () => expectNoLatticeEnergy(test));
 
   it('can still draw every section', () => {

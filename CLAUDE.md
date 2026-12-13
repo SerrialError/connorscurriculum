@@ -115,8 +115,15 @@ These come from Connor's corrections. Breaking one has meant redoing work.
   class tests nor the AP exam, so they were removed.
 - The Semester 1 final (Tuesday, Dec 15, 2026) covers Chapters 1–10; the teacher crossed Chapters 11–12 off the
   topic list. The teacher's 38 review questions are reworded as `apchem-NN-sg-*` practice questions
-  (two matched existing ones), and the final's review sheet links them in study-guide order. Its
-  practice-exam format is a placeholder until the real one is announced.
+  (two matched existing ones), and the final's review sheet links them in study-guide order. The
+  announced format is 60 MCQ × 1.5 plus FRQs worth 14 (count not given), with approximate counts
+  per topic that add to 61; the practice exam draws 8 basic-chemistry questions instead of 9 to make
+  60. Review sessions are Mon Dec 14, 2:40–3:10 PM, and Tue Dec 15, 7:00–7:30 AM.
+- MO theory in class covered only homonuclear diatomics and only orbitals from s orbitals (H₂, He₂,
+  Li₂, Be₂), with no paramagnetism or diamagnetism. The final's study guide still asks for B₂'s MO
+  diagram, bond order, and magnetism, so the 2p diagrams and magnetism stay, with notes on the MO
+  lesson and the final's review sheet. Connor is asking the teacher what the final expects; update
+  those notes (and the final's `exclude`, if needed) once Connor hears back.
 - The teacher stresses theory over math. Don't ask for facts the class doesn't teach and can't be
   reasoned out ("which halogen is a liquid?"). Give the facts in the prompt and ask for reasoning.
 - AP vs class only follows the CED exclusions. Not assessed: assigning quantum numbers,

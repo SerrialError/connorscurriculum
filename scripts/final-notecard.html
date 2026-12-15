@@ -11,7 +11,7 @@
   @page { size: 5in 3in; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #fff; color: #111; }
-  body { font: 6.3pt/1.2 "Liberation Sans", Arial, "DejaVu Sans Condensed", sans-serif; }
+  body { font: 5.9pt/1.18 "Liberation Sans", Arial, "DejaVu Sans Condensed", sans-serif; }
   .card {
     width: 5in; height: 3in; padding: 0.09in 0.1in; overflow: hidden;
     break-after: page; display: grid; gap: 0 0.09in;
@@ -21,7 +21,7 @@
   .back { grid-template-columns: 1fr 1fr; }
   .col > * + * { margin-top: 0.014in; }
   h2 {
-    font-size: 6.3pt; font-weight: 700; color: #fff; background: #1f5f78;
+    font-size: 5.9pt; font-weight: 700; color: #fff; background: #1f5f78;
     padding: 0.2pt 2pt; border-radius: 1.5pt; letter-spacing: 0.02em;
   }
   h2 + * { margin-top: 0.012in; }
@@ -36,7 +36,7 @@
   tr + tr td { border-top: 0.3pt solid #ccc; }
   .shapes td:first-child { font-weight: 700; white-space: nowrap; }
   .shapes td:last-child { white-space: nowrap; }
-  .ions td:nth-child(odd) { font-weight: 700; white-space: nowrap; }
+  .ions td:nth-child(odd), .bonds td:first-child { font-weight: 700; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -49,6 +49,8 @@
     <p><b>Balance in acid:</b> atoms ≠ O, H → O with H₂O → H with H⁺ → charge with e⁻ → × so e⁻ cancel → add.</p>
     <p><b>Strong acids:</b> HCl, HBr, HI, HNO₃, HClO₃, HClO₄, H₂SO₄.</p>
     <p><b>Strong bases:</b> group 1 hydroxides, Ca(OH)₂, Sr(OH)₂, Ba(OH)₂.</p>
+    <p><b>Electrolytes:</b> strong = soluble ionic, strong acids and bases; weak = weak acids and bases; non = most molecular.</p>
+    <p><b>Net ionic:</b> split only strong electrolytes (aq); keep (s), (l), (g), weak acids whole.</p>
     <h2>Ch. 5 Thermochemistry</h2>
     <p><span class="eq">ΔE = q + w</span>: q &gt; 0 heat in; w &gt; 0 work done <b>on</b> the system (compressed).</p>
     <p><span class="eq">ΔH ≈ ΣD<sub>broken</sub> − ΣD<sub>formed</sub></span></p>
@@ -103,8 +105,10 @@
       <tr><td>S²⁻, OH⁻</td><td>NH₄⁺, group 1, Ca²⁺, Sr²⁺, Ba²⁺</td></tr>
       <tr><td>CO₃²⁻, PO₄³⁻</td><td>NH₄⁺, group 1</td></tr>
     </table>
-    <p><b>Electrolytes:</b> strong = soluble ionic, strong acids and bases; weak = weak acids and bases; non = most molecular.</p>
-    <p><b>Net ionic:</b> split only strong electrolytes (aq); keep (s), (l), (g), weak acids whole.</p>
+    <h2>Naming</h2>
+    <p><b>Ionic:</b> cation, then anion (‑ide); no prefixes. Roman numeral for metals with more than one charge: FeCl₃ iron(III) chloride.</p>
+    <p><b>Molecular:</b> prefixes mono–deca, no mono on the first element: N₂O₄ dinitrogen tetroxide.</p>
+    <p><b>Acids:</b> ‑ide → hydro__ic; ‑ate → __ic; ‑ite → __ous. per__ate +1 O; hypo__ite −1 O from ‑ite.</p>
   </div>
   <div class="col">
     <h2>Shapes (A bonded atoms, E lone pairs)</h2>
@@ -124,7 +128,13 @@
       <tr><td></td><td>5,1</td><td>square pyramidal</td><td>&lt;90°</td></tr>
       <tr><td></td><td>4,2</td><td>square planar</td><td>90°</td></tr>
     </table>
-    <p>Electron-domain geometry = the first shape in each group. A double or triple bond is one domain. With 5 domains, lone pairs go equatorial.</p>
+    <p>Electron-domain geometry = first shape in each group. A double or triple bond is one domain. 5 domains: lone pairs equatorial.</p>
+    <h2>Bond types</h2>
+    <table class="bonds">
+      <tr><td>Ionic</td><td>metal + nonmetal; e⁻ transferred → ions in a lattice. High mp, brittle; conducts only melted or dissolved.</td></tr>
+      <tr><td>Covalent</td><td>nonmetals; e⁻ shared (polar if EN differs). Molecules; many are liquids or gases; don't conduct.</td></tr>
+      <tr><td>Metallic</td><td>metals; cations in a sea of mobile e⁻. Conducts as a solid, malleable.</td></tr>
+    </table>
   </div>
 </section>
 

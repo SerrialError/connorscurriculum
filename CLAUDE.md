@@ -129,8 +129,9 @@ These come from Connor's corrections. Breaking one has meant redoing work.
   (`scripts/final-notecard.html`, printed to the PDF and PNGs next to the review sheet with
   `npm run notecard`). It leaves out anything on the equation sheet or periodic table, anything one
   step from them (M₁V₁ = M₂V₂, 𝓜 = DRT/P, λ = hc/E, Graham's law from equal KE), and basics the
-  class knows by the final (sig figs, percent yield, empirical formulas, naming prefixes, ion
-  charges, history experiments). Ask Connor whether both sides are allowed before relying on the
+  class knows by the final (sig figs, percent yield, empirical formulas, ion charges, history
+  experiments). Connor asked to keep short reminders of the three bond types and how to name
+  ionic and molecular compounds and acids, even though they are easy. Ask Connor whether both sides are allowed before relying on the
   back.
 - The teacher stresses theory over math. Don't ask for facts the class doesn't teach and can't be
   reasoned out ("which halogen is a liquid?"). Give the facts in the prompt and ask for reasoning.

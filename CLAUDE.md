@@ -120,10 +120,15 @@ These come from Connor's corrections. Breaking one has meant redoing work.
   per topic that add to 61; the practice exam draws 8 basic-chemistry questions instead of 9 to make
   60. Review sessions are Mon Dec 14, 2:40–3:10 PM, and Tue Dec 15, 7:00–7:30 AM.
 - MO theory in class covered only homonuclear diatomics and only orbitals from s orbitals (H₂, He₂,
-  Li₂, Be₂), with no paramagnetism or diamagnetism. The final's study guide still asks for B₂'s MO
-  diagram, bond order, and magnetism, so the 2p diagrams and magnetism stay, with notes on the MO
-  lesson and the final's review sheet. Connor is asking the teacher what the final expects; update
-  those notes (and the final's `exclude`, if needed) once Connor hears back.
+  Li₂, Be₂). The teacher confirmed the final has no MOs from p orbitals and no paramagnetism or
+  diamagnetism. Since neither is on the AP exam, the 2p MO lesson sections and questions were
+  deleted, and the study guide's B₂ question is practiced as Li₂⁺. The two Chapter 6 questions on
+  para/diamagnetic atoms stay (they may have been on the Chapters 6–7 test) but are in the final's
+  `exclude`, and a unit test keeps magnetism and 2p MOs out of the final.
+- Students may bring one 3 × 5 in notecard to the final. The review sheet links an example
+  (`scripts/final-notecard.html`, printed to the PDF and PNGs next to the review sheet with
+  `npm run notecard`). Like the review sheets, it holds only what isn't on the equation sheet or
+  periodic table. Ask Connor whether both sides are allowed before relying on the back.
 - The teacher stresses theory over math. Don't ask for facts the class doesn't teach and can't be
   reasoned out ("which halogen is a liquid?"). Give the facts in the prompt and ask for reasoning.
 - AP vs class only follows the CED exclusions. Not assessed: assigning quantum numbers,

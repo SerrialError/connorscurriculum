@@ -141,7 +141,7 @@
     "exclude": [
       "apchem-08-lattice-energy-equation", "apchem-08-lattice-largest", "apchem-08-lattice-smallest", "apchem-08-lattice-lif-kf",
       "apchem-08-lattice-rank-na2o", "apchem-08-coulomb-double-charge", "apchem-08-why-nacl-forms", "apchem-08-mgo-second-ea",
-      "apchem-08-ionic-frq"
+      "apchem-08-ionic-frq", "apchem-06-paramagnetic-atom", "apchem-06-diamagnetic-ion"
     ],
     "handouts": [
       { "title": "AP Chemistry equation sheet", "url": "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf" }

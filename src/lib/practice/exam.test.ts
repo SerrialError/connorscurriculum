@@ -167,6 +167,10 @@ const testQuestions = (test: Test) =>
     .filter((q) => q.subject === 'apchem' && inTest(test, { id: q.id, data: { chapter: q.chapter, sections: q.sections ?? [] } }))
     .map((q) => ({ ...q, sections: q.sections ?? [], groups: q.group ? [q.group].flat() : undefined }));
 
+/** Everything a question asks: its prompt, choices, and FRQ parts. */
+const asked = (q: ReturnType<typeof testQuestions>[number]) =>
+  [q.prompt, ...(q.choices ?? []).map((c) => c.text), ...(q.parts ?? []).map((p) => p.prompt)].join(' ');
+
 /**
  * Lattice energy is on the AP exam, but the teacher left it off the Chapters 8–9 test and the
  * Semester 1 final, so those tests exclude its questions by id.
@@ -174,8 +178,6 @@ const testQuestions = (test: Test) =>
 const expectNoLatticeEnergy = (test: Test) => {
   const ids = new Set(readQuestionFiles().map((q) => q.id));
   expect(test.exclude.filter((id) => !ids.has(id))).toEqual([]);
-  const asked = (q: ReturnType<typeof testQuestions>[number]) =>
-    [q.prompt, ...(q.choices ?? []).map((c) => c.text), ...(q.parts ?? []).map((p) => p.prompt)].join(' ');
   expect(testQuestions(test).filter((q) => /lattice energ|born.haber/i.test(asked(q))).map((q) => q.id)).toEqual([]);
 };
 
@@ -340,6 +342,11 @@ describe('apchem: the Semester 1 final practice exam', () => {
   });
 
   it('leaves out lattice energy, and excludes only questions that exist', () => expectNoLatticeEnergy(test));
+
+  // The teacher left paramagnetism and molecular orbitals made from p orbitals off the final.
+  it('leaves out paramagnetism and p-orbital molecular orbitals', () => {
+    expect(testQuestions(test).filter((q) => /paramagnet|diamagnet|[σπ]\*?₂ₚ|_\{2p\}/i.test(asked(q))).map((q) => q.id)).toEqual([]);
+  });
 
   it('can still draw every section', () => {
     expect(examShortfalls(testQuestions(test), test.exam!)).toEqual([]);

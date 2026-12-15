@@ -103,7 +103,9 @@ These come from Connor's corrections. Breaking one has meant redoing work.
 - Every test comes with the
   [AP equation sheet](https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf)
   and a periodic table. Don't tell students to memorize anything on them. Not on the sheet, so fair
-  to expect: the Bohr constant 2.18 × 10⁻¹⁸ J, Å, and λ = h/mv.
+  to expect: the Bohr constant 2.18 × 10⁻¹⁸ J. The class never covered Å or λ = h/mv, and neither is
+  in the CED, so λ = h/mv was removed and Å isn't on any memorize list. Å still appears as a plain
+  unit on given bond lengths.
 - For a single hydrogen level Eₙ, the teacher grades the magnitude, not the sign. The sign matters
   for ΔE.
 - Students don't memorize the order of the EM spectrum by wavelength.
@@ -129,10 +131,10 @@ These come from Connor's corrections. Breaking one has meant redoing work.
   (`scripts/final-notecard.html`, printed to the PDF and PNGs next to the review sheet with
   `npm run notecard`). It leaves out anything on the equation sheet or periodic table, anything one
   step from them (M₁V₁ = M₂V₂, 𝓜 = DRT/P, λ = hc/E, Graham's law from equal KE), and basics the
-  class knows by the final (sig figs, percent yield, empirical formulas, ion charges, history
-  experiments). Connor asked to keep short reminders of the three bond types and how to name
-  ionic and molecular compounds and acids, even though they are easy. Ask Connor whether both sides are allowed before relying on the
-  back.
+  class knows by the final (sig figs, percent yield, ion charges, history experiments). Connor
+  asked to keep short reminders even though they're easy: the three bond types, naming ionic and
+  molecular compounds and acids, Aufbau/Pauli/Hund, and the empirical formula steps. Ask Connor
+  whether both sides are allowed before relying on the back.
 - The teacher stresses theory over math. Don't ask for facts the class doesn't teach and can't be
   reasoned out ("which halogen is a liquid?"). Give the facts in the prompt and ask for reasoning.
 - AP vs class only follows the CED exclusions. Not assessed: assigning quantum numbers,

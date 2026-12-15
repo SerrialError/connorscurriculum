@@ -2,8 +2,8 @@
 # Chapters 6–7 class test. Original; not taken from the textbook or College Board materials.
 # Questions with cedTopics: [] cover class-test material that is not on the AP exam.
 # The class test comes with the AP equation sheet, which gives h = 6.626e-34 J·s, c = 2.998e8 m/s,
-# 6.022e23 /mol, E = hν, and c = λν. It does not give the Bohr constant 2.18e-18 J, 1 Å = 1e-10 m,
-# or λ = h/mv, so students memorize those.
+# 6.022e23 /mol, E = hν, and c = λν. It does not give the Bohr constant 2.18e-18 J, so students
+# memorize it.
 # calculation: true marks questions that need a numeric calculation (the practice exam limits how
 # many of those it draws).
 
@@ -871,26 +871,6 @@
     Excited **gas atoms** give off only the wavelengths that match the gaps between their electron energy levels, which shows up as separate lines.
     Hot solids and the sun give off a continuous range of wavelengths.
 
-- id: apchem-06-theory-matter-waves
-  type: mcq
-  subject: apchem
-  chapter: 6
-  sections: ["6.4"]
-  cedTopics: []
-  difficulty: 2
-  authors: ["Claude"]
-  prompt: |
-    According to de Broglie, all moving matter has a wavelength. Why do we notice wave behavior for electrons but not for a thrown baseball?
-  choices:
-    - { id: a, text: "Baseballs move too slowly to have a wavelength; only fast particles have one" }
-    - { id: b, text: 'A baseball''s large mass makes its wavelength, $\lambda = h/mv$, far too small to detect' }
-    - { id: c, text: "Only charged particles such as electrons have wavelengths; neutral objects do not" }
-    - { id: d, text: "Electrons travel at the speed of light, and only things that fast behave like waves" }
-  answer: b
-  explanation: |
-    $\lambda = h/mv$, and Planck's constant is tiny. For a tiny mass like an electron's, the wavelength is about the size of an atom, so electrons diffract like waves. For a baseball, the wavelength is many times smaller than an atomic nucleus. (A) is false because anything that moves has a wavelength.
-    (C) is false because neutral particles have wavelengths too, and (D) is false because electrons in atoms move much slower than light.
-
 - id: apchem-06-theory-orbital-meaning
   type: mcq
   subject: apchem
@@ -1356,7 +1336,7 @@
     - { id: d, text: "The crystal gives off light when electrons hit it" }
   answer: c
   explanation: |
-    Diffraction is wave behavior. Electrons diffracting confirmed de Broglie's idea that moving matter has a wavelength ($\lambda = h/mv$). It matters for electrons because their mass is so small.
+    Diffraction is wave behavior. Electrons diffracting confirmed de Broglie's idea that moving matter has a wavelength. It matters for electrons because their mass is so small.
     Electrons still have mass and charge (B), and they are not light (A); they are particles that also act like waves.
 
 - id: apchem-06-pauli-consequence

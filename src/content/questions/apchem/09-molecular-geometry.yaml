@@ -1050,101 +1050,6 @@
   explanation: |
     An antibonding orbital is higher in energy than the atomic orbitals, and its electron density is pushed away from the region between the nuclei (a node). Electrons in it weaken the bond. (A) describes a bonding orbital.
 
-- id: apchem-09-mo-o2-paramagnetic
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 2
-  authors: ["Claude"]
-  prompt: |
-    Liquid oxygen is attracted to a magnet. How does molecular orbital theory explain this?
-  choices:
-    - { id: a, text: "O₂ has a double bond, and the π electrons of any double bond are attracted to a magnet" }
-    - { id: b, text: "The two π*₂ₚ orbitals each hold one electron, so O₂ has two unpaired electrons" }
-    - { id: c, text: "O₂ has an odd number of valence electrons, so one is unpaired" }
-    - { id: d, text: "Every electron in O₂ is paired, and paired electrons are attracted to a magnet" }
-  answer: b
-  explanation: |
-    O₂ has 12 valence electrons. After σ₂ₛ, σ\*₂ₛ, σ₂ₚ, and π₂ₚ fill, two electrons remain for the two π\*₂ₚ orbitals, and by Hund's rule they go in separately with parallel spins. Unpaired electrons make O₂ **paramagnetic**. (C) is false: 12 is even. (A) is false: $\ce{N2}$ and $\ce{C2H4}$ have π electrons too, but all paired, and they are not attracted to a magnet. (D) describes a diamagnetic substance, which is weakly repelled.
-
-- id: apchem-09-mo-n2plus
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 2
-  authors: ["Claude"]
-  prompt: |
-    What is the bond order of $\ce{N2+}$?
-  choices:
-    - { id: a, text: "2" }
-    - { id: b, text: "3" }
-    - { id: c, text: "5/2" }
-    - { id: d, text: "7/2" }
-  answer: c
-  explanation: |
-    $\ce{N2}$ has 10 valence electrons: 8 bonding and 2 antibonding (σ\*₂ₛ), bond order 3. $\ce{N2+}$ loses one electron from the highest filled orbital, σ₂ₚ, which is **bonding**: $\tfrac12(7 - 2) = 5/2$. (B) is neutral N₂.
-
-- id: apchem-09-mo-paramagnetic-which
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 2
-  authors: ["Claude"]
-  prompt: |
-    Which molecule is **paramagnetic**?
-  choices:
-    - { id: a, text: '$\ce{B2}$' }
-    - { id: b, text: '$\ce{C2}$' }
-    - { id: c, text: '$\ce{N2}$' }
-    - { id: d, text: '$\ce{F2}$' }
-  answer: a
-  explanation: |
-    $\ce{B2}$ has 6 valence electrons. For B₂ through N₂ the π₂ₚ orbitals are below σ₂ₚ, so after σ₂ₛ and σ\*₂ₛ fill, the last two electrons go one each into the two π₂ₚ orbitals: two unpaired electrons. $\ce{C2}$ fills both π₂ₚ orbitals, $\ce{N2}$ fills σ₂ₚ too, and $\ce{F2}$ fills both π\*₂ₚ orbitals, so all three are diamagnetic.
-
-- id: apchem-09-mo-o2-minus
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 2
-  authors: ["Claude"]
-  prompt: |
-    What is the bond order of the superoxide ion, $\ce{O2-}$?
-  choices:
-    - { id: a, text: "1" }
-    - { id: b, text: "2" }
-    - { id: c, text: "5/2" }
-    - { id: d, text: "3/2" }
-  answer: d
-  explanation: |
-    $\ce{O2-}$ has 13 valence electrons: 8 bonding and 5 antibonding (2 in σ\*₂ₛ, 3 in π\*₂ₚ). Bond order $= \tfrac12(8 - 5) = 3/2$. (B) is O₂, and (C) is O₂⁺.
-
-- id: apchem-09-mo-o2-lengths
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 3
-  authors: ["Claude"]
-  prompt: |
-    Rank the O–O bond length in $\ce{O2+}$, $\ce{O2}$, and $\ce{O2^2-}$ from **shortest to longest**.
-  choices:
-    - { id: a, text: '$\ce{O2^2-} < \ce{O2} < \ce{O2+}$' }
-    - { id: b, text: '$\ce{O2} < \ce{O2+} < \ce{O2^2-}$' }
-    - { id: c, text: '$\ce{O2+} < \ce{O2} < \ce{O2^2-}$' }
-    - { id: d, text: '$\ce{O2} < \ce{O2^2-} < \ce{O2+}$' }
-  answer: c
-  explanation: |
-    Each extra electron goes into a π\*₂ₚ (antibonding) orbital. Bond orders: $\ce{O2+}$ 5/2, $\ce{O2}$ 2, $\ce{O2^2-}$ 1. Higher bond order means a shorter bond, so $\ce{O2+}$ is shortest and $\ce{O2^2-}$ is longest. (A) is the reverse.
-
 - id: apchem-09-mo-be2
   type: mcq
   subject: apchem
@@ -1158,68 +1063,11 @@
   choices:
     - { id: a, text: "It has two electrons in σ₂ₛ and two in σ*₂ₛ, so its bond order is 0" }
     - { id: b, text: "Be has no valence electrons, so there is nothing to share" }
-    - { id: c, text: "Its electrons would all go into π₂ₚ orbitals, which can't form bonds" }
+    - { id: c, text: "Its four valence electrons all go into σ*₂ₛ, which only weakens bonds" }
     - { id: d, text: "It would have unpaired electrons, and molecules with unpaired electrons can't exist" }
   answer: a
   explanation: |
-    Each Be brings 2 valence electrons (4 total). They fill σ₂ₛ (bonding) and σ\*₂ₛ (antibonding), so bond order $= \tfrac12(2 - 2) = 0$. (B) is false: Be has two valence electrons. (C) is false: the four electrons fill the two 2s-based orbitals before any π₂ₚ orbital. (D) is false: O₂ and B₂ have unpaired electrons and exist.
-
-- id: apchem-09-mo-c2
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 3
-  authors: ["Claude"]
-  prompt: |
-    Using the MO energy order for B₂ through N₂ (π₂ₚ below σ₂ₚ), what are the bond order and magnetic behavior of $\ce{C2}$?
-  choices:
-    - { id: a, text: "Bond order 1, paramagnetic" }
-    - { id: b, text: "Bond order 3, diamagnetic" }
-    - { id: c, text: "Bond order 2, paramagnetic" }
-    - { id: d, text: "Bond order 2, diamagnetic" }
-  answer: d
-  explanation: |
-    $\ce{C2}$ has 8 valence electrons: $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^4$. All are paired, and bond order $= \tfrac12(6 - 2) = 2$. (C) is what you get if you wrongly use the O₂ ordering, where σ₂ₚ fills before the π₂ₚ pair: then the last two electrons would be split between the two π₂ₚ orbitals.
-
-- id: apchem-09-mo-no
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 3
-  authors: ["Claude"]
-  prompt: |
-    Nitric oxide, NO, is described with the same kind of MO diagram as $\ce{N2}$ and $\ce{O2}$. What are its bond order and magnetic behavior?
-  choices:
-    - { id: a, text: "Bond order 2.5, paramagnetic" }
-    - { id: b, text: "Bond order 2, diamagnetic" }
-    - { id: c, text: "Bond order 3, diamagnetic" }
-    - { id: d, text: "Bond order 2.5, diamagnetic" }
-  answer: a
-  explanation: |
-    NO has $5 + 6 = 11$ valence electrons, one more than $\ce{N2}$. The extra electron goes alone into a π\*₂ₚ orbital: 8 bonding and 3 antibonding, so bond order $= \tfrac12(8 - 3) = 2.5$. An odd number of electrons always leaves one unpaired, so NO is paramagnetic, which rules out (D).
-
-- id: apchem-09-mo-cn-minus
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 2
-  authors: ["Claude"]
-  prompt: |
-    Which **pair** of species has the same number of valence electrons as $\ce{N2}$, and therefore the same bond order of 3?
-  choices:
-    - { id: a, text: '$\ce{O2^2+}$ and $\ce{NO}$' }
-    - { id: b, text: '$\ce{CN}$ and $\ce{N2+}$' }
-    - { id: c, text: '$\ce{CN-}$ and $\ce{CO}$' }
-    - { id: d, text: '$\ce{C2}$ and $\ce{BN}$' }
-  answer: c
-  explanation: |
-    $\ce{N2}$ has 10 valence electrons. $\ce{CN-}$ has $4 + 5 + 1 = 10$ and CO has $4 + 6 = 10$, so they fill the same orbitals and have bond order 3. In (A), $\ce{O2^2+}$ also has 10, but NO has 11. In (B), both have 9 (bond order 2.5). In (D), both have 8 (bond order 2).
+    Each Be brings 2 valence electrons (4 total). They fill σ₂ₛ (bonding) and σ\*₂ₛ (antibonding), so bond order $= \tfrac12(2 - 2) = 0$. (B) is false: Be has two valence electrons. (C) is false: σ\*₂ₛ holds only two electrons, and σ₂ₛ fills first. (D) is false: Be₂ would have no unpaired electrons, and unpaired electrons don't stop a molecule from forming.
 
 # --- Free response ---
 
@@ -1270,46 +1118,6 @@
     **(d)** Both have polar bonds (F is far more electronegative than B or P). In trigonal planar $\ce{BF3}$, three equal dipoles 120° apart cancel. In pyramidal $\ce{PF3}$, all three dipoles tilt the same way, so the molecule is polar.
 
     **(e)** Three domains: sp². Four domains: sp³.
-
-- id: apchem-09-oxygen-mo-frq
-  type: frq
-  subject: apchem
-  chapter: 9
-  sections: ["9.7", "9.8"]
-  cedTopics: []
-  difficulty: 3
-  authors: ["Claude"]
-  prompt: |
-    Use molecular orbital theory for the period 2 diatomic molecules to answer the following about oxygen. For O₂, the order of the valence MOs from lowest to highest energy is σ₂ₛ, σ\*₂ₛ, σ₂ₚ, π₂ₚ, π\*₂ₚ, σ\*₂ₚ.
-  parts:
-    - label: a
-      points: 1
-      prompt: Write the valence MO electron configuration of $\ce{O2}$.
-      scoring:
-        - "$(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p})^2(\\pi_{2p})^4(\\pi^*_{2p})^2$ (12 valence electrons)."
-    - label: b
-      points: 1
-      prompt: Calculate the bond order of $\ce{O2}$.
-      scoring:
-        - "$\\tfrac12(8 - 4) = 2$."
-    - label: c
-      points: 1
-      prompt: The Lewis structure of $\ce{O2}$ shows all electrons paired. Explain how the MO description accounts for the fact that $\ce{O2}$ is paramagnetic.
-      scoring:
-        - "The last two electrons occupy the two π*₂ₚ orbitals singly (Hund's rule), so O₂ has two unpaired electrons, which makes it paramagnetic."
-    - label: d
-      points: 1
-      prompt: Calculate the bond order of the peroxide ion, $\ce{O2^2-}$, and predict whether its O–O bond is longer or shorter than the bond in $\ce{O2}$.
-      scoring:
-        - "14 valence electrons with 4 in π*₂ₚ: bond order $\\tfrac12(8 - 6) = 1$; lower bond order than O₂, so the bond is longer."
-  explanation: |
-    **(a)** Each O brings 6 valence electrons, 12 in all. Filling from the bottom: σ₂ₛ², σ\*₂ₛ², σ₂ₚ², π₂ₚ⁴, then 2 left for π\*₂ₚ.
-
-    **(b)** Bonding: σ₂ₛ (2) + σ₂ₚ (2) + π₂ₚ (4) = 8. Antibonding: σ\*₂ₛ (2) + π\*₂ₚ (2) = 4. Bond order $= \tfrac12(8 - 4) = 2$, matching the double bond in the Lewis structure.
-
-    **(c)** The two π\*₂ₚ orbitals have the same energy. By Hund's rule, the two electrons go into separate orbitals with parallel spins, so O₂ has two unpaired electrons and is attracted to a magnetic field. The Lewis structure can't show this.
-
-    **(d)** $\ce{O2^2-}$ has 14 valence electrons; the two extra ones fill the π\*₂ₚ orbitals. Antibonding becomes 6: bond order $= \tfrac12(8 - 6) = 1$. A single bond is longer than the double bond in O₂.
 
 # --- More practice, mostly hard ---
 
@@ -1503,64 +1311,6 @@
   answer: b
   explanation: |
     Read it from the data: the minimum sits at the bond length (longer for Cl₂, since Cl is a larger atom) and its depth is the bond energy (larger for Cl₂). F₂ is an unusual case: its small atoms put their lone pairs close together, and their repulsion weakens the bond. (C) assumes a longer bond must be weaker, which is usually true but not here.
-
-- id: apchem-09-mo-paramagnetic-ion
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 3
-  authors: ["Claude"]
-  prompt: |
-    Which species is **paramagnetic**?
-  choices:
-    - { id: a, text: '$\ce{O2^2-}$' }
-    - { id: b, text: '$\ce{N2}$' }
-    - { id: c, text: '$\ce{O2-}$' }
-    - { id: d, text: '$\ce{C2^2-}$' }
-  answer: c
-  explanation: |
-    $\ce{O2-}$ has 13 valence electrons, an odd number, so one is unpaired (three electrons in the two π\*₂ₚ orbitals). $\ce{O2^2-}$ (14) fills both π\*₂ₚ orbitals. $\ce{N2}$ and $\ce{C2^2-}$ (10 each) have every orbital through σ₂ₚ full.
-
-- id: apchem-09-mo-c2-2minus
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 3
-  authors: ["Claude"]
-  prompt: |
-    What is the bond order of the acetylide ion, $\ce{C2^2-}$?
-  choices:
-    - { id: a, text: "2" }
-    - { id: b, text: "2.5" }
-    - { id: c, text: "1" }
-    - { id: d, text: "3" }
-  answer: d
-  explanation: |
-    $\ce{C2^2-}$ has $2(4) + 2 = 10$ valence electrons, the same as $\ce{N2}$. The two extra electrons go into the bonding σ₂ₚ orbital: 8 bonding, 2 antibonding, bond order $\tfrac12(8 - 2) = 3$. (A) is neutral $\ce{C2}$.
-
-- id: apchem-09-mo-b2plus
-  type: mcq
-  subject: apchem
-  chapter: 9
-  sections: ["9.8"]
-  cedTopics: []
-  difficulty: 3
-  authors: ["Claude"]
-  group: mo-b2
-  prompt: |
-    Removing one electron from $\ce{B2}$ gives $\ce{B2+}$. What happens to the bond?
-  choices:
-    - { id: a, text: "Bond order drops from 1 to ½, so the bond gets weaker and longer" }
-    - { id: b, text: "Bond order rises from 1 to 1½, because an antibonding electron was removed" }
-    - { id: c, text: "Bond order stays at 1, because the electron came from a nonbonding orbital" }
-    - { id: d, text: "Bond order drops from 1 to 0, so B₂⁺ falls apart" }
-  answer: a
-  explanation: |
-    $\ce{B2}$ has 6 valence electrons, with the last two in the bonding π₂ₚ orbitals (bond order 1). $\ce{B2+}$ loses one of those **bonding** electrons: 3 bonding and 2 antibonding, bond order $\tfrac12(3 - 2) = \tfrac12$. (B) would be right only if the electron came from an antibonding orbital, as when $\ce{O2}$ becomes $\ce{O2+}$.
 
 - id: apchem-09-valence-bond-he2
   type: mcq
@@ -2233,7 +1983,7 @@
     In (C), the $\ce{CH3}$ carbon is sp³, the two carbons in C=C are sp², and the carbon in C≡N is sp.
     (A) has sp³ and sp² but no sp. (B) has sp² and sp but no sp³. (D) has sp³ and sp but no sp².
 
-- id: apchem-09-sg-b2-mo
+- id: apchem-09-sg-li2plus-mo
   type: mcq
   subject: apchem
   chapter: 9
@@ -2241,19 +1991,17 @@
   cedTopics: []
   difficulty: 3
   authors: ["Claude"]
-  group: mo-b2
   prompt: |
-    Fill the molecular orbital diagram for $\ce{B2}$. What are its bond order and magnetism?
+    Fill the molecular orbital diagram for $\ce{Li2+}$ using the orbitals made from the 1s and 2s orbitals. What is its bond order, and is it expected to exist?
   choices:
-    - { id: a, text: "Bond order 1; paramagnetic, with two unpaired electrons" }
-    - { id: b, text: "Bond order 1; diamagnetic, with all of its electrons paired" }
-    - { id: c, text: "Bond order 2; diamagnetic, with all of its electrons paired" }
-    - { id: d, text: "Bond order 0; B₂ is not expected to exist as a molecule" }
+    - { id: a, text: "Bond order 1/2; it can exist, with a weaker bond than Li₂" }
+    - { id: b, text: "Bond order 1; it has the same bond strength as Li₂" }
+    - { id: c, text: "Bond order 3/2; it has a stronger bond than Li₂" }
+    - { id: d, text: "Bond order 0; it isn't expected to exist" }
   answer: a
   explanation: |
-    $\ce{B2}$ has 6 valence electrons (3 from each B). For B₂, C₂, and N₂, the π₂ₚ orbitals are **below** σ₂ₚ, so the order is σ₂ₛ² σ\*₂ₛ² π₂ₚ². The two π₂ₚ orbitals have equal energy, so by Hund's rule the last two electrons go one in each, with parallel spins: **paramagnetic**.
-    Bond order $= \tfrac{1}{2}(4 - 2) = 1$. It's greater than 0, so $\ce{B2}$ is stable enough to exist.
-    (B) fills σ₂ₚ first, the order for O₂ and F₂, which would pair the last two electrons.
+    $\ce{Li2+}$ has $3 + 3 - 1 = 5$ electrons: $(\sigma_{1s})^2(\sigma^*_{1s})^2(\sigma_{2s})^1$. That's 3 bonding and 2 antibonding electrons, so bond order $= \tfrac12(3 - 2) = \tfrac12$. It's greater than 0, so the ion can exist, but its bond is weaker than Li₂'s (bond order 1).
+    (B) is neutral Li₂, with 6 electrons. The electron removed comes out of σ₂ₛ, a bonding orbital, so the bond order goes down from Li₂'s, not up as in (C). (D) would need equal numbers of bonding and antibonding electrons, as in Be₂.
 
 # --- Drawn structures and two-line choices (images from scripts/question-figures.mjs) ---
 

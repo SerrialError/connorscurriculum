@@ -103,7 +103,9 @@ These come from Connor's corrections. Breaking one has meant redoing work.
 - Every test comes with the
   [AP equation sheet](https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf)
   and a periodic table. Don't tell students to memorize anything on them. Not on the sheet, so fair
-  to expect: the Bohr constant 2.18 × 10⁻¹⁸ J, Å, and λ = h/mv.
+  to expect: the Bohr constant 2.18 × 10⁻¹⁸ J. The class never covered Å or λ = h/mv, and neither is
+  in the CED, so λ = h/mv was removed and Å isn't on any memorize list. Å still appears as a plain
+  unit on given bond lengths.
 - For a single hydrogen level Eₙ, the teacher grades the magnitude, not the sign. The sign matters
   for ΔE.
 - Students don't memorize the order of the EM spectrum by wavelength.
@@ -120,10 +122,19 @@ These come from Connor's corrections. Breaking one has meant redoing work.
   per topic that add to 61; the practice exam draws 8 basic-chemistry questions instead of 9 to make
   60. Review sessions are Mon Dec 14, 2:40–3:10 PM, and Tue Dec 15, 7:00–7:30 AM.
 - MO theory in class covered only homonuclear diatomics and only orbitals from s orbitals (H₂, He₂,
-  Li₂, Be₂), with no paramagnetism or diamagnetism. The final's study guide still asks for B₂'s MO
-  diagram, bond order, and magnetism, so the 2p diagrams and magnetism stay, with notes on the MO
-  lesson and the final's review sheet. Connor is asking the teacher what the final expects; update
-  those notes (and the final's `exclude`, if needed) once Connor hears back.
+  Li₂, Be₂). The teacher confirmed the final has no MOs from p orbitals and no paramagnetism or
+  diamagnetism. Since neither is on the AP exam, the 2p MO lesson sections and questions were
+  deleted, and the study guide's B₂ question is practiced as Li₂⁺. The two Chapter 6 questions on
+  para/diamagnetic atoms stay (they may have been on the Chapters 6–7 test) but are in the final's
+  `exclude`, and a unit test keeps magnetism and 2p MOs out of the final.
+- Students may bring one 3 × 5 in notecard to the final. The review sheet links an example
+  (`scripts/final-notecard.html`, printed to the PDF and PNGs next to the review sheet with
+  `npm run notecard`). It leaves out anything on the equation sheet or periodic table, anything one
+  step from them (M₁V₁ = M₂V₂, 𝓜 = DRT/P, λ = hc/E, Graham's law from equal KE), and basics the
+  class knows by the final (sig figs, percent yield, ion charges, history experiments). Connor
+  asked to keep short reminders even though they're easy: the three bond types, naming ionic and
+  molecular compounds and acids, Aufbau/Pauli/Hund, and the empirical formula steps. Ask Connor
+  whether both sides are allowed before relying on the back.
 - The teacher stresses theory over math. Don't ask for facts the class doesn't teach and can't be
   reasoned out ("which halogen is a liquid?"). Give the facts in the prompt and ask for reasoning.
 - AP vs class only follows the CED exclusions. Not assessed: assigning quantum numbers,

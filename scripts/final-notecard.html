@@ -1,0 +1,149 @@
+<!doctype html>
+<!--
+  Example 3 × 5 in notecard for the Semester 1 final. Only what isn't on the AP equation sheet or the
+  periodic table, can't be worked out from them in a step, and isn't basic by the final. Edit this file, then run `npm run notecard` to rebuild the PDF and the two PNGs.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semester 1 Final Notecard</title>
+<style>
+  @page { size: 5in 3in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #111; }
+  body { font: 5.9pt/1.18 "Liberation Sans", Arial, "DejaVu Sans Condensed", sans-serif; }
+  .card {
+    width: 5in; height: 3in; padding: 0.09in 0.1in; overflow: hidden;
+    break-after: page; display: grid; gap: 0 0.09in;
+  }
+  .card:last-child { break-after: auto; }
+  .front { grid-template-columns: 1fr 1fr; }
+  .back { grid-template-columns: 1fr 1fr; }
+  .col > * + * { margin-top: 0.014in; }
+  h2 {
+    font-size: 5.9pt; font-weight: 700; color: #fff; background: #1f5f78;
+    padding: 0.2pt 2pt; border-radius: 1.5pt; letter-spacing: 0.02em;
+  }
+  h2 + * { margin-top: 0.012in; }
+  h2:not(:first-child) { margin-top: 0.03in; }
+  p { text-indent: -4pt; padding-left: 4pt; }
+  b { font-weight: 700; }
+  .eq { font-weight: 700; color: #123f52; }
+  sub, sup { font-size: 70%; line-height: 0; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 0.15pt 1.2pt; text-align: left; vertical-align: top; }
+  th { font-weight: 700; border-bottom: 0.5pt solid #777; }
+  tr + tr td { border-top: 0.3pt solid #ccc; }
+  .shapes td:first-child { font-weight: 700; white-space: nowrap; }
+  .shapes td:last-child { white-space: nowrap; }
+  .ions td:nth-child(odd), .bonds td:first-child { font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="card front">
+  <div class="col">
+    <h2>Ch. 3 Empirical formulas</h2>
+    <p>% → g (assume 100 g) → mol → ÷ smallest → × to whole numbers (.5 ×2, .33 ×3, .25 ×4).</p>
+    <p>Molecular = empirical × (molar mass ÷ empirical formula mass).</p>
+    <h2>Ch. 4 Redox and solutions</h2>
+    <p><b>Ox #:</b> F −1; O −2 (peroxide −1); H +1 (−1 with metals); sum = charge.</p>
+    <p>Species <b>reduced</b> = oxidizing agent.</p>
+    <p><b>Balance in acid:</b> atoms ≠ O, H → O with H₂O → H with H⁺ → charge with e⁻ → × so e⁻ cancel → add.</p>
+    <p><b>Strong acids:</b> HCl, HBr, HI, HNO₃, HClO₃, HClO₄, H₂SO₄.</p>
+    <p><b>Strong bases:</b> group 1 hydroxides, Ca(OH)₂, Sr(OH)₂, Ba(OH)₂.</p>
+    <p><b>Electrolytes:</b> strong = soluble ionic, strong acids/bases; weak = weak acids/bases; non = most molecular.</p>
+    <p><b>Net ionic:</b> split only strong electrolytes (aq); keep (s), (l), (g), weak acids whole.</p>
+    <h2>Ch. 5 Thermochemistry</h2>
+    <p><span class="eq">ΔE = q + w</span>: q &gt; 0 heat in; w &gt; 0 work done <b>on</b> the system.</p>
+    <p><span class="eq">ΔH ≈ ΣD<sub>broken</sub> − ΣD<sub>formed</sub></span></p>
+    <p>Reverse a reaction → flip ΔH's sign; × coefficients → × ΔH.</p>
+    <h2>Ch. 10 Gases</h2>
+    <p>Same T → same average KE, so lighter particles move faster.</p>
+    <p><b>Real gases</b> deviate at <b>high P</b> (particle volume) and <b>low T</b> (attractions).</p>
+    <p>Collected over water: P<sub>gas</sub> = P<sub>total</sub> − P<sub>H₂O</sub>.</p>
+  </div>
+  <div class="col">
+    <h2>Ch. 6 Electrons</h2>
+    <p><span class="eq">E<sub>n</sub> = −2.18×10⁻¹⁸ J ÷ n²</span>; ΔE = E<sub>f</sub> − E<sub>i</sub> (− emitted, + absorbed).</p>
+    <p>Bohr model works only for one-electron species.</p>
+    <p><b>Aufbau:</b> fill lowest energy first. <b>Pauli:</b> max 2 e⁻ per orbital, opposite spins. <b>Hund:</b> one e⁻ in each equal orbital before pairing.</p>
+    <p><b>l</b> = 0…n−1; <b>m<sub>l</sub></b> = −l…+l; <b>m<sub>s</sub></b> = ±½. Shell n: <b>n²</b> orbitals, <b>2n²</b> e⁻.</p>
+    <p>Cr [Ar]4s¹3d⁵, Cu [Ar]4s¹3d¹⁰. Ions lose 4s before 3d.</p>
+    <h2>Ch. 7 Periodic trends</h2>
+    <p>Explain every trend with <b>Z<sub>eff</sub></b> (≈ protons − core e⁻) and <b>distance</b> (shell n).</p>
+    <p><b>IE dips:</b> group 2 → 13 (the p e⁻ is higher in energy) and 15 → 16 (paired p e⁻ repel).</p>
+    <p>Huge jump in successive IEs = a core e⁻ is being removed.</p>
+    <p>Isoelectronic: more protons → smaller.</p>
+    <h2>Ch. 8–9 Bonding</h2>
+    <p><span class="eq">FC = V − L − ½B</span>. Best structure: FCs closest to 0, − on the more EN atom.</p>
+    <p><b>Octet exceptions:</b> B (6 e⁻), Be (4), odd e⁻ (NO, NO₂); expanded octets only period 3+.</p>
+    <p><b>Resonance bond order</b> = total bonds ÷ positions (CO₃²⁻ 4/3, NO₂⁻ 3/2).</p>
+    <p><b>Polar</b> if dipoles don't cancel: lone pairs on the center (except AX₂E₃, AX₄E₂) or different outer atoms.</p>
+    <p><b>MO</b> (s orbitals only): <span class="eq">BO = ½(bonding − antibonding)</span>; BO 0 → doesn't exist.</p>
+  </div>
+</section>
+
+<section class="card back">
+  <div class="col">
+    <h2>Polyatomic ions</h2>
+    <table class="ions">
+      <tr><td>NH₄⁺</td><td>ammonium</td><td>CO₃²⁻</td><td>carbonate</td></tr>
+      <tr><td>H₃O⁺</td><td>hydronium</td><td>HCO₃⁻</td><td>bicarbonate</td></tr>
+      <tr><td>OH⁻</td><td>hydroxide</td><td>SO₄²⁻</td><td>sulfate</td></tr>
+      <tr><td>NO₃⁻</td><td>nitrate</td><td>SO₃²⁻</td><td>sulfite</td></tr>
+      <tr><td>NO₂⁻</td><td>nitrite</td><td>PO₄³⁻</td><td>phosphate</td></tr>
+      <tr><td>CN⁻</td><td>cyanide</td><td>MnO₄⁻</td><td>permanganate</td></tr>
+      <tr><td>C₂H₃O₂⁻</td><td>acetate</td><td>Cr₂O₇²⁻</td><td>dichromate</td></tr>
+      <tr><td>ClO₄⁻</td><td>perchlorate</td><td>CrO₄²⁻</td><td>chromate</td></tr>
+      <tr><td>ClO₃⁻</td><td>chlorate</td><td></td><td></td></tr>
+    </table>
+    <h2>Solubility</h2>
+    <p><b>Always soluble:</b> group 1, NH₄⁺, NO₃⁻, C₂H₃O₂⁻.</p>
+    <table>
+      <tr><th>Soluble</th><th>except with</th></tr>
+      <tr><td>Cl⁻, Br⁻, I⁻</td><td>Ag⁺, Hg₂²⁺, Pb²⁺</td></tr>
+      <tr><td>SO₄²⁻</td><td>Sr²⁺, Ba²⁺, Hg₂²⁺, Pb²⁺</td></tr>
+      <tr><th>Insoluble</th><th>except with</th></tr>
+      <tr><td>S²⁻, OH⁻</td><td>NH₄⁺, group 1, Ca²⁺, Sr²⁺, Ba²⁺</td></tr>
+      <tr><td>CO₃²⁻, PO₄³⁻</td><td>NH₄⁺, group 1</td></tr>
+    </table>
+    <h2>Naming</h2>
+    <p><b>Ionic:</b> cation, then anion (‑ide); no prefixes. Roman numeral for metals with more than one charge: FeCl₃ iron(III) chloride.</p>
+    <p><b>Molecular:</b> prefixes mono–deca, no mono on the first element: N₂O₄ dinitrogen tetroxide.</p>
+    <p><b>Acids:</b> ‑ide → hydro__ic; ‑ate → __ic; ‑ite → __ous. per__ate +1 O; hypo__ite −1 O from ‑ite.</p>
+  </div>
+  <div class="col">
+    <h2>Shapes (A bonded atoms, E lone pairs)</h2>
+    <table class="shapes">
+      <tr><th>Domains</th><th>AE</th><th>Shape</th><th>Angle</th></tr>
+      <tr><td>2 sp</td><td>2,0</td><td>linear</td><td>180°</td></tr>
+      <tr><td>3 sp²</td><td>3,0</td><td>trigonal planar</td><td>120°</td></tr>
+      <tr><td></td><td>2,1</td><td>bent</td><td>&lt;120°</td></tr>
+      <tr><td>4 sp³</td><td>4,0</td><td>tetrahedral</td><td>109.5°</td></tr>
+      <tr><td></td><td>3,1</td><td>trigonal pyramidal</td><td>~107°</td></tr>
+      <tr><td></td><td>2,2</td><td>bent</td><td>~104.5°</td></tr>
+      <tr><td>5 sp³d</td><td>5,0</td><td>trig. bipyramidal</td><td>90°, 120°</td></tr>
+      <tr><td></td><td>4,1</td><td>seesaw</td><td>&lt;90°, &lt;120°</td></tr>
+      <tr><td></td><td>3,2</td><td>T-shaped</td><td>&lt;90°</td></tr>
+      <tr><td></td><td>2,3</td><td>linear</td><td>180°</td></tr>
+      <tr><td>6 sp³d²</td><td>6,0</td><td>octahedral</td><td>90°</td></tr>
+      <tr><td></td><td>5,1</td><td>square pyramidal</td><td>&lt;90°</td></tr>
+      <tr><td></td><td>4,2</td><td>square planar</td><td>90°</td></tr>
+    </table>
+    <p>Electron-domain geometry = first shape in each group. A double or triple bond is one domain. 5 domains: lone pairs equatorial.</p>
+    <h2>Bond types</h2>
+    <table class="bonds">
+      <tr><td>Ionic</td><td>metal + nonmetal; e⁻ transferred → ions in a lattice. High mp, brittle; conducts only melted or dissolved.</td></tr>
+      <tr><td>Covalent</td><td>nonmetals; e⁻ shared (polar if EN differs). Molecules; many are liquids or gases; don't conduct.</td></tr>
+      <tr><td>Metallic</td><td>metals; cations in a sea of mobile e⁻. Conducts as a solid, malleable.</td></tr>
+    </table>
+  </div>
+</section>
+
+<script>
+  // For screenshots: #back shows only the back of the card.
+  if (location.hash === '#back') document.querySelector('.front').remove();
+</script>
+</body>
+</html>

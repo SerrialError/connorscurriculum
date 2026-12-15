@@ -127,8 +127,11 @@ These come from Connor's corrections. Breaking one has meant redoing work.
   `exclude`, and a unit test keeps magnetism and 2p MOs out of the final.
 - Students may bring one 3 × 5 in notecard to the final. The review sheet links an example
   (`scripts/final-notecard.html`, printed to the PDF and PNGs next to the review sheet with
-  `npm run notecard`). Like the review sheets, it holds only what isn't on the equation sheet or
-  periodic table. Ask Connor whether both sides are allowed before relying on the back.
+  `npm run notecard`). It leaves out anything on the equation sheet or periodic table, anything one
+  step from them (M₁V₁ = M₂V₂, 𝓜 = DRT/P, λ = hc/E, Graham's law from equal KE), and basics the
+  class knows by the final (sig figs, percent yield, empirical formulas, naming prefixes, ion
+  charges, history experiments). Ask Connor whether both sides are allowed before relying on the
+  back.
 - The teacher stresses theory over math. Don't ask for facts the class doesn't teach and can't be
   reasoned out ("which halogen is a liquid?"). Give the facts in the prompt and ask for reasoning.
 - AP vs class only follows the CED exclusions. Not assessed: assigning quantum numbers,

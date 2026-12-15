@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Example 3 × 5 in notecard for the Semester 1 final. Only what isn't on the AP equation sheet or the
-  periodic table. Edit this file, then run `npm run notecard` to rebuild the PDF and the two PNGs.
+  periodic table, can't be worked out from them in a step, and isn't basic by the final. Edit this file, then run `npm run notecard` to rebuild the PDF and the two PNGs.
 -->
 <html lang="en">
 <head>
@@ -11,17 +11,17 @@
   @page { size: 5in 3in; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #fff; color: #111; }
-  body { font: 5.25pt/1.16 "Liberation Sans", Arial, "DejaVu Sans Condensed", sans-serif; }
+  body { font: 6.3pt/1.2 "Liberation Sans", Arial, "DejaVu Sans Condensed", sans-serif; }
   .card {
     width: 5in; height: 3in; padding: 0.09in 0.1in; overflow: hidden;
     break-after: page; display: grid; gap: 0 0.09in;
   }
   .card:last-child { break-after: auto; }
-  .front { grid-template-columns: 1.08fr 1fr 1fr; }
-  .back { grid-template-columns: 0.98fr 1.12fr 1fr; }
+  .front { grid-template-columns: 1fr 1fr; }
+  .back { grid-template-columns: 1fr 1fr; }
   .col > * + * { margin-top: 0.014in; }
   h2 {
-    font-size: 5.25pt; font-weight: 700; color: #fff; background: #1f5f78;
+    font-size: 6.3pt; font-weight: 700; color: #fff; background: #1f5f78;
     padding: 0.2pt 2pt; border-radius: 1.5pt; letter-spacing: 0.02em;
   }
   h2 + * { margin-top: 0.012in; }
@@ -37,62 +37,46 @@
   .shapes td:first-child { font-weight: 700; white-space: nowrap; }
   .shapes td:last-child { white-space: nowrap; }
   .ions td:nth-child(odd) { font-weight: 700; white-space: nowrap; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3pt; }
 </style>
 </head>
 <body>
 
 <section class="card front">
   <div class="col">
-    <h2>Ch. 1–3 Measurement, moles</h2>
-    <p><b>Sig figs:</b> ×÷ fewest sig figs; +− fewest decimal places. Leading 0s never count; trailing 0s count after a decimal point. Counted/defined numbers are exact.</p>
-    <p><span class="eq">% comp = (# atoms × at. wt) ÷ formula wt × 100</span></p>
-    <p><span class="eq">% yield = actual ÷ theoretical × 100</span></p>
-    <p><b>Empirical:</b> % → g (100 g) → mol → ÷ smallest → × to whole #s. Molecular = empirical × (molar mass ÷ empirical mass).</p>
-    <p><b>Limiting:</b> product from each reactant in <b>moles</b>; least product = limiting. Never compare grams.</p>
-        <h2>Ch. 4 Solutions, redox</h2>
-    <p><span class="eq">M₁V₁ = M₂V₂</span>; mol = M × L (mL ÷ 1000!)</p>
-    <p><b>Ox #:</b> element 0; ion = charge; F −1; O −2 (peroxide −1); H +1 (−1 with metals); sum = charge.</p>
-    <p><b>OIL RIG.</b> Species reduced = oxidizing agent.</p>
+    <h2>Ch. 4 Redox and solutions</h2>
+    <p><b>Ox #:</b> F −1; O −2 (peroxide −1); H +1 (−1 with metals); sum = charge.</p>
+    <p>Species <b>reduced</b> = oxidizing agent.</p>
     <p><b>Balance in acid:</b> atoms ≠ O, H → O with H₂O → H with H⁺ → charge with e⁻ → × so e⁻ cancel → add.</p>
+    <p><b>Strong acids:</b> HCl, HBr, HI, HNO₃, HClO₃, HClO₄, H₂SO₄.</p>
+    <p><b>Strong bases:</b> group 1 hydroxides, Ca(OH)₂, Sr(OH)₂, Ba(OH)₂.</p>
     <h2>Ch. 5 Thermochemistry</h2>
-    <p><span class="eq">ΔE = q + w</span>: q &gt; 0 heat in; w &gt; 0 work done <b>on</b> system (compressed).</p>
-    <p><span class="eq">q<sub>rxn</sub> = −q<sub>soln</sub></span>; ΔH = q<sub>rxn</sub> ÷ mol. ΔT in K = ΔT in °C.</p>
-    <p><span class="eq">ΔH ≈ ΣD<sub>broken</sub> − ΣD<sub>formed</sub></span> (bonds: broken − formed)</p>
-    <p>Exo ΔH &lt; 0. Reverse → flip sign; × coefficients → × ΔH. ΔH°<sub>f</sub> element = 0.</p>
+    <p><span class="eq">ΔE = q + w</span>: q &gt; 0 heat in; w &gt; 0 work done <b>on</b> the system (compressed).</p>
+    <p><span class="eq">ΔH ≈ ΣD<sub>broken</sub> − ΣD<sub>formed</sub></span></p>
+    <p>Reverse a reaction → flip ΔH's sign; × coefficients → × ΔH.</p>
+    <h2>Ch. 6 Electrons</h2>
+    <p><span class="eq">E<sub>n</sub> = −2.18×10⁻¹⁸ J ÷ n²</span>; ΔE = E<sub>f</sub> − E<sub>i</sub> (− emitted, + absorbed).</p>
+    <p><span class="eq">λ = h ÷ mv</span> (m in kg). 1 Å = 10⁻¹⁰ m.</p>
+    <p>Bohr model works only for one-electron species.</p>
+    <p><b>l</b> = 0…n−1; <b>m<sub>l</sub></b> = −l…+l; <b>m<sub>s</sub></b> = ±½. Shell n: <b>n²</b> orbitals, <b>2n²</b> e⁻.</p>
+    <p>Cr [Ar]4s¹3d⁵, Cu [Ar]4s¹3d¹⁰. Ions lose 4s before 3d.</p>
   </div>
   <div class="col">
-    <h2>Ch. 6 Light, Bohr, electrons</h2>
-    <p><span class="eq">E<sub>n</sub> = −2.18×10⁻¹⁸ J (1/n²)</span></p>
-    <p><span class="eq">ΔE = −2.18×10⁻¹⁸ J (1/n<sub>f</sub>² − 1/n<sub>i</sub>²)</span> − emitted, + absorbed; then λ = hc ÷ |ΔE|.</p>
-    <p><span class="eq">λ = h ÷ mv</span> (m in kg). 1 Å = 10⁻¹⁰ m, 1 nm = 10⁻⁹ m.</p>
-    <p>Bohr: quantized levels → line spectra; only works for 1 e⁻.</p>
-    <p><b>l</b> = 0…n−1 (s p d f = 0 1 2 3); <b>m<sub>l</sub></b> = −l…+l; <b>m<sub>s</sub></b> = ±½. Shell n: <b>n²</b> orbitals, <b>2n²</b> e⁻. s 1, p 3, d 5, f 7 orbitals.</p>
-    <p><b>Aufbau</b> lowest first; <b>Pauli</b> 2 e⁻/orbital, opposite spins; <b>Hund</b> 1 each before pairing.</p>
-    <p>Cr [Ar]4s¹3d⁵, Cu [Ar]4s¹3d¹⁰. Transition metals lose 4s before 3d.</p>
     <h2>Ch. 7 Periodic trends</h2>
-    <p>Radius ↑ <b>down and left</b>. IE, EN, EA (more −) ↑ <b>up and right</b>.</p>
-    <p>Explain with <b>Z<sub>eff</sub></b> (≈ protons − core e⁻) and <b>distance</b>. Across: Z<sub>eff</sub> ↑, same shell. Down: more shells.</p>
-    <p>Cation &lt; atom &lt; anion. Isoelectronic: more p⁺ → smaller. Big IE jump = core e⁻.</p>
+    <p>Explain every trend with <b>Z<sub>eff</sub></b> (≈ protons − core e⁻) and <b>distance</b> (shell n).</p>
+    <p><b>IE dips:</b> group 2 → 13 (the p e⁻ is higher in energy) and 15 → 16 (paired p e⁻ repel).</p>
+    <p>Huge jump in successive IEs = a core e⁻ is being removed.</p>
+    <p>Isoelectronic: more protons → smaller.</p>
+    <h2>Ch. 8–9 Bonding</h2>
+    <p><span class="eq">FC = V − L − ½B</span>. Best structure: FCs closest to 0, − on the more EN atom.</p>
+    <p><b>Octet exceptions:</b> B (6 e⁻), Be (4), odd e⁻ (NO, NO₂); expanded octets only period 3+.</p>
+    <p><b>Resonance bond order</b> = total bonds ÷ positions (CO₃²⁻ 4/3, NO₂⁻ 3/2).</p>
+    <p><b>Polar</b> if dipoles don't cancel: lone pairs on the center (except AX₂E₃, AX₄E₂) or different outer atoms.</p>
+    <p><b>MO</b> (s orbitals only): <span class="eq">BO = ½(bonding − antibonding)</span>; BO 0 → doesn't exist.</p>
     <h2>Ch. 10 Gases</h2>
-    <p><span class="eq">r₁/r₂ = √(𝓜₂/𝓜₁)</span> lighter = faster (Graham).</p>
-    <p><span class="eq">𝓜 = DRT/P</span>. T always in K. Over water: P<sub>gas</sub> = P<sub>total</sub> − P<sub>H₂O</sub>.</p>
+    <p>Same T → same average KE, so lighter particles move faster.</p>
+    <p><b>Real gases</b> deviate at <b>high P</b> (particle volume) and <b>low T</b> (attractions).</p>
+    <p>Collected over water: P<sub>gas</sub> = P<sub>total</sub> − P<sub>H₂O</sub>.</p>
   </div>
-  <div class="col">
-    <h2>Ch. 8 Bonds, Lewis</h2>
-    <p><span class="eq">FC = V − L − ½B</span> = valence − dots − lines. FCs add to the charge.</p>
-    <p><b>Best structure:</b> FCs closest to 0; − on the more EN atom.</p>
-    <p><b>Lewis:</b> count valence e⁻ (± charge) → least EN atom in center (never H) → single bonds → fill outer octets → rest on center → double bonds if center short.</p>
-    <p><b>Octet exceptions:</b> B (6 e⁻), Be (4), odd e⁻ (NO); expanded octet only period 3+.</p>
-    <p><b>Resonance:</b> only e⁻ move. Bond order = total bonds ÷ # positions (CO₃²⁻ = 4/3).</p>
-    <p>More bonds between 2 atoms → <b>shorter, stronger</b>.</p>
-    <h2>Ch. 9 Shapes, orbitals</h2>
-    <p>Single = 1σ; double = 1σ + 1π; triple = 1σ + 2π.</p>
-    <p>Hybrid = # domains: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d².</p>
-    <p>Angles shrink with lone pairs: CH₄ 109.5°, NH₃ 107°, H₂O 104.5°. 5 domains: lone pairs go <b>equatorial</b>.</p>
-    <p><b>Polar</b> if dipoles don't cancel: lone pairs on center (except linear, square planar) or mixed outer atoms.</p>
-    <p><b>MO (s orbitals only):</b> σ below atomic orbitals, σ* above. <span class="eq">BO = ½(bonding − antibonding)</span>; BO 0 → doesn't exist (He₂, Be₂).</p>
-      </div>
 </section>
 
 <section class="card back">
@@ -109,18 +93,23 @@
       <tr><td>ClO₄⁻</td><td>perchlorate</td><td>CrO₄²⁻</td><td>chromate</td></tr>
       <tr><td>ClO₃⁻</td><td>chlorate</td><td></td><td></td></tr>
     </table>
-    <p>per__ate +1 O; __ite −1 O (same charge); hypo__ite −2 O.</p>
-    <p><b>Charges:</b> grp 1 +1, grp 2 +2, Al³⁺, Zn²⁺, Ag⁺; grp 15 −3, 16 −2, 17 −1. Other metals: Roman numeral.</p>
-    <p><b>Molecular:</b> mono di tri tetra penta hexa hepta octa nona deca.</p>
-    <p><b>Acids:</b> -ide → hydro__ic; -ate → __ic; -ite → __ous.</p>
-    <h2>History, laws</h2>
-    <p>Thomson: cathode rays → e⁻, charge/mass. Millikan: oil drop → e⁻ charge. Rutherford: gold foil → small, dense, + nucleus.</p>
-    <p>Conservation of mass; definite proportions; multiple proportions (whole-number mass ratios).</p>
+    <h2>Solubility</h2>
+    <p><b>Always soluble:</b> group 1, NH₄⁺, NO₃⁻, C₂H₃O₂⁻.</p>
+    <table>
+      <tr><th>Soluble</th><th>except with</th></tr>
+      <tr><td>Cl⁻, Br⁻, I⁻</td><td>Ag⁺, Hg₂²⁺, Pb²⁺</td></tr>
+      <tr><td>SO₄²⁻</td><td>Sr²⁺, Ba²⁺, Hg₂²⁺, Pb²⁺</td></tr>
+      <tr><th>Insoluble</th><th>except with</th></tr>
+      <tr><td>S²⁻, OH⁻</td><td>NH₄⁺, group 1, Ca²⁺, Sr²⁺, Ba²⁺</td></tr>
+      <tr><td>CO₃²⁻, PO₄³⁻</td><td>NH₄⁺, group 1</td></tr>
+    </table>
+    <p><b>Electrolytes:</b> strong = soluble ionic, strong acids and bases; weak = weak acids and bases; non = most molecular.</p>
+    <p><b>Net ionic:</b> split only strong electrolytes (aq); keep (s), (l), (g), weak acids whole.</p>
   </div>
   <div class="col">
     <h2>Shapes (A bonded atoms, E lone pairs)</h2>
     <table class="shapes">
-      <tr><th>Dom.</th><th>AE</th><th>Shape</th><th>Angle</th></tr>
+      <tr><th>Domains</th><th>AE</th><th>Shape</th><th>Angle</th></tr>
       <tr><td>2 sp</td><td>2,0</td><td>linear</td><td>180°</td></tr>
       <tr><td>3 sp²</td><td>3,0</td><td>trigonal planar</td><td>120°</td></tr>
       <tr><td></td><td>2,1</td><td>bent</td><td>&lt;120°</td></tr>
@@ -135,33 +124,7 @@
       <tr><td></td><td>5,1</td><td>square pyramidal</td><td>&lt;90°</td></tr>
       <tr><td></td><td>4,2</td><td>square planar</td><td>90°</td></tr>
     </table>
-    <p>Electron-domain geometry = the first shape in each group (counts lone pairs). A double or triple bond is one domain.</p>
-    <h2>Gas behavior</h2>
-    <p><b>KMT:</b> random motion; volume ≈ 0; no attractions; elastic collisions; avg KE ∝ T(K).</p>
-    <p><b>Real gases</b> deviate at <b>high P</b> (volume) and <b>low T</b> (attractions). Most ideal: small, nonpolar (He, H₂).</p>
-    <h2>Bond types</h2>
-    <p>Ionic: metal + nonmetal. Covalent: nonmetals (polar if EN differs). Metallic: cations in e⁻ sea.</p>
-  </div>
-  <div class="col">
-    <h2>Acids and bases</h2>
-    <p><b>Strong acids:</b> HCl, HBr, HI, HNO₃, HClO₃, HClO₄, H₂SO₄.</p>
-    <p><b>Strong bases:</b> group 1 hydroxides, Ca(OH)₂, Sr(OH)₂, Ba(OH)₂.</p>
-    <p>Arrhenius: makes H⁺ / OH⁻ in water. Brønsted–Lowry: H⁺ donor / acceptor.</p>
-    <p><b>Electrolytes:</b> strong = soluble ionic, strong acids and bases; weak = weak acids and bases; non = most molecular.</p>
-    <h2>Solubility</h2>
-    <p><b>Always soluble:</b> Na⁺, K⁺ (group 1), NH₄⁺, NO₃⁻, C₂H₃O₂⁻.</p>
-    <table>
-      <tr><th>Soluble</th><th>except with</th></tr>
-      <tr><td>Cl⁻, Br⁻, I⁻</td><td>Ag⁺, Hg₂²⁺, Pb²⁺</td></tr>
-      <tr><td>SO₄²⁻</td><td>Sr²⁺, Ba²⁺, Hg₂²⁺, Pb²⁺</td></tr>
-      <tr><th>Insoluble</th><th>except with</th></tr>
-      <tr><td>S²⁻</td><td>NH₄⁺, grp 1, Ca²⁺, Sr²⁺, Ba²⁺</td></tr>
-      <tr><td>CO₃²⁻, PO₄³⁻</td><td>NH₄⁺, grp 1</td></tr>
-      <tr><td>OH⁻</td><td>NH₄⁺, grp 1, Ca²⁺, Sr²⁺, Ba²⁺</td></tr>
-    </table>
-    <p><b>Net ionic:</b> split strong electrolytes (aq) into ions; keep solids, liquids, gases, weak acids whole; cancel spectators.</p>
-    <h2>Matter</h2>
-    <p>Intensive (density, bp) doesn't depend on amount; extensive (mass, volume) does. Accuracy = near true value; precision = repeats agree.</p>
+    <p>Electron-domain geometry = the first shape in each group. A double or triple bond is one domain. With 5 domains, lone pairs go equatorial.</p>
   </div>
 </section>
 

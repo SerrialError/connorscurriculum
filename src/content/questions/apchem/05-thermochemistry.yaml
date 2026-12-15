@@ -187,6 +187,107 @@
   explanation: |
     Work done **on** the system is positive. With $q = 0$, $\Delta E = w > 0$, so the internal energy rises (and the gas warms up).
 
+- id: apchem-05-pv-work-calc
+  type: mcq
+  subject: apchem
+  chapter: 5
+  sections: ["5.2"]
+  cedTopics: []
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A gas expands from 2.0 L to 5.0 L against a constant external pressure of 1.5 atm. What is the work w, in L·atm?
+  choices:
+    - { id: a, text: "+4.5 L·atm" }
+    - { id: b, text: "−4.5 L·atm" }
+    - { id: c, text: "−7.5 L·atm" }
+    - { id: d, text: "−3.0 L·atm" }
+  answer: b
+  explanation: |
+    $w = -P\Delta V = -(1.5\ \text{atm})(5.0 - 2.0\ \text{L}) = -4.5$ L·atm. The gas expands, so it does work on the surroundings and w is negative.
+    (A) leaves out the minus sign, (C) uses the final volume instead of the change, and (D) leaves out the pressure.
+
+- id: apchem-05-pv-work-delta-e
+  type: mcq
+  subject: apchem
+  chapter: 5
+  sections: ["5.2"]
+  cedTopics: []
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A reaction at a constant 1.00 atm absorbs 2.50 kJ of heat, and the gas it makes increases the volume by 12.0 L. What is ΔE for the reaction? (1 L·atm = 101.3 J)
+  choices:
+    - { id: a, text: "+3.72 kJ" }
+    - { id: b, text: "−9.50 kJ" }
+    - { id: c, text: "+1.28 kJ" }
+    - { id: d, text: "+2.49 kJ" }
+  answer: c
+  explanation: |
+    $w = -P\Delta V = -(1.00)(12.0) = -12.0$ L·atm $= -12.0 \times 101.3 = -1216$ J $= -1.22$ kJ.
+    $\Delta E = q + w = +2.50 + (-1.22) = +1.28$ kJ.
+    (A) adds the work with the wrong sign. (B) subtracts 12.0 from 2.50 without converting L·atm to kJ. (D) treats 12.0 L·atm as 12.0 J.
+
+- id: apchem-05-enthalpy-pv-relation
+  type: mcq
+  subject: apchem
+  chapter: 5
+  sections: ["5.3"]
+  cedTopics: []
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    Enthalpy is defined as $H = E + PV$. Which equation holds for a process at **constant pressure**?
+  choices:
+    - { id: a, text: "$\\Delta H = \\Delta E - P\\Delta V$" }
+    - { id: b, text: "$\\Delta H = \\Delta E + V\\Delta P$" }
+    - { id: c, text: "$\\Delta E = \\Delta H + P\\Delta V$" }
+    - { id: d, text: "$\\Delta H = \\Delta E + P\\Delta V$" }
+  answer: d
+  explanation: |
+    With P constant, the change in $PV$ is $P\Delta V$, so $\Delta H = \Delta E + P\Delta V$. (B) would need the volume to stay constant instead. (A) and (C) have the sign of the work term backward.
+
+- id: apchem-05-dh-equals-de
+  type: mcq
+  subject: apchem
+  chapter: 5
+  sections: ["5.3"]
+  cedTopics: []
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    For which reaction, run at constant pressure, are ΔH and ΔE most nearly equal?
+  choices:
+    - { id: a, text: "$\\ce{H2(g) + Cl2(g) -> 2HCl(g)}$" }
+    - { id: b, text: "$\\ce{2H2(g) + O2(g) -> 2H2O(l)}$" }
+    - { id: c, text: "$\\ce{CaCO3(s) -> CaO(s) + CO2(g)}$" }
+    - { id: d, text: "$\\ce{N2(g) + 3H2(g) -> 2NH3(g)}$" }
+  answer: a
+  explanation: |
+    $\Delta H - \Delta E = P\Delta V$, and the volume changes noticeably only when the moles of gas change (solids and liquids take up almost no room by comparison).
+    (A) has 2 mol of gas on each side, so $\Delta V \approx 0$ and $\Delta H \approx \Delta E$. (B) goes from 3 mol of gas to none, (C) makes 1 mol of gas, and (D) goes from 4 mol to 2.
+
+- id: apchem-05-dh-vs-de-gas-made
+  type: mcq
+  subject: apchem
+  chapter: 5
+  sections: ["5.3"]
+  cedTopics: []
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    At constant pressure, hydrogen peroxide decomposes: $\ce{2H2O2(l) -> 2H2O(l) + O2(g)}$, and ΔH is negative. How does ΔE compare with ΔH?
+  choices:
+    - { id: a, text: "ΔE equals ΔH, because the pressure stays constant during the reaction" }
+    - { id: b, text: "ΔE is more negative than ΔH, because the O₂ formed does work pushing back the air" }
+    - { id: c, text: "ΔE is less negative than ΔH, because the surrounding air does work on the system" }
+    - { id: d, text: "ΔE is positive, because the gas formed expands and so gains internal energy" }
+  answer: b
+  explanation: |
+    The reaction makes a gas, so $\Delta V > 0$ and $\Delta E = \Delta H - P\Delta V$ is lower than ΔH. Some of the energy released leaves as work done by the system ($w = -P\Delta V < 0$), on top of the heat. Constant pressure (A) is what makes $P\Delta V$ the work term, not what makes it zero.
+
 - id: apchem-05-state-function
   type: mcq
   subject: apchem

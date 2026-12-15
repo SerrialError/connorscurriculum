@@ -115,6 +115,34 @@ $$
 - w > 0 when work is done **on** the system (a gas is compressed), and w < 0 when the system does work
   (a gas expands and pushes back the atmosphere).
 
+**Pressure–volume work.** When a gas expands or is compressed against a constant outside pressure P,
+the work is
+
+$$
+w = -P\Delta V
+$$
+
+The minus sign makes the signs above come out right: an expansion ($\Delta V > 0$) gives $w < 0$, and
+a compression gives $w > 0$. With P in atm and V in liters, w comes out in L·atm. To get joules,
+multiply by 101.3 J per L·atm (the ratio of the two values of R on the equation sheet,
+8.314 ÷ 0.08206).
+
+<Reveal label="Worked example: work from a volume change">
+
+A gas expands from 1.0 L to 6.0 L against a constant pressure of 2.0 atm. Find w in joules.
+
+$$
+w = -P\Delta V = -(2.0\ \text{atm})(6.0 - 1.0\ \text{L}) = -10.\ \text{L·atm}
+$$
+
+$$
+-10.\ \text{L·atm} \times 101.3\ \text{J/(L·atm)} = -1.0 \times 10^{3}\ \text{J}
+$$
+
+The gas expanded, so it did work on the surroundings and w is negative.
+
+</Reveal>
+
 <Reveal label="Worked example: ΔE from heat and work">
 
 A system absorbs 50 J of heat and does 20 J of work on its surroundings. Find ΔE.
@@ -132,22 +160,39 @@ between them. Heat and work separately do depend on the path, though their sum d
 the next section, is a state function too, which is why Hess's law works.
 
 <Callout type="not-on-ap" title="On the class test, not the AP exam">
-ΔE = q + w, the signs of work, and the term "state function" were covered in class, so they can be on
-the test. The AP exam doesn't assess them or the difference between ΔE and ΔH.
+ΔE = q + w, w = −PΔV, H = E + PV, ΔH = ΔE + PΔV, the signs of work, and the term "state function"
+were covered in class, so they can be on the test. The AP exam doesn't assess them or the difference
+between ΔE and ΔH.
 </Callout>
 
 ## 6. Enthalpy (5.3)
 
 Most reactions happen in open containers at **constant pressure**. For those, chemists use **enthalpy**
-(H). Its change, **ΔH**, equals the heat the system gains or loses at constant pressure:
+(H), defined as
 
 $$
-\Delta H = q_P
+H = E + PV
 $$
+
+At constant pressure, the change is
+
+$$
+\Delta H = \Delta E + P\Delta V
+$$
+
+Put in $\Delta E = q + w$ with $w = -P\Delta V$, and the work terms cancel: $\Delta H = q_P$, the heat
+the system gains or loses at constant pressure.
 
 So ΔH is negative for an exothermic process and positive for an endothermic one, matching the signs
-above. ΔH and ΔE differ only by the small amount of work a reaction does when it makes or uses up gas,
-so in practice **ΔH is the heat of the reaction**.
+above. ΔH and ΔE differ only by $P\Delta V$, the work a reaction does when it makes or uses up gas.
+Solids and liquids barely change volume, so:
+
+- If the moles of gas don't change, $\Delta H \approx \Delta E$.
+- If the reaction makes gas, $\Delta V > 0$ and $\Delta E = \Delta H - P\Delta V$ is lower than ΔH: some
+  of the energy leaves as work pushing back the atmosphere.
+- If it uses up gas, ΔE is higher than ΔH.
+
+The PΔV term is usually small, so in practice **ΔH is the heat of the reaction**.
 
 <Reveal label="Worked example: signs from observations">
 

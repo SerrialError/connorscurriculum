@@ -30,7 +30,7 @@
   }
 
   let { attempt, label, filters, frqMatches, onretry, onreview, onagain, onfilters }: Props = $props();
-  const { lessons, hrefs, areaLabel, units } = getCourse();
+  const { lessons, hrefs, areaLabel, units, terms } = getCourse();
 
   let heading = $state<HTMLElement | null>(null);
   const summary = $derived(attempt.summary);
@@ -126,12 +126,12 @@
         {#each study.lessons as s (s.lesson.href)}
           <li>
             <a href={s.lesson.href}>{s.lesson.title}</a>
-            <span class="small muted">Ch. {s.lesson.chapter} · {plural(s.missed, 'missed question')}</span>
+            <span class="small muted">{terms.chapter.short} {s.lesson.chapter} · {plural(s.missed, 'missed question')}</span>
           </li>
         {/each}
         {#each study.chapters as n (n)}
           <li>
-            <a href={`${hrefs.chapters}${n}/#lessons`}>Chapter {n} lessons and notes</a>
+            <a href={`${hrefs.chapters}${n}/#lessons`}>{terms.chapter.one} {n} lessons and notes</a>
             <span class="small muted">for the other questions you missed</span>
           </li>
         {/each}

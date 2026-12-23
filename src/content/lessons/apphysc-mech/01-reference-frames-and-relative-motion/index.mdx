@@ -1,0 +1,132 @@
+---
+title: Reference Frames and Relative Motion
+subject: apphysc-mech
+chapter: 1
+sections: ["1.4"]
+cedTopics: ["1.4"]
+order: 4
+authors: ["Claude"]
+summary: What a reference frame is, converting velocities between frames by adding and subtracting vectors, river-crossing and wind problems, and why every inertial frame measures the same acceleration.
+resources:
+  - kind: reading
+    title: 4.5 Relative Motion in One and Two Dimensions
+    url: https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions
+    by: OpenStax University Physics Volume 1
+    why: The textbook's treatment of relative velocity, with a worked airplane-in-wind problem and the subscript notation used here.
+  - kind: simulation
+    title: Vector Addition
+    url: https://phet.colorado.edu/en/simulations/vector-addition
+    by: PhET Interactive Simulations
+    why: Build the boat-plus-current triangle from this page and read off the resultant's magnitude and angle.
+---
+
+Every measurement of position or velocity is made **relative to something**. A passenger walking toward the
+front of a train that moves at 30 m/s goes 1 m/s relative to the train and 31 m/s relative to the ground. Both are correct;
+they're measured in different **reference frames**.
+
+## 1. Reference frames
+
+A **reference frame** is the viewpoint an observer measures from: an origin, a set of axes, and a clock. The
+choice of frame changes the position, the direction, and the magnitude of the velocity an observer measures.
+
+An **inertial reference frame** is one that isn't accelerating: at rest, or moving at constant velocity. Unless
+a problem says otherwise, assume every frame is inertial. The ground counts as one for this course.
+
+![Two panels showing a ball dropped inside a train moving at constant velocity. Seen from inside the train, the ball falls straight down. Seen from the ground, the same ball follows a curved, parabolic path forward as it falls. Caption: the paths differ, but both observers measure the same acceleration, g straight down.](./train-frames.svg)
+
+The passenger sees the ball fall straight down. Someone on the ground sees it move forward with the train while
+it falls, so it traces a parabola, like a projectile. They disagree about the path and the velocity, but **not
+about the acceleration**.
+
+## 2. Converting velocities between frames
+
+Write the velocity of A relative to B as $\vec{v}_{AB}$. To change frames, add velocities like vectors:
+
+$$
+\vec{v}_{AC} = \vec{v}_{AB} + \vec{v}_{BC}
+$$
+
+Read it as a chain: (A relative to B) plus (B relative to C) gives (A relative to C). The inner subscripts match
+and "cancel." Two other facts follow:
+
+$$
+\vec{v}_{BA} = -\vec{v}_{AB} \qquad\qquad \vec{v}_{AB} = \vec{v}_{A} - \vec{v}_{B}
+$$
+
+where $\vec{v}_A$ and $\vec{v}_B$ are both measured relative to the ground.
+
+### In one dimension
+
+![Two pairs of cars, east positive. Same direction: A moves at +25 m/s and B at +15 m/s, so the velocity of A relative to B is (+25) − (+15) = +10 m/s; from B, A creeps ahead at 10 m/s. Opposite directions: A at +25 m/s and B at −15 m/s, so A relative to B is (+25) − (−15) = +40 m/s; from B, A rushes toward it at 40 m/s.](./relative-velocity-1d.svg)
+
+In one dimension the vectors are signed numbers. Cars moving the same way see each other move slowly; cars
+moving toward each other see each other approach at the sum of their speeds.
+
+## 3. Two dimensions: river crossings
+
+A boat's motor moves it relative to the **water**, and the water moves relative to the **ground**. The boat's
+velocity relative to the ground is the vector sum:
+
+$$
+\vec{v}_{\text{boat, ground}} = \vec{v}_{\text{boat, water}} + \vec{v}_{\text{water, ground}}
+$$
+
+![Two river crossings with a boat that moves 4 m/s relative to the water and a current of 3 m/s. Left, aiming straight across: the 4 m/s and 3 m/s arrows are perpendicular, and the resultant is 5 m/s at 37° from straight across, so the boat drifts downstream. Right, aiming upstream: the boat's 4 m/s arrow tilts upstream so its upstream part cancels the 3 m/s current, and the resultant points straight across at √7 ≈ 2.6 m/s.](./river-crossing.svg)
+
+**Aiming straight across**, the two velocities are perpendicular, so the ground speed is
+$\sqrt{4^2 + 3^2} = 5$ m/s at $\tan^{-1}(3/4) = 37°$ downstream of straight across. The current doesn't change
+how fast the boat crosses, only where it lands, because the current is perpendicular to the crossing direction.
+
+**Aiming upstream** so that the boat lands directly opposite, the upstream part of the boat's velocity must
+cancel the current: $4\sin\phi = 3$, where $\phi$ is the angle upstream from straight across, so
+$\phi = \sin^{-1}(0.75) = 49°$. The speed straight across is then $\sqrt{4^2 - 3^2} = \sqrt{7} \approx 2.6$ m/s.
+It lands opposite, but takes longer.
+
+<Reveal label="Worked example: crossing time and drift">
+
+**Question:** The river in the figure is 60 m wide. If the boat aims straight across, how long does the crossing
+take, and how far downstream does it land? How long does it take if it aims upstream to land directly opposite?
+
+**Answer:** Aiming straight across, only the boat's own 4 m/s carries it across: $t = 60/4 = 15$ s. During that
+time the current carries it $3 \times 15 = 45$ m downstream.
+
+Aiming upstream, it crosses at $\sqrt{7}$ m/s: $t = 60/\sqrt{7} = 22.7$ s.
+
+</Reveal>
+
+<Callout type="ap-tip">
+Draw the vector triangle every time, and label each arrow with its two subscripts. Most mistakes come from adding
+$\vec{v}_{\text{water, ground}}$ when the problem needed $\vec{v}_{\text{ground, water}}$, or from putting the
+right angle in the wrong corner.
+</Callout>
+
+## 4. Acceleration is the same in every inertial frame
+
+Differentiate $\vec{v}_{AC} = \vec{v}_{AB} + \vec{v}_{BC}$ with respect to time. If frame B moves at constant
+velocity relative to C (both frames inertial), then $d\vec{v}_{BC}/dt = 0$, so
+
+$$
+\vec{a}_{AC} = \vec{a}_{AB}
+$$
+
+Every inertial observer measures the same acceleration. That's why the passenger and the person on the ground
+both see the dropped ball accelerate at $g$ downward, and it's what lets Newton's laws in Unit 2 work the same in
+every inertial frame.
+
+<Reveal label="Worked example: a ball thrown up from a moving cart">
+
+**Question:** A cart moves to the right at a constant 3 m/s. A spring on the cart launches a ball straight up at
+8 m/s relative to the cart. Describe the ball's motion in the cart's frame and in the ground frame. Where does
+the ball land? Use $g = 10$ m/s².
+
+**Answer:** **Cart frame:** the ball goes straight up and down with $v_{y0} = 8$ m/s. It returns when
+$8t - 5t^2 = 0$, so after $t = 1.6$ s, and lands back in the launcher.
+
+**Ground frame:** the ball's initial velocity is $3\,\hat{\imath} + 8\,\hat{\jmath}$ m/s, so it's a projectile
+launched at $\tan^{-1}(8/3) = 69°$ above horizontal. The vertical motion is the same, so it's in the air
+for 1.6 s. In that time it moves $3 \times 1.6 = 4.8$ m to the right, and so does the cart. It still lands in the
+launcher.
+
+Both frames agree that $\vec{a} = -10\,\hat{\jmath}$ m/s² throughout.
+
+</Reveal>

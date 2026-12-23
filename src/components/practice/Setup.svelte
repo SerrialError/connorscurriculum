@@ -26,7 +26,7 @@
   }
 
   let { all, filters = $bindable(), weakest, onstart }: Props = $props();
-  const { tests, chapters, laterChapters, units, presets, chapterTopics, frqs, hrefs } = getCourse();
+  const { tests, chapters, laterChapters, units, presets, chapterTopics, frqs, hrefs, terms } = getCourse();
   /** The teacher's tests; practice quizzes start from Quick start, not as a filter. */
   const classTests = tests.filter((t) => t.kind !== 'quiz');
 
@@ -40,6 +40,8 @@
   const mainChapters = $derived(chapters.filter((c) => (c.hasQuestions || filters.chapters.includes(c.number)) && !laterChapters.includes(c.number)));
   const laterChapterList = $derived(chapters.filter((c) => laterChapters.includes(c.number)));
   const emptyCurrent = $derived(chapters.filter((c) => c.current && !c.hasQuestions));
+  /** AP or class only is a choice only when some questions are class only (or a link already picked one). */
+  const apChoice = $derived(units.length > 0 && (filters.ap !== null || all.some((q) => q.cedTopics.length === 0)));
   /**
    * Textbook sections come only from links (a lesson page's practice links). Once picked they stay
    * listed, so unticking one doesn't make its chip vanish.
@@ -49,12 +51,12 @@
     const added = filters.sections.filter((s) => !sectionChoices.includes(s));
     if (added.length) sectionChoices = [...sectionChoices, ...added].sort(byId);
   });
-  const chips = $derived(filterChips(filters, tests, laterChapters));
+  const chips = $derived(filterChips(filters, tests, laterChapters, terms.chapter));
   const moreChips = $derived(chips.filter((c) => c.more));
   const frqTopics = $derived(filterTopics(filters, units, chapterTopics, tests));
   const frqMatches = $derived(frqTopics.size ? matchFrqs(frqs, frqTopics) : []);
   /** What's under More options, while it's closed and nothing in it is set. */
-  const moreSummary = [units.length > 0 && 'AP unit or topic', classTests.length > 0 && 'class test', 'question type', laterChapters.length > 0 && 'later chapters']
+  const moreSummary = [units.length > 0 && 'AP unit or topic', classTests.length > 0 && 'class test', 'question type', laterChapters.length > 0 && `later ${terms.chapter.many.toLowerCase()}`]
     .filter(Boolean)
     .join(', ')
     .replace(/^./, (c) => c.toUpperCase());
@@ -93,7 +95,7 @@
     onchange={() => (filters.chapters = toggled(filters.chapters, c.number))}
     count={countWith(all, filters, tests, { chapters: [c.number] })}
   >
-    Ch. {c.number} <span class="chip-sub">{c.title}</span>
+    {terms.chapter.short} {c.number} <span class="chip-sub">{c.title}</span>
   </Chip>
 {/snippet}
 
@@ -109,7 +111,7 @@
   </div>
 
   <fieldset>
-    <legend>Chapter</legend>
+    <legend>{terms.chapter.one}</legend>
     <div class="chips">
       {#each mainChapters as c (c.number)}
         {@render chapterChip(c)}
@@ -118,15 +120,15 @@
     {#if emptyCurrent.length > 0}
       <p class="small muted chapter-note">
         No questions yet for
-        {#each emptyCurrent as c, i (c.number)}{i > 0 ? ' or ' : ''}<a href={`${hrefs.chapters}${c.number}/`}>Ch.&nbsp;{c.number}</a>{/each}
-        (in class now).
+        {#each emptyCurrent as c, i (c.number)}{i > 0 ? ' or ' : ''}<a href={`${hrefs.chapters}${c.number}/`}>{terms.chapter.short}&nbsp;{c.number}</a>{/each}
+        ({terms.now.toLowerCase()}).
       </p>
     {/if}
   </fieldset>
 
   {#if sectionChoices.length > 0}
     <fieldset>
-      <legend>Textbook section</legend>
+      <legend>{terms.textbookSections ? 'Textbook section' : 'Section'}</legend>
       <div class="chips">
         {#each sectionChoices as s (s)}
           <Chip checked={filters.sections.includes(s)} onchange={() => (filters.sections = toggled(filters.sections, s))} count={countWith(all, filters, tests, { sections: [s] })}>
@@ -139,7 +141,7 @@
 
   <!-- Each group is as wide as its chips, so a whole group moves to the next line instead of one chip dropping under the others. -->
   <div class="groups">
-    {#if units.length > 0}
+    {#if apChoice}
       <!-- Every question is either tagged with an AP topic (could be on the AP exam) or class-only. -->
       <fieldset>
         <legend>AP exam</legend>
@@ -235,7 +237,7 @@
       {#if laterChapterList.length > 0}
         <!-- Sample questions for chapters the class hasn't reached: never in a set unless picked here. -->
         <fieldset>
-          <legend>Later chapters <span class="legend-sub">samples, not taught yet</span></legend>
+          <legend>Later {terms.chapter.many.toLowerCase()} <span class="legend-sub">samples, not taught yet</span></legend>
           <div class="chips">
             {#each laterChapterList as c (c.number)}
               {@render chapterChip(c)}

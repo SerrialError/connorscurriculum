@@ -7,13 +7,14 @@ import type { PracticeLesson } from '../../lib/practice/lessons';
 import type { Preset } from '../../lib/practice/presets';
 import type { ScoreArea } from '../../lib/practice/score';
 import type { PracticeTest, QuestionMeta } from '../../lib/practice/types';
+import type { Terms } from '../../lib/terms';
 import { chapterRange } from '../../lib/text';
 
 export interface PracticeChapter {
   number: number;
   title: string;
   hasQuestions: boolean;
-  /** Being studied in class now. */
+  /** Being studied now (progress.json "current"). */
   current: boolean;
   finished: boolean;
 }
@@ -27,6 +28,8 @@ export interface PracticeUnit {
 /** The practice page's data, as the Astro page builds it. */
 export interface PracticeCourse {
   subject: string;
+  /** What the class calls its chapters and the chapters it's on now (terms.ts). */
+  terms: Terms;
   /** Every question without its text (lib/practice/build.ts questionMeta). */
   questions: QuestionMeta[];
   /** Where each chapter's question text is: append "<chapter>.json". */
@@ -75,8 +78,8 @@ export function withDerived(c: PracticeCourse): Course {
     topicTitles,
     learned: new Set(c.learnedTopics),
     laterChapters,
-    everything: laterChapters.length && taught.length ? chapterRange(taught) : ALL_QUESTIONS,
-    areaLabel: (area) => areaLabel(area, topicTitles),
+    everything: laterChapters.length && taught.length ? chapterRange(taught, { word: c.terms.chapter }) : ALL_QUESTIONS,
+    areaLabel: (area) => areaLabel(area, topicTitles, c.terms.chapter),
   };
 }
 

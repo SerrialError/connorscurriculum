@@ -3,7 +3,7 @@
 // AP exam" badge when some item has it.
 import { getSubjectData } from '../lib/content';
 import { hasTopics } from '../lib/features';
-import { PROGRESS_ICONS, PROGRESS_LABELS } from '../lib/progress-marks';
+import { PROGRESS_ICONS } from '../lib/progress-marks';
 
 interface Props {
   subject: string;
@@ -25,7 +25,7 @@ const showClassOnly = classOnly && hasTopics(data);
   <p class="topic-legend small muted" aria-hidden="true" data-pagefind-ignore>
     {label && <span class="label">{label}</span>}
     {states.map((s) => (
-      <span><span class="icon">{PROGRESS_ICONS[s]}</span> {PROGRESS_LABELS[s].toLowerCase()}</span>
+      <span><span class="icon">{PROGRESS_ICONS[s]}</span> {data.terms.progress[s].toLowerCase()}</span>
     ))}
     {showClassOnly && <span><span class="icon">⊘</span> not on the AP exam</span>}
   </p>

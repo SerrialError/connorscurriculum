@@ -1,7 +1,7 @@
 // Words shown on the practice screens: filter names, a set's one-line name, and button labels.
 import type { DotStatus, ScoreArea } from './score';
 import type { ApScope, Filters, Mode, PracticeTest, QuestionType } from './types';
-import { byId, chapterRange } from '../text';
+import { CHAPTER, type ChapterWord, byId, chapterRange } from '../text';
 
 export const DIFFICULTY_LABELS: Record<number, string> = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 export const MODE_LABELS: Record<Mode, string> = { all: 'In order', random: 'Shuffled', weak: 'Weakest first' };
@@ -22,11 +22,12 @@ const unitLabel = (u: string): string => `Unit ${u}`;
 
 /**
  * What a score counts towards: "5.4 Elementary Reactions", or the chapter for class-only questions
- * ("Ch. 7 material not on the AP exam", or just "Ch. 7" in a class with no AP topics).
+ * ("Ch. 7 material not on the AP exam", or just "Ch. 7" in a class with no AP topics). `word` names
+ * the class's chapters.
  */
-export function areaLabel(area: ScoreArea, topicTitles: ReadonlyMap<string, string>): string {
+export function areaLabel(area: ScoreArea, topicTitles: ReadonlyMap<string, string>, word: ChapterWord = CHAPTER): string {
   if (area.kind === 'topic') return `${area.topic} ${topicTitles.get(area.topic) ?? ''}`.trim();
-  const chapter = `Ch. ${area.chapter}`;
+  const chapter = `${word.short} ${area.chapter}`;
   return topicTitles.size ? `${chapter} material not on the AP exam` : chapter;
 }
 
@@ -51,14 +52,15 @@ export const WEAK_NO_HISTORY_NOTE = 'No practice history on these yet, so the or
 
 /**
  * What the filters select, e.g. "Chapters 6–7 Test · Hard" or "All questions". `everything` names
- * the pool when no chapter or test is picked (e.g. "Ch. 6–7" when later chapters are left out).
+ * the pool when no chapter or test is picked (e.g. "Ch. 6–7" when later chapters are left out), and
+ * `word` names the class's chapters.
  */
-export function describeScope(f: Filters, tests: PracticeTest[], everything = ALL_QUESTIONS): string {
+export function describeScope(f: Filters, tests: PracticeTest[], everything = ALL_QUESTIONS, word: ChapterWord = CHAPTER): string {
   const parts: string[] = [];
   // "Ch. 6–7 · Hard": name the default pool unless a chapter, section, test, unit, or topic already says where from.
   if (!f.test && !f.chapters.length && !f.sections.length && !f.units.length && !f.topics.length && everything !== ALL_QUESTIONS) parts.push(everything);
   if (f.test) parts.push(testLabel(f.test, tests));
-  if (f.chapters.length) parts.push(chapterRange(f.chapters));
+  if (f.chapters.length) parts.push(chapterRange(f.chapters, { word }));
   if (f.sections.length) parts.push(sectionLabel(f.sections));
   const units = f.units.map(unitLabel);
   if (units.length) parts.push(units.join(', '));
@@ -84,8 +86,8 @@ export function describeHow(f: Pick<Filters, 'mode'>, size: number, matching: nu
  * A one-line name for a set, shown above its questions and results:
  * "Chapters 6–7 Test · 10 random", "Ch. 7 · Hard · 10 on your weakest topics".
  */
-export function describeSet(f: Filters, tests: PracticeTest[], size: number, matching: number, everything?: string): string {
-  return `${describeScope(f, tests, everything)} · ${describeHow(f, size, matching)}`;
+export function describeSet(f: Filters, tests: PracticeTest[], size: number, matching: number, everything?: string, word?: ChapterWord): string {
+  return `${describeScope(f, tests, everything, word)} · ${describeHow(f, size, matching)}`;
 }
 
 /**
@@ -120,12 +122,12 @@ export interface FilterChip {
 
 /**
  * The narrowing filters as removable chips, in the order the controls appear. `laterChapters`
- * are the chapters listed under More options.
+ * are the chapters listed under More options, and `word` names the class's chapters.
  */
-export function filterChips(f: Filters, tests: PracticeTest[], laterChapters: number[]): FilterChip[] {
+export function filterChips(f: Filters, tests: PracticeTest[], laterChapters: number[], word: ChapterWord = CHAPTER): FilterChip[] {
   const out: FilterChip[] = [];
   const add = (label: string, more: boolean, patch: Partial<Filters>) => out.push({ label, more, without: { ...f, ...patch } });
-  for (const n of f.chapters) add(`Ch. ${n}`, laterChapters.includes(n), { chapters: f.chapters.filter((x) => x !== n) });
+  for (const n of f.chapters) add(`${word.short} ${n}`, laterChapters.includes(n), { chapters: f.chapters.filter((x) => x !== n) });
   for (const s of f.sections) add(sectionLabel([s]), false, { sections: f.sections.filter((x) => x !== s) });
   if (f.test) add(testLabel(f.test, tests), true, { test: null });
   for (const u of f.units) add(unitLabel(u), true, { units: f.units.filter((x) => x !== u) });

@@ -22,10 +22,10 @@ const { lessons, chapters, emptyNow, emptyDone, samples, kinds } = lessonsPage(d
   subject={subject}
   searchable
   searchMeta={{ type: 'All lessons' }}
-  description={`Every ${data.subject.name} lesson, classmates' notes page, and test review sheet, by chapter.`}
+  description={`Every ${data.subject.name} ${data.subject.selfStudy ? 'lesson' : "lesson, classmates' notes page, and test review sheet"}, by ${data.terms.chapter.one.toLowerCase()}.`}
 >
   <h1>Lessons</h1>
-  <p class="muted intro">Lessons, classmates' notes, and test review sheets, newest chapter first.</p>
+  <p class="muted intro">{data.subject.selfStudy ? 'Lessons' : "Lessons, classmates' notes, and test review sheets"}, newest {data.terms.chapter.one.toLowerCase()} first.</p>
 
   {lessons.length > 0 && (
     <form class="filter" role="search" aria-label="Filter lessons" data-pagefind-ignore>
@@ -51,9 +51,9 @@ const { lessons, chapters, emptyNow, emptyDone, samples, kinds } = lessonsPage(d
     </form>
   )}
 
-  <nav class="jump-nav" aria-label="Chapters" data-pagefind-ignore>
+  <nav class="jump-nav" aria-label={data.terms.chapter.many} data-pagefind-ignore>
     {chapters.length > 1 && <span class="jump-label" aria-hidden="true">Jump to</span>}
-    {chapters.length > 1 && chapters.map((s) => <a href={`#ch-${s.chapter.number}`}>Ch. {s.chapter.number}</a>)}
+    {chapters.length > 1 && chapters.map((s) => <a href={`#ch-${s.chapter.number}`}>{data.terms.chapter.short} {s.chapter.number}</a>)}
     {chapters.length > 1 && samples.length > 0 && <a href="#samples">Sample pages</a>}
     <a href={url(`${subject}/chapters/`)}>All chapters</a>
   </nav>
@@ -61,11 +61,11 @@ const { lessons, chapters, emptyNow, emptyDone, samples, kinds } = lessonsPage(d
   {/* One line: the chapters on the class home's "Now in class" card that have nothing here yet. */}
   {emptyNow.length > 0 && (
     <p class="small muted now-note" data-unfiltered data-pagefind-ignore>
-      <span class="badge now">Now in class</span>{' '}
+      <span class="badge now">{data.terms.now}</span>{' '}
       {emptyNow.map((c, i) => (
         <>
           {i > 0 && ', '}
-          <a href={url(`${subject}/chapters/${c.number}/`)} title={c.title}>Ch.&nbsp;{c.number}</a>
+          <a href={url(`${subject}/chapters/${c.number}/`)} title={c.title}>{data.terms.chapter.short}&nbsp;{c.number}</a>
         </>
       ))}
       {': no lessons yet.'}
@@ -76,9 +76,9 @@ const { lessons, chapters, emptyNow, emptyDone, samples, kinds } = lessonsPage(d
     <section class="chapter" id={`ch-${s.chapter.number}`} aria-labelledby={`ch-${s.chapter.number}-h`} data-chapter>
       <div class="chapter-head">
         <h2 id={`ch-${s.chapter.number}-h`}>
-          <a href={url(`${subject}/chapters/${s.chapter.number}/`)}><span class="muted">Chapter {s.chapter.number}:</span> {s.chapter.title}</a>
+          <a href={url(`${subject}/chapters/${s.chapter.number}/`)}><span class="muted">{data.terms.chapter.one} {s.chapter.number}:</span> {s.chapter.title}</a>
         </h2>
-        {s.now && <span class="badge now">Now in class</span>}
+        {s.now && <span class="badge now">{data.terms.now}</span>}
       </div>
       {s.practice && (
         <p class="small links" data-pagefind-ignore>
@@ -94,7 +94,7 @@ const { lessons, chapters, emptyNow, emptyDone, samples, kinds } = lessonsPage(d
 
   {emptyDone.length > 0 && (
     <p class="small muted" data-unfiltered data-pagefind-ignore>
-      {chapterRange(emptyDone, { long: true })} {emptyDone.length > 1 ? 'have' : 'has'} no lessons on the site yet.
+      {chapterRange(emptyDone, { long: true, word: data.terms.chapter })} {emptyDone.length > 1 ? 'have' : 'has'} no lessons on the site yet.
       {hasTopics(data) && <>{' '}See the <a href={url(`${subject}/chapters/`)}>chapter list</a> for their AP topics.</>}
     </p>
   )}
@@ -108,7 +108,7 @@ const { lessons, chapters, emptyNow, emptyDone, samples, kinds } = lessonsPage(d
         </summary>
         <p class="small muted">
           Written to show what a lesson looks like, before the class reached {samples.length === 1 ? 'this chapter' : 'these chapters'}
-          ({chapterRange([...new Set(samples.map((l) => l.data.chapter))])}). Use them as a preview at most; your class notes come first.
+          ({chapterRange([...new Set(samples.map((l) => l.data.chapter))], { word: data.terms.chapter })}). Use them as a preview at most; your class notes come first.
         </p>
         <LessonList lessons={samples} showChapter legend={false} compact />
       </details>

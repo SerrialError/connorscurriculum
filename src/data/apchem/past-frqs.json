@@ -10,6 +10,7 @@
         {
           "number": 1,
           "title": "Dissolving KCl in a calorimeter",
+          "kind": "Long answer",
           "page": 3,
           "parts": [
             { "label": "A(i)", "points": 1, "cedTopics": ["1.5"], "skills": ["3.B"] },
@@ -27,6 +28,7 @@
         {
           "number": 2,
           "title": "Chromate and dichromate",
+          "kind": "Long answer",
           "page": 5,
           "parts": [
             { "label": "A(i)", "points": 1, "cedTopics": ["2.7"], "skills": ["1.A"] },
@@ -43,6 +45,7 @@
         {
           "number": 3,
           "title": "Nitrous acid",
+          "kind": "Long answer",
           "page": 9,
           "parts": [
             { "label": "A", "points": 1, "cedTopics": ["4.8"], "skills": ["1.A"] },
@@ -60,6 +63,7 @@
         {
           "number": 4,
           "title": "White phosphorus decomposition",
+          "kind": "Short answer",
           "page": 12,
           "parts": [
             { "label": "A", "points": 1, "cedTopics": ["2.2"], "skills": ["4.A"] },
@@ -70,6 +74,7 @@
         {
           "number": 5,
           "title": "CBrClF₂",
+          "kind": "Short answer",
           "page": 13,
           "parts": [
             { "label": "A", "points": 1, "cedTopics": ["2.1"], "skills": ["6.D"] },
@@ -81,6 +86,7 @@
         {
           "number": 6,
           "title": "Spectrophotometry of V²⁺",
+          "kind": "Short answer",
           "page": 14,
           "parts": [
             { "label": "A", "points": 1, "cedTopics": ["3.13"], "skills": ["3.C"] },
@@ -92,6 +98,7 @@
         {
           "number": 7,
           "title": "Sodium oxide",
+          "kind": "Short answer",
           "page": 16,
           "parts": [
             { "label": "A", "points": 1, "cedTopics": ["6.8"], "skills": ["5.F"] },
@@ -110,6 +117,7 @@
         {
           "number": 1,
           "title": "Magnesium",
+          "kind": "Long answer",
           "page": 3,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-chemistry-q1.pdf",
           "parts": [
@@ -128,6 +136,7 @@
         {
           "number": 2,
           "title": "Ascorbic acid (vitamin C)",
+          "kind": "Long answer",
           "page": 6,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-chemistry-q2.pdf",
           "parts": [
@@ -144,6 +153,7 @@
         {
           "number": 3,
           "title": "White phosphorus",
+          "kind": "Long answer",
           "page": 8,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-chemistry-q3.pdf",
           "parts": [
@@ -161,6 +171,7 @@
         {
           "number": 4,
           "title": "Methanol and formaldehyde",
+          "kind": "Short answer",
           "page": 11,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-chemistry-q4.pdf",
           "parts": [
@@ -173,6 +184,7 @@
         {
           "number": 5,
           "title": "Compounds X and Y",
+          "kind": "Short answer",
           "page": 12,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-chemistry-q5.pdf",
           "parts": [
@@ -185,6 +197,7 @@
         {
           "number": 6,
           "title": "Zinc–aluminum galvanic cell",
+          "kind": "Short answer",
           "page": 13,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-chemistry-q6.pdf",
           "parts": [
@@ -197,6 +210,7 @@
         {
           "number": 7,
           "title": "The glycolate ion",
+          "kind": "Short answer",
           "page": 15,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-chemistry-q7.pdf",
           "parts": [
@@ -217,6 +231,7 @@
         {
           "number": 1,
           "title": "Lactic acid titration and calorimetry",
+          "kind": "Long answer",
           "page": 5,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-chemistry-q1.pdf",
           "parts": [
@@ -234,6 +249,7 @@
         {
           "number": 2,
           "title": "Maleic acid and sodium bicarbonate",
+          "kind": "Long answer",
           "page": 9,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-chemistry-q2.pdf",
           "parts": [
@@ -252,6 +268,7 @@
         {
           "number": 3,
           "title": "Sterling silver and rhodium plating",
+          "kind": "Long answer",
           "page": 12,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-chemistry-q3.pdf",
           "parts": [
@@ -268,6 +285,7 @@
         {
           "number": 4,
           "title": "Specific heat of a metal",
+          "kind": "Short answer",
           "page": 15,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-chemistry-q4.pdf",
           "parts": [
@@ -280,6 +298,7 @@
         {
           "number": 5,
           "title": "Hydrogen iodide equilibrium",
+          "kind": "Short answer",
           "page": 17,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-chemistry-q5.pdf",
           "parts": [
@@ -292,6 +311,7 @@
         {
           "number": 6,
           "title": "Decomposition of NO₂",
+          "kind": "Short answer",
           "page": 19,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-chemistry-q6.pdf",
           "parts": [
@@ -304,6 +324,7 @@
         {
           "number": 7,
           "title": "Making a solution for chromatography",
+          "kind": "Short answer",
           "page": 21,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-chemistry-q7.pdf",
           "parts": [
@@ -323,6 +344,7 @@
         {
           "number": 1,
           "title": "Manganese compounds and an alkaline battery",
+          "kind": "Long answer",
           "page": 5,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap23-apc-chemistry-q1.pdf",
           "parts": [
@@ -341,6 +363,7 @@
         {
           "number": 2,
           "title": "Aluminum chloride",
+          "kind": "Long answer",
           "page": 8,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap23-apc-chemistry-q2.pdf",
           "parts": [
@@ -357,6 +380,7 @@
         {
           "number": 3,
           "title": "Calcium carbonate and hydrochloric acid",
+          "kind": "Long answer",
           "page": 11,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap23-apc-chemistry-q3.pdf",
           "parts": [
@@ -373,6 +397,7 @@
         {
           "number": 4,
           "title": "Preparing a methylamine buffer",
+          "kind": "Short answer",
           "page": 15,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap23-apc-chemistry-q4.pdf",
           "parts": [
@@ -384,6 +409,7 @@
         {
           "number": 5,
           "title": "HCl as a gas and as an acid",
+          "kind": "Short answer",
           "page": 17,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap23-apc-chemistry-q5.pdf",
           "parts": [
@@ -396,6 +422,7 @@
         {
           "number": 6,
           "title": "HBr and HF",
+          "kind": "Short answer",
           "page": 19,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap23-apc-chemistry-q6.pdf",
           "parts": [
@@ -408,6 +435,7 @@
         {
           "number": 7,
           "title": "Strontium hydroxide solubility",
+          "kind": "Short answer",
           "page": 21,
           "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap23-apc-chemistry-q7.pdf",
           "parts": [

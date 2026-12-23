@@ -43,7 +43,7 @@ const now = currentChapters(data);
           {tests.map(({ t, review, practice }) => (
             <li class="card test" data-date={t.date ?? ''} hidden={(group === 'upcoming') !== isUpcoming(t)}>
               <h3><a href={url(`${subject}/tests/${t.id}/`)}>{t.title}</a></h3>
-              <p class="small muted">{t.date ? formatDate(t.date) : 'Date TBA'} · {chapterRange(t.chapters)}</p>
+              <p class="small muted">{t.date ? formatDate(t.date) : 'Date TBA'} · {chapterRange(t.chapters, { word: data.terms.chapter })}</p>
               {review.length > 0 && (
                 <ul class="plain-list review-links">
                   {review.map((l) => (
@@ -69,7 +69,7 @@ const now = currentChapters(data);
                 {now.map((c, i) => (
                   <>
                     {i > 0 && ' and '}
-                    <a href={url(`${subject}/chapters/${c.number}/`)}>Chapter {c.number}</a>
+                    <a href={url(`${subject}/chapters/${c.number}/`)}>{data.terms.chapter.one} {c.number}</a>
                   </>
                 ))}{' '}
                 now.
@@ -89,7 +89,7 @@ const now = currentChapters(data);
           <li class="card test">
             <h3><a href={url(`${subject}/tests/${q.id}/`)}>{q.title}</a></h3>
             <p class="small muted">
-              {examFormat(q.exam!)}{q.minutes && <>, about {q.minutes} minutes</>} · {chapterRange(q.chapters)}
+              {examFormat(q.exam!)}{q.minutes && <>, about {q.minutes} minutes</>} · {chapterRange(q.chapters, { word: data.terms.chapter })}
             </p>
             {q.summary && <p class="small">{q.summary}</p>}
             <div class="actions">

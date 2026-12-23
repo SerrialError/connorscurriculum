@@ -1,7 +1,7 @@
 ---
 import { getSubjectData, url } from '../lib/content';
 import { hasTopics } from '../lib/features';
-import { PROGRESS_ICONS, PROGRESS_LABELS } from '../lib/progress-marks';
+import { PROGRESS_ICONS } from '../lib/progress-marks';
 
 interface Props {
   subject: string;
@@ -21,12 +21,12 @@ const data = getSubjectData(subject);
       <a
         class="badge topic"
         href={url(`${subject}/ap/${t}/`)}
-        title={`${t} ${data.topics.get(t)?.title ?? ''}${s ? ` (${PROGRESS_LABELS[s].toLowerCase()})` : ''}`}
+        title={`${t} ${data.topics.get(t)?.title ?? ''}${s ? ` (${data.terms.progress[s].toLowerCase()})` : ''}`}
       >
         {s && (
           <>
             <span aria-hidden="true">{PROGRESS_ICONS[s]}</span>
-            <span class="visually-hidden">({PROGRESS_LABELS[s]})</span>
+            <span class="visually-hidden">({data.terms.progress[s]})</span>
           </>
         )}
         {t} {data.topics.get(t)?.title}

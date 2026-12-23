@@ -1,0 +1,162 @@
+---
+title: Scalars and Vectors
+subject: apphysc-mech
+chapter: 1
+sections: ["1.1"]
+cedTopics: ["1.1"]
+order: 1
+authors: ["Claude"]
+summary: Scalars versus vectors, distance versus displacement, components and unit-vector notation, adding vectors by components, and signs as directions in one dimension.
+resources:
+  - kind: reading
+    title: 2.1 Scalars and Vectors
+    url: https://openstax.org/books/university-physics-volume-1/pages/2-1-scalars-and-vectors
+    by: OpenStax University Physics Volume 1
+    why: The course textbook's introduction to vectors, with graphical addition and subtraction worked out on drawn examples.
+  - kind: reading
+    title: 2.2 Coordinate Systems and Components of a Vector
+    url: https://openstax.org/books/university-physics-volume-1/pages/2-2-coordinate-systems-and-components-of-a-vector
+    by: OpenStax University Physics Volume 1
+    why: Components, unit vectors, and converting between magnitude-and-direction and component form, including vectors in three dimensions.
+  - kind: reading
+    title: 2.3 Algebra of Vectors
+    url: https://openstax.org/books/university-physics-volume-1/pages/2-3-algebra-of-vectors
+    by: OpenStax University Physics Volume 1
+    why: Adding, subtracting, and scaling vectors by components, with more worked examples than this page has room for.
+  - kind: simulation
+    title: Vector Addition
+    url: https://phet.colorado.edu/en/simulations/vector-addition
+    by: PhET Interactive Simulations
+    why: Drag vectors around and watch their components, magnitude, angle, and sum update. Useful for checking a component calculation by eye.
+---
+
+Every quantity in mechanics is either a **scalar** or a **vector**. Getting this right first saves a lot
+of sign errors later, because a vector carries a direction that a scalar doesn't.
+
+## 1. Scalars and vectors
+
+A **scalar** has only a size (a magnitude): 5 kg, 20 s, 7 m. A **vector** has a magnitude **and** a
+direction: 5 m east, 12 m/s at 30° above horizontal.
+
+| Scalars | Vectors |
+|---|---|
+| distance, speed, time, mass | position, displacement, velocity, acceleration |
+
+A vector is drawn as an **arrow** that points in its direction, with a length proportional to its
+magnitude. A vector is written with an arrow, $\vec{A}$, and its magnitude as $A$ or $|\vec{A}|$, which is
+never negative.
+
+### Distance versus displacement
+
+**Distance** is how much ground was covered. **Displacement** is the straight-line change in position,
+from start to finish, with a direction.
+
+![A grid with a walk from Start: a dashed arrow 4 m east, then a dashed arrow 3 m north to End. A solid blue arrow goes straight from Start to End, labeled displacement 5 m at 37° north of east. Text notes the distance walked is 4 m + 3 m = 7 m and the displacement is the square root of 4² + 3², which is 5 m.](./distance-vs-displacement.svg)
+
+The distance is 7 m, but the displacement is only 5 m, because the walker didn't go in a straight line.
+If the walker came back to the start, the distance would be 14 m and the displacement **zero**. Speed and
+velocity differ the same way: speed is a scalar, velocity is a vector.
+
+## 2. Components
+
+Any vector in a plane can be split into an $x$-part and a $y$-part, its **components**. With the angle
+$\theta$ measured from the $+x$-axis:
+
+$$
+A_x = A\cos\theta \qquad A_y = A\sin\theta
+$$
+
+![A vector A of length 10 m drawn from the origin at θ = 37° above the +x-axis. A red arrow along the x-axis shows A_x = A cos θ = 8 m, and a green arrow along the y-axis shows A_y = A sin θ = 6 m. Dashed lines complete the rectangle. The unit-vector form is A = (8 m) î + (6 m) ĵ, and back to magnitude and direction, A = √(8² + 6²) = 10 m and θ = tan⁻¹(6/8) = 37°.](./vector-components.svg)
+
+Going the other way, from components back to magnitude and direction, is the Pythagorean theorem and an
+inverse tangent:
+
+$$
+A = \sqrt{A_x^2 + A_y^2} \qquad \theta = \tan^{-1}\!\left(\frac{A_y}{A_x}\right)
+$$
+
+<Callout type="warning">
+A calculator's $\tan^{-1}$ only returns angles between −90° and 90°. If $A_x$ is negative, the vector
+points into the second or third quadrant, so add 180° to the calculator's answer. Sketch the vector
+first and check that the angle makes sense.
+</Callout>
+
+The equation sheet lists sine, cosine, and tangent for a right triangle, and a table of their values at
+0°, 30°, 37°, 45°, 53°, 60°, and 90°. AP problems often use 37° and 53°, because they make a 3-4-5
+triangle: $\sin 37° = \cos 53° = 0.6$ and $\cos 37° = \sin 53° = 0.8$.
+
+## 3. Unit-vector notation
+
+A **unit vector** has magnitude 1 and only shows a direction. The unit vectors along the axes are
+$\hat{\imath}$ ($+x$), $\hat{\jmath}$ ($+y$), and $\hat{k}$ ($+z$). Any vector is the sum of its components
+times these:
+
+$$
+\vec{A} = A_x\,\hat{\imath} + A_y\,\hat{\jmath} + A_z\,\hat{k}
+$$
+
+![Three axes x, y, and z drawn in perspective, with short red unit vectors î, ĵ, and k̂ along them. A blue position vector r = 3î + 4ĵ + 2k̂ (m) goes from the origin to a point, with dashed lines showing how far it goes along each axis. A note says each unit vector has length 1, and here |r| = √29 ≈ 5.4 m.](./unit-vectors.svg)
+
+The **position vector** $\vec{r}$ points from the origin to an object's location. For the point drawn
+above, $\vec{r} = (3\,\text{m})\hat{\imath} + (4\,\text{m})\hat{\jmath} + (2\,\text{m})\hat{k}$, and its
+magnitude is $\sqrt{3^2 + 4^2 + 2^2} = \sqrt{29} \approx 5.4$ m. The unit vector in the direction of
+$\vec{r}$ is $\hat{r} = \vec{r}/r$.
+
+<Callout type="note">
+This course works problems quantitatively in at most two dimensions. You'll see $\hat{k}$ in unit-vector
+notation, and much more in later units (torque and angular momentum point along $\hat{k}$), but you won't
+be asked to analyze motion in three dimensions with numbers.
+</Callout>
+
+## 4. Adding vectors
+
+Graphically, vectors add **tip to tail**: draw $\vec{B}$ starting at the tip of $\vec{A}$, and the sum
+$\vec{C} = \vec{A} + \vec{B}$ goes from the tail of $\vec{A}$ to the tip of $\vec{B}$.
+
+Algebraically, add the components separately. This is how you'll almost always do it:
+
+$$
+\vec{C} = \vec{A} + \vec{B} = (A_x + B_x)\,\hat{\imath} + (A_y + B_y)\,\hat{\jmath}
+$$
+
+![A grid with vector A = 4î + 1ĵ in red from the origin, vector B = 1î + 3ĵ in green starting at A's tip, and the resultant C = A + B in blue from the origin to B's tip. Beside it, the components are added: C = 5î + 4ĵ, |C| = √(5² + 4²) = 6.4 m, and the angle is tan⁻¹(4/5) = 39° above the +x-axis.](./vector-addition.svg)
+
+To **subtract**, add the negative: $\vec{A} - \vec{B} = \vec{A} + (-\vec{B})$, where $-\vec{B}$ has the same
+magnitude as $\vec{B}$ and points the opposite way. You'll need subtraction for change in velocity,
+$\Delta\vec{v} = \vec{v}_f - \vec{v}_i$, and for relative velocity in topic 1.4.
+
+<Reveal label="Worked example: adding two displacements">
+
+**Question:** A drone flies 12 m at 53° above the $+x$-axis, then 5 m in the $-x$ direction. Find its total
+displacement as a magnitude and direction.
+
+**Answer:** First displacement: $12\cos 53° = 12(0.6) = 7.2$ m and $12\sin 53° = 12(0.8) = 9.6$ m, so
+$\vec{d}_1 = 7.2\,\hat{\imath} + 9.6\,\hat{\jmath}$ m. Second: $\vec{d}_2 = -5\,\hat{\imath}$ m.
+
+Sum: $\vec{d} = (7.2 - 5)\,\hat{\imath} + 9.6\,\hat{\jmath} = 2.2\,\hat{\imath} + 9.6\,\hat{\jmath}$ m.
+
+Magnitude: $\sqrt{2.2^2 + 9.6^2} = \sqrt{97.0} = 9.8$ m. Direction: $\tan^{-1}(9.6/2.2) = 77°$ above the
+$+x$-axis. Both components are positive, so the angle is in the first quadrant and needs no correction.
+
+</Reveal>
+
+Multiplying a vector by a positive number scales its length and keeps its direction; multiplying by a
+negative number also reverses it. That's why $\vec{a} = \Delta\vec{v}/\Delta t$ always points the same way
+as $\Delta\vec{v}$: time intervals are positive.
+
+## 5. One dimension: the sign is the direction
+
+When motion is along a single line, the direction is just a sign. Choose which way is positive, and
+everything pointing the other way is negative.
+
+![A number line with x in meters. A blue arrow pointing right is labeled v = +4 m/s, and a red arrow pointing left is labeled v = −4 m/s. The caption reads: same speed (4 m/s), opposite velocities. Pick a positive direction and keep it.](./one-dimension-signs.svg)
+
+You can choose either direction as positive, but keep the choice for the whole problem. For something
+thrown upward, "up is positive" makes the initial velocity positive and the acceleration due to gravity
+$-g$. Choosing "down is positive" flips every sign, and the physics comes out the same.
+
+<Callout type="ap-tip">
+When a question asks for a vector, give a direction with the magnitude: "4 m/s to the left" or
+"$-4\,\hat{\imath}$ m/s", not just "4 m/s". When it asks for a magnitude or a speed, the answer is never
+negative.
+</Callout>

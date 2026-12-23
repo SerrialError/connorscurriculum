@@ -1,0 +1,146 @@
+---
+title: Motion in Two Dimensions
+subject: apphysc-mech
+chapter: 1
+sections: ["1.5"]
+cedTopics: ["1.5"]
+order: 5
+authors: ["Claude"]
+summary: Splitting 2D motion into independent components, position, velocity, and acceleration vectors from derivatives of r(t), and projectile motion derived from the kinematics rather than memorized.
+resources:
+  - kind: reading
+    title: 4.1 Displacement and Velocity Vectors
+    url: https://openstax.org/books/university-physics-volume-1/pages/4-1-displacement-and-velocity-vectors
+    by: OpenStax University Physics Volume 1
+    why: Position and velocity vectors as functions of time, differentiated component by component.
+  - kind: reading
+    title: 4.2 Acceleration Vector
+    url: https://openstax.org/books/university-physics-volume-1/pages/4-2-acceleration-vector
+    by: OpenStax University Physics Volume 1
+    why: Acceleration vectors from position functions, including motion where both components change.
+  - kind: reading
+    title: 4.3 Projectile Motion
+    url: https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion
+    by: OpenStax University Physics Volume 1
+    why: Many worked projectile problems, including launches from a height, where the level-ground shortcuts don't apply.
+  - kind: simulation
+    title: Projectile Motion
+    url: https://phet.colorado.edu/en/simulations/projectile-motion
+    by: PhET Interactive Simulations
+    why: Launch objects at any angle and speed and show the velocity and acceleration vectors along the path. Try two angles that add to 90°.
+---
+
+Motion in a plane looks complicated, but it reduces to two one-dimensional problems that happen at the same
+time. The $x$-motion and the $y$-motion share the clock and nothing else.
+
+## 1. Independent components
+
+Write the position as a vector function of time and treat each component on its own:
+
+$$
+\vec{r}(t) = x(t)\,\hat{\imath} + y(t)\,\hat{\jmath}
+$$
+
+Velocity and acceleration come from differentiating each component, exactly as in one dimension:
+
+$$
+\vec{v} = \frac{d\vec{r}}{dt} = \frac{dx}{dt}\,\hat{\imath} + \frac{dy}{dt}\,\hat{\jmath}
+\qquad\qquad
+\vec{a} = \frac{d\vec{v}}{dt} = \frac{dv_x}{dt}\,\hat{\imath} + \frac{dv_y}{dt}\,\hat{\jmath}
+$$
+
+Three facts from the course framework are worth saying plainly:
+
+- The velocity and acceleration can be **different in each direction**, and either can change with time.
+- Changing the motion in one direction **doesn't change** the motion in a perpendicular direction.
+- The **speed** is the magnitude of the velocity, $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$.
+
+![A curved path y = (x/2)², drawn from r(t) = (2t) î + (t²) ĵ in meters. At t = 1 s and t = 2 s, a blue velocity arrow points along the path, v(1) = 2î + 2ĵ and v(2) = 2î + 4ĵ m/s, and a red acceleration arrow a = 2ĵ m/s² points straight up, toward the inside of the curve. Text: v = dr/dt = 2î + 2t ĵ (m/s) and a = dv/dt = 2ĵ (m/s²).](./curved-path.svg)
+
+The velocity is always **tangent to the path**. The acceleration doesn't have to be: here it points straight
+up the whole time, toward the inside of the curve. The part of $\vec{a}$ along $\vec{v}$ changes the speed;
+the part perpendicular to $\vec{v}$ turns the path.
+
+<Reveal label="Worked example: a particle with a given position function">
+
+**Question:** A particle's position is $\vec{r}(t) = (3t^2)\,\hat{\imath} + (4t - t^3)\,\hat{\jmath}$, in meters,
+with $t$ in seconds. Find its velocity, speed, and acceleration at $t = 1$ s.
+
+**Answer:** Differentiate each component:
+
+$$
+\vec{v}(t) = 6t\,\hat{\imath} + (4 - 3t^2)\,\hat{\jmath} \qquad \vec{a}(t) = 6\,\hat{\imath} - 6t\,\hat{\jmath}
+$$
+
+At $t = 1$ s: $\vec{v} = 6\,\hat{\imath} + 1\,\hat{\jmath}$ m/s, so the speed is $\sqrt{36 + 1} = 6.1$ m/s. The
+acceleration is $\vec{a} = 6\,\hat{\imath} - 6\,\hat{\jmath}$ m/s², with magnitude $\sqrt{72} = 8.5$ m/s².
+
+</Reveal>
+
+## 2. Projectile motion
+
+A **projectile** moves under gravity alone. It's the special case of 2D motion with **zero acceleration
+horizontally** and **constant acceleration vertically**:
+
+$$
+a_x = 0 \qquad\qquad a_y = -g \quad (\text{up positive})
+$$
+
+So the horizontal velocity never changes, and the vertical motion is free fall. With launch speed $v_0$ at angle
+$\theta$ above horizontal, $v_{x0} = v_0\cos\theta$ and $v_{y0} = v_0\sin\theta$, and the constant-acceleration
+equations give
+
+$$
+x = v_0\cos\theta\; t \qquad\qquad y = v_0\sin\theta\; t - \tfrac12 g t^2
+$$
+
+![A projectile launched at 25 m/s at 53° above horizontal with g = 10 m/s². Its dashed parabolic path is shown with arrows at t = 0, 1, 2, 3, and 4 s. At each point a red horizontal arrow (v_x = 15 m/s, the same every time), a green vertical arrow (v_y = 20 − 10t, shrinking to zero at the top and then pointing down), and a blue arrow for their sum are drawn. The top is at t = 2 s and y = 20 m, where v_y = 0 and v = 15 m/s; it lands at t = 4 s and x = 60 m.](./projectile-components.svg)
+
+For the launch above, $v_{x0} = 25\cos 53° = 15$ m/s and $v_{y0} = 25\sin 53° = 20$ m/s. Then:
+
+- **Time to the top:** $v_y = 20 - 10t = 0$ gives $t = 2$ s.
+- **Maximum height:** $y = 20(2) - 5(2)^2 = 20$ m.
+- **Time of flight:** $y = 0$ again at $t = 4$ s (on level ground, twice the time to the top).
+- **Range:** $x = 15 \times 4 = 60$ m.
+- **At the top** the velocity is $15\,\hat{\imath}$ m/s, not zero. Only the vertical part is zero. The
+  acceleration is still $10$ m/s² downward.
+
+![Four small graphs for the same projectile: x versus t is a straight line rising to 60 m; y versus t is a downward parabola peaking at 20 m at t = 2 s; v_x versus t is a flat line at 15 m/s; v_y versus t is a straight line from 20 m/s to −20 m/s with slope −10 m/s², crossing zero at t = 2 s.](./projectile-component-graphs.svg)
+
+<Callout type="warning">
+Don't memorize a range formula. The level-ground result $R = v_0^2\sin(2\theta)/g$ isn't on the equation sheet,
+and it's wrong whenever the projectile lands at a different height than it started. Set up $x(t)$ and $y(t)$ and
+solve, which works every time.
+</Callout>
+
+<Reveal label="Worked example: launched horizontally off a cliff">
+
+**Question:** A ball rolls off a 45 m high cliff at 12 m/s horizontally. How far from the base of the cliff does
+it land, and at what speed? Use $g = 10$ m/s².
+
+**Answer:** Vertically it starts from rest: $45 = \tfrac12(10)t^2$, so $t^2 = 9$ and $t = 3$ s. The horizontal
+speed stays 12 m/s, so it lands $12 \times 3 = 36$ m from the base.
+
+At impact, $v_x = 12$ m/s and $v_y = -10(3) = -30$ m/s, so the speed is $\sqrt{12^2 + 30^2} = \sqrt{1044} = 32$ m/s.
+
+</Reveal>
+
+### Launch angle
+
+![Three trajectories with the same launch speed, 20 m/s, at 30°, 45°, and 60°, with g = 10 m/s². The 30° path has range 34.6 m and peak 5 m; the 45° path has range 40.0 m and peak 10 m; the 60° path has range 34.6 m and peak 15 m. Angles that add to 90° give the same range on level ground.](./launch-angles.svg)
+
+On level ground, setting $y = 0$ gives the flight time $t = 2v_0\sin\theta/g$, and multiplying by $v_x$ gives the
+range. Since $\sin 2\theta = \sin(2(90° - \theta))$, complementary angles land at the same spot. The steeper one
+goes higher and stays up longer. The longest range on level ground is at 45°.
+
+<Callout type="ap-tip">
+FRQs often ask you to **derive** a projectile result in symbols ("in terms of $v_0$, $\theta$, and $g$") and begin
+from a fundamental equation. Start from $x = x_0 + v_{x0}t + \tfrac12 a_xt^2$ for each direction, state that
+$a_x = 0$ and $a_y = -g$, and show the algebra.
+</Callout>
+
+## 3. Three dimensions
+
+Everything here works in three dimensions too: add a $z(t)\,\hat{k}$ term and differentiate it the same way. This
+course only asks for quantitative analysis in two dimensions. Describing motion in three dimensions is part of AP
+Physics C: Electricity and Magnetism, where charged particles spiral in magnetic fields.

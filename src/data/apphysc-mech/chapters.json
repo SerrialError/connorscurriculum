@@ -1,0 +1,99 @@
+[
+  {
+    "number": 1,
+    "title": "Kinematics",
+    "cedTopics": ["1.1", "1.2", "1.3", "1.4", "1.5"],
+    "notOnAP": ["Quantitative analysis of motion in three dimensions. AP Physics C: Mechanics expects quantitative work in two dimensions only; describing three-dimensional motion qualitatively belongs to AP Physics C: Electricity and Magnetism."],
+    "sections": [
+      { "id": "1.1", "title": "Scalars and Vectors" },
+      { "id": "1.2", "title": "Displacement, Velocity, and Acceleration" },
+      { "id": "1.3", "title": "Representing Motion" },
+      { "id": "1.4", "title": "Reference Frames and Relative Motion" },
+      { "id": "1.5", "title": "Motion in Two or Three Dimensions" }
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Force and Translational Dynamics",
+    "cedTopics": ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10"],
+    "notOnAP": [],
+    "sections": [
+      { "id": "2.1", "title": "Systems and Center of Mass" },
+      { "id": "2.2", "title": "Forces and Free-Body Diagrams" },
+      { "id": "2.3", "title": "Newton’s Third Law" },
+      { "id": "2.4", "title": "Newton’s First Law" },
+      { "id": "2.5", "title": "Newton’s Second Law" },
+      { "id": "2.6", "title": "Gravitational Force" },
+      { "id": "2.7", "title": "Kinetic and Static Friction" },
+      { "id": "2.8", "title": "Spring Forces" },
+      { "id": "2.9", "title": "Resistive Forces" },
+      { "id": "2.10", "title": "Circular Motion" }
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Work, Energy, and Power",
+    "cedTopics": ["3.1", "3.2", "3.3", "3.4", "3.5"],
+    "notOnAP": [],
+    "sections": [
+      { "id": "3.1", "title": "Translational Kinetic Energy" },
+      { "id": "3.2", "title": "Work" },
+      { "id": "3.3", "title": "Potential Energy" },
+      { "id": "3.4", "title": "Conservation of Energy" },
+      { "id": "3.5", "title": "Power" }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Linear Momentum",
+    "cedTopics": ["4.1", "4.2", "4.3", "4.4"],
+    "notOnAP": [],
+    "sections": [
+      { "id": "4.1", "title": "Linear Momentum" },
+      { "id": "4.2", "title": "Change in Momentum and Impulse" },
+      { "id": "4.3", "title": "Conservation of Linear Momentum" },
+      { "id": "4.4", "title": "Elastic and Inelastic Collisions" }
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Torque and Rotational Dynamics",
+    "cedTopics": ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"],
+    "notOnAP": [],
+    "sections": [
+      { "id": "5.1", "title": "Rotational Kinematics" },
+      { "id": "5.2", "title": "Connecting Linear and Rotational Motion" },
+      { "id": "5.3", "title": "Torque" },
+      { "id": "5.4", "title": "Rotational Inertia" },
+      { "id": "5.5", "title": "Rotational Equilibrium and Newton’s First Law in Rotational Form" },
+      { "id": "5.6", "title": "Newton’s Second Law in Rotational Form" }
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Energy and Momentum of Rotating Systems",
+    "cedTopics": ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6"],
+    "notOnAP": [],
+    "sections": [
+      { "id": "6.1", "title": "Rotational Kinetic Energy" },
+      { "id": "6.2", "title": "Torque and Work" },
+      { "id": "6.3", "title": "Angular Momentum and Angular Impulse" },
+      { "id": "6.4", "title": "Conservation of Angular Momentum" },
+      { "id": "6.5", "title": "Rolling" },
+      { "id": "6.6", "title": "Motion of Orbiting Satellites" }
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Oscillations",
+    "cedTopics": ["7.1", "7.2", "7.3", "7.4", "7.5"],
+    "notOnAP": [],
+    "sections": [
+      { "id": "7.1", "title": "Defining Simple Harmonic Motion (SHM)" },
+      { "id": "7.2", "title": "Frequency and Period of SHM" },
+      { "id": "7.3", "title": "Representing and Analyzing SHM" },
+      { "id": "7.4", "title": "Energy of Simple Harmonic Oscillators" },
+      { "id": "7.5", "title": "Simple and Physical Pendulums" }
+    ]
+  }
+]

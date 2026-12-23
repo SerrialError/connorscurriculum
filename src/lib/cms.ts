@@ -28,14 +28,14 @@ export function lessonCollection(data: SubjectData) {
     media_folder: '',
     public_folder: '',
     create: true,
-    summary: 'Ch. {{chapter}} · {{title}}',
+    summary: `${data.terms.chapter.short} {{chapter}} · {{title}}`,
     sortable_fields: ['chapter', 'title'],
     fields: [
       { name: 'title', label: 'Title', widget: 'string' },
       { name: 'subject', label: 'Subject', widget: 'hidden', default: subject.id },
       {
         name: 'chapter',
-        label: 'Chapter',
+        label: data.terms.chapter.one,
         widget: 'select',
         options: data.chapters.map((c) => ({ label: `${c.number}. ${c.title}`, value: c.number })),
       },
@@ -58,7 +58,7 @@ export function lessonCollection(data: SubjectData) {
           ]),
       {
         name: 'sections',
-        label: 'Textbook sections',
+        label: data.terms.textbookSections ? 'Textbook sections' : 'Sections',
         widget: 'list',
         required: false,
         default: [],

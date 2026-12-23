@@ -1,0 +1,130 @@
+{
+  "source": "Released AP Physics C: Mechanics free-response questions and scoring guidelines on AP Central, 2025–2026: the exams written for the current course framework (Effective Fall 2024), with four questions worth 10, 12, 10, and 8 points. AP Central also hosts the 2024 exam (two sets, three 15-point questions each), written for the earlier course framework; it isn't listed here. Links only; question text is not copied. Point values come from the scoring guidelines. Topic tags were assigned per part by reading the questions and scoring guidelines against the CED, with the 2025 Chief Reader Report's topic references as a check, and should be spot-checked. College Board hasn't published science-practice labels for these questions, so the skills are our own.",
+  "exams": [
+    {
+      "year": 2026,
+      "questionsUrl": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-physics-c-mech.pdf",
+      "scoringUrl": "https://apcentral.collegeboard.org/media/pdf/ap26-sg-physics-c-mech.pdf",
+      "note": "The posted exam is Version J for questions 1 and 2.",
+      "skillsSource": "unofficial",
+      "questions": [
+        {
+          "number": 1,
+          "title": "A cube held against the wall of a slowing box",
+          "kind": "Mathematical Routines",
+          "page": 3,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap26-apc-physics-c-mech-q1.pdf",
+          "parts": [
+            { "label": "A(i)", "points": 1, "cedTopics": ["2.5"], "skills": ["2.A"] },
+            { "label": "A(ii)", "points": 4, "cedTopics": ["2.5", "2.9"], "skills": ["2.A"] },
+            { "label": "A(iii)", "points": 2, "cedTopics": ["2.7"], "skills": ["1.C"] },
+            { "label": "B", "points": 3, "cedTopics": ["2.7", "2.9"], "skills": ["2.A"] }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "A projectile that breaks apart at its highest point",
+          "kind": "Translation Between Representations",
+          "page": 5,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap26-apc-physics-c-mech-q2.pdf",
+          "parts": [
+            { "label": "A", "points": 3, "cedTopics": ["4.3"], "skills": ["1.A"] },
+            { "label": "B", "points": 4, "cedTopics": ["1.5", "2.1", "4.3"], "skills": ["2.A"] },
+            { "label": "C", "points": 3, "cedTopics": ["2.1", "4.3"], "skills": ["1.C"] },
+            { "label": "D", "points": 2, "cedTopics": ["2.1", "4.3"], "skills": ["3.C"] }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Measuring a friction coefficient and a spring constant",
+          "kind": "Experimental Design and Analysis",
+          "page": 8,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap26-apc-physics-c-mech-q3.pdf",
+          "parts": [
+            { "label": "A(i)", "points": 1, "cedTopics": ["2.7", "3.4"], "skills": ["3.A"] },
+            { "label": "A(ii)", "points": 1, "cedTopics": ["3.4"], "skills": ["3.A"] },
+            { "label": "B(i)", "points": 1, "cedTopics": ["3.2", "3.3", "3.4"], "skills": ["1.B"] },
+            { "label": "B(ii)", "points": 1, "cedTopics": ["3.2", "3.3", "3.4"], "skills": ["2.A"] },
+            { "label": "C(i)", "points": 1, "cedTopics": ["3.3", "3.4"], "skills": ["1.B"] },
+            { "label": "C(ii)", "points": 2, "cedTopics": ["3.3", "3.4"], "skills": ["1.B"] },
+            { "label": "C(iii)", "points": 1, "cedTopics": ["3.3", "3.4"], "skills": ["1.B"] },
+            { "label": "D", "points": 2, "cedTopics": ["3.3", "3.4"], "skills": ["2.B"] }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Turning a unicycle wheel with a crank",
+          "kind": "Qualitative/Quantitative Translation",
+          "page": 11,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap26-apc-physics-c-mech-q4.pdf",
+          "parts": [
+            { "label": "A", "points": 3, "cedTopics": ["5.3", "6.2"], "skills": ["3.C"] },
+            { "label": "B", "points": 3, "cedTopics": ["6.1", "6.2"], "skills": ["2.A"] },
+            { "label": "C", "points": 2, "cedTopics": ["6.2", "6.5"], "skills": ["3.C"] }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "questionsUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-physics-c-mech.pdf",
+      "scoringUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-sg-physics-c-mech.pdf",
+      "note": "The posted exam is Version J for questions 1 and 2.",
+      "skillsSource": "unofficial",
+      "questions": [
+        {
+          "number": 1,
+          "title": "Colliding blocks and a time-varying collision force",
+          "kind": "Mathematical Routines",
+          "page": 3,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-physics-c-mech-q1.pdf",
+          "parts": [
+            { "label": "A(i)", "points": 2, "cedTopics": ["4.1", "4.3"], "skills": ["1.A"] },
+            { "label": "A(ii)", "points": 5, "cedTopics": ["4.2"], "skills": ["2.A"] },
+            { "label": "B", "points": 3, "cedTopics": ["4.3", "4.4"], "skills": ["2.A"] }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "A block oscillating between two springs",
+          "kind": "Translation Between Representations",
+          "page": 5,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-physics-c-mech-q2.pdf",
+          "parts": [
+            { "label": "A", "points": 3, "cedTopics": ["3.3"], "skills": ["1.A"] },
+            { "label": "B", "points": 4, "cedTopics": ["2.8", "3.4", "7.4"], "skills": ["2.A"] },
+            { "label": "C", "points": 3, "cedTopics": ["7.3", "7.4"], "skills": ["1.C"] },
+            { "label": "D", "points": 2, "cedTopics": ["2.7", "7.2", "7.4"], "skills": ["3.C"] }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "A block launched from a swinging box",
+          "kind": "Experimental Design and Analysis",
+          "page": 9,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-physics-c-mech-q3.pdf",
+          "parts": [
+            { "label": "A", "points": 2, "cedTopics": ["3.4"], "skills": ["3.A"] },
+            { "label": "B", "points": 2, "cedTopics": ["3.4"], "skills": ["1.B"] },
+            { "label": "C(i)", "points": 1, "cedTopics": ["2.7", "3.2", "3.4"], "skills": ["1.B"] },
+            { "label": "C(ii)", "points": 2, "cedTopics": ["3.2", "3.4"], "skills": ["1.B"] },
+            { "label": "C(iii)", "points": 1, "cedTopics": ["3.2", "3.4"], "skills": ["1.B"] },
+            { "label": "D", "points": 2, "cedTopics": ["2.7", "3.2", "3.4"], "skills": ["2.B"] }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "A disk and a ring rolling up a ramp",
+          "kind": "Qualitative/Quantitative Translation",
+          "page": 12,
+          "samplesUrl": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-physics-c-mech-q4.pdf",
+          "parts": [
+            { "label": "A", "points": 3, "cedTopics": ["5.4", "5.6", "6.5"], "skills": ["3.C"] },
+            { "label": "B", "points": 3, "cedTopics": ["2.5", "5.6", "6.5"], "skills": ["2.A"] },
+            { "label": "C", "points": 2, "cedTopics": ["2.7"], "skills": ["3.C"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

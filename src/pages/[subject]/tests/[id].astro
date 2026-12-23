@@ -55,7 +55,7 @@ if (exam) {
     {test.chapters.map((n, i) => (
       <>
         {i > 0 && ', '}
-        <a href={url(`${subject}/chapters/${n}/`)}>{chapterName(data.chapterMap.get(n)!)}</a>
+        <a href={url(`${subject}/chapters/${n}/`)}>{chapterName(data.chapterMap.get(n)!, data.terms.chapter)}</a>
       </>
     ))}
     {test.sections.length > 0 && <> · sections {test.sections.join(', ')}</>}
@@ -149,7 +149,7 @@ if (exam) {
 
   {byChapter.map((c) => (
     <section aria-labelledby={`ch-${c.n}`}>
-      <h2 id={`ch-${c.n}`}>{chapterName(c.chapter)}</h2>
+      <h2 id={`ch-${c.n}`}>{chapterName(c.chapter, data.terms.chapter)}</h2>
       <LessonList lessons={c.lessons} grouped legend={false} />
     </section>
   ))}

@@ -47,12 +47,12 @@ const meta = (n: number, apUnits: string[]) => {
 };
 ---
 
-<Base title="Chapters" subject={subject}>
+<Base title={data.terms.chapter.many} subject={subject}>
   <Breadcrumbs items={[{ href: url(`${subject}/lessons/`), label: 'Lessons' }]} />
-  <h1>Chapters</h1>
+  <h1>{data.terms.chapter.many}</h1>
   <p class="muted prose">
-    Class order, following <em>{data.subject.textbook}</em>. Open a chapter for its lessons, classmates' notes, AP topics,
-    and practice, or see <a href={url(`${subject}/lessons/`)}>every lesson</a> on one page.
+    {data.subject.selfStudy ? <>In course order.</> : <>Class order, following <em>{data.subject.textbook}</em>.</>} Open a{' '}
+    {data.terms.chapter.one.toLowerCase()} for its lessons,{!data.subject.selfStudy && " classmates' notes,"} AP topics, and practice, or see <a href={url(`${subject}/lessons/`)}>every lesson</a> on one page.
   </p>
 
   {tests.length > 0 && (
@@ -72,7 +72,7 @@ const meta = (n: number, apUnits: string[]) => {
   )}
 
   <p class="small legend">
-    <span><ProgressMark status="done" compact doneLabel="Finished in class" /> Finished ({progress.chapters.size} of {data.chapters.length})</span>
+    <span><ProgressMark status="done" terms={data.terms} compact doneLabel={data.terms.finished} /> Finished ({progress.chapters.size} of {data.chapters.length})</span>
     {current.size > 0 && <span><span class="badge now">Now</span> In class now</span>}
   </p>
 
@@ -84,7 +84,7 @@ const meta = (n: number, apUnits: string[]) => {
       const hasContent = [...lessons, ...questions].some((x) => x.data.chapter === c.number && isClassContent(data, x));
       return (
         <li class:list={{ done, now: isNow, empty: !hasContent }}>
-          <ProgressMark status={done ? 'done' : null} compact doneLabel="Finished in class" />
+          <ProgressMark status={done ? 'done' : null} terms={data.terms} compact doneLabel={data.terms.finished} />
           <span class="num">{c.number}</span>
           <div class="info">
             <a href={url(`${subject}/chapters/${c.number}/`)}>{c.title}</a>

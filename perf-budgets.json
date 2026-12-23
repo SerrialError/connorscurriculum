@@ -82,6 +82,16 @@
       "typical": true
     },
     {
+      "name": "lesson (math)",
+      "path": "/apphysc-mech/lessons/01-displacement-velocity-and-acceleration/",
+      "budget": {
+        "kb": 110,
+        "total": 130,
+        "readyRatio": 2,
+        "ready": 1800
+      }
+    },
+    {
       "name": "reference",
       "path": "/apchem/reference/",
       "budget": {

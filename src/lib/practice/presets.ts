@@ -2,7 +2,7 @@
 import { examFormat } from './exam';
 import { type Pool, examStart, practiceStarts } from './links';
 import type { Filters, PracticeExam } from './types';
-import { chapterRange, plural } from '../text';
+import { CHAPTER, type ChapterWord, chapterRange, plural } from '../text';
 
 export interface Preset {
   label: string;
@@ -46,13 +46,14 @@ function samePool(a: readonly string[], b: readonly string[]): boolean {
  * mixed review of the chapters the class has reached unless it has exactly the test's questions.
  * Each starts like a practice link elsewhere on the site (links.ts). `tests` are latest first,
  * each with the ids of its questions. Practice quizzes (`quizzes`, for the chapters the class is on
- * now) come first.
+ * now) come first. `word` names the class's chapters.
  */
 export function quickStarts(
   tests: { id: string; title: string; questions: string[]; exam?: PracticeExam }[],
   questions: PresetQuestion[],
   taught: ReadonlySet<number>,
   quizzes: { id: string; title: string; exam: PracticeExam; minutes?: number }[] = [],
+  word: ChapterWord = CHAPTER,
 ): Preset[] {
   const presets: Preset[] = quizzes.map((q) => ({
     label: q.title,
@@ -78,7 +79,7 @@ export function quickStarts(
   const mixed = mixedReview(questions, taught);
   if (mixed && !(latest && samePool(mixed.ids, latest.questions))) {
     const count = mixed.ids.length;
-    const where = chapterRange(mixed.chapters, { nbsp: true });
+    const where = chapterRange(mixed.chapters, { nbsp: true, word });
     const { start, all } = practiceStarts(mixed.pool, count);
     presets.push({
       label: 'Mixed review',

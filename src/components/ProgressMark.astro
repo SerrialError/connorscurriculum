@@ -1,19 +1,22 @@
 ---
 // Class progress marker for a chapter or CED topic. Text label is always present
 // (visually hidden in compact mode) so the state is not shown by color alone.
-import { PROGRESS_ICONS, PROGRESS_LABELS } from '../lib/progress-marks';
+import { PROGRESS_ICONS } from '../lib/progress-marks';
 import type { TopicProgress } from '../lib/registry';
+import type { Terms } from '../lib/terms';
 
 interface Props {
   status: TopicProgress;
+  /** The class's words (data.terms), for the label. */
+  terms: Terms;
   /** Icon only, with a hidden label. */
   compact?: boolean;
-  /** Label for "done" (default "Covered in class"). */
+  /** Label for "done" instead of the topic one (e.g. terms.finished for a chapter). */
   doneLabel?: string;
 }
 
-const { status, compact = false, doneLabel } = Astro.props;
-const label = status ? (status === 'done' && doneLabel ? doneLabel : PROGRESS_LABELS[status]) : 'Not yet';
+const { status, terms, compact = false, doneLabel } = Astro.props;
+const label = status ? (status === 'done' && doneLabel ? doneLabel : terms.progress[status]) : 'Not yet';
 const icon = status ? PROGRESS_ICONS[status] : '';
 ---
 

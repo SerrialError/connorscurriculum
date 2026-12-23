@@ -48,7 +48,7 @@ const classes = await Promise.all(
                     <>
                       {i > 0 && <br />}
                       <a href={href(`chapters/${c.number}/`)}>
-                        {chapterName(c)}
+                        {chapterName(c, data.terms.chapter)}
                       </a>
                     </>
                   ))}
@@ -73,7 +73,7 @@ const classes = await Promise.all(
             <div>
               <dt class="eyebrow">So far</dt>
               <dd>
-                {data.progress.chapters.size} of {plural(data.chapters.length, 'chapter')} finished
+                {data.progress.chapters.size} of {data.chapters.length} {(data.chapters.length === 1 ? data.terms.chapter.one : data.terms.chapter.many).toLowerCase()} finished
                 <span class="muted">{[lessons, questions && plural(questions, 'practice question')].filter(Boolean).map((t) => ` · ${t}`).join('')}</span>
               </dd>
             </div>

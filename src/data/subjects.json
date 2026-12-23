@@ -5,5 +5,14 @@
     "textbook": "Chemistry: The Central Science, 15th edition (Brown, LeMay, Bursten, Murphy, Woodward, Stoltzfus)",
     "standardsUrl": "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-course-and-exam-description.pdf",
     "order": 1
+  },
+  {
+    "id": "apphysc-mech",
+    "name": "AP Physics C: Mechanics",
+    "textbook": "University Physics Volume 1 (OpenStax)",
+    "standardsUrl": "https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-course-and-exam-description.pdf",
+    "chapterWord": "Unit",
+    "selfStudy": true,
+    "order": 2
   }
 ]

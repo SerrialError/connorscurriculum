@@ -52,20 +52,20 @@ const gapLabel = { missing: 'Not in textbook', thin: 'Thin in textbook' } as con
 
   {progress.topics.size > 0 && (
     <p class="small legend">
-      <span><ProgressMark status="done" compact /> {count(allIds, 'done')} covered in class</span>
+      <span><ProgressMark status="done" terms={data.terms} compact /> {count(allIds, 'done')} {data.terms.progress.done.toLowerCase()}</span>
       {count(allIds, 'partial') > 0 && (
-        <span><ProgressMark status="partial" compact /> {count(allIds, 'partial')} partly covered</span>
+        <span><ProgressMark status="partial" terms={data.terms} compact /> {count(allIds, 'partial')} partly covered</span>
       )}
       {count(allIds, 'review') > 0 && (
         <span>
-          <ProgressMark status="review" compact /> {count(allIds, 'review')} seen
+          <ProgressMark status="review" terms={data.terms} compact /> {count(allIds, 'review')} seen
           {progress.lastYearCourse ? <> in {progress.lastYearCourse}</> : ' last year'}
         </span>
       )}
       {count(allIds, 'skipped') > 0 && (
-        <span><ProgressMark status="skipped" compact /> {count(allIds, 'skipped')} skipped in class</span>
+        <span><ProgressMark status="skipped" terms={data.terms} compact /> {count(allIds, 'skipped')} {data.terms.progress.skipped.toLowerCase()}</span>
       )}
-      <span><ProgressMark status={null} compact /> {count(allIds, null)} new</span>
+      <span><ProgressMark status={null} terms={data.terms} compact /> {count(allIds, null)} new</span>
       {textbookGaps.topics.size > 0 && <span><span class="badge gap">⚑</span> thin in textbook</span>}
     </p>
   )}
@@ -92,7 +92,7 @@ const gapLabel = { missing: 'Not in textbook', thin: 'Thin in textbook' } as con
             const gap = textbookGaps.topics.get(t.id);
             return (
               <li>
-                <ProgressMark status={status} compact />
+                <ProgressMark status={status} terms={data.terms} compact />
                 <div class="info">
                   <span class="num">{t.id}</span>
                   <a href={url(`${subject}/ap/${t.id}/`)}>{t.title}</a>

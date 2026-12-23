@@ -24,6 +24,45 @@ them and asks for them to be typed up.
 - Don't save anything to Claude's memory folder. If a later session should know something, add it
   to this file.
 
+## AP Physics C: Mechanics
+
+The second class (`apphysc-mech`). Connor is self-studying it; his school doesn't offer it, so there's
+no teacher, no class tests, and no classmates' notes. The site is for him and anyone else studying it
+alone.
+
+- **Scope is the CED alone**: the *AP Physics C: Mechanics Course and Exam Description, Effective Fall
+  2024* ([PDF](https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-course-and-exam-description.pdf)).
+  With no class to follow, every question and lesson section is AP material with real `cedTopics`;
+  nothing is "class only". Anything outside the CED gets left out, not marked "not on AP".
+- **Units, not textbook chapters.** `chapters.json` lists the CED's 7 units as chapters 1–7, each
+  with its topics as both `sections` and `cedTopics` (41 topics). `"chapterWord": "Unit"` makes the
+  pages say "Unit 1", and `"selfStudy": true` drops "in class" from progress labels. `progress.json`
+  `current` is the unit Connor is on. Only write content for units he asks for; so far, Unit 1.
+- **Textbook**: OpenStax *University Physics Volume 1*, free online. It doesn't follow the units
+  (kinematics is its Chapters 2–4), so lessons link the matching OpenStax sections under `resources`.
+  Check each URL and title by fetching the page (a made-up slug returns 404).
+- **Equation sheet**: the CED appendix's "Table of Information: Equations" (the last pages of the PDF).
+  It gives the three constant-acceleration equations, $\Delta x = \int v\,dt$, $\Delta v = \int a\,dt$,
+  derivative and integral rules, vector identities, and a trig table with 37° and 53°. It does **not**
+  give $v = dx/dt$ or $a = dv/dt$, so lessons say students must know those. Don't teach memorizing a
+  projectile range formula; derive from the kinematics.
+- **g**: the CED's boundary statement says AP uses $g = 10$ m/s² (9.8 and 9.81 aren't penalized), while
+  the sheet prints 9.8. Questions state "Use $g = 10$ m/s²" in the prompt. Angles of 37° and 53° give
+  3-4-5 triangles and clean numbers.
+- **Boundary statements in Unit 1**: assume inertial frames; Mechanics analyzes motion quantitatively in
+  two dimensions only (three-dimensional motion is described qualitatively in Physics C: E&M).
+- **Exam format** (CED, updated summer 2026): 42 multiple-choice questions in 85 minutes, then 4 FRQs
+  in 95 minutes: Mathematical Routines (10 points), Translation Between Representations (12),
+  Experimental Design and Analysis (10), and Qualitative/Quantitative Translation (8). The 2025 FRQ
+  booklet still says 1 hour 40 minutes; trust the CED. The question bank's FRQs follow these four types.
+- **Past FRQs**: 2025 and 2026, the exams written for this CED. AP Central also hosts 2024 (old
+  framework, two sets, three 15-point questions), which isn't listed: the FRQ pages key exams by year,
+  so two sets of one year would need a code change. College Board publishes no science-practice labels
+  for these, so the skills are ours (`skillsSource: "unofficial"`).
+- **Figures**: `scripts/kinematics-figures.mjs` draws every Unit 1 lesson and question figure. Rerun it
+  after editing a figure there. Later units get their own generator in the same style (palette, fonts,
+  white background).
+
 ## Commands
 
 Node comes from devenv and isn't on the plain shell's PATH. Run commands through direnv:
@@ -60,7 +99,9 @@ blank 3D viewer.
 - **Multi-class.** Nothing may assume AP Chemistry or a single subject. `lib/features.ts` decides
   which pages and nav items a class gets from its data, and `lib/features.test.ts` builds a fixture
   site with a second class (`lib/fixtures/two-classes/`). `/` is a real dashboard of classes even
-  with one class. Don't redirect it.
+  with one class. Don't redirect it. Never hard-code "Chapter", "Ch.", or "in class" in a page: take
+  them from `data.terms` (`lib/terms.ts`), which follows `chapterWord` and `selfStudy` in
+  `subjects.json`. The practice island gets them as `course.terms`.
 - **Practice** (`components/practice/`, Svelte 5 island; logic in `lib/practice/`). The page
   carries only question metadata, passed as one plain JSON string (Astro's typed island props were
   slow to unpack). Question text is pre-rendered to HTML at build time (`lib/practice/build.ts`)

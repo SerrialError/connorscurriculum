@@ -1,0 +1,1929 @@
+# Practice questions for Unit 1 (Kinematics), AP Physics C: Mechanics. Original; not taken from the
+# textbook or College Board materials. Sections and cedTopics are the CED topics: 1.1 Scalars and Vectors,
+# 1.2 Displacement, Velocity, and Acceleration, 1.3 Representing Motion, 1.4 Reference Frames and Relative
+# Motion, 1.5 Motion in Two or Three Dimensions. Everything here is on the AP exam, so every question has
+# AP topics. Prompts that need g say g = 10 m/s² (the CED's boundary statement for 1.3); 37° and 53° use
+# the 3-4-5 values from the equation sheet's trig table (sin 37° = 0.6, cos 37° = 0.8). Graph figures are
+# drawn by scripts/kinematics-figures.mjs. calculation: true marks questions that need a numeric calculation.
+
+# ---------------------------------------------------------------------------
+# 1.1 Scalars and vectors
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-01-only-vectors
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Which list contains only vector quantities?
+  choices:
+    - { id: a, text: "Speed, displacement, and acceleration" }
+    - { id: b, text: "Position, velocity, and acceleration" }
+    - { id: c, text: "Distance, velocity, and elapsed time" }
+    - { id: d, text: "Speed, distance, and acceleration" }
+  answer: b
+  explanation: |
+    Position, velocity, and acceleration all have a direction, so they're vectors.
+    Speed, distance, and time have only a size, so they're scalars. Each of (A), (C), and (D) includes at least one of them.
+
+- id: apphysc-mech-01-lap-average
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1", "1.2"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A runner completes exactly one lap of a 400 m track in 80 s, finishing where she started. What are her average speed and the magnitude of her average velocity for the lap?
+  choices:
+    - { id: a, text: "Average speed 5 m/s; average velocity 5 m/s" }
+    - { id: b, text: "Average speed 0 m/s; average velocity 5 m/s" }
+    - { id: c, text: "Average speed 0 m/s; average velocity 0 m/s" }
+    - { id: d, text: "Average speed 5 m/s; average velocity 0 m/s" }
+  answer: d
+  explanation: |
+    Average speed is distance over time: 400 m / 80 s = 5 m/s. Average velocity is displacement over time, and her displacement is zero because she ends where she started, so its magnitude is 0.
+    (A) treats distance as displacement, and (B) and (C) treat the zero displacement as zero distance.
+
+- id: apphysc-mech-01-two-legs
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A dog walks 6 m north and then 8 m east. What are the magnitude of its displacement and the distance it walked?
+  choices:
+    - { id: a, text: "Displacement 14 m; distance 10 m" }
+    - { id: b, text: "Displacement 10 m; distance 10 m" }
+    - { id: c, text: "Displacement 14 m; distance 14 m" }
+    - { id: d, text: "Displacement 10 m; distance 14 m" }
+  answer: d
+  explanation: |
+    The two legs are perpendicular, so the displacement is $\sqrt{6^2 + 8^2} = 10$ m (toward the northeast). The distance is the total path length, 6 + 8 = 14 m.
+    (A) swaps the two. (B) and (C) treat them as equal, which only happens for straight-line motion in one direction.
+
+- id: apphysc-mech-01-components-below
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A velocity of 15 m/s points 37° **below** the $+x$-axis. What are its components? (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "v_x = 12 m/s, v_y = −9 m/s" }
+    - { id: b, text: "v_x = 9 m/s, v_y = −12 m/s" }
+    - { id: c, text: "v_x = 12 m/s, v_y = 9 m/s" }
+    - { id: d, text: "v_x = −9 m/s, v_y = 12 m/s" }
+  answer: a
+  explanation: |
+    The angle is measured from the $x$-axis, so $v_x = 15\cos 37° = 12$ m/s and $|v_y| = 15\sin 37° = 9$ m/s. "Below" means the $y$-component is negative: $v_y = -9$ m/s.
+    (B) swaps sine and cosine, (C) loses the sign, and (D) does both.
+
+- id: apphysc-mech-01-second-quadrant
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    What are the magnitude and direction of $\vec{B} = -6\,\hat{\imath} + 8\,\hat{\jmath}$ (in meters)?
+  choices:
+    - { id: a, text: "10 m at 53° counterclockwise from the +x-axis" }
+    - { id: b, text: "10 m at 127° counterclockwise from the +x-axis" }
+    - { id: c, text: "14 m at 127° counterclockwise from the +x-axis" }
+    - { id: d, text: "10 m at 53° clockwise from the +x-axis" }
+  answer: b
+  explanation: |
+    Magnitude: $\sqrt{(-6)^2 + 8^2} = 10$ m. The vector points left and up, into the second quadrant. A calculator gives $\tan^{-1}(8/-6) = -53°$, which is in the wrong quadrant, so add 180°: 127° counterclockwise from $+x$.
+    (A) and (D) take the calculator's angle without checking the quadrant. (C) adds the component sizes instead of using the Pythagorean theorem.
+
+- id: apphysc-mech-01-a-minus-2b
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    $\vec{A} = 3\,\hat{\imath} - 2\,\hat{\jmath}$ and $\vec{B} = -5\,\hat{\imath} + 6\,\hat{\jmath}$. What is $\vec{A} - 2\vec{B}$?
+  choices:
+    - { id: a, text: "−7î + 10ĵ" }
+    - { id: b, text: "8î − 8ĵ" }
+    - { id: c, text: "−13î + 14ĵ" }
+    - { id: d, text: "13î − 14ĵ" }
+  answer: d
+  explanation: |
+    $2\vec{B} = -10\,\hat{\imath} + 12\,\hat{\jmath}$, so $\vec{A} - 2\vec{B} = (3 + 10)\,\hat{\imath} + (-2 - 12)\,\hat{\jmath} = 13\,\hat{\imath} - 14\,\hat{\jmath}$.
+    (A) is $\vec{A} + 2\vec{B}$, (B) is $\vec{A} - \vec{B}$, and (C) is $2\vec{B} - \vec{A}$.
+
+- id: apphysc-mech-01-magnitude-3d
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A drone's position is $\vec{r} = (2\,\text{m})\hat{\imath} - (3\,\text{m})\hat{\jmath} + (6\,\text{m})\hat{k}$. How far is it from the origin?
+  choices:
+    - { id: a, text: "5 m" }
+    - { id: b, text: "11 m" }
+    - { id: c, text: "3.6 m" }
+    - { id: d, text: "7 m" }
+  answer: d
+  explanation: |
+    The distance is the magnitude of $\vec{r}$: $\sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{49} = 7$ m.
+    (A) adds the components with their signs and (B) adds their sizes; neither is a magnitude. (C) leaves out the $\hat{k}$ component.
+
+- id: apphysc-mech-01-unit-vector
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    What is the unit vector in the direction of $\vec{A} = 8\,\hat{\imath} - 6\,\hat{\jmath}$?
+  choices:
+    - { id: a, text: "0.8î − 0.6ĵ" }
+    - { id: b, text: "0.08î − 0.06ĵ" }
+    - { id: c, text: "0.6î − 0.8ĵ" }
+    - { id: d, text: "1.0î − 1.0ĵ" }
+  answer: a
+  explanation: |
+    A unit vector is the vector divided by its magnitude. $|\vec{A}| = \sqrt{64 + 36} = 10$, so $\hat{A} = 0.8\,\hat{\imath} - 0.6\,\hat{\jmath}$, which has magnitude 1.
+    (B) divides by 100 (the magnitude squared) and has magnitude 0.1. (C) points in a different direction. (D) has magnitude $\sqrt{2}$, and the wrong direction.
+
+- id: apphysc-mech-01-impossible-sum
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    Two displacements have magnitudes 5 m and 12 m, in directions that aren't given. Which of these **cannot** be the magnitude of their sum?
+  choices:
+    - { id: a, text: "7 m" }
+    - { id: b, text: "13 m" }
+    - { id: c, text: "17 m" }
+    - { id: d, text: "19 m" }
+  answer: d
+  explanation: |
+    The sum is largest when the vectors point the same way (5 + 12 = 17 m) and smallest when they point opposite ways (12 − 5 = 7 m). Every value in between is possible at some angle, including 13 m when they're perpendicular. 19 m is more than 17 m, so it's impossible.
+
+- id: apphysc-mech-01-third-displacement
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A robot makes three moves and ends up back where it started. The first two are $\vec{A} = 4\,\hat{\imath} + 3\,\hat{\jmath}$ and $\vec{B} = -7\,\hat{\imath} + \hat{\jmath}$, in meters. What was the third move?
+  choices:
+    - { id: a, text: "3î − 4ĵ" }
+    - { id: b, text: "−3î + 4ĵ" }
+    - { id: c, text: "−11î + 2ĵ" }
+    - { id: d, text: "11î − 2ĵ" }
+  answer: a
+  explanation: |
+    Ending at the start means $\vec{A} + \vec{B} + \vec{C} = 0$, so $\vec{C} = -(\vec{A} + \vec{B})$. $\vec{A} + \vec{B} = -3\,\hat{\imath} + 4\,\hat{\jmath}$, so $\vec{C} = 3\,\hat{\imath} - 4\,\hat{\jmath}$ m.
+    (B) is $\vec{A} + \vec{B}$ itself. (C) and (D) come from subtracting $\vec{B}$ instead of adding it.
+
+- id: apphysc-mech-01-turn-delta-v
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1", "1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A car moving east at 20 m/s turns a corner and is then moving north at 20 m/s. What is its change in velocity?
+  choices:
+    - { id: a, text: "0 m/s, because its speed did not change" }
+    - { id: b, text: "28 m/s toward the northeast" }
+    - { id: c, text: "28 m/s toward the northwest" }
+    - { id: d, text: "40 m/s toward the northwest" }
+  answer: c
+  explanation: |
+    $\Delta\vec{v} = \vec{v}_f - \vec{v}_i = 20\,\hat{\jmath} - 20\,\hat{\imath}$ (east as $\hat{\imath}$, north as $\hat{\jmath}$). Its magnitude is $\sqrt{20^2 + 20^2} = 28$ m/s, and it points west and north: northwest.
+    (A) ignores the change in direction. (B) adds the velocities instead of subtracting. (D) adds the speeds as if the velocities were opposite.
+
+- id: apphysc-mech-01-symmetric-pair
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Vector $\vec{A}$ has magnitude 10 m at 30° counterclockwise from the $+x$-axis. Vector $\vec{B}$ has magnitude 10 m at 150° counterclockwise from the $+x$-axis. What is $\vec{A} + \vec{B}$?
+  choices:
+    - { id: a, text: "20 m along the +y-axis" }
+    - { id: b, text: "10 m along the +y-axis" }
+    - { id: c, text: "17.3 m along the +x-axis" }
+    - { id: d, text: "0 m, since the vectors cancel" }
+  answer: b
+  explanation: |
+    $A_x = 10\cos 30° = 8.66$ m and $B_x = 10\cos 150° = -8.66$ m, so the $x$-components cancel. $A_y = B_y = 10\sin 30° = 5$ m, so the sum is 10 m along $+y$.
+    (A) adds the magnitudes, which only works for parallel vectors. (C) adds the $x$-component sizes. (D) assumes the vectors are opposite, but they're 120° apart, not 180°.
+
+- id: apphysc-mech-01-hike-resultant
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A hiker walks 10 km at 53° north of east, then 5 km south, then 2 km west. What is the hiker's total displacement? (sin 53° = 0.8, cos 53° = 0.6)
+  choices:
+    - { id: a, text: "5 km at 37° north of east" }
+    - { id: b, text: "17 km at 37° north of east" }
+    - { id: c, text: "5 km at 53° north of east" }
+    - { id: d, text: "7 km at 37° north of east" }
+  answer: a
+  explanation: |
+    East components: $10(0.6) - 2 = 4$ km. North components: $10(0.8) - 5 = 3$ km. The displacement is $\sqrt{4^2 + 3^2} = 5$ km at $\tan^{-1}(3/4) = 37°$ north of east.
+    (B) is the total distance walked. (C) has the right magnitude but takes $\tan^{-1}(4/3)$, measuring from north instead of east. (D) adds the components instead of using the Pythagorean theorem.
+
+- id: apphysc-mech-01-perpendicular-sum
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    $\vec{C} = \vec{A} + \vec{B}$, where $|\vec{A}| = 6$ m, $|\vec{C}| = 10$ m, and $\vec{C}$ is perpendicular to $\vec{A}$. What is $|\vec{B}|$?
+  choices:
+    - { id: a, text: "4.0 m" }
+    - { id: b, text: "8.0 m" }
+    - { id: c, text: "11.7 m" }
+    - { id: d, text: "16.0 m" }
+  answer: c
+  explanation: |
+    $\vec{B} = \vec{C} - \vec{A}$. Put $\vec{A}$ along $+x$ and $\vec{C}$ along $+y$: $\vec{B} = -6\,\hat{\imath} + 10\,\hat{\jmath}$, so $|\vec{B}| = \sqrt{36 + 100} = 11.7$ m. $\vec{B}$ is the hypotenuse here, since it's the vector that isn't perpendicular to either of the others.
+    (B) treats $\vec{C}$ as the hypotenuse. (A) and (D) treat the vectors as parallel.
+
+- id: apphysc-mech-01-third-quadrant-angle
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A vector has both components negative, and its $y$-component is $\sqrt{3}$ times as large as its $x$-component in magnitude. What angle does it make, measured counterclockwise from the $+x$-axis?
+  choices:
+    - { id: a, text: "60°" }
+    - { id: b, text: "120°" }
+    - { id: c, text: "300°" }
+    - { id: d, text: "240°" }
+  answer: d
+  explanation: |
+    The reference angle is $\tan^{-1}(\sqrt{3}) = 60°$ from the $x$-axis. Both components negative puts the vector in the third quadrant: $180° + 60° = 240°$.
+    (A) is the reference angle itself (first quadrant). (B) is in the second quadrant ($x < 0$, $y > 0$) and (C) in the fourth ($x > 0$, $y < 0$).
+
+- id: apphysc-mech-01-equal-magnitudes
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    Two vectors each have magnitude $L$. Their sum also has magnitude $L$. What is the angle between the two vectors when they're drawn tail to tail?
+  choices:
+    - { id: a, text: "60°" }
+    - { id: b, text: "120°" }
+    - { id: c, text: "90°" }
+    - { id: d, text: "180°" }
+  answer: b
+  explanation: |
+    Put $\vec{A} = L\,\hat{\imath}$ and $\vec{B}$ at angle $\theta$: $\vec{A} + \vec{B} = L(1 + \cos\theta)\,\hat{\imath} + L\sin\theta\,\hat{\jmath}$. Setting its magnitude equal to $L$: $(1 + \cos\theta)^2 + \sin^2\theta = 1$, so $2 + 2\cos\theta = 1$ and $\cos\theta = -\tfrac12$, giving $\theta = 120°$. Tip to tail, the three vectors form an equilateral triangle.
+    At 60° (A) the sum is $\sqrt{3}L$, at 90° (C) it's $\sqrt{2}L$, and at 180° (D) it's zero.
+
+# ---------------------------------------------------------------------------
+# 1.2 Displacement, velocity, and acceleration
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-01-average-velocity-back
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A cart moves 120 m east in 8 s, then 40 m west in 4 s. What is its average velocity for the whole 12 s?
+  choices:
+    - { id: a, text: "13.3 m/s east" }
+    - { id: b, text: "6.7 m/s east" }
+    - { id: c, text: "6.7 m/s west" }
+    - { id: d, text: "2.5 m/s east" }
+  answer: b
+  explanation: |
+    The displacement is 120 − 40 = 80 m east, so $v_{\text{avg}} = 80/12 = 6.7$ m/s east.
+    (A) is the average speed, 160 m / 12 s. (D) averages the two velocities (15 m/s east and 10 m/s west) without weighting them by time.
+
+- id: apphysc-mech-01-rebound-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A ball moving at 8 m/s hits a wall head-on and bounces straight back at 6 m/s. It's in contact with the wall for 0.020 s. What is its average acceleration during the contact?
+  choices:
+    - { id: a, text: "100 m/s² toward the wall" }
+    - { id: b, text: "100 m/s² away from the wall" }
+    - { id: c, text: "700 m/s² toward the wall" }
+    - { id: d, text: "700 m/s² away from the wall" }
+  answer: d
+  explanation: |
+    Take "away from the wall" as positive: $v_i = -8$ m/s and $v_f = +6$ m/s. $a_{\text{avg}} = (6 - (-8))/0.020 = 700$ m/s², positive, so away from the wall.
+    (A) and (B) use the change in speed, 2 m/s, which ignores the reversal. (C) has the right size but the wrong direction; the wall pushes the ball away from itself.
+
+- id: apphysc-mech-01-not-accelerating
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Which of these objects is **not** accelerating?
+  choices:
+    - { id: a, text: "A car rounding a curve at a steady 15 m/s" }
+    - { id: b, text: "A ball at the highest point of its vertical flight" }
+    - { id: c, text: "A puck sliding straight across frictionless ice at 4 m/s" }
+    - { id: d, text: "A bus slowing down as it reaches a bus stop" }
+  answer: c
+  explanation: |
+    An object accelerates when its velocity changes in magnitude or direction. The puck's speed and direction are both constant.
+    The car's direction changes (A), the ball's velocity is changing from up to down even at the instant it's zero (B), and the bus's speed decreases (D).
+
+- id: apphysc-mech-01-derivative-at-two
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle's position is $x(t) = 4t^3 - 2t^2 + 5$, with $x$ in meters and $t$ in seconds. What is its velocity at $t = 2$ s?
+  choices:
+    - { id: a, text: "29 m/s" }
+    - { id: b, text: "12 m/s" }
+    - { id: c, text: "40 m/s" }
+    - { id: d, text: "48 m/s" }
+  answer: c
+  explanation: |
+    $v = dx/dt = 12t^2 - 4t$, so $v(2) = 48 - 8 = 40$ m/s.
+    (A) is the position at 2 s, not the velocity. (B) is the average velocity from 0 to 2 s, $(29 - 5)/2$. (D) drops the $-4t$ term.
+
+- id: apphysc-mech-01-zero-acceleration-time
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle moves with $x(t) = 5t^2 - t^3$ (meters, seconds). At what time is its acceleration zero?
+  choices:
+    - { id: a, text: "1.7 s" }
+    - { id: b, text: "3.3 s" }
+    - { id: c, text: "5.0 s" }
+    - { id: d, text: "0 s" }
+  answer: a
+  explanation: |
+    $v = 10t - 3t^2$ and $a = dv/dt = 10 - 6t$, which is zero at $t = 10/6 = 1.7$ s.
+    (B) is when the velocity is zero again, $t = 10/3$. (C) is when the position returns to zero. (D) is when the particle starts from rest, but its acceleration then is 10 m/s², not zero.
+
+- id: apphysc-mech-01-position-at-rest
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle moves with $x(t) = t^3 - 12t + 4$ (meters, seconds). Where is it when it's momentarily at rest, for $t > 0$?
+  choices:
+    - { id: a, text: "x = −12 m" }
+    - { id: b, text: "x = 4 m" }
+    - { id: c, text: "x = 2 m" }
+    - { id: d, text: "x = −16 m" }
+  answer: a
+  explanation: |
+    At rest means $v = 3t^2 - 12 = 0$, so $t = 2$ s. Then $x(2) = 8 - 24 + 4 = -12$ m.
+    (B) is the starting position. (C) is the time, not the position. (D) leaves off the $+4$.
+
+- id: apphysc-mech-01-signs-slowing
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.1", "1.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    With $+x$ to the right, a cart rolls **to the left** while **slowing down**. What are the signs of its velocity and acceleration?
+  choices:
+    - { id: a, text: "Velocity positive, acceleration positive" }
+    - { id: b, text: "Velocity positive, acceleration negative" }
+    - { id: c, text: "Velocity negative, acceleration positive" }
+    - { id: d, text: "Velocity negative, acceleration negative" }
+  answer: c
+  explanation: |
+    Moving left makes the velocity negative. Slowing down means the acceleration points opposite the velocity, so it points right and is positive.
+    (D) would mean speeding up to the left. A negative acceleration doesn't always mean slowing down.
+
+- id: apphysc-mech-01-speeding-intervals
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A particle's velocity is $v(t) = t^2 - 4t + 3$ (m/s, $t$ in seconds) for $0 \le t \le 4$ s. During which times is it **speeding up**?
+  choices:
+    - { id: a, text: "Only from 0 to 1 s" }
+    - { id: b, text: "From 1 to 2 s and from 3 to 4 s" }
+    - { id: c, text: "Only from 2 to 4 s" }
+    - { id: d, text: "Only from 1 to 3 s" }
+  answer: b
+  explanation: |
+    $v = (t - 1)(t - 3)$ is positive before 1 s, negative from 1 to 3 s, and positive after 3 s. $a = 2t - 4$ is negative before 2 s and positive after.
+    Speeding up needs $v$ and $a$ with the same sign: both negative from 1 to 2 s, and both positive from 3 to 4 s.
+    (A) is when $v > 0$ and $a < 0$, slowing down. (C) is when $a > 0$, and (D) when $v < 0$; neither sign alone decides it.
+
+- id: apphysc-mech-01-velocity-from-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An object has acceleration $a(t) = 4 - 2t$ (m/s², $t$ in seconds) and velocity 3 m/s at $t = 0$. What is its velocity at $t = 3$ s?
+  choices:
+    - { id: a, text: "3 m/s" }
+    - { id: b, text: "−2 m/s" }
+    - { id: c, text: "15 m/s" }
+    - { id: d, text: "6 m/s" }
+  answer: d
+  explanation: |
+    $v(3) = v_0 + \int_0^3 (4 - 2t)\,dt = 3 + \left[4t - t^2\right]_0^3 = 3 + (12 - 9) = 6$ m/s.
+    (A) is the change in velocity, 3 m/s, without adding $v_0$. (B) is the acceleration at 3 s. (C) integrates only the $4$ term.
+
+- id: apphysc-mech-01-position-from-velocity
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle has velocity $v(t) = 3t^2 - 2$ (m/s) and is at $x = 4$ m at $t = 0$. Where is it at $t = 2$ s?
+  choices:
+    - { id: a, text: "x = 4 m" }
+    - { id: b, text: "x = 8 m" }
+    - { id: c, text: "x = 10 m" }
+    - { id: d, text: "x = 12 m" }
+  answer: b
+  explanation: |
+    $x(2) = 4 + \int_0^2 (3t^2 - 2)\,dt = 4 + \left[t^3 - 2t\right]_0^2 = 4 + 4 = 8$ m.
+    (A) is the displacement, 4 m, mistaken for the position (or the starting position). (C) is the velocity at 2 s. (D) drops the $-2t$ term.
+
+- id: apphysc-mech-01-distance-with-turnaround
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2", "1.3"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An object's velocity is $v(t) = 6 - 3t$ (m/s, $t$ in seconds). What **distance** does it travel from $t = 0$ to $t = 4$ s?
+  choices:
+    - { id: a, text: "0 m" }
+    - { id: b, text: "6 m" }
+    - { id: c, text: "24 m" }
+    - { id: d, text: "12 m" }
+  answer: d
+  explanation: |
+    It turns around when $v = 0$, at $t = 2$ s. From 0 to 2 s it moves $\int_0^2 (6 - 3t)\,dt = 12 - 6 = 6$ m forward, and from 2 to 4 s it moves $\int_2^4 (6 - 3t)\,dt = -6$ m, 6 m back. The distance is 6 + 6 = 12 m.
+    (A) is the displacement, which is zero because it ends where it started. (B) counts only one leg. (C) is $v(0) \times 4$ s.
+
+- id: apphysc-mech-01-coasting-boat
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A boat coasts after its engine shuts off at $t = 0$. Its velocity is $v(t) = (8\ \text{m/s})\,e^{-t/(2\ \text{s})}$. How far does it travel from $t = 0$ as $t \to \infty$?
+  choices:
+    - { id: a, text: "4 m" }
+    - { id: b, text: "16 m" }
+    - { id: c, text: "8 m" }
+    - { id: d, text: "It travels infinitely far, since v never reaches zero" }
+  answer: b
+  explanation: |
+    $\Delta x = \int_0^\infty 8e^{-t/2}\,dt = 8\left[-2e^{-t/2}\right]_0^\infty = 8(0 - (-2)) = 16$ m. (The integral of $e^{ax}$ is on the equation sheet.)
+    The velocity shrinks fast enough that the total distance is finite (D). (A) divides by 2 instead of multiplying, and (C) is just the initial speed times 1 s.
+
+- id: apphysc-mech-01-sine-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A block's position is $x(t) = (0.5\ \text{m})\sin\!\big((4\ \text{s}^{-1})\,t\big)$. What is the largest magnitude its acceleration reaches?
+  choices:
+    - { id: a, text: "0.5 m/s²" }
+    - { id: b, text: "2.0 m/s²" }
+    - { id: c, text: "16 m/s²" }
+    - { id: d, text: "8.0 m/s²" }
+  answer: d
+  explanation: |
+    $v = dx/dt = 0.5(4)\cos(4t) = 2\cos(4t)$ m/s, and $a = dv/dt = -2(4)\sin(4t) = -8\sin(4t)$ m/s². The largest magnitude of $\sin$ is 1, so the largest acceleration is 8.0 m/s².
+    (A) is the largest position, and (B) is the largest speed. (C) multiplies by 4 one time too many.
+
+- id: apphysc-mech-01-limit-of-averages
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A student measures a cart's average velocity over shorter and shorter intervals that start at $t = 2$ s: 5.6 m/s over 0.1 s, 5.06 m/s over 0.01 s, and 5.006 m/s over 0.001 s. What is the best estimate of the cart's velocity at the instant $t = 2$ s?
+  choices:
+    - { id: a, text: "5.0 m/s, the value the averages approach" }
+    - { id: b, text: "5.6 m/s, from the longest and most reliable interval" }
+    - { id: c, text: "5.2 m/s, the mean of the three measured values" }
+    - { id: d, text: "It can't be estimated from average velocities" }
+  answer: a
+  explanation: |
+    Instantaneous velocity is the limit of the average velocity as the interval shrinks to zero. The averages are closing in on 5.0 m/s, so that's the instantaneous value.
+    The longest interval (B) is the furthest from the instant, and averaging the averages (C) doesn't take the limit.
+
+- id: apphysc-mech-01-mean-value-time
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A cart's position is $x(t) = t^2$ (meters, seconds). At what time does its instantaneous velocity equal its average velocity from $t = 1$ s to $t = 3$ s?
+  choices:
+    - { id: a, text: "1.0 s" }
+    - { id: b, text: "1.5 s" }
+    - { id: c, text: "2.2 s" }
+    - { id: d, text: "2.0 s" }
+  answer: d
+  explanation: |
+    Average velocity: $(9 - 1)/(3 - 1) = 4$ m/s. Instantaneous velocity: $v = 2t$, which equals 4 m/s at $t = 2.0$ s.
+    For constant acceleration the average velocity over an interval always equals the instantaneous velocity at the interval's midpoint. (C) is $\sqrt{5}$ s, when the position (5 m) equals the average of the two positions, which isn't the same thing.
+
+- id: apphysc-mech-01-condition-not-at-zero
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An object's acceleration is $a(t) = 6t - 4$ (m/s²). Its velocity is 2 m/s at $t = 1$ s. What was its velocity at $t = 0$?
+  choices:
+    - { id: a, text: "2 m/s" }
+    - { id: b, text: "1 m/s" }
+    - { id: c, text: "3 m/s" }
+    - { id: d, text: "−4 m/s" }
+  answer: c
+  explanation: |
+    Integrating, $v(t) = 3t^2 - 4t + C$. Using $v(1) = 2$: $3 - 4 + C = 2$, so $C = 3$ m/s, which is $v(0)$.
+    Check: $\int_0^1 (6t - 4)\,dt = 3 - 4 = -1$ m/s, so the velocity drops by 1 m/s from $t = 0$ to $t = 1$ s, from 3 m/s to 2 m/s.
+    (A) treats the given value as the initial velocity. (B) subtracts the change instead of adding it back. (D) is the acceleration at $t = 0$.
+
+# ---------------------------------------------------------------------------
+# 1.3 Representing motion
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-01-graph-a-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 1
+  calculation: true
+  group: velocity-graph-a
+  authors: ["Claude"]
+  prompt: |
+    The graph shows the velocity of a cart moving along a straight track. What is the cart's acceleration at $t = 7$ s?
+  image: ./images/unit-1/velocity-graph-a.svg
+  imageAlt: "Velocity versus time from 0 to 10 s. The velocity rises in a straight line from 0 at t = 0 to 8 m/s at t = 4 s, stays at 8 m/s until t = 6 s, then falls in a straight line to −4 m/s at t = 10 s."
+  choices:
+    - { id: a, text: "−3 m/s²" }
+    - { id: b, text: "−4 m/s²" }
+    - { id: c, text: "0 m/s²" }
+    - { id: d, text: "+2 m/s²" }
+  answer: a
+  explanation: |
+    The acceleration is the slope of the velocity graph. From 6 s to 10 s the velocity goes from 8 m/s to −4 m/s: slope $= (-4 - 8)/(10 - 6) = -3$ m/s².
+    (B) is the final velocity's value, not a slope. (C) is the slope from 4 to 6 s, and (D) the slope from 0 to 4 s.
+
+- id: apphysc-mech-01-graph-a-turnaround
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  group: velocity-graph-a
+  authors: ["Claude"]
+  prompt: |
+    The graph shows the velocity of a cart moving along a straight track. At about what time does the cart reverse direction?
+  image: ./images/unit-1/velocity-graph-a.svg
+  imageAlt: "Velocity versus time from 0 to 10 s. The velocity rises in a straight line from 0 at t = 0 to 8 m/s at t = 4 s, stays at 8 m/s until t = 6 s, then falls in a straight line to −4 m/s at t = 10 s."
+  choices:
+    - { id: a, text: "At t = 4 s, when the velocity stops increasing" }
+    - { id: b, text: "At t = 6 s, when the velocity starts decreasing" }
+    - { id: c, text: "At t ≈ 8.7 s, when the velocity changes sign" }
+    - { id: d, text: "It doesn't reverse; the graph never comes back down to 0" }
+  answer: c
+  explanation: |
+    The cart reverses when its velocity changes sign, where the graph crosses the time axis. The line from (6 s, 8 m/s) has slope −3 m/s², so it reaches zero after $8/3 = 2.7$ s, at about 8.7 s.
+    At 4 s (A) and 6 s (B) only the acceleration changes; the cart keeps moving forward. The graph does cross zero (D).
+
+- id: apphysc-mech-01-graph-a-displacement
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 3
+  calculation: true
+  group: velocity-graph-a
+  authors: ["Claude"]
+  prompt: |
+    The graph shows the velocity of a cart moving along a straight track. What is the cart's displacement from $t = 0$ to $t = 10$ s?
+  image: ./images/unit-1/velocity-graph-a.svg
+  imageAlt: "Velocity versus time from 0 to 10 s. The velocity rises in a straight line from 0 at t = 0 to 8 m/s at t = 4 s, stays at 8 m/s until t = 6 s, then falls in a straight line to −4 m/s at t = 10 s."
+  choices:
+    - { id: a, text: "45 m" }
+    - { id: b, text: "40 m" }
+    - { id: c, text: "32 m" }
+    - { id: d, text: "48 m" }
+  answer: b
+  explanation: |
+    Add the signed areas. 0–4 s: $\tfrac12(4)(8) = 16$ m. 4–6 s: $2 \times 8 = 16$ m. The line crosses zero at $t = 6 + 8/3$ s, so 6 s to 8.67 s: $\tfrac12(8/3)(8) = 10.7$ m, and 8.67 s to 10 s: $-\tfrac12(4/3)(4) = -2.7$ m.
+    Total: $16 + 16 + 10.7 - 2.7 = 40$ m.
+    (A) adds the last area as positive, which gives the distance. (C) stops at 6 s. (D) treats the area from 6 to 10 s as a single triangle above the axis.
+
+- id: apphysc-mech-01-pqrs-rest-positive-a
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  group: position-graph-pqrs
+  authors: ["Claude"]
+  prompt: |
+    The graph shows an object's position along a line. At which labeled point is the object momentarily at rest with an acceleration in the $+x$ direction?
+  image: ./images/unit-1/position-graph-pqrs.svg
+  imageAlt: "Position versus time from 0 to 5 s. The curve rises steeply from 0, passes point P at t = 1 s while still rising, reaches a peak at point Q (t = 2 s, x = 20 m), dips through point R (t = 3 s), reaches a valley at point S (t = 4 s, x = 16 m), and rises again."
+  choices:
+    - { id: a, text: "P" }
+    - { id: b, text: "Q" }
+    - { id: c, text: "R" }
+    - { id: d, text: "S" }
+  answer: d
+  explanation: |
+    At rest means zero slope: Q and S. The acceleration is positive where the curve is concave up (bending upward). S is a valley, concave up, so $a > 0$ there.
+    Q is a peak, concave down, so its acceleration is negative (B). At P and R the slope isn't zero, so the object is moving.
+
+- id: apphysc-mech-01-pqrs-moving-negative
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 3
+  group: position-graph-pqrs
+  authors: ["Claude"]
+  prompt: |
+    The graph shows an object's position along a line. Point R is where the curve changes from bending downward to bending upward. Which describes the object at R?
+  image: ./images/unit-1/position-graph-pqrs.svg
+  imageAlt: "Position versus time from 0 to 5 s. The curve rises steeply from 0, passes point P at t = 1 s while still rising, reaches a peak at point Q (t = 2 s, x = 20 m), dips through point R (t = 3 s), reaches a valley at point S (t = 4 s, x = 16 m), and rises again."
+  choices:
+    - { id: a, text: "Moving in the −x direction, with zero acceleration" }
+    - { id: b, text: "At rest, with an acceleration in the −x direction" }
+    - { id: c, text: "Moving in the −x direction and speeding up" }
+    - { id: d, text: "Moving in the +x direction, with zero acceleration" }
+  answer: a
+  explanation: |
+    At R the slope is negative, so the velocity is in the $-x$ direction. R is the inflection point, where the concavity changes, so the acceleration is zero there. That's also where the object moves fastest in the $-x$ direction: the slope is steepest-negative at R.
+    The object isn't at rest at R (B), it isn't speeding up at the instant its acceleration is zero (C), and the slope is negative, not positive (D).
+
+- id: apphysc-mech-01-pqrs-slowing-forward
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.2", "1.3"]
+  difficulty: 2
+  group: position-graph-pqrs
+  authors: ["Claude"]
+  prompt: |
+    The graph shows an object's position along a line. At which labeled point is the object moving in the $+x$ direction **and slowing down**?
+  image: ./images/unit-1/position-graph-pqrs.svg
+  imageAlt: "Position versus time from 0 to 5 s. The curve rises steeply from 0, passes point P at t = 1 s while still rising, reaches a peak at point Q (t = 2 s, x = 20 m), dips through point R (t = 3 s), reaches a valley at point S (t = 4 s, x = 16 m), and rises again."
+  choices:
+    - { id: a, text: "P" }
+    - { id: b, text: "Q" }
+    - { id: c, text: "R" }
+    - { id: d, text: "S" }
+  answer: a
+  explanation: |
+    At P the slope is positive (moving in $+x$) and getting less steep as the curve bends downward toward the peak at Q. Positive velocity with negative acceleration means slowing down.
+    At Q and S (B, D) the object is momentarily at rest, and at R (C) it's moving in the $-x$ direction.
+
+- id: apphysc-mech-01-accel-graph-velocity
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  calculation: true
+  group: acceleration-graph-a
+  authors: ["Claude"]
+  prompt: |
+    A cart starts from rest at $t = 0$, and its acceleration is shown in the graph. What is its velocity at $t = 7$ s?
+  image: ./images/unit-1/acceleration-graph-a.svg
+  imageAlt: "Acceleration versus time from 0 to 7 s. The acceleration is 3 m/s² from 0 to 2 s, 0 from 2 to 4 s, and −2 m/s² from 4 to 7 s."
+  choices:
+    - { id: a, text: "6 m/s" }
+    - { id: b, text: "0 m/s" }
+    - { id: c, text: "−2 m/s" }
+    - { id: d, text: "12 m/s" }
+  answer: b
+  explanation: |
+    The change in velocity is the area under the acceleration graph: $3(2) + 0(2) + (-2)(3) = 6 + 0 - 6 = 0$. Starting from rest, the velocity at 7 s is 0.
+    (A) is the velocity from 2 to 4 s. (C) is the acceleration at 7 s. (D) adds the last area as positive.
+
+- id: apphysc-mech-01-accel-graph-displacement
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 3
+  calculation: true
+  group: acceleration-graph-a
+  authors: ["Claude"]
+  prompt: |
+    A cart starts from rest at $t = 0$, and its acceleration is shown in the graph. How far does it travel from $t = 0$ to $t = 7$ s?
+  image: ./images/unit-1/acceleration-graph-a.svg
+  imageAlt: "Acceleration versus time from 0 to 7 s. The acceleration is 3 m/s² from 0 to 2 s, 0 from 2 to 4 s, and −2 m/s² from 4 to 7 s."
+  choices:
+    - { id: a, text: "12 m" }
+    - { id: b, text: "18 m" }
+    - { id: c, text: "27 m" }
+    - { id: d, text: "36 m" }
+  answer: c
+  explanation: |
+    Work out the velocity graph first: it rises from 0 to 6 m/s over 0–2 s, stays at 6 m/s for 2–4 s, and falls from 6 m/s to 0 over 4–7 s. The velocity never goes negative, so distance equals displacement.
+    Areas under the velocity graph: $\tfrac12(2)(6) + 2(6) + \tfrac12(3)(6) = 6 + 12 + 9 = 27$ m.
+    (A) is the middle part only. (B) stops at 4 s. (D) treats the cart as moving at 6 m/s for the whole 6 s after 1 s.
+
+- id: apphysc-mech-01-motion-diagram-direction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A motion diagram shows a puck's position every 0.2 s. The dots go from left to right, and the space between neighboring dots gets smaller with each step. Which way does the puck's acceleration point?
+  choices:
+    - { id: a, text: "To the right, the same way the puck moves" }
+    - { id: b, text: "To the left, opposite the puck's motion" }
+    - { id: c, text: "Nowhere; it's zero because the puck keeps moving right" }
+    - { id: d, text: "It can't be told without knowing the puck's speed" }
+  answer: b
+  explanation: |
+    The puck moves right, and the shrinking spacing means it covers less ground each interval: it's slowing down. Slowing down means the acceleration points opposite the velocity, to the left.
+    Moving in one direction doesn't mean zero acceleration (C), and the change in spacing alone is enough to tell (D).
+
+- id: apphysc-mech-01-merge-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A car speeds up from 10 m/s to 30 m/s with constant acceleration over a distance of 100 m. What is its acceleration?
+  choices:
+    - { id: a, text: "0.2 m/s²" }
+    - { id: b, text: "2 m/s²" }
+    - { id: c, text: "8 m/s²" }
+    - { id: d, text: "4 m/s²" }
+  answer: d
+  explanation: |
+    No time is given, so use $v^2 = v_0^2 + 2a\,\Delta x$: $900 = 100 + 2a(100)$, so $a = 800/200 = 4$ m/s².
+    (A) divides the change in speed by the distance, which isn't an acceleration. (B) uses $v - v_0$ instead of $v^2 - v_0^2$. (C) forgets the factor of 2.
+
+- id: apphysc-mech-01-train-braking
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A train moving at 24 m/s brakes with a constant deceleration of 1.5 m/s². How far does it travel before stopping?
+  choices:
+    - { id: a, text: "96 m" }
+    - { id: b, text: "192 m" }
+    - { id: c, text: "384 m" }
+    - { id: d, text: "16 m" }
+  answer: b
+  explanation: |
+    $0 = 24^2 + 2(-1.5)\,\Delta x$, so $\Delta x = 576/3 = 192$ m. It takes $24/1.5 = 16$ s, and the average velocity is 12 m/s, which gives the same $12 \times 16 = 192$ m.
+    (A) uses the average velocity for half the stopping time. (C) uses the full initial speed for the whole 16 s. (D) is the stopping time, not the distance.
+
+- id: apphysc-mech-01-third-second
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A stone is dropped from rest down a deep well. How far does it fall **during the third second** of its fall (from $t = 2$ s to $t = 3$ s)? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "45 m" }
+    - { id: b, text: "15 m" }
+    - { id: c, text: "25 m" }
+    - { id: d, text: "30 m" }
+  answer: c
+  explanation: |
+    Distance fallen from rest is $\tfrac12 gt^2 = 5t^2$: 20 m after 2 s and 45 m after 3 s. During the third second it falls $45 - 20 = 25$ m.
+    (A) is the total after 3 s. (B) is the distance during the second second. (D) is the speed at 3 s, 30 m/s, not a distance.
+
+- id: apphysc-mech-01-max-height-15
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown straight up at 15 m/s. How high above the release point does it rise? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "11.25 m" }
+    - { id: b, text: "22.5 m" }
+    - { id: c, text: "1.5 m" }
+    - { id: d, text: "7.5 m" }
+  answer: a
+  explanation: |
+    At the top $v = 0$: $0 = 15^2 - 2(10)h$, so $h = 225/20 = 11.25$ m.
+    (B) forgets the 2. (C) is the time to the top, 1.5 s. (D) multiplies the average speed by 1 s instead of by 1.5 s.
+
+- id: apphysc-mech-01-thrown-up-from-cliff
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown straight up at 10 m/s from the edge of a cliff 15 m above the ground. It rises, then falls past the cliff to the ground below. How long after it's thrown does it hit the ground? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "1 s" }
+    - { id: b, text: "2 s" }
+    - { id: c, text: "3 s" }
+    - { id: d, text: "4 s" }
+  answer: c
+  explanation: |
+    With up positive and the origin at the release point, the ground is at $y = -15$ m: $-15 = 10t - 5t^2$, so $t^2 - 2t - 3 = 0$, which factors as $(t - 3)(t + 1) = 0$. The physical answer is $t = 3$ s.
+    (A) is the time to the top. (B) is when the ball passes the cliff edge on the way down. (D) comes from taking the ground as $+15$ m.
+
+- id: apphysc-mech-01-catch-up-falling
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Ball A is dropped from rest from a tall tower at $t = 0$. At $t = 1$ s, ball B is thrown straight down from the same point at 20 m/s. At what time does B catch up with A? Use $g = 10$ m/s² and ignore air resistance.
+  choices:
+    - { id: a, text: "1.5 s" }
+    - { id: b, text: "2.0 s" }
+    - { id: c, text: "0.5 s" }
+    - { id: d, text: "2.5 s" }
+  answer: a
+  explanation: |
+    With down positive, A has fallen $5t^2$ and B has fallen $20(t - 1) + 5(t - 1)^2$. Setting them equal: $5t^2 = 20t - 20 + 5t^2 - 10t + 5$, so $0 = 10t - 15$ and $t = 1.5$ s. Both have fallen 11.25 m.
+    (C) is the time after B is thrown (0.5 s), not the time on the clock that started with A. (B) and (D) come from dropping B's $(t - 1)$ delay in one of the terms.
+
+- id: apphysc-mech-01-top-of-throw
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown straight up. At the highest point of its path, what are its velocity and acceleration?
+  choices:
+    - { id: a, text: "Velocity zero; acceleration zero" }
+    - { id: b, text: "Velocity upward; acceleration zero" }
+    - { id: c, text: "Velocity zero; acceleration g downward" }
+    - { id: d, text: "Velocity downward; acceleration g upward" }
+  answer: c
+  explanation: |
+    At the top the ball momentarily stops, so $v = 0$. Gravity still acts, so the acceleration is $g$ downward, as it is for the whole flight. If the acceleration were zero there (A), the ball would stay at the top.
+
+- id: apphysc-mech-01-straight-xt
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    An object's position-versus-time graph is a straight line with a negative slope. What does its velocity-versus-time graph look like?
+  choices:
+    - { id: a, text: "A straight line with a negative slope, through the origin" }
+    - { id: b, text: "A horizontal line above the time axis" }
+    - { id: c, text: "A horizontal line on the time axis itself" }
+    - { id: d, text: "A horizontal line below the time axis" }
+  answer: d
+  explanation: |
+    The velocity is the slope of the position graph. A straight line has a constant slope, and it's negative here, so the velocity graph is a horizontal line at a negative value.
+    (A) copies the shape of the position graph instead of taking its slope. (B) has the wrong sign, and (C) would mean the object is at rest.
+
+- id: apphysc-mech-01-vt-statement
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    An object's velocity graph is a straight line from $+4$ m/s at $t = 0$ to $-4$ m/s at $t = 4$ s. Which statement is correct?
+  choices:
+    - { id: a, text: "Its displacement from 0 to 4 s is 8 m in the +x direction" }
+    - { id: b, text: "Its acceleration is zero at t = 2 s, where the line crosses the axis" }
+    - { id: c, text: "It is back at its starting position at t = 4 s" }
+    - { id: d, text: "It speeds up from 0 to 2 s and slows down from 2 to 4 s" }
+  answer: c
+  explanation: |
+    The area from 0 to 2 s is $+4$ m and from 2 to 4 s is $-4$ m, so the displacement is zero: it returns to where it started.
+    (A) is the distance traveled, not the displacement. The slope (acceleration) is $-2$ m/s² everywhere, including at 2 s (B). It slows down first and speeds up afterward, the reverse of (D).
+
+- id: apphysc-mech-01-double-speed-stop
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A car stops in a distance $d$ when braking from speed $v$. If it brakes with the same constant deceleration from speed $2v$, how far does it take to stop?
+  choices:
+    - { id: a, text: "d" }
+    - { id: b, text: "√2 d" }
+    - { id: c, text: "2d" }
+    - { id: d, text: "4d" }
+  answer: d
+  explanation: |
+    From $0 = v^2 - 2ad$, the stopping distance is $d = v^2/(2a)$, proportional to the square of the speed. Doubling the speed multiplies it by $2^2 = 4$.
+    It takes twice as long to stop; (C) confuses the time with the distance.
+
+- id: apphysc-mech-01-four-times-height
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A ball dropped from rest from height $h$ takes time $T$ to reach the ground. How long does a ball dropped from rest from height $4h$ take?
+  choices:
+    - { id: a, text: "T" }
+    - { id: b, text: "2T" }
+    - { id: c, text: "4T" }
+    - { id: d, text: "16T" }
+  answer: b
+  explanation: |
+    From $h = \tfrac12 gT^2$, $T = \sqrt{2h/g}$, which is proportional to $\sqrt{h}$. Four times the height gives $\sqrt{4} = 2$ times the time.
+    (C) assumes the time is proportional to the height, which would only be true at constant speed. (D) squares instead of taking the square root.
+
+# ---------------------------------------------------------------------------
+# 1.4 Reference frames and relative motion
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-01-keys-on-plane
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A passenger on an airplane flying at a constant 250 m/s in level flight drops her keys. Where do the keys land, as seen by the passenger?
+  choices:
+    - { id: a, text: "Directly below the point where she let go, at her feet" }
+    - { id: b, text: "Several meters behind her, toward the tail of the plane" }
+    - { id: c, text: "Several meters ahead of her, toward the front of the plane" }
+    - { id: d, text: "It depends on how long the keys take to fall to the floor" }
+  answer: a
+  explanation: |
+    The plane is an inertial frame (constant velocity). Before she lets go, the keys move with the plane at 250 m/s, and they keep that horizontal velocity while they fall, just as the plane does. In the plane's frame they fall straight down.
+    (B) is the common intuition, but nothing slows the keys horizontally inside the cabin.
+
+- id: apphysc-mech-01-trains-approaching
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Train A moves east at 30 m/s and train B moves west at 20 m/s on parallel tracks. What is the velocity of train B as measured by a passenger on train A?
+  choices:
+    - { id: a, text: "10 m/s west" }
+    - { id: b, text: "50 m/s east" }
+    - { id: c, text: "50 m/s west" }
+    - { id: d, text: "10 m/s east" }
+  answer: c
+  explanation: |
+    East positive: $v_{BA} = v_B - v_A = (-20) - (+30) = -50$ m/s, so 50 m/s west. To the passenger on A, B rushes past going west.
+    (A) and (D) subtract the speeds as if the trains moved the same way. (B) has the right size but the direction of A's motion.
+
+- id: apphysc-mech-01-down-the-escalator
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An escalator 30 m long moves upward at 0.5 m/s. A child walks **down** it at 1.5 m/s relative to the steps. How long does the child take to get from the top to the bottom?
+  choices:
+    - { id: a, text: "15 s" }
+    - { id: b, text: "20 s" }
+    - { id: c, text: "30 s" }
+    - { id: d, text: "60 s" }
+  answer: c
+  explanation: |
+    Relative to the ground, the child moves at $1.5 - 0.5 = 1.0$ m/s downward, so the trip takes $30/1.0 = 30$ s.
+    (A) adds the speeds, as if the escalator moved down. (B) uses the child's speed relative to the steps alone. (D) uses the escalator's speed alone.
+
+- id: apphysc-mech-01-river-drift
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A river is 80 m wide and flows at 2 m/s. A swimmer who swims at 5 m/s relative to the water heads straight across, perpendicular to the current. How far downstream of the starting point does the swimmer reach the far bank?
+  choices:
+    - { id: a, text: "0 m" }
+    - { id: b, text: "32 m" }
+    - { id: c, text: "30 m" }
+    - { id: d, text: "200 m" }
+  answer: b
+  explanation: |
+    Only the swimmer's own 5 m/s carries her across, so the crossing takes $80/5 = 16$ s. Meanwhile the current carries her $2 \times 16 = 32$ m downstream.
+    (A) ignores the current. (C) divides the width by her speed relative to the ground, $\sqrt{29}$ m/s, but only the 5 m/s part of her velocity carries her across. (D) inverts the ratio of the speeds. The current doesn't change the crossing time, only where she lands.
+
+- id: apphysc-mech-01-river-heading
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A boat moves at 5 m/s relative to the water in a river that flows at 3 m/s. The pilot wants to land directly across from the starting point. Which heading, and which speed across the river, does that give?
+  choices:
+    - { id: a, text: "37° upstream from straight across; 4 m/s across" }
+    - { id: b, text: "53° upstream from straight across; 4 m/s across" }
+    - { id: c, text: "37° upstream from straight across; 5.8 m/s across" }
+    - { id: d, text: "31° upstream from straight across; 4 m/s across" }
+  answer: a
+  explanation: |
+    The upstream part of the boat's velocity must cancel the current: $5\sin\phi = 3$, so $\sin\phi = 0.6$ and $\phi = 37°$ from straight across. The part left over carries the boat across: $5\cos 37° = 4$ m/s, the same as $\sqrt{5^2 - 3^2}$.
+    (B) is the angle measured from the bank. (C) adds the current to the boat's speed. (D) uses $\tan^{-1}(3/5)$, which treats the 5 m/s as a leg of the triangle instead of the hypotenuse.
+
+- id: apphysc-mech-01-plane-crosswind
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 2
+  calculation: true
+  group: plane-wind
+  authors: ["Claude"]
+  prompt: |
+    A plane points due north and flies at 200 m/s relative to the air. A wind blows **toward the east** at 50 m/s. What is the plane's velocity relative to the ground?
+  choices:
+    - { id: a, text: "250 m/s due north" }
+    - { id: b, text: "206 m/s at 14° east of north" }
+    - { id: c, text: "206 m/s at 14° west of north" }
+    - { id: d, text: "194 m/s at 14° east of north" }
+  answer: b
+  explanation: |
+    $\vec{v}_{\text{plane, ground}} = \vec{v}_{\text{plane, air}} + \vec{v}_{\text{air, ground}} = 200\,\hat{\jmath} + 50\,\hat{\imath}$ m/s (east $\hat{\imath}$, north $\hat{\jmath}$). Its magnitude is $\sqrt{200^2 + 50^2} = 206$ m/s, at $\tan^{-1}(50/200) = 14°$ east of north.
+    (A) adds perpendicular speeds as if they were parallel. (C) has the wind's effect backward. (D) subtracts the squares instead of adding them.
+
+- id: apphysc-mech-01-plane-due-north
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 3
+  calculation: true
+  group: plane-wind
+  authors: ["Claude"]
+  prompt: |
+    A plane flies at 200 m/s relative to the air, and a wind blows toward the east at 50 m/s. The pilot wants the plane to travel **due north** relative to the ground. What is the plane's ground speed?
+  choices:
+    - { id: a, text: "150 m/s" }
+    - { id: b, text: "200 m/s" }
+    - { id: c, text: "194 m/s" }
+    - { id: d, text: "206 m/s" }
+  answer: c
+  explanation: |
+    To cancel the eastward wind the plane must point partly west, $200\sin\phi = 50$, so $\phi = 14.5°$ west of north. The northward part left is $\sqrt{200^2 - 50^2} = 194$ m/s.
+    (B) ignores the part of the airspeed used to cancel the wind. (D) adds the wind as if the plane still pointed north. (A) subtracts the speeds as if the wind were a headwind.
+
+- id: apphysc-mech-01-rain-on-car
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Rain falls straight down at 8 m/s relative to the ground. A car drives forward at 6 m/s. What is the rain's velocity as seen by the driver?
+  choices:
+    - { id: a, text: "10 m/s, slanting 37° from vertical, coming from the front of the car" }
+    - { id: b, text: "10 m/s, slanting 53° from vertical, coming from the front of the car" }
+    - { id: c, text: "14 m/s, slanting 37° from vertical, coming from the front of the car" }
+    - { id: d, text: "10 m/s, slanting 37° from vertical, coming from the back of the car" }
+  answer: a
+  explanation: |
+    $\vec{v}_{\text{rain, car}} = \vec{v}_{\text{rain, ground}} - \vec{v}_{\text{car, ground}}$: 8 m/s down plus 6 m/s **backward**. The magnitude is $\sqrt{8^2 + 6^2} = 10$ m/s, and the angle from vertical is $\tan^{-1}(6/8) = 37°$. Moving backward relative to the car means the rain comes at the windshield from the front.
+    (B) measures the angle from horizontal. (C) adds the speeds. (D) adds the car's velocity instead of subtracting it.
+
+- id: apphysc-mech-01-same-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A car accelerates forward at 3 m/s² relative to the road. A passenger on a train moving alongside at a constant 20 m/s measures the car's acceleration. What does the passenger measure?
+  choices:
+    - { id: a, text: "3 m/s², the same as measured from the road" }
+    - { id: b, text: "23 m/s², adding the train's speed to the acceleration" }
+    - { id: c, text: "0 m/s², because the passenger is also moving" }
+    - { id: d, text: "It depends on how fast the car is going at the time" }
+  answer: a
+  explanation: |
+    The train moves at constant velocity, so it's an inertial frame, and every inertial frame measures the same acceleration. Changing frames changes velocities by a constant, and the derivative of a constant is zero.
+    (B) mixes a speed with an acceleration, which have different units.
+
+- id: apphysc-mech-01-accelerating-truck
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4", "1.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A flatbed truck is **speeding up** along a straight road. A ball is launched straight up, relative to the truck, from a tube on the flatbed. Ignoring air resistance, where does the ball land?
+  choices:
+    - { id: a, text: "Back in the tube, as it would if the truck moved at constant velocity" }
+    - { id: b, text: "On the flatbed in front of the tube" }
+    - { id: c, text: "On the flatbed behind the tube" }
+    - { id: d, text: "On the road beside the truck, off to one side" }
+  answer: c
+  explanation: |
+    Once launched, the ball keeps the horizontal velocity the truck had at that moment. The truck keeps speeding up, so it moves farther forward than the ball during the flight, and the ball lands behind the tube.
+    (A) would be right for a truck at constant velocity, an inertial frame. The speeding-up truck isn't inertial. Nothing pushes the ball sideways (D).
+
+- id: apphysc-mech-01-two-cars-perpendicular
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Car A drives east at 20 m/s and car B drives north at 15 m/s. What is the velocity of car A relative to car B?
+  choices:
+    - { id: a, text: "25 m/s at 37° north of east" }
+    - { id: b, text: "35 m/s at 37° south of east" }
+    - { id: c, text: "5 m/s at 37° south of east" }
+    - { id: d, text: "25 m/s at 37° south of east" }
+  answer: d
+  explanation: |
+    $\vec{v}_{AB} = \vec{v}_A - \vec{v}_B = 20\,\hat{\imath} - 15\,\hat{\jmath}$ (east $\hat{\imath}$, north $\hat{\jmath}$). Magnitude: $\sqrt{20^2 + 15^2} = 25$ m/s. Direction: $\tan^{-1}(15/20) = 37°$ south of east.
+    (A) adds B's velocity instead of subtracting it. (B) and (C) add or subtract the speeds as if the cars moved along one line.
+
+- id: apphysc-mech-01-closing-time
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Two cyclists are 300 m apart on a straight path, riding toward each other at 20 m/s and 10 m/s. How long until they meet?
+  choices:
+    - { id: a, text: "10 s" }
+    - { id: b, text: "15 s" }
+    - { id: c, text: "30 s" }
+    - { id: d, text: "20 s" }
+  answer: a
+  explanation: |
+    In either cyclist's frame, the other approaches at $20 + 10 = 30$ m/s, so the gap closes in $300/30 = 10$ s.
+    (B) and (C) use only one cyclist's speed. (D) subtracts the speeds, which would apply if they rode the same way.
+
+- id: apphysc-mech-01-round-trip-current
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A kayaker paddles at 5 m/s relative to the water. She goes 120 m upstream and then 120 m back downstream in a river that flows at 3 m/s. How long does the round trip take?
+  choices:
+    - { id: a, text: "48 s" }
+    - { id: b, text: "60 s" }
+    - { id: c, text: "75 s" }
+    - { id: d, text: "30 s" }
+  answer: c
+  explanation: |
+    Upstream her ground speed is $5 - 3 = 2$ m/s, taking $120/2 = 60$ s. Downstream it's $5 + 3 = 8$ m/s, taking $120/8 = 15$ s. Total: 75 s.
+    (A) is the time in still water. The current doesn't cancel out on a round trip: she spends longer going slowly than going fast. (B) is the upstream leg alone, and (D) is 240 m at the downstream speed.
+
+- id: apphysc-mech-01-moving-frame-position
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A cart moves along the ground at a constant $+2$ m/s, and its origin was at the ground's origin at $t = 0$. At $t = 4$ s, a ball is at $x = 10$ m in the ground's frame. Where is the ball in the cart's frame?
+  choices:
+    - { id: a, text: "x = 18 m" }
+    - { id: b, text: "x = 2 m" }
+    - { id: c, text: "x = 10 m" }
+    - { id: d, text: "x = 8 m" }
+  answer: b
+  explanation: |
+    After 4 s the cart's origin is at $2 \times 4 = 8$ m in the ground frame. The ball is $10 - 8 = 2$ m ahead of it, so $x' = 2$ m.
+    (A) adds the cart's displacement instead of subtracting it. (C) assumes positions are the same in every frame. (D) is the cart's position, not the ball's.
+
+# ---------------------------------------------------------------------------
+# 1.5 Motion in two dimensions
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-01-off-the-table
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A marble rolls off a table 1.25 m high at 4 m/s horizontally. How far from the foot of the table does it land? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "0.5 m" }
+    - { id: b, text: "1.25 m" }
+    - { id: c, text: "5.0 m" }
+    - { id: d, text: "2.0 m" }
+  answer: d
+  explanation: |
+    Vertically it starts from rest: $1.25 = 5t^2$, so $t = 0.5$ s. Horizontally the speed stays 4 m/s, so it lands $4 \times 0.5 = 2.0$ m away.
+    (A) is the time of flight. (C) multiplies the speed by the height, not the time.
+
+- id: apphysc-mech-01-dropped-vs-launched
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    From the same height, ball A is dropped from rest at the same moment ball B is launched horizontally at 10 m/s. Ignoring air resistance, which reaches the level ground first?
+  choices:
+    - { id: a, text: "Ball A, because it travels a shorter path" }
+    - { id: b, text: "Ball B, because it moves faster overall" }
+    - { id: c, text: "They land at the same time" }
+    - { id: d, text: "It depends on how high they start" }
+  answer: c
+  explanation: |
+    Both start with zero vertical velocity and have the same vertical acceleration, $g$. B's horizontal motion doesn't affect its vertical motion, so both fall the same height in the same time.
+    The lengths of the paths (A) and the total speeds (B) don't matter for the time to fall.
+
+- id: apphysc-mech-01-top-of-projectile
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A soccer ball is kicked at an angle above level ground. Ignoring air resistance, what are its velocity and acceleration at the top of its path?
+  choices:
+    - { id: a, text: "Velocity zero; acceleration g downward" }
+    - { id: b, text: "Velocity horizontal; acceleration g downward" }
+    - { id: c, text: "Velocity horizontal; acceleration zero" }
+    - { id: d, text: "Velocity zero; acceleration zero" }
+  answer: b
+  explanation: |
+    At the top only the vertical velocity is zero; the horizontal velocity hasn't changed since the kick, so the velocity is horizontal. The acceleration is $g$ downward throughout the flight.
+    (A) and (D) forget the horizontal motion. (C) and (D) forget that gravity still acts at the top.
+
+- id: apphysc-mech-01-max-height-37
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A ball is launched from level ground at 30 m/s at 37° above horizontal. What is its maximum height? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
+  choices:
+    - { id: a, text: "16.2 m" }
+    - { id: b, text: "28.8 m" }
+    - { id: c, text: "45.0 m" }
+    - { id: d, text: "32.4 m" }
+  answer: a
+  explanation: |
+    Only the vertical part matters: $v_{y0} = 30(0.6) = 18$ m/s. At the top $v_y = 0$: $0 = 18^2 - 2(10)H$, so $H = 324/20 = 16.2$ m.
+    (B) uses the horizontal component (24 m/s). (C) uses the full 30 m/s, as if launched straight up. (D) forgets the factor of 2.
+
+- id: apphysc-mech-01-range-53
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A projectile is launched from level ground at 50 m/s at 53° above horizontal. How far away does it land? Use $g = 10$ m/s² (sin 53° = 0.8, cos 53° = 0.6).
+  choices:
+    - { id: a, text: "120 m" }
+    - { id: b, text: "240 m" }
+    - { id: c, text: "320 m" }
+    - { id: d, text: "400 m" }
+  answer: b
+  explanation: |
+    $v_x = 50(0.6) = 30$ m/s and $v_{y0} = 50(0.8) = 40$ m/s. It lands when $40t - 5t^2 = 0$, at $t = 8$ s. Range: $30 \times 8 = 240$ m.
+    (A) uses the time to the top (4 s) instead of the whole flight. (C) swaps the components. (D) multiplies the full launch speed by the flight time.
+
+- id: apphysc-mech-01-cliff-time
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 3
+  calculation: true
+  group: projectile-cliff
+  authors: ["Claude"]
+  prompt: |
+    A rock is thrown from the edge of a cliff 20 m above the beach at 25 m/s, 37° **above** horizontal. How far from the base of the cliff does it land? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
+  choices:
+    - { id: a, text: "60 m" }
+    - { id: b, text: "40 m" }
+    - { id: c, text: "100 m" }
+    - { id: d, text: "80 m" }
+  answer: d
+  explanation: |
+    $v_x = 20$ m/s and $v_{y0} = 15$ m/s. With up positive and the origin at the cliff edge, the beach is at $y = -20$ m: $-20 = 15t - 5t^2$, so $t^2 - 3t - 4 = 0$, which factors as $(t - 4)(t + 1) = 0$. It lands at $t = 4$ s, $20 \times 4 = 80$ m out.
+    (A) uses the flight time on level ground (3 s). (B) uses the time to fall 20 m from rest (2 s). (C) uses the full launch speed instead of its horizontal part.
+
+- id: apphysc-mech-01-cliff-impact-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 3
+  calculation: true
+  group: projectile-cliff
+  authors: ["Claude"]
+  prompt: |
+    A rock is thrown from the edge of a cliff 20 m above the beach at 25 m/s, 37° above horizontal. How fast is it moving when it hits the beach? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
+  choices:
+    - { id: a, text: "25 m/s" }
+    - { id: b, text: "32 m/s" }
+    - { id: c, text: "45 m/s" }
+    - { id: d, text: "28 m/s" }
+  answer: b
+  explanation: |
+    $v_x$ stays 20 m/s. For the vertical part, $v_y^2 = 15^2 + 2(-10)(-20) = 625$, so $v_y = -25$ m/s. Speed: $\sqrt{20^2 + 25^2} = \sqrt{1025} = 32$ m/s.
+    (A) is the launch speed, which would be the landing speed only on level ground. (C) adds the speeds. (D) takes $v_y = 20$ m/s, the speed after a 20 m drop from rest, which ignores the rock's initial upward 15 m/s: $\sqrt{20^2 + 20^2} = 28$ m/s.
+
+- id: apphysc-mech-01-speed-from-r
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.2", "1.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle's position is $\vec{r}(t) = (2t^3)\,\hat{\imath} + (5t)\,\hat{\jmath}$, in meters with $t$ in seconds. What is its speed at $t = 1$ s?
+  choices:
+    - { id: a, text: "5.4 m/s" }
+    - { id: b, text: "7.8 m/s" }
+    - { id: c, text: "11 m/s" }
+    - { id: d, text: "13 m/s" }
+  answer: b
+  explanation: |
+    $\vec{v} = d\vec{r}/dt = 6t^2\,\hat{\imath} + 5\,\hat{\jmath}$, so at 1 s, $\vec{v} = 6\,\hat{\imath} + 5\,\hat{\jmath}$ m/s and the speed is $\sqrt{36 + 25} = 7.8$ m/s.
+    (A) is the distance from the origin at 1 s, $\sqrt{2^2 + 5^2}$. (C) adds the components. (D) uses $d^2x/dt^2$ for the $x$-part.
+
+- id: apphysc-mech-01-acceleration-from-r
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.2", "1.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle's position is $\vec{r}(t) = (4t - t^2)\,\hat{\imath} + (3t^2)\,\hat{\jmath}$, in meters with $t$ in seconds. What is the magnitude of its acceleration?
+  choices:
+    - { id: a, text: "6.3 m/s², at every time" }
+    - { id: b, text: "4.0 m/s², at every time" }
+    - { id: c, text: "8.0 m/s², at every time" }
+    - { id: d, text: "It changes with time" }
+  answer: a
+  explanation: |
+    $\vec{v} = (4 - 2t)\,\hat{\imath} + 6t\,\hat{\jmath}$ and $\vec{a} = -2\,\hat{\imath} + 6\,\hat{\jmath}$ m/s², which doesn't depend on $t$. Its magnitude is $\sqrt{4 + 36} = \sqrt{40} = 6.3$ m/s².
+    (B) adds the components with their signs, and (C) adds their sizes. The acceleration is constant even though the velocity changes (D).
+
+- id: apphysc-mech-01-perpendicular-v-a
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown at 40° above horizontal over level ground. Ignoring air resistance, where in its flight is the velocity perpendicular to the acceleration?
+  choices:
+    - { id: a, text: "Only at the moment of launch" }
+    - { id: b, text: "Only at the highest point" }
+    - { id: c, text: "At every point, since gravity always acts at a right angle" }
+    - { id: d, text: "At no point, since the velocity always has a vertical part" }
+  answer: b
+  explanation: |
+    The acceleration is always straight down. The velocity is perpendicular to it only when the velocity is horizontal, which happens only at the top, where $v_y = 0$.
+    At launch (A) the velocity points 40° up. Elsewhere it has a vertical component, which (D) wrongly says is true at the top too.
+
+- id: apphysc-mech-01-complementary-angle
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A ball launched from level ground at 25° above horizontal lands 30 m away. At what other launch angle would the same launch speed give the same range on level ground?
+  choices:
+    - { id: a, text: "50°" }
+    - { id: b, text: "45°" }
+    - { id: c, text: "75°" }
+    - { id: d, text: "65°" }
+  answer: d
+  explanation: |
+    On level ground the range is proportional to $\sin\theta\cos\theta$, which is the same for $\theta$ and $90° - \theta$. So 65° gives the same range: it goes higher and stays up longer, but moves more slowly sideways.
+    (B) gives the largest possible range, more than 30 m. (A) doubles the angle, and (C) is $90° - 15°$, not $90° - 25°$.
+
+- id: apphysc-mech-01-double-launch-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A projectile launched from level ground at speed $v_0$ and angle $\theta$ has range $R$. If it's launched at the same angle with speed $2v_0$, what is the new range?
+  choices:
+    - { id: a, text: "R" }
+    - { id: b, text: "2R" }
+    - { id: c, text: "4R" }
+    - { id: d, text: "√2 R" }
+  answer: c
+  explanation: |
+    Doubling $v_0$ doubles both components. The flight time $2v_{y0}/g$ doubles, and the horizontal speed doubles, so the range, (horizontal speed) × (time), goes up by $2 \times 2 = 4$.
+    (B) accounts for only one of the two doublings.
+
+- id: apphysc-mech-01-path-shape
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A particle moves with $x(t) = 3t$ and $y(t) = 2t^2$ (meters, seconds). Which equation describes its path in the $xy$-plane?
+  choices:
+    - { id: a, text: "y = (2/3)x, a straight line" }
+    - { id: b, text: "y = (2/9)x², a parabola" }
+    - { id: c, text: "y = 6x², a narrower parabola" }
+    - { id: d, text: "y = (2/3)x², a parabola" }
+  answer: b
+  explanation: |
+    Eliminate $t$: from $x = 3t$, $t = x/3$. Then $y = 2(x/3)^2 = (2/9)x^2$, a parabola, as for any motion with constant velocity in one direction and constant acceleration in the other.
+    (C) substitutes $t = 3x$ instead of $x/3$. (D) squares the $x$ but not the 3. (A) treats $y$ as linear in $t$.
+
+- id: apphysc-mech-01-top-speed-flight-time
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A ball launched from level ground has a speed of 26 m/s at launch and 10 m/s at the top of its path. How long is it in the air? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "2.4 s" }
+    - { id: b, text: "5.2 s" }
+    - { id: c, text: "4.8 s" }
+    - { id: d, text: "3.2 s" }
+  answer: c
+  explanation: |
+    At the top the speed is just $v_x$, so $v_x = 10$ m/s, the same as at launch. Then at launch $v_{y0} = \sqrt{26^2 - 10^2} = 24$ m/s. On level ground the flight time is $2v_{y0}/g = 4.8$ s.
+    (A) is the time to the top. (B) uses the whole launch speed, as if thrown straight up. (D) uses $26 - 10 = 16$ m/s for $v_{y0}$, subtracting speeds instead of using the Pythagorean theorem.
+
+- id: apphysc-mech-01-position-from-accel-2d
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.2", "1.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle starts from rest at the origin at $t = 0$. Its acceleration is $\vec{a}(t) = 2\,\hat{\imath} + 6t\,\hat{\jmath}$ (m/s², $t$ in seconds). Where is it at $t = 2$ s?
+  choices:
+    - { id: a, text: "4î + 8ĵ m" }
+    - { id: b, text: "4î + 12ĵ m" }
+    - { id: c, text: "2î + 4ĵ m" }
+    - { id: d, text: "8î + 24ĵ m" }
+  answer: a
+  explanation: |
+    Integrate each component from rest: $\vec{v} = 2t\,\hat{\imath} + 3t^2\,\hat{\jmath}$. Integrate again from the origin: $\vec{r} = t^2\,\hat{\imath} + t^3\,\hat{\jmath}$. At $t = 2$ s, $\vec{r} = 4\,\hat{\imath} + 8\,\hat{\jmath}$ m.
+    (B) is the velocity at 2 s, in m/s. (C) integrates only once. (D) multiplies the acceleration at 2 s by $t^2$, which only works for constant acceleration.
+
+- id: apphysc-mech-01-package-below-plane
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.4", "1.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A plane flying level at a constant 80 m/s releases a supply package. Ignoring air resistance, where is the plane when the package hits the ground?
+  choices:
+    - { id: a, text: "Directly above the point where the package was released" }
+    - { id: b, text: "Directly above the package" }
+    - { id: c, text: "Behind the package, by the distance the package traveled forward" }
+    - { id: d, text: "Ahead of the package, by an amount that depends on the plane's height" }
+  answer: b
+  explanation: |
+    The package keeps the plane's horizontal velocity of 80 m/s the whole time it falls, and so does the plane. They cover the same horizontal distance, so the plane is directly above the package when it lands. In the plane's frame the package falls straight down.
+    (A) treats the package as if it stopped moving forward when released. (D) would be right if air resistance slowed the package.
+
+# ---------------------------------------------------------------------------
+# Free response
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-01-frq-cart-velocity
+  type: frq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2", "1.3"]
+  cedTopics: ["1.2", "1.3"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A cart moves along a straight track. Its velocity is
+
+    $$
+    v(t) = 2t^2 - 10t + 8
+    $$
+
+    with $v$ in m/s and $t$ in seconds, and it is at $x = 1$ m at $t = 0$.
+  parts:
+    - label: a
+      points: 2
+      prompt: Derive an expression for the cart's position $x(t)$. Begin your derivation with a fundamental relationship.
+      scoring:
+        - "Starts from x(t) = x₀ + ∫₀ᵗ v dt (or dx/dt = v with a constant fixed by x(0) = 1 m)."
+        - "x(t) = 1 + (2/3)t³ − 5t² + 8t (m)."
+    - label: b
+      points: 1
+      prompt: At what times is the cart momentarily at rest?
+      scoring:
+        - "2t² − 10t + 8 = 2(t − 1)(t − 4) = 0, so t = 1 s and t = 4 s."
+    - label: c
+      points: 1
+      prompt: Calculate the cart's acceleration at $t = 1$ s, and state whether it is speeding up or slowing down just after $t = 1$ s.
+      scoring:
+        - "a = dv/dt = 4t − 10 = −6 m/s² at t = 1 s; just after 1 s, v < 0 and a < 0, so it's speeding up (in the −x direction)."
+    - label: d
+      points: 2
+      prompt: Calculate the cart's displacement and the total distance it travels from $t = 0$ to $t = 4$ s.
+      scoring:
+        - "x(0) = 1 m, x(1) = 14/3 ≈ 4.67 m, x(4) = −13/3 ≈ −4.33 m, so Δx = −13/3 − 1 = −16/3 ≈ −5.3 m."
+        - "Distance = (4.67 − 1) + (4.67 − (−4.33)) = 3.67 + 9.00 = 12.7 m, splitting at the turnaround at t = 1 s."
+  explanation: |
+    (a) $x(t) = 1 + \int_0^t (2t'^2 - 10t' + 8)\,dt' = 1 + \tfrac23 t^3 - 5t^2 + 8t$. Check: $dx/dt = 2t^2 - 10t + 8$.
+
+    (b) $v = 2(t^2 - 5t + 4) = 2(t - 1)(t - 4)$, which is zero at 1 s and 4 s.
+
+    (c) $a = 4t - 10$, so $a(1) = -6$ m/s². Just after 1 s the velocity becomes negative (it's negative between 1 and 4 s), and the acceleration is negative until 2.5 s, so they have the same sign: speeding up.
+
+    (d) $x(1) = 1 + \tfrac23 - 5 + 8 = \tfrac{14}{3}$ m and $x(4) = 1 + \tfrac{128}{3} - 80 + 32 = -\tfrac{13}{3}$ m. The displacement is $-\tfrac{13}{3} - 1 = -\tfrac{16}{3} \approx -5.3$ m. The cart moves forward from 1 m to 4.67 m (3.67 m), then back from 4.67 m to −4.33 m (9.00 m), so the distance is 12.7 m.
+
+- id: apphysc-mech-01-frq-projectile-representations
+  type: frq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3", "1.5"]
+  cedTopics: ["1.3", "1.5"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A ball is launched from level ground at $t = 0$ with speed $v_0$ at angle $\theta$ above horizontal. It lands at time $T$. Air resistance is negligible.
+  parts:
+    - label: a
+      points: 2
+      prompt: |
+        Describe, or sketch, the graphs of the horizontal velocity $v_x$ and the vertical velocity $v_y$ as functions of time from $t = 0$ to $t = T$. Take up as positive. Label the values at $t = 0$, $T/2$, and $T$.
+      scoring:
+        - "v_x: a horizontal line at v₀cos θ for the whole flight."
+        - "v_y: a straight line with slope −g, from v₀sin θ at t = 0, through 0 at T/2, to −v₀sin θ at T."
+    - label: b
+      points: 2
+      prompt: |
+        Derive an expression for the maximum height $H$ of the ball, in terms of $v_0$, $\theta$, and $g$. Begin your derivation with a fundamental relationship.
+      scoring:
+        - "Starts from a kinematic equation for the vertical motion with v_y = 0 at the top, e.g. v_y² = v_y0² + 2a_y Δy with a_y = −g."
+        - "H = v₀² sin²θ / (2g)."
+    - label: c
+      points: 2
+      prompt: |
+        The ball is now launched with the same speed and angle from the top of a platform of height $h$, landing on the ground below. Indicate whether the time to reach the highest point is greater than, less than, or equal to $T/2$, and whether the total time in the air is greater than, less than, or equal to $T$. Briefly justify your answers.
+      scoring:
+        - "Time to the top is equal to T/2: the vertical motion up to the top depends only on v₀sin θ and g, which haven't changed."
+        - "Total time is greater than T: after the top the ball falls a greater height (H + h instead of H), so it takes longer to come down."
+  explanation: |
+    (a) There's no horizontal acceleration, so $v_x = v_0\cos\theta$ is constant. Vertically $a_y = -g$, so $v_y = v_0\sin\theta - gt$, a straight line. It's zero at the top, which is at $T/2$ by symmetry on level ground, and $-v_0\sin\theta$ at landing.
+
+    (b) At the top $v_y = 0$: $0 = (v_0\sin\theta)^2 - 2gH$, so $H = \dfrac{v_0^2\sin^2\theta}{2g}$.
+
+    (c) The climb to the top is identical, so it takes the same time, $v_0\sin\theta/g = T/2$. On the way down the ball has farther to fall, so the descent takes longer than $T/2$ and the total time is more than $T$.
+
+- id: apphysc-mech-01-frq-measure-g
+  type: frq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.3"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Students want to measure the acceleration due to gravity, $g$, by dropping a small steel ball from rest and timing its fall with an electronic timer that starts when the ball is released and stops when it hits a pad on the floor.
+
+    They drop the ball from four heights and record these times:
+
+    | Drop height $h$ (m) | Fall time $t$ (s) |
+    |---|---|
+    | 0.50 | 0.32 |
+    | 1.00 | 0.45 |
+    | 1.50 | 0.55 |
+    | 2.00 | 0.64 |
+  parts:
+    - label: a
+      points: 2
+      prompt: Describe a procedure the students could follow to collect these data, including one way to reduce experimental uncertainty.
+      scoring:
+        - "Measure each drop height with a meterstick (from the bottom of the ball to the pad) and release the ball from rest with the timer, for several different heights."
+        - "Reduces uncertainty, e.g. repeating each drop several times and averaging the times, or using a release mechanism that starts the ball without pushing it."
+    - label: b
+      points: 2
+      prompt: Indicate what quantities the students should graph to get a straight line, and how $g$ is related to the slope of that line.
+      scoring:
+        - "Graph h (vertical) against t² (horizontal), or t² against h."
+        - "From h = ½gt², the slope of h vs. t² is g/2, so g = 2 × slope (or g = 2/slope for t² vs. h)."
+    - label: c
+      points: 1
+      prompt: Use the data to calculate an experimental value for $g$.
+      scoring:
+        - "t² values 0.102, 0.203, 0.303, 0.410 s²; best-fit slope of h vs. t² ≈ 4.9 m/s², so g ≈ 9.8 m/s² (accept 9.0 to 10.6 m/s² from a reasonable best-fit line)."
+  explanation: |
+    (a) Any procedure that varies the drop height, measures each height carefully, releases from rest, and times each fall works. Repeating trials and averaging reduces random uncertainty in the times.
+
+    (b) $h = \tfrac12 gt^2$ is linear in $t^2$, not in $t$. A graph of $h$ against $t^2$ is a straight line through the origin with slope $g/2$.
+
+    (c) Squaring the times: 0.1024, 0.2025, 0.3025, 0.4096 s². A least-squares line through $(t^2, h)$ has slope 4.89 m/s², so $g = 2(4.89) = 9.8$ m/s². Using any two points on a drawn best-fit line gives a similar value.
+
+- id: apphysc-mech-01-frq-river-reasoning
+  type: frq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.4"]
+  cedTopics: ["1.1", "1.4"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    Two identical boats cross a river of width $D$ that flows at speed $u$. Each boat moves at speed $v_b$ relative to the water, where $v_b > u$.
+
+    - Boat 1 points straight across the river, perpendicular to the current.
+    - Boat 2 points upstream at the angle that makes it travel straight across, landing directly opposite its starting point.
+  parts:
+    - label: a
+      points: 2
+      prompt: |
+        Indicate whether Boat 1's crossing time $t_1$ is greater than, less than, or equal to Boat 2's crossing time $t_2$. Justify your answer using qualitative reasoning, without referring to equations.
+      scoring:
+        - "t₁ < t₂."
+        - "All of Boat 1's velocity relative to the water carries it across; Boat 2 uses part of its velocity to cancel the current, so less of it is left to carry it across, and it crosses more slowly."
+    - label: b
+      points: 2
+      prompt: |
+        Derive expressions for $t_1$ and $t_2$ in terms of $D$, $v_b$, and $u$.
+      scoring:
+        - "t₁ = D / v_b, since the current is perpendicular to the crossing direction."
+        - "Boat 2's speed across is √(v_b² − u²) (its upstream component equals u), so t₂ = D / √(v_b² − u²)."
+    - label: c
+      points: 1
+      prompt: |
+        Explain how your expressions from part (b) are consistent with your answer to part (a).
+      scoring:
+        - "√(v_b² − u²) < v_b whenever u > 0, so t₂ > t₁, matching (a); the two times are equal only if u = 0."
+  explanation: |
+    (a) Boat 1 crosses faster. The current only carries it downstream; it doesn't slow its progress across. Boat 2 aims partly upstream, so only part of its velocity points across.
+
+    (b) For Boat 1 the cross-river velocity is $v_b$, so $t_1 = D/v_b$. For Boat 2, $\vec{v}_{\text{boat, ground}} = \vec{v}_{\text{boat, water}} + \vec{v}_{\text{water, ground}}$ must point straight across, so the upstream part of the boat's velocity equals $u$ and the cross-river part is $\sqrt{v_b^2 - u^2}$: $t_2 = D/\sqrt{v_b^2 - u^2}$.
+
+    (c) The denominator of $t_2$ is smaller than $v_b$ for any current, so $t_2 > t_1$, as argued in (a). As $u$ approaches $v_b$, Boat 2's crossing time grows without limit: it can barely hold its position against the current.

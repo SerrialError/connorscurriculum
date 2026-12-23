@@ -9,7 +9,7 @@ For lessons and questions, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 | File | What it holds |
 |---|---|
-| `subjects.json` | Every class: `id`, `name`, `textbook`, and for an AP class `standardsUrl` (the CED PDF) |
+| `subjects.json` | Every class: `id`, `name`, `textbook`, for an AP class `standardsUrl` (the CED PDF), and optionally `chapterWord` and `selfStudy` (see [Adding a subject](#adding-a-subject)) |
 | `<subject>/chapters.json` | Textbook chapters, their sections, the CED topics each one teaches, and "not on AP" notes |
 | `<subject>/ced.json` | AP units, topics, exam weights, and science practices |
 | `<subject>/progress.json` | Chapters the class has finished or is on now, topics it skipped, last year's course |
@@ -183,8 +183,11 @@ tagged with the CED topics it tests:
 ```
 
 - `page` is where the question starts in the questions PDF, so the link opens on it.
-- Take point values from the scoring guidelines. A unit test checks that each exam's questions add
-  up to 10, 10, 10, 4, 4, 4, 4.
+- Take point values from the scoring guidelines. A unit test (`src/lib/frqs.test.ts`) checks each
+  exam's question totals against the class's format: 10, 10, 10, 4, 4, 4, 4 for AP Chemistry and
+  10, 12, 10, 8 for AP Physics C: Mechanics. Add a class's format there when it gets past FRQs.
+- `kind` names the question's type as the exam does ("Long answer", "Mathematical Routines"),
+  shown on its card.
 - `skills` are CED science-practice codes (listed in `ced.json` under `sciencePractices`). College
   Board publishes them in the scoring commentary or the Chief Reader Report, usually in the fall
   after the exam. Copy theirs and set the exam's `"skillsSource"` to `"official"`; until then, tag
@@ -200,6 +203,14 @@ When a new exam is released (usually in the summer), add it at the top of `exams
 2. Create `src/data/<id>/chapters.json`. The other files are optional. Without a `ced.json`, pages
    don't mention AP topics, AP units, or "not on the AP exam".
 3. Add content under `src/content/lessons/<id>/` and `src/content/questions/<id>/`.
+
+Two optional fields in `subjects.json` change the wording (`src/lib/terms.ts`):
+
+- `chapterWord`: what the class calls its chapters, if not "Chapter". AP Physics C: Mechanics uses
+  `"Unit"`, because its `chapters.json` lists the CED's seven units rather than textbook chapters.
+  Pages then say "Unit 1: Kinematics" and "Unit 1" where AP Chemistry says "Chapter 7: …" and "Ch. 7".
+- `selfStudy`: `true` for a class studied on one's own. Progress labels drop "in class" ("Studying
+  now" instead of "Now in class", "Covered" instead of "Covered in class").
 
 No code changes are needed. The home page (`/`) lists every class with what it's on now, and each
 class has its own home at `/<id>/`. A class gets a Tests, AP topics, or Past FRQs page only when it
@@ -256,3 +267,30 @@ questions 2, 3, and 6. The topic tags are judgment calls, so spot-check the ones
 The skills are College Board's own for 2023 and 2024 (scoring commentaries) and 2025 (Chief Reader
 Report). The 2026 skills are our own, modeled on how earlier years label similar parts, and the site
 shows them as "our labels". Replace them when the 2026 Chief Reader Report is published.
+
+## Where the AP Physics C: Mechanics data came from
+
+**`ced.json`** was read on 2026-12-22 from the *AP Physics C: Mechanics Course and Exam Description,
+Effective Fall 2024* ([PDF](https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-course-and-exam-description.pdf),
+updated summer 2026). Unit and topic titles come from the Course at a Glance and the topic pages, the
+exam weights from the multiple-choice Exam Weighting table, and the three science practices and ten
+skills from the Science Practices table. There are 7 units and 41 topics. `"verified"` is `false`.
+
+**`chapters.json`** has one entry per AP unit (chapters 1–7 are Units 1–7), with that unit's topics as
+both its `sections` and its `cedTopics`, so every topic maps to exactly one chapter. The OpenStax
+textbook's chapters don't line up with the units (kinematics is spread over its Chapters 2–4), so the
+lessons link the matching OpenStax sections under `resources` instead. Unit 1's `notOnAP` note comes
+from the 1.5 boundary statement: Mechanics analyzes motion quantitatively in two dimensions only.
+
+**`progress.json`** lists Unit 1 as `current`. The course is self-studied (`selfStudy` in
+`subjects.json`), so "current" is what the site's owner is working through. There's no `tests.json`
+or `reference.json` yet.
+
+**`past-frqs.json`** links the 2025 and 2026 exams, the two written for the current course framework
+(four questions: Mathematical Routines, Translation Between Representations, Experimental Design and
+Analysis, and Qualitative/Quantitative Translation, worth 10, 12, 10, and 8). AP Central also hosts the
+2024 exam, in two sets with three 15-point questions each, written for the earlier framework; it isn't
+listed, partly because the past-FRQ pages key exams by year alone. Point values come from the scoring
+guidelines' point labels. Topic tags were assigned on 2026-12-22 by reading each part against the CED,
+using the 2025 Chief Reader Report's topic references as a check. College Board hasn't published
+science-practice labels for these exams, so the skills are our own (`"skillsSource": "unofficial"`).

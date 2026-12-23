@@ -34,6 +34,7 @@ const description = `Practice questions by ${by.join(', ')}, and difficulty.`;
 
 const course: PracticeCourse = {
   subject,
+  terms: data.terms,
   questions: questions.map((q) => questionMeta(subject, q)),
   questionsBase: url(`${subject}/practice/questions/`),
   prefetchChapters: data.progress.current.filter((n) => chapterNumbers.has(n)),
@@ -66,6 +67,7 @@ const course: PracticeCourse = {
     quizzes(data)
       .filter((t) => t.chapters.some((n) => data.progress.current.includes(n)))
       .flatMap((t) => (t.exam ? [{ id: t.id, title: t.title, exam: t.exam, minutes: t.minutes }] : [])),
+    data.terms.chapter,
   ),
   // Lessons the practice screens link to ("Study this"); notes and review sheets aren't matched to questions.
   lessons: (await getLessons(subject))

@@ -3,7 +3,7 @@
 // their topics or just the parts that matched a topic.
 import { getSubjectData, learnedTopic, url } from '../lib/content';
 import { type FrqLink, type FrqPart, OUR_PRACTICE_LABELS, frqName, frqPractices, frqTotal, readinessLabel, readyPoints } from '../lib/frqs';
-import { PROGRESS_ICONS, PROGRESS_LABELS } from '../lib/progress-marks';
+import { PROGRESS_ICONS } from '../lib/progress-marks';
 import { plural } from '../lib/text';
 
 interface Props {
@@ -19,7 +19,6 @@ const learned = learnedTopic(data);
 const total = frqTotal(frq);
 const ready = readinessLabel(readyPoints(frq, learned), total);
 const matchedPoints = matched?.reduce((sum, p) => sum + p.points, 0) ?? 0;
-const kind = frq.number <= 3 ? 'Long' : 'Short';
 const practiceName = (id: string) => data.ced.sciencePractices.find((p) => p.id === id)?.name ?? `Practice ${id}`;
 const skillOf = (id: string) => data.skills.get(id);
 // Unique per page: each question appears at most once on a page.
@@ -39,7 +38,7 @@ const sourceNote = frq.officialSkills
     </h3>
     <span class:list={['badge', { good: ready.full }]} title={ready.title}>{ready.text}</span>
   </header>
-  <p class="small muted meta">{kind} answer · {total} points</p>
+  <p class="small muted meta">{frq.kind && `${frq.kind} · `}{total} points</p>
   {matched ? (
     <>
       <p class="small">
@@ -111,7 +110,7 @@ const sourceNote = frq.officialSkills
                     class="badge topic"
                     href={url(`${subject}/ap/${t}/`)}
                     title={data.topics.get(t)?.title}
-                    aria-label={`Topic ${t}: ${data.topics.get(t)?.title}${s ? ` (${PROGRESS_LABELS[s]})` : ''}`}
+                    aria-label={`Topic ${t}: ${data.topics.get(t)?.title}${s ? ` (${data.terms.progress[s]})` : ''}`}
                   >
                     {s && <span aria-hidden="true">{PROGRESS_ICONS[s]}</span>}
                     {t}

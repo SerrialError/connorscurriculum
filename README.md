@@ -2,13 +2,17 @@
 
 **https://connorscurriculum.com/**
 
-A free study site for AP Chemistry, written by students in the class. It has lessons, classmates'
-notes typed up from their notebooks, practice questions with worked explanations, practice exams
-in the format of the class tests, and links to the released AP free-response questions.
+A free study site for AP classes. **AP Chemistry** is written by students in the class: lessons,
+classmates' notes typed up from their notebooks, practice questions with worked explanations,
+practice exams in the format of the class tests, and links to the released AP free-response
+questions. **AP Physics C: Mechanics** is for self-study, with calculus-based lessons and practice
+questions unit by unit, starting with Unit 1 (Kinematics).
 
-Everything is tagged twice: by textbook chapter (Brown, LeMay et al., *Chemistry: The Central
-Science*, 15th ed.) and by topic in College Board's AP Chemistry Course and Exam Description. You
-can study in the order the class covers it, or by AP unit before the exam.
+Everything is tagged twice: by chapter and by topic in College Board's Course and Exam
+Description. AP Chemistry follows the textbook's chapters (Brown, LeMay et al., *Chemistry: The
+Central Science*, 15th ed.), so you can study in the order the class covers it, or by AP unit
+before the exam. AP Physics C: Mechanics follows the CED's seven units, with OpenStax's
+*University Physics Volume 1* linked for reading.
 
 ## What's on the site
 
@@ -20,10 +24,10 @@ can study in the order the class covers it, or by AP unit before the exam.
   are marked "AP exam" or "Class only", and "Weakest first" puts the topics you miss most up front.
 - **Practice exams.** Drawn fresh each time to match a class test's format and point values.
 - **AP topics.** Every CED topic, whether the class has covered it, and where the textbook is thin.
-- **Past FRQs.** The 2023–2026 released questions, each part tagged by AP topic, linked to College
-  Board's PDFs.
-- **Reference panel.** The AP equation sheet and periodic table, one click (or <kbd>R</kbd>) away
-  on every class page.
+- **Past FRQs.** The released questions (AP Chemistry 2023–2026, AP Physics C: Mechanics 2025–2026),
+  each part tagged by AP topic, linked to College Board's PDFs.
+- **Reference panel.** AP Chemistry's equation sheet and periodic table, one click (or <kbd>R</kbd>)
+  away on every class page.
 
 ## Contributing
 

@@ -47,25 +47,33 @@ describe('frqPractices', () => {
   });
 });
 
-describe('apchem past-frqs.json', () => {
-  const data = getSubjectData('apchem');
+// Each class's exam format: the points of each free-response question in order, and how many
+// science-practice skills its CED lists.
+const FORMATS = [
+  { subject: 'apchem', totals: [10, 10, 10, 4, 4, 4, 4], skills: 28 },
+  { subject: 'apphysc-mech', totals: [10, 12, 10, 8], skills: 10 },
+];
+
+describe.each(FORMATS)('$subject past-frqs.json', ({ subject, totals, skills }) => {
+  const data = getSubjectData(subject);
   const frqs = flattenFrqs(data.pastFrqs);
 
-  it('has 7 questions per exam worth 10, 10, 10, 4, 4, 4, 4 points', () => {
+  it(`has questions worth ${totals.join(', ')} points on every exam`, () => {
+    expect(data.pastFrqs.length).toBeGreaterThan(0);
     for (const exam of data.pastFrqs) {
-      const totals = frqs.filter((f) => f.year === exam.year).map(frqTotal);
-      expect(totals, `${exam.year}`).toEqual([10, 10, 10, 4, 4, 4, 4]);
+      expect(frqs.filter((f) => f.year === exam.year).map(frqTotal), `${exam.year}`).toEqual(totals);
     }
   });
 
   it('tags every part with at least one science-practice skill', () => {
     const untagged = frqs.flatMap((f) => f.parts.filter((p) => p.skills.length === 0).map((p) => `${f.year} Q${f.number} ${p.label}`));
     expect(untagged).toEqual([]);
-    expect(data.skills.size).toBe(28);
+    expect(data.skills.size).toBe(skills);
   });
 
-  it('jumps to the question page in the PDF', () => {
+  it('jumps to the question page in the PDF and names the question type', () => {
     expect(frqs.every((f) => /#page=\d+$/.test(f.questionUrl))).toBe(true);
+    expect(frqs.filter((f) => !f.kind).map((f) => `${f.year} Q${f.number}`)).toEqual([]);
   });
 });
 

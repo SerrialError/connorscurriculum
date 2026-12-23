@@ -27,7 +27,9 @@ const { start } = practiceStarts(pool, questionCount);
 const tests = data.tests.filter((t) => t.chapters.includes(chapter.number));
 const prev = data.chapters[data.chapters.indexOf(chapter) - 1];
 const next = data.chapters[data.chapters.indexOf(chapter) + 1];
-const chapterLabel = chapterName(chapter);
+const { terms } = data;
+const chapterLabel = chapterName(chapter, terms.chapter);
+const thisChapter = terms.chapter.one.toLowerCase();
 const finished = data.progress.chapters.has(chapter.number);
 const current = data.progress.current.includes(chapter.number);
 
@@ -44,12 +46,12 @@ const frqCount = (id: string) => matchFrqs(frqs, new Set([id])).length;
 const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
 ---
 
-<Base title={chapterLabel} subject={subject} searchable searchMeta={{ type: 'Chapter' }}>
-  <Breadcrumbs items={[{ href: url(`${subject}/lessons/`), label: 'Lessons' }, { href: url(`${subject}/chapters/`), label: 'Chapters' }]} />
+<Base title={chapterLabel} subject={subject} searchable searchMeta={{ type: terms.chapter.one }}>
+  <Breadcrumbs items={[{ href: url(`${subject}/lessons/`), label: 'Lessons' }, { href: url(`${subject}/chapters/`), label: terms.chapter.many }]} />
   <h1>{chapterLabel}</h1>
   <div class="badges status" data-pagefind-ignore>
-    {finished && <ProgressMark status="done" doneLabel="Finished in class" />}
-    {current && <span class="badge now">● Now in class</span>}
+    {finished && <ProgressMark status="done" terms={terms} doneLabel={terms.finished} />}
+    {current && <span class="badge now">● {terms.now}</span>}
     {chapter.apUnits.map((u) => (
       <a class="badge topic" href={url(`${subject}/ap/#unit-${u}`)}>
         AP Unit {u}: {data.ced.units.find((x) => x.id === u)?.title}
@@ -72,13 +74,13 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
   ))}
   {questionCount === 0 && lessons.length > 0 && (
     <p class="small muted">
-      No practice questions for this chapter yet.
+      No practice questions for this {thisChapter} yet.
       {frqMatches.length > 0 && <> Try the <a href="#frqs">past AP FRQs on its topics</a> below.</>}
     </p>
   )}
 
   <section id="lessons" aria-labelledby="lessons-h">
-    <h2 id="lessons-h">Lessons and notes</h2>
+    <h2 id="lessons-h">{data.subject.selfStudy ? 'Lessons' : 'Lessons and notes'}</h2>
     {/* One line for an empty chapter, covering both lessons and practice questions. */}
     <LessonList
       lessons={lessons}
@@ -91,17 +93,17 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
         .join(' ')}
     />
     {lessons.length === 0 && (
-      <p class="small"><a href={CONTRIBUTE_URL}>Share your notes or write a lesson for this chapter</a></p>
+      <p class="small"><a href={CONTRIBUTE_URL}>Share your notes or write a lesson for this {thisChapter}</a></p>
     )}
   </section>
 
   {topics.length > 0 && (
     <section id="topics" aria-labelledby="topics-h">
-      <h2 id="topics-h">AP topics in this chapter</h2>
+      <h2 id="topics-h">AP topics in this {thisChapter}</h2>
       <ol class="plain-list topics">
         {topics.map((t) => (
           <li>
-            <ProgressMark status={t.status} compact />
+            <ProgressMark status={t.status} terms={terms} compact />
             <div class="info">
               <span class="num">{t.id}</span>
               <a href={url(`${subject}/ap/${t.id}/`)}>{t.title}</a>
@@ -110,7 +112,7 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
                   ⚑ {t.gap.coverage === 'missing' ? 'Not in textbook' : 'Thin in textbook'}
                 </span>
               )}
-              {t.alsoIn.length > 0 && <div class="small muted">Also in Ch. {t.alsoIn.join(', ')}</div>}
+              {t.alsoIn.length > 0 && <div class="small muted">Also in {terms.chapter.short} {t.alsoIn.join(', ')}</div>}
             </div>
             {frqCount(t.id) > 0 && <span class="small muted count">{plural(frqCount(t.id), 'FRQ')}</span>}
           </li>
@@ -121,7 +123,7 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
 
   {chapter.notOnAP.length > 0 && (
     <div class="notice small">
-      <strong>In this chapter but not on the AP exam:</strong>
+      <strong>In this {thisChapter} but not on the AP exam:</strong>
       <ul>
         {chapter.notOnAP.map((x) => <li>{x}</li>)}
       </ul>
@@ -142,7 +144,7 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
     </section>
   )}
 
-  {chapter.sections.length > 0 && (
+  {terms.textbookSections && chapter.sections.length > 0 && (
     <details class="sections">
       <summary>Textbook sections</summary>
       <ul>
@@ -151,12 +153,12 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
     </details>
   )}
 
-  <nav class="pager" aria-label="Chapters">
+  <nav class="pager" aria-label={terms.chapter.many}>
     {prev ? (
-      <a href={url(`${subject}/chapters/${prev.number}/`)}><span class="small muted">← Previous</span>{chapterName(prev)}</a>
+      <a href={url(`${subject}/chapters/${prev.number}/`)}><span class="small muted">← Previous</span>{chapterName(prev, terms.chapter)}</a>
     ) : <span></span>}
     {next && (
-      <a class="next" href={url(`${subject}/chapters/${next.number}/`)}><span class="small muted">Next →</span>{chapterName(next)}</a>
+      <a class="next" href={url(`${subject}/chapters/${next.number}/`)}><span class="small muted">Next →</span>{chapterName(next, terms.chapter)}</a>
     )}
   </nav>
 </Base>

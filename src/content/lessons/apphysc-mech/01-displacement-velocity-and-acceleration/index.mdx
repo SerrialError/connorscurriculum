@@ -1,0 +1,199 @@
+---
+title: Displacement, Velocity, and Acceleration
+subject: apphysc-mech
+chapter: 1
+sections: ["1.2"]
+cedTopics: ["1.2"]
+order: 2
+authors: ["Claude"]
+summary: The object model, average and instantaneous velocity and acceleration, v = dx/dt and a = dv/dt, and integrating with initial conditions to get velocity and position back.
+resources:
+  - kind: reading
+    title: 3.1 Position, Displacement, and Average Velocity
+    url: https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity
+    by: OpenStax University Physics Volume 1
+    why: The textbook's version of the definitions on this page, with a worked example on a position-versus-time graph.
+  - kind: reading
+    title: 3.2 Instantaneous Velocity and Speed
+    url: https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed
+    by: OpenStax University Physics Volume 1
+    why: Instantaneous velocity as a derivative, with examples that differentiate polynomial position functions.
+  - kind: reading
+    title: 3.3 Average and Instantaneous Acceleration
+    url: https://openstax.org/books/university-physics-volume-1/pages/3-3-average-and-instantaneous-acceleration
+    by: OpenStax University Physics Volume 1
+    why: Acceleration as the derivative of velocity, and how the signs of velocity and acceleration decide whether an object speeds up or slows down.
+  - kind: reading
+    title: 3.6 Finding Velocity and Displacement from Acceleration
+    url: https://openstax.org/books/university-physics-volume-1/pages/3-6-finding-velocity-and-displacement-from-acceleration
+    by: OpenStax University Physics Volume 1
+    why: Integrating an acceleration function twice with initial conditions, the reverse of differentiating.
+  - kind: simulation
+    title: Calculus Grapher
+    url: https://phet.colorado.edu/en/simulations/calculus-grapher
+    by: PhET Interactive Simulations
+    why: Draw any curve and see its derivative and integral drawn live. Treat the curve as position and the derivative is velocity.
+---
+
+This topic is where Physics C differs most from an algebra-based course. Velocity is the **derivative** of
+position, acceleration is the derivative of velocity, and you get back from acceleration to velocity to
+position by **integrating**. The constant-acceleration equations in the next lesson are one special case of
+this.
+
+## 1. The object model and displacement
+
+In kinematics we usually treat a moving thing as an **object**: a single point, ignoring its size, shape,
+and anything happening inside it. A car, a ball, and a planet can all be points when we only care where
+they are.
+
+**Displacement** is the change in position:
+
+$$
+\Delta x = x_f - x_i \qquad \text{or in two dimensions} \qquad \Delta\vec{r} = \vec{r}_f - \vec{r}_i
+$$
+
+A displacement of $-3$ m means 3 m in the negative direction. It only depends on where the object starts and
+ends, not on the path between.
+
+## 2. Average velocity and average acceleration
+
+**Average velocity** is displacement divided by the time it took. **Average acceleration** is the change in
+velocity divided by the time it took:
+
+$$
+v_{\text{avg}} = \frac{\Delta x}{\Delta t} \qquad a_{\text{avg}} = \frac{\Delta v}{\Delta t}
+$$
+
+Both only use the initial and final states. A car that drives 30 m forward and 30 m back in 20 s has an
+average velocity of zero, even though it was moving the whole time. Its **average speed**, distance over
+time, is $60/20 = 3$ m/s.
+
+An object **accelerates** whenever its velocity changes, in magnitude **or** direction. A car going around a
+curve at a steady 20 m/s is accelerating, because the direction of its velocity is changing.
+
+## 3. Instantaneous velocity: the derivative
+
+Average velocity over a shorter and shorter interval approaches the velocity at one instant. On a graph of
+position against time, the average velocity is the slope of a **secant** line between two points, and as the
+second point slides toward the first, the secant turns into the **tangent** line.
+
+![A graph of x(t) = t² for t from 0 to 3 s. Dashed secant lines run from the point at t = 1 s to points at 3 s, 2 s, and 1.5 s, with average velocities 4, 3, and 2.5 m/s; over 1 to 1.1 s it would be 2.1 m/s. A solid blue tangent line touches the curve at t = 1 s with slope v = dx/dt = 2t = 2 m/s. The secants approach the tangent as Δt goes to 0.](./secant-to-tangent.svg)
+
+That limit is the derivative:
+
+$$
+v_x = \lim_{\Delta t \to 0}\frac{\Delta x}{\Delta t} = \frac{dx}{dt} \qquad\qquad \vec{v} = \frac{d\vec{r}}{dt}
+$$
+
+The same idea gives **instantaneous acceleration**, the rate of change of velocity:
+
+$$
+a_x = \frac{dv_x}{dt} = \frac{d^2x}{dt^2} \qquad\qquad \vec{a} = \frac{d\vec{v}}{dt}
+$$
+
+<Callout type="ap-tip">
+$v = dx/dt$ and $a = dv/dt$ are **not** on the equation sheet, so know them. The sheet does give the reverse
+direction, $\Delta x = \int v_x\,dt$ and $\Delta v_x = \int a_x\,dt$, and the derivative and integral rules
+you need: the power rule, $e^{ax}$, $\sin(ax)$, $\cos(ax)$, and $\ln$.
+</Callout>
+
+### Differentiating a position function
+
+![Three stacked graphs from t = 0 to 4 s. Top: x = t³ − 6t² + 9t rises to 4 m at t = 1 s, falls to 0 at t = 3 s, and rises again, turning around at t = 1 s and 3 s. Middle: v = dx/dt = 3t² − 12t + 9, a parabola crossing zero at t = 1 s and 3 s with its lowest value, −3 m/s, at t = 2 s. Bottom: a = dv/dt = 6t − 12, a straight line crossing zero at t = 2 s. Dashed lines connect the matching times.](./derivative-chain.svg)
+
+Read the figure from top to bottom. Wherever $x(t)$ has a peak or a valley, its slope is zero, so $v = 0$:
+the object **turns around**. Wherever $v(t)$ has its lowest point, $a = 0$.
+
+<Reveal label="Worked example: velocity and acceleration from position">
+
+**Question:** A particle moves along the $x$-axis with $x(t) = 2t^3 - 9t^2 + 12t$ (meters, $t$ in seconds).
+When is it at rest, and what is its acceleration at those times?
+
+**Answer:** Differentiate:
+
+$$
+v = \frac{dx}{dt} = 6t^2 - 18t + 12 = 6(t-1)(t-2)
+$$
+
+It's at rest when $v = 0$: $t = 1$ s and $t = 2$ s. Differentiate again:
+
+$$
+a = \frac{dv}{dt} = 12t - 18
+$$
+
+At $t = 1$ s, $a = -6$ m/s². At $t = 2$ s, $a = +6$ m/s². "At rest" means $v = 0$, not $a = 0$: the
+particle is momentarily stopped but is still accelerating, so it doesn't stay stopped.
+
+</Reveal>
+
+## 4. Speeding up or slowing down
+
+The sign of the acceleration alone does **not** tell you whether an object speeds up. Compare the directions
+of $\vec{v}$ and $\vec{a}$:
+
+![Four boxes. In the first two, the velocity and acceleration arrows point the same way (both right, or both left), labeled speeding up. In the last two, they point opposite ways, labeled slowing down. Caption: same direction, speed increases; opposite directions, speed decreases; the sign of a alone does not tell you.](./speeding-up-slowing-down.svg)
+
+In the worked example, between $t = 1$ s and $t = 1.5$ s the velocity is negative and the acceleration is
+negative, so the particle is **speeding up** in the negative direction even though $a < 0$.
+
+## 5. Going back up: integrating
+
+Integration undoes differentiation. The integral of velocity over a time interval is the displacement, and
+the integral of acceleration is the change in velocity:
+
+$$
+\Delta x = \int_{t_1}^{t_2} v_x(t)\,dt \qquad\qquad \Delta v_x = \int_{t_1}^{t_2} a_x(t)\,dt
+$$
+
+An **indefinite** integral comes with a constant $+C$, and kinematics alone can't tell you what it is. You
+need an **initial condition**: where the object was, or how fast it was going, at some known time.
+
+![A graph of three parabolas x = 4t − t² + C for C = 3 m, 1 m, and −1 m. They are the same shape shifted up or down. The C = 1 m curve is highlighted and passes through x = 1 m at t = 0. Text: v(t) = 4 − 2t; x(t) = ∫v dt = 4t − t² + C; every curve has the same slope at each t, so v(t) alone can't tell them apart; x(0) = 1 m picks C = 1 m.](./initial-conditions.svg)
+
+The cleanest way to use an initial condition is a definite integral starting from the known time:
+
+$$
+v_x(t) = v_{x0} + \int_0^t a_x(t')\,dt' \qquad\qquad x(t) = x_0 + \int_0^t v_x(t')\,dt'
+$$
+
+(The variable inside is renamed $t'$ only so it doesn't get confused with the upper limit $t$.)
+
+<Reveal label="Worked example: position from a non-constant acceleration">
+
+**Question:** A cart starts at $x_0 = 2$ m with velocity $v_0 = -3$ m/s at $t = 0$. Its acceleration is
+$a(t) = 6t$ m/s². Find $v(t)$ and $x(t)$, and the cart's position when it stops.
+
+**Answer:** Integrate the acceleration from 0 to $t$ and add the initial velocity:
+
+$$
+v(t) = -3 + \int_0^t 6t'\,dt' = -3 + 3t^2 \ \text{m/s}
+$$
+
+Integrate again and add the initial position:
+
+$$
+x(t) = 2 + \int_0^t \left(-3 + 3t'^2\right)dt' = 2 - 3t + t^3 \ \text{m}
+$$
+
+It stops when $v = 0$: $3t^2 = 3$, so $t = 1$ s. Then $x(1) = 2 - 3 + 1 = 0$ m.
+
+Check by differentiating: $dx/dt = -3 + 3t^2$ and $dv/dt = 6t$. Both match.
+
+</Reveal>
+
+<Callout type="warning">
+The constant-acceleration equations ($x = x_0 + v_0t + \tfrac12at^2$ and the others) are only true when $a$ is
+constant. In the example above $a = 6t$ changes, so plugging into those equations would give the wrong
+answer. When acceleration depends on time, integrate.
+</Callout>
+
+## 6. Summary
+
+| From | To | Do this | Graphically |
+|---|---|---|---|
+| $x(t)$ | $v(t)$ | differentiate, $v = dx/dt$ | slope of the $x$–$t$ graph |
+| $v(t)$ | $a(t)$ | differentiate, $a = dv/dt$ | slope of the $v$–$t$ graph |
+| $a(t)$ | $v(t)$ | integrate, plus $v_0$ | area under the $a$–$t$ graph, plus $v_0$ |
+| $v(t)$ | $x(t)$ | integrate, plus $x_0$ | area under the $v$–$t$ graph, plus $x_0$ |
+
+The next lesson, [Representing Motion](../01-representing-motion/), works with the graph column.

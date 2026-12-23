@@ -41,10 +41,10 @@ export function currentChapters(data: SubjectData) {
   return data.progress.current.map((n) => data.chapterMap.get(n)!).filter(Boolean);
 }
 
-/** What to show as "Now in class": the current chapters, or the next unfinished one ("Up next"). */
+/** What to show as "Now in class" (terms.now): the current chapters, or the next unfinished one ("Up next"). */
 export function nowChapters(data: SubjectData) {
   const now = currentChapters(data);
-  if (now.length) return { label: 'Now in class', chapters: now };
+  if (now.length) return { label: data.terms.now, chapters: now };
   const next = nextChapter(data);
   return { label: 'Up next', chapters: next ? [next] : [] };
 }

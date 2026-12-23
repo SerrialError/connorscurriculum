@@ -1,0 +1,168 @@
+---
+title: Representing Motion
+subject: apphysc-mech
+chapter: 1
+sections: ["1.3"]
+cedTopics: ["1.3"]
+order: 3
+authors: ["Claude"]
+summary: Motion diagrams, reading slopes and areas on position, velocity, and acceleration graphs, deriving the constant-acceleration equations by integration, and free fall with g = 10 m/s².
+resources:
+  - kind: reading
+    title: 3.4 Motion with Constant Acceleration
+    url: https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration
+    by: OpenStax University Physics Volume 1
+    why: The constant-acceleration equations with several worked problems, including two objects that start at different times.
+  - kind: reading
+    title: 3.5 Free Fall
+    url: https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall
+    by: OpenStax University Physics Volume 1
+    why: More free-fall examples, including objects thrown downward and from the top of a building.
+  - kind: simulation
+    title: Calculus Grapher
+    url: https://phet.colorado.edu/en/simulations/calculus-grapher
+    by: PhET Interactive Simulations
+    why: Its tangent-line and area tools show slope and area on any curve you draw, the two graph skills this topic tests.
+---
+
+The same motion can be shown as a diagram, a graph, an equation, or a sentence. AP questions constantly ask
+you to move between them: sketch the velocity graph that goes with a position graph, find a displacement
+from a graph, or say in words what a graph shows.
+
+## 1. Motion diagrams
+
+A motion diagram shows an object's position at equal time intervals, like a strobe photo.
+
+![Three rows of dots, one every 0.5 s. Constant velocity: equally spaced dots with equal velocity arrows. Speeding up: the spacing grows and the arrows get longer. Slowing down: the spacing shrinks and the arrows get shorter.](./motion-diagrams.svg)
+
+Equal spacing means constant velocity. Spacing that grows means speeding up; spacing that shrinks means
+slowing down. The acceleration points the way the velocity arrows are **changing**: forward when they grow,
+backward when they shrink.
+
+## 2. Slopes and areas
+
+Four facts connect the three graphs. They're the graphical side of $v = dx/dt$, $a = dv/dt$, and the
+integrals from the [previous lesson](../01-displacement-velocity-and-acceleration/).
+
+| On this graph | The slope is | The area under the curve is |
+|---|---|---|
+| position $x$ vs. $t$ | velocity $v_x$ | (not used) |
+| velocity $v_x$ vs. $t$ | acceleration $a_x$ | displacement $\Delta x$ |
+| acceleration $a_x$ vs. $t$ | (rarely used) | change in velocity $\Delta v_x$ |
+
+"Area" means the area between the curve and the time axis. Area **below** the axis counts as **negative**.
+
+![A velocity–time graph from 0 to 8 s. Velocity rises from 0 to 4 m/s over 0–2 s (area +4 m), stays at 4 m/s from 2 to 5 s (area +12 m), then falls linearly, crossing zero at 7 s (area +4 m) and reaching −2 m/s at 8 s (area −1 m, below the axis). Δx = 4 + 12 + 4 − 1 = 19 m and distance = 4 + 12 + 4 + 1 = 21 m.](./area-under-velocity.svg)
+
+The displacement from 0 to 8 s is the signed sum, 19 m. The **distance** traveled adds the sizes of all the
+areas, 21 m, because the 1 m traveled backward still counts as ground covered.
+
+<Callout type="warning">
+The height of a velocity graph is the velocity, not the position. A $v$–$t$ graph that crosses the axis means
+the object **turned around** at that moment, not that it passed the origin. Before answering a graph question,
+read the vertical axis label.
+</Callout>
+
+The area rule works for curves too, which is where calculus comes in. When acceleration isn't constant, the
+change in velocity is still the area under the $a$–$t$ graph, which is an integral:
+
+![An acceleration–time graph of a(t) = 2t from 0 to 3 s, a straight line through the origin. The triangle under it is shaded and labeled area = 9 m/s. Text: Δv = integral from 0 to 3 of 2t dt = [t²] from 0 to 3 = 9 m/s, the same as the triangle ½ (3 s)(6 m/s²) = 9 m/s.](./area-under-acceleration.svg)
+
+## 3. One motion, three graphs
+
+A cart rolls up a ramp at 6 m/s and slows down at 2 m/s², then rolls back down. Taking up the ramp as
+positive, $a = -2$ m/s² the whole time.
+
+![Three stacked graphs for 0 to 6 s. Position x = 6t − t² is a downward parabola with its peak, 9 m, at t = 3 s. Velocity v = 6 − 2t is a straight line from 6 m/s down to −6 m/s, crossing zero at t = 3 s; the area from 0 to 3 s is +9 m and from 3 to 6 s is −9 m, so the cart is back where it started at 6 s. Acceleration is a flat line at −2 m/s² the whole time, even at the top.](./graphs-constant-acceleration.svg)
+
+What to notice:
+
+- **At the top** ($t = 3$ s), $v = 0$ but $a$ is still $-2$ m/s². If the acceleration were zero there, the
+  cart would stay at the top.
+- The $x$–$t$ graph is a **parabola** because the acceleration is constant. Its slope (the velocity) goes from
+  positive, to zero at the peak, to negative.
+- The $v$–$t$ graph is a **straight line** with slope $-2$ m/s², the acceleration.
+- The cart **slows down** for 0–3 s ($v > 0$, $a < 0$) and **speeds up** for 3–6 s ($v < 0$, $a < 0$).
+
+<Callout type="ap-tip">
+When you sketch a graph for an FRQ, get the features right: where it crosses zero, where the slope is zero,
+whether it curves up or down (concavity), and whether it's straight or curved. Exact values usually don't
+matter unless the question gives them. Label the axes with the quantity and units.
+</Callout>
+
+## 4. The constant-acceleration equations
+
+When $a_x$ is constant, integrating once and then again gives the familiar equations. Start from
+$a_x = dv_x/dt$:
+
+$$
+v_x(t) = v_{x0} + \int_0^t a_x\,dt' = v_{x0} + a_x t
+$$
+
+$$
+x(t) = x_0 + \int_0^t \left(v_{x0} + a_x t'\right)dt' = x_0 + v_{x0}t + \tfrac12 a_x t^2
+$$
+
+Eliminating $t$ between the two gives the third, which has no time in it:
+
+$$
+v_x^2 = v_{x0}^2 + 2a_x(x - x_0)
+$$
+
+All three are on the equation sheet. Pick the one that contains the quantity you want and the quantities you
+know. If time isn't given or asked for, the third one is usually fastest.
+
+<Reveal label="Worked example: braking distance">
+
+**Question:** A car traveling at 30 m/s brakes with a constant deceleration of 6 m/s². How far does it travel
+while stopping, and how long does it take?
+
+**Answer:** Take the direction of motion as positive, so $v_{x0} = 30$ m/s, $v_x = 0$, and $a_x = -6$ m/s².
+Time isn't given, so use the equation without $t$:
+
+$$
+0 = 30^2 + 2(-6)\,\Delta x \quad\Rightarrow\quad \Delta x = \frac{900}{12} = 75 \text{ m}
+$$
+
+Then the time, from $v_x = v_{x0} + a_xt$: $0 = 30 - 6t$, so $t = 5$ s.
+
+Check with the average velocity: for constant acceleration it's the average of the initial and final
+velocities, 15 m/s, and $15 \times 5 = 75$ m.
+
+</Reveal>
+
+## 5. Free fall
+
+Near Earth's surface, an object moving only under gravity has a constant downward acceleration of magnitude
+$g$. This course uses
+
+$$
+g = 10\ \text{m/s}^2
+$$
+
+whenever a number is needed. The equation sheet lists $g = 9.8$ m/s², and you won't lose credit for using 9.8
+or 9.81, but 10 is what the course framework says AP questions expect.
+
+Free fall means *only* gravity acts. A ball thrown upward is in free fall on the way up, at the top, and on the
+way down. With **up as positive**, $a_y = -g$ the whole time.
+
+![Two graphs for a ball thrown straight up at 20 m/s with g = 10 m/s². Left: height y = 20t − 5t² is a downward parabola peaking at 20 m at t = 2 s and returning to 0 at t = 4 s. Right: velocity v = 20 − 10t is a straight line from 20 m/s to −20 m/s with slope −10 m/s², crossing zero at the top (t = 2 s).](./free-fall.svg)
+
+The motion is symmetric: 2 s up, 2 s down, and it lands at the same speed it was thrown, 20 m/s, moving the
+other way.
+
+<Reveal label="Worked example: a stone thrown down from a bridge">
+
+**Question:** A stone is thrown straight down at 5 m/s from a bridge 30 m above the water. How long does it
+take to hit the water, and how fast is it going?
+
+**Answer:** Take **down** as positive this time, so $v_0 = +5$ m/s, $a = +10$ m/s², and $\Delta y = +30$ m.
+
+$$
+30 = 5t + 5t^2 \quad\Rightarrow\quad t^2 + t - 6 = 0 \quad\Rightarrow\quad (t + 3)(t - 2) = 0
+$$
+
+The physical answer is $t = 2$ s. Then $v = 5 + 10(2) = 25$ m/s downward. Check with the third equation:
+$v^2 = 5^2 + 2(10)(30) = 625$, so $v = 25$ m/s.
+
+</Reveal>

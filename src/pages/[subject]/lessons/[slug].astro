@@ -70,7 +70,7 @@ const showToc = toc.length >= 3;
 const data = getSubjectData(subject);
 const chapter = data.chapterMap.get(lesson.data.chapter)!;
 const topics = topicIds(lesson);
-const chapterLabel = chapterName(chapter);
+const chapterLabel = chapterName(chapter, data.terms.chapter);
 // Practice the questions on the lesson's textbook sections, or else its chapter.
 const questions = await getQuestions(subject);
 const picked = lessonPractice(lesson.data, questions.map((q) => q.data));
@@ -78,7 +78,7 @@ const practice = picked && {
   start: practiceStarts(
     picked.pool,
     picked.count,
-    picked.scope === 'lesson' ? (lesson.data.kind === 'notes' ? 'on these notes' : 'on this lesson') : `from Chapter ${chapter.number}`,
+    picked.scope === 'lesson' ? (lesson.data.kind === 'notes' ? 'on these notes' : 'on this lesson') : `from ${data.terms.chapter.one} ${chapter.number}`,
   ).start,
   pick: pickQuery(picked.pool),
 };
@@ -106,7 +106,7 @@ const ahead = !isTaught(data, chapter.number);
     <Breadcrumbs
       items={test
         ? [{ href: url(`${subject}/lessons/`), label: 'Lessons' }, { href: url(`${subject}/lessons/${lessonFilterQuery({ kind: 'review', q: '' })}`), label: 'Review sheets' }]
-        : [{ href: url(`${subject}/lessons/`), label: 'Lessons' }, { href: url(`${subject}/chapters/${chapter.number}/`), label: `Chapter ${chapter.number}` }]}
+        : [{ href: url(`${subject}/lessons/`), label: 'Lessons' }, { href: url(`${subject}/chapters/${chapter.number}/`), label: `${data.terms.chapter.one} ${chapter.number}` }]}
     />
     <h1>
       {lesson.data.title}
@@ -117,7 +117,7 @@ const ahead = !isTaught(data, chapter.number);
     {/* "Textbook §7.2 · By Jaya": where it is in the book, and who wrote it. */}
     {(byLine || lesson.data.sections.length > 0) && (
       <p class="small muted byline" data-pagefind-ignore>
-        {[lesson.data.sections.length > 0 && `Textbook §${lesson.data.sections.join(', §')}`, byLine].filter(Boolean).join(' · ')}
+        {[data.terms.textbookSections && lesson.data.sections.length > 0 && `Textbook §${lesson.data.sections.join(', §')}`, byLine].filter(Boolean).join(' · ')}
       </p>
     )}
     {/* Said here rather than in every notes file, and kept out of search excerpts. */}
@@ -131,7 +131,7 @@ const ahead = !isTaught(data, chapter.number);
     {(sample || ahead) && (
       <p class="sample-note" data-pagefind-ignore>
         <strong>{sample ? 'Sample page, not class material.' : 'Not taught yet.'}</strong>{' '}
-        {sample ? 'It was written to show what a lesson looks like' : 'It was written'} before the class reached Chapter {chapter.number}, so
+        {sample ? 'It was written to show what a lesson looks like' : 'It was written'} before the class reached {data.terms.chapter.one} {chapter.number}, so
         it may not match how your teacher covers it. Use it as a preview at most.
       </p>
     )}
@@ -189,11 +189,11 @@ const ahead = !isTaught(data, chapter.number);
               <a class="button secondary" href={practiceUrl(subject, practice.pick)}>Pick your own set</a>
             </div>
           )}
-          <nav class="pager" aria-label="Lessons in this chapter">
+          <nav class="pager" aria-label={`Lessons in this ${data.terms.chapter.one.toLowerCase()}`}>
             {prev ? <a href={lessonHref(prev)}><span class="small muted">← Previous</span>{prev.data.title}</a> : <span></span>}
             {next && <a class="next" href={lessonHref(next)}><span class="small muted">Next →</span>{next.data.title}</a>}
           </nav>
-          <p class="small all-lessons"><a href={url(`${subject}/chapters/${chapter.number}/#lessons`)}>All Chapter {chapter.number} lessons</a></p>
+          <p class="small all-lessons"><a href={url(`${subject}/chapters/${chapter.number}/#lessons`)}>All {data.terms.chapter.one} {chapter.number} lessons</a></p>
         </>
       )}
     </footer>

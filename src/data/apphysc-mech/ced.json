@@ -1,0 +1,282 @@
+{
+  "verified": false,
+  "source": "AP Physics C: Mechanics Course and Exam Description, Effective Fall 2024 (AP Central PDF, updated summer 2026). Unit and topic titles from the Course at a Glance and the topic pages; exam weights from the Exam Weighting table for the multiple-choice section; science practices and skills from the Science Practices table.",
+  "units": [
+    {
+      "id": "1",
+      "title": "Kinematics",
+      "examWeight": "10–15%",
+      "topics": [
+        {
+          "id": "1.1",
+          "title": "Scalars and Vectors"
+        },
+        {
+          "id": "1.2",
+          "title": "Displacement, Velocity, and Acceleration"
+        },
+        {
+          "id": "1.3",
+          "title": "Representing Motion"
+        },
+        {
+          "id": "1.4",
+          "title": "Reference Frames and Relative Motion"
+        },
+        {
+          "id": "1.5",
+          "title": "Motion in Two or Three Dimensions"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Force and Translational Dynamics",
+      "examWeight": "20–25%",
+      "topics": [
+        {
+          "id": "2.1",
+          "title": "Systems and Center of Mass"
+        },
+        {
+          "id": "2.2",
+          "title": "Forces and Free-Body Diagrams"
+        },
+        {
+          "id": "2.3",
+          "title": "Newton’s Third Law"
+        },
+        {
+          "id": "2.4",
+          "title": "Newton’s First Law"
+        },
+        {
+          "id": "2.5",
+          "title": "Newton’s Second Law"
+        },
+        {
+          "id": "2.6",
+          "title": "Gravitational Force"
+        },
+        {
+          "id": "2.7",
+          "title": "Kinetic and Static Friction"
+        },
+        {
+          "id": "2.8",
+          "title": "Spring Forces"
+        },
+        {
+          "id": "2.9",
+          "title": "Resistive Forces"
+        },
+        {
+          "id": "2.10",
+          "title": "Circular Motion"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Work, Energy, and Power",
+      "examWeight": "15–25%",
+      "topics": [
+        {
+          "id": "3.1",
+          "title": "Translational Kinetic Energy"
+        },
+        {
+          "id": "3.2",
+          "title": "Work"
+        },
+        {
+          "id": "3.3",
+          "title": "Potential Energy"
+        },
+        {
+          "id": "3.4",
+          "title": "Conservation of Energy"
+        },
+        {
+          "id": "3.5",
+          "title": "Power"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Linear Momentum",
+      "examWeight": "10–20%",
+      "topics": [
+        {
+          "id": "4.1",
+          "title": "Linear Momentum"
+        },
+        {
+          "id": "4.2",
+          "title": "Change in Momentum and Impulse"
+        },
+        {
+          "id": "4.3",
+          "title": "Conservation of Linear Momentum"
+        },
+        {
+          "id": "4.4",
+          "title": "Elastic and Inelastic Collisions"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Torque and Rotational Dynamics",
+      "examWeight": "10–15%",
+      "topics": [
+        {
+          "id": "5.1",
+          "title": "Rotational Kinematics"
+        },
+        {
+          "id": "5.2",
+          "title": "Connecting Linear and Rotational Motion"
+        },
+        {
+          "id": "5.3",
+          "title": "Torque"
+        },
+        {
+          "id": "5.4",
+          "title": "Rotational Inertia"
+        },
+        {
+          "id": "5.5",
+          "title": "Rotational Equilibrium and Newton’s First Law in Rotational Form"
+        },
+        {
+          "id": "5.6",
+          "title": "Newton’s Second Law in Rotational Form"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Energy and Momentum of Rotating Systems",
+      "examWeight": "10–15%",
+      "topics": [
+        {
+          "id": "6.1",
+          "title": "Rotational Kinetic Energy"
+        },
+        {
+          "id": "6.2",
+          "title": "Torque and Work"
+        },
+        {
+          "id": "6.3",
+          "title": "Angular Momentum and Angular Impulse"
+        },
+        {
+          "id": "6.4",
+          "title": "Conservation of Angular Momentum"
+        },
+        {
+          "id": "6.5",
+          "title": "Rolling"
+        },
+        {
+          "id": "6.6",
+          "title": "Motion of Orbiting Satellites"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Oscillations",
+      "examWeight": "10–15%",
+      "topics": [
+        {
+          "id": "7.1",
+          "title": "Defining Simple Harmonic Motion (SHM)"
+        },
+        {
+          "id": "7.2",
+          "title": "Frequency and Period of SHM"
+        },
+        {
+          "id": "7.3",
+          "title": "Representing and Analyzing SHM"
+        },
+        {
+          "id": "7.4",
+          "title": "Energy of Simple Harmonic Oscillators"
+        },
+        {
+          "id": "7.5",
+          "title": "Simple and Physical Pendulums"
+        }
+      ]
+    }
+  ],
+  "sciencePractices": [
+    {
+      "id": "1",
+      "name": "Creating Representations",
+      "summary": "Create representations that depict physical phenomena.",
+      "skills": [
+        {
+          "id": "1.A",
+          "text": "Create diagrams, tables, charts, or schematics to represent physical situations."
+        },
+        {
+          "id": "1.B",
+          "text": "Create quantitative graphs with appropriate scales and units, including plotting data."
+        },
+        {
+          "id": "1.C",
+          "text": "Create qualitative sketches of graphs that represent features of a model or the behavior of a physical system."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Mathematical Routines",
+      "summary": "Conduct analyses to derive, calculate, estimate, or predict.",
+      "skills": [
+        {
+          "id": "2.A",
+          "text": "Derive a symbolic expression from known quantities by selecting and following a logical mathematical pathway."
+        },
+        {
+          "id": "2.B",
+          "text": "Calculate or estimate an unknown quantity with units from known quantities, by selecting and following a logical computational pathway."
+        },
+        {
+          "id": "2.C",
+          "text": "Compare physical quantities between two or more scenarios or at different times and locations in a single scenario."
+        },
+        {
+          "id": "2.D",
+          "text": "Predict new values or factors of change of physical quantities using functional dependence between variables."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Scientific Questioning and Argumentation",
+      "summary": "Describe experimental procedures, analyze data, and support claims.",
+      "skills": [
+        {
+          "id": "3.A",
+          "text": "Create experimental procedures that are appropriate for a given scientific question."
+        },
+        {
+          "id": "3.B",
+          "text": "Apply an appropriate law, definition, theoretical relationship, or model to make a claim."
+        },
+        {
+          "id": "3.C",
+          "text": "Justify or support a claim using evidence from experimental data, physical representations, or physical principles or laws."
+        }
+      ]
+    }
+  ]
+}

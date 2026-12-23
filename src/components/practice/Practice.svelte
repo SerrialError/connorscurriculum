@@ -29,6 +29,7 @@
   // svelte-ignore state_referenced_locally
   const course = setCourse(withDerived(JSON.parse(courseJson) as PracticeCourse));
   const { tests, everything } = course;
+  const chapterWord = course.terms.chapter;
 
   const historyKey = storageKey(course.subject, 'practice-history');
   const savedKey = storageKey(course.subject, 'practice-session');
@@ -218,7 +219,7 @@
       s.index,
       examFor(s.query),
     );
-    set = { query: s.query, id: s.id, label: s.label || describeScope(parseFilters(s.query), tests, everything), note: s.note };
+    set = { query: s.query, id: s.id, label: s.label || describeScope(parseFilters(s.query), tests, everything, chapterWord), note: s.note };
     resumable = null;
     return true;
   }
@@ -236,8 +237,8 @@
         (spec.exam && spec.filters.test
           ? examLabel(spec.filters.test, tests)
           : spec.ids
-            ? `${describeScope(spec.filters, tests, everything)} · ${plural(questions.length, 'chosen question')}`
-            : describeSet(spec.filters, tests, questions.length, pool.length, everything)),
+            ? `${describeScope(spec.filters, tests, everything, chapterWord)} · ${plural(questions.length, 'chosen question')}`
+            : describeSet(spec.filters, tests, questions.length, pool.length, everything, chapterWord)),
       note: setNote(spec, questions.length, pool),
     };
     resumable = null;
@@ -392,7 +393,7 @@
     onretry={(words) =>
       begin(setFilters, {
         ids: attempt.missed.map((q) => q.id),
-        label: `${describeScope(setFilters, tests, everything)} · ${words}`,
+        label: `${describeScope(setFilters, tests, everything, chapterWord)} · ${words}`,
       })}
     onreview={review}
     onagain={() => begin(setFilters, { exam: setIsExam })}

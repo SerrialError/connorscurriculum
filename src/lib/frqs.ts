@@ -17,6 +17,8 @@ export interface FrqLink {
   year: number;
   number: number;
   title: string;
+  /** The question's type as the exam names it ("Long answer", "Mathematical Routines"), when given. */
+  kind?: string;
   /** Questions PDF, jumping to the question's page when known. */
   questionUrl: string;
   scoringUrl: string;
@@ -31,7 +33,7 @@ interface ExamInput {
   questionsUrl: string;
   scoringUrl: string;
   skillsSource?: 'official' | 'unofficial';
-  questions: { number: number; title: string; page?: number; samplesUrl?: string; parts: FrqPart[] }[];
+  questions: { number: number; title: string; kind?: string; page?: number; samplesUrl?: string; parts: FrqPart[] }[];
 }
 
 export function flattenFrqs(exams: ExamInput[]): FrqLink[] {
@@ -40,6 +42,7 @@ export function flattenFrqs(exams: ExamInput[]): FrqLink[] {
       year: exam.year,
       number: q.number,
       title: q.title,
+      ...(q.kind ? { kind: q.kind } : {}),
       questionUrl: q.page ? `${exam.questionsUrl}#page=${q.page}` : exam.questionsUrl,
       scoringUrl: exam.scoringUrl,
       ...(q.samplesUrl ? { samplesUrl: q.samplesUrl } : {}),

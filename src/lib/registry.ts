@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { z } from 'astro/zod';
+import { CLASS_TERMS, type Terms, subjectTerms } from './terms';
 import { chapterRange } from './text';
 
 export const DATA_DIR = join(process.cwd(), 'src', 'data');
@@ -18,6 +19,10 @@ export const subjectSchema = z.object({
    * linked from the AP topics page. Only for a class with a ced.json.
    */
   standardsUrl: z.url({ protocol: /^https$/ }).optional(),
+  /** What the class calls its chapters, if not "Chapter" (e.g. "Unit" when chapters.json lists the CED's units). */
+  chapterWord: z.string().regex(/^[A-Z][a-z]+$/, 'one capitalized word, e.g. "Unit"').optional(),
+  /** Studied on one's own rather than taught in a class: progress labels don't say "in class". */
+  selfStudy: z.boolean().default(false),
   order: z.number().default(0),
 });
 
@@ -187,6 +192,8 @@ export const pastFrqsSchema = z.object({
         z.object({
           number: z.number().int().positive(),
           title: z.string().min(1),
+          /** The question's type as the exam names it, e.g. "Long answer" or "Mathematical Routines". */
+          kind: z.string().min(1).optional(),
           /** Page in the questions PDF where this question starts. */
           page: z.number().int().positive().optional(),
           /** Scoring commentary with sample student responses. */
@@ -290,6 +297,8 @@ export interface Progress {
 
 export interface SubjectData {
   subject: Subject;
+  /** The words pages use for this class's chapters and progress (terms.ts). */
+  terms: Terms;
   ced: Ced;
   chapters: Chapter[];
   tests: ClassTest[];
@@ -439,12 +448,14 @@ function loadSubject(subject: Subject, dataDir: string): SubjectData {
       throw new DataError(progressFile, field, `no finished chapter teaches topic "${id}" yet, so there is nothing to override`);
     }
   }
+  const terms = subjectTerms(subject);
   const progress = deriveProgress(
     new Set(rawProgress.chapters),
     topicChapters,
     lastYear,
     rawProgress.current,
     rawProgress.notCovered,
+    terms,
   );
 
   const gapsFile = join(dir, 'textbook-gaps.json');
@@ -494,7 +505,7 @@ function loadSubject(subject: Subject, dataDir: string): SubjectData {
     if (elements.length !== 118) throw new DataError(elementsFile, '(root)', `lists ${elements.length} elements, not 118`);
   }
 
-  return { subject, ced, chapters, tests, topics, skills, chapterMap, topicChapters, progress, pastFrqs, textbookGaps, reference, elements };
+  return { subject, terms, ced, chapters, tests, topics, skills, chapterMap, topicChapters, progress, pastFrqs, textbookGaps, reference, elements };
 }
 
 /** Cross-checks for tests.json: unique ids, and chapters and sections the class has. */
@@ -554,6 +565,7 @@ export function deriveProgress(
   lastYear?: LastYear,
   current: number[] = [],
   notCovered: Record<string, string> = {},
+  terms: Terms = CLASS_TERMS,
 ): Progress {
   const progress: Progress = {
     chapters: finished,
@@ -571,7 +583,7 @@ export function deriveProgress(
     if (skipped !== undefined) {
       // Skipped in class: no checkmark, even if every chapter teaching it is finished.
       progress.topics.set(id, before === 'full' ? 'review' : 'skipped');
-      const notes = [`Not covered in class: ${skipped}`];
+      const notes = [`${terms.skippedNote}: ${skipped}`];
       if (before) {
         const detail = lastYear!.notes[id];
         notes.push(`${before === 'full' ? 'Covered' : 'Partly covered'} in ${lastYear!.course}${detail ? `: ${detail}` : '.'}`);
@@ -591,7 +603,7 @@ export function deriveProgress(
     const notes: string[] = [];
     if (thisYear === 'partial') {
       const left = chs.filter((n) => !finished.has(n));
-      notes.push(`Started in ${chapterRange(done)}; continues in ${chapterRange(left)}.`);
+      notes.push(`Started in ${chapterRange(done, { word: terms.chapter })}; continues in ${chapterRange(left, { word: terms.chapter })}.`);
     }
     if (before) {
       const detail = lastYear!.notes[id];

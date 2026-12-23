@@ -1,5 +1,5 @@
 ---
-import { type Lesson, groupLessons, isSample, lessonHref, topicIds } from '../lib/content';
+import { type Lesson, getSubjectData, groupLessons, isSample, lessonHref, topicIds } from '../lib/content';
 import TopicBadges from './TopicBadges.astro';
 import TopicLegend from './TopicLegend.astro';
 
@@ -20,6 +20,8 @@ interface Props {
 
 const { lessons, showChapter = false, grouped = false, headingLevel = 3, empty = 'No lessons yet.', legend = true, compact = false } = Astro.props;
 const groups = grouped ? groupLessons(lessons) : [{ kind: 'all', heading: '', lessons }];
+// A list is always one class's lessons: "Ch. 7", or "Unit 1" in a class whose chapters are units.
+const chapterShort = lessons[0] ? getSubjectData(lessons[0].data.subject.id).terms.chapter.short : '';
 const H = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
@@ -38,7 +40,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
             {l.data.summary && <p class="summary">{l.data.summary}</p>}
             <div class="meta">
               <span class="small muted">
-                {showChapter && <>Ch. {l.data.chapter}{l.data.sections.length > 0 && <> · §{l.data.sections.join(', ')}</>} · </>}
+                {showChapter && <>{chapterShort} {l.data.chapter}{l.data.sections.length > 0 && <> · §{l.data.sections.join(', ')}</>} · </>}
                 {isSample(l) ? 'sample page, not class material' : <>by {l.data.authors.join(', ')}</>}
               </span>
               <TopicBadges subject={l.data.subject.id} topics={topicIds(l)} />

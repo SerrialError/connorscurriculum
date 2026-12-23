@@ -46,7 +46,7 @@ const { start } = practiceStarts(pool, c.questions);
   <h1>{topicId} {topic.title}</h1>
   {(status || notes.length > 0) && (
     <div class="status">
-      <ProgressMark status={status} />
+      <ProgressMark status={status} terms={data.terms} />
       {notes.map((note) => <p class="small muted">{note}</p>)}
     </div>
   )}
@@ -76,23 +76,23 @@ const { start } = practiceStarts(pool, c.questions);
   <h2>Lessons</h2>
   <LessonList lessons={c.lessons} showChapter grouped empty="No lessons on this topic yet." />
 
-  <h2>Textbook chapters</h2>
+  <h2>{data.terms.chapter.many}</h2>
   {teaching.length > 0 ? (
     <ul class="plain-list chapters">
       {teaching.map((n) => (
         <li>
-          <ProgressMark status={data.progress.chapters.has(n) ? 'done' : null} compact doneLabel="Finished in class" />
-          <a href={url(`${subject}/chapters/${n}/`)}>{chapterName(data.chapterMap.get(n)!)}</a>
-          {data.progress.current.includes(n) && <span class="badge now">Now in class</span>}
+          <ProgressMark status={data.progress.chapters.has(n) ? 'done' : null} terms={data.terms} compact doneLabel={data.terms.finished} />
+          <a href={url(`${subject}/chapters/${n}/`)}>{chapterName(data.chapterMap.get(n)!, data.terms.chapter)}</a>
+          {data.progress.current.includes(n) && <span class="badge now">{data.terms.now}</span>}
         </li>
       ))}
     </ul>
   ) : (
-    <p class="muted">Not in any textbook chapter yet.</p>
+    <p class="muted">Not in any {data.terms.chapter.one.toLowerCase()} yet.</p>
   )}
   {alsoTagged.length > 0 && (
     <p class="small muted">
-      Also tagged in lessons or questions from Chapter{alsoTagged.length > 1 ? 's' : ''} {alsoTagged.join(', ')}.
+      Also tagged in lessons or questions from {alsoTagged.length > 1 ? data.terms.chapter.many : data.terms.chapter.one} {alsoTagged.join(', ')}.
     </p>
   )}
 

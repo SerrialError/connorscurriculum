@@ -32,7 +32,7 @@
   }
 
   let { attempt, label, note, reviewing, onfilters, onresults, onscore, onsubmit }: Props = $props();
-  const { lessons, hrefs, topicTitles, units } = getCourse();
+  const { lessons, hrefs, topicTitles, units, terms } = getCourse();
 
   let heading = $state<HTMLElement | null>(null);
   let nextButton = $state<HTMLButtonElement | null>(null);
@@ -168,7 +168,7 @@
       <article class="card question" aria-labelledby="q-heading">
         <header class="q-head">
           <h2 id="q-heading" tabindex="-1" bind:this={heading}>Question {attempt.index + 1} <span class="muted">of {total}</span></h2>
-          <p class="q-meta small muted">{TYPE_LABELS[q.type]} · Ch. {q.chapter} · {DIFFICULTY_LABELS[q.difficulty]}</p>
+          <p class="q-meta small muted">{TYPE_LABELS[q.type]} · {terms.chapter.short} {q.chapter} · {DIFFICULTY_LABELS[q.difficulty]}</p>
           {#if units.length > 0}
             <!-- Every question says whether it could be on the AP exam (it has an AP topic) or is class-only. -->
             <p class="badges ap-line">

@@ -37,7 +37,7 @@ alone.
 - **Units, not textbook chapters.** `chapters.json` lists the CED's 7 units as chapters 1–7, each
   with its topics as both `sections` and `cedTopics` (41 topics). `"chapterWord": "Unit"` makes the
   pages say "Unit 1", and `"selfStudy": true` drops "in class" from progress labels. `progress.json`
-  `current` is the unit Connor is on. Only write content for units he asks for; so far, Unit 1.
+  `current` is the unit Connor is on. Only write content for units he asks for; so far, Units 1 and 2.
 - **Textbook**: OpenStax *University Physics Volume 1*, free online. It doesn't follow the units
   (kinematics is its Chapters 2–4), so lessons link the matching OpenStax sections under `resources`.
   Check each URL and title by fetching the page (a made-up slug returns 404).
@@ -51,6 +51,13 @@ alone.
   3-4-5 triangles and clean numbers.
 - **Boundary statements in Unit 1**: assume inertial frames; Mechanics analyzes motion quantitatively in
   two dimensions only (three-dimensional motion is described qualitatively in Physics C: E&M).
+- **Boundary statements in Unit 2** (in its `notOnAP`): free-body diagrams show forces as single arrows from
+  the dot, never components; no proof of the shell theorem; springs only all in series or all in parallel;
+  no Kepler's first or second laws. The sheet gives $\vec a = \sum\vec F/m$, Newton's gravitation,
+  $|F_f| \le |\mu F_N|$, $F_s = -k\Delta x$, $a_c = v^2/r$, $T = 1/f$, and the center-of-mass and $\lambda$
+  equations. It does **not** give $g = GM/r^2$, $v = 2\pi r/T$, series/parallel spring rules, terminal
+  speed, or Kepler's third law, so the lessons derive them. Drag uses the CED's $\vec F_r = -k\vec v$
+  (a different $k$ from a spring's), solved by separating variables with $\int dx/(x + a)$ from the sheet.
 - **Exam format** (CED, updated summer 2026): 42 multiple-choice questions in 85 minutes, then 4 FRQs
   in 95 minutes: Mathematical Routines (10 points), Translation Between Representations (12),
   Experimental Design and Analysis (10), and Qualitative/Quantitative Translation (8). The 2025 FRQ
@@ -59,9 +66,11 @@ alone.
   framework, two sets, three 15-point questions), which isn't listed: the FRQ pages key exams by year,
   so two sets of one year would need a code change. College Board publishes no science-practice labels
   for these, so the skills are ours (`skillsSource: "unofficial"`).
-- **Figures**: `scripts/kinematics-figures.mjs` draws every Unit 1 lesson and question figure. Rerun it
-  after editing a figure there. Later units get their own generator in the same style (palette, fonts,
-  white background).
+- **Figures**: `scripts/kinematics-figures.mjs` draws every Unit 1 figure and
+  `scripts/dynamics-figures.mjs` every Unit 2 figure (lessons and questions, including the picture-choice
+  free-body diagrams). Both import their drawing primitives (palette, fonts, arrows, axes) from
+  `scripts/figure-kit.mjs`; later units get their own generator on the same kit. Rerun a generator after
+  editing a figure in it.
 
 ## Commands
 

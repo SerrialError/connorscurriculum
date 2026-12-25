@@ -1,0 +1,126 @@
+---
+title: Spring Forces
+subject: apphysc-mech
+chapter: 2
+sections: ["2.8"]
+cedTopics: ["2.8"]
+order: 8
+authors: ["Claude"]
+summary: Ideal springs and Hooke's law, finding a spring constant from data, and deriving the equivalent spring constant of springs in series and in parallel.
+resources:
+  - kind: reading
+    title: 5.6 Common Forces
+    url: https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces
+    by: OpenStax University Physics Volume 1
+    why: Its spring force section introduces Hooke's law alongside the other contact forces.
+  - kind: simulation
+    title: Hooke’s Law
+    url: https://phet.colorado.edu/en/simulations/hookes-law
+    by: PhET Interactive Simulations
+    why: Stretch a spring and read the force and displacement, then connect two springs in series or in parallel and compare the effective spring constant.
+---
+
+A spring pushes or pulls on whatever is attached to it, and the farther you stretch or compress it, the
+harder it pushes back. That simple rule makes springs the standard example of a force that changes with
+position.
+
+## 1. Hooke's law
+
+An **ideal spring** has negligible mass and exerts a force proportional to how far it's stretched or
+compressed from its relaxed length:
+
+$$
+\vec F_s = -k\Delta\vec x
+$$
+
+- $\Delta x$ is the change in length from the **relaxed** length, not the spring's total length.
+- $k$ is the **spring constant**, in N/m. A stiff spring has a large $k$.
+- The minus sign says the force points **opposite** the stretch: back toward the relaxed length (the
+  equilibrium position of the object–spring system).
+
+![Three rows of a block attached to a spring fixed to a wall. Relaxed: Δx = 0 and no force. Stretched to the right: the spring pulls the block left, back toward the relaxed length. Compressed to the left: the spring pushes the block right. Title: Hooke's law, F = −kΔx, always back toward the relaxed length.](./hookes-law.svg)
+
+A spring that doesn't follow Hooke's law, or whose mass matters, is a **nonideal** spring. Springs are ideal
+on the exam unless a question says otherwise. Real springs stay close to ideal as long as they aren't
+stretched too far.
+
+<Callout type="ap-tip">
+$F_s = -k\Delta x$ is on the equation sheet. The magnitude is $k|\Delta x|$; the direction comes from
+asking which way the spring would move the object to get back to its relaxed length.
+</Callout>
+
+## 2. Hanging masses
+
+A mass hanging at rest from a vertical spring is in equilibrium: the spring's pull up balances the weight.
+
+$$
+k\,\Delta y = mg \quad\Rightarrow\quad \Delta y = \frac{mg}{k}
+$$
+
+Hang 0.5 kg from a spring and it stretches 0.10 m: $k = mg/\Delta y = (0.5)(10)/0.10 = 50$ N/m. Hang 1.0 kg
+and it stretches twice as far, 0.20 m.
+
+## 3. Finding k from data
+
+To measure $k$, hang several masses (or pull with a force probe), measure each stretch, and graph force
+against stretch. Hooke's law says the graph is a straight line through the origin with slope $k$.
+
+![Force against stretch for a spring, with five data points: (0.02 m, 0.9 N), (0.04 m, 2.1 N), (0.06 m, 2.9 N), (0.08 m, 4.1 N), and (0.10 m, 5.0 N). A best-fit straight line through them has slope about 51 N/m, so k ≈ 51 N/m. Use the line, not one data point, because the line averages out the scatter in each measurement.](./spring-data.svg)
+
+The slope of the best-fit line is the spring constant. Any single point gives a slightly different value
+(0.9 N / 0.02 m = 45 N/m, 5.0 N / 0.10 m = 50 N/m), which is why the line is better.
+
+<Callout type="note">
+Which variable goes on which axis matters for what the slope means. Force against stretch gives slope $k$.
+Stretch against force gives slope $1/k$. Either is fine if you say how you get $k$ from the slope.
+</Callout>
+
+## 4. Springs in series and in parallel
+
+Several springs acting on one object behave like a single spring with an **equivalent spring constant**
+$k_{\text{eq}}$. The two arrangements the CED asks about lead to opposite rules.
+
+![Left, series: two springs k1 and k2 hang one below the other from a ceiling, with mass m at the bottom. The same force F is in each spring, and the stretches add: x = F/k1 + F/k2, so 1/k_eq = 1/k1 + 1/k2. Right, parallel: two springs k1 and k2 hang side by side from a ceiling and hold a bar from which mass m hangs. Each spring stretches the same amount x, and the forces add: F = k1 x + k2 x, so k_eq = k1 + k2.](./series-parallel.svg)
+
+**Series** (end to end). The same force passes through each spring: the bottom spring holds the mass, and the
+top spring holds the bottom spring, which is massless. Each stretches $x_i = F/k_i$, and the total stretch is
+the sum:
+
+$$
+x = \frac{F}{k_1} + \frac{F}{k_2} = \frac{F}{k_{\text{eq}}} \quad\Rightarrow\quad \frac{1}{k_{\text{eq}}} = \frac{1}{k_1} + \frac{1}{k_2} + \cdots
+$$
+
+The equivalent spring constant is **smaller than the smallest** individual one. Series springs are softer.
+
+**Parallel** (side by side, attached to the same bar). Each spring stretches the same distance $x$, and the
+forces add:
+
+$$
+F = k_1x + k_2x = k_{\text{eq}}x \quad\Rightarrow\quad k_{\text{eq}} = k_1 + k_2 + \cdots
+$$
+
+Parallel springs are stiffer than any one of them.
+
+<Callout type="warning">
+These are the reverse of the rules for resistors in circuits, which you'll meet in Physics C: E&M. Re-derive
+from "same force, stretches add" or "same stretch, forces add" instead of memorizing which is which.
+</Callout>
+
+<Reveal label="Worked example: two springs, two ways">
+
+**Question:** Springs of 200 N/m and 300 N/m hold up a 6 kg mass. How far does the mass hang below the
+relaxed position if the springs are (a) in series, (b) in parallel?
+
+**Answer:** The weight is $(6)(10) = 60$ N.
+
+(a) $\dfrac{1}{k_{\text{eq}}} = \dfrac{1}{200} + \dfrac{1}{300} = \dfrac{5}{600}$, so $k_{\text{eq}} = 120$ N/m and
+the stretch is $60/120 = 0.50$ m. Check: the 200 N/m spring stretches $60/200 = 0.30$ m and the 300 N/m spring
+$60/300 = 0.20$ m; together, 0.50 m.
+
+(b) $k_{\text{eq}} = 500$ N/m, so the stretch is $60/500 = 0.12$ m. Each spring stretches 0.12 m; they carry
+24 N and 36 N, which add to 60 N.
+
+</Reveal>
+
+**Cutting a spring.** A spring is like many short springs in series. Cut a spring of constant $k$ in half and
+each half has constant $2k$: two halves in series give $1/k = 1/(2k) + 1/(2k)$. Shorter springs are stiffer.

@@ -1,0 +1,162 @@
+---
+title: Systems and Center of Mass
+subject: apphysc-mech
+chapter: 2
+sections: ["2.1"]
+cedTopics: ["2.1"]
+order: 1
+authors: ["Claude"]
+summary: Choosing a system, internal and external forces, and finding the center of mass of point masses, symmetric shapes, and rods whose density changes along their length.
+resources:
+  - kind: reading
+    title: 9.6 Center of Mass
+    url: https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass
+    by: OpenStax University Physics Volume 1
+    why: Internal and external forces, the center of mass of the Earth–Moon system, and the integral for continuous objects, including linear mass density and a uniform hoop.
+---
+
+Before you can apply Newton's laws you have to decide **what** you're applying them to. That choice is called
+the system, and every force problem in this unit starts with it.
+
+## 1. Choosing a system
+
+A system is whatever object or group of objects you decide to analyze together. Everything else is the
+environment.
+
+- Forces between objects **inside** the system are **internal**.
+- Forces exerted on the system by things **outside** it are **external**.
+
+The choice changes which forces count. Take two blocks joined by a string, pulled by a hand:
+
+![Blocks A and B on a floor joined by a string, with a hand pulling B to the right with force F. A dashed boundary surrounds both blocks. The string pulls A forward and B backward with equal tension T, labeled internal. F, gravity, and the normal forces cross the boundary and are external.](./system-boundary.svg)
+
+With A and B together as the system, the string's pulls are internal and cancel. Only $F$ (and the vertical
+forces, which balance) is left, so the pair accelerates at $F/(m_A + m_B)$. If you pick **A alone** as the
+system instead, the string's pull on A becomes an external force, and it's the only horizontal force on A.
+Both choices are correct; they answer different questions.
+
+Some things the CED expects you to know about systems:
+
+- If the inside details don't matter, a system can be treated as a **single object**. A car is a system of
+  thousands of parts, but for most questions it's one object with one mass.
+- Objects inside a system can move differently from each other and from the system as a whole. The blocks
+  above move together, but a person walking on a boat moves one way while the boat moves the other.
+- A system can exchange mass or energy with its environment. A leaking bucket is a system that loses mass.
+- A system's properties, like its total mass and where its center of mass is, come from the objects inside it and
+  how they interact. Its internal structure can change the analysis: a box of loose sand slides and spreads
+  differently from a solid block of the same mass.
+- Changing conditions outside a system can change what's inside it. Warm an ice cube and it melts into a puddle,
+  so a system that behaved as one rigid object no longer does.
+
+<Callout type="ap-tip">
+On an FRQ, say what your system is before you write an equation, especially when there's more than one
+object. "Taking both blocks as the system" tells the reader which forces you've left out and why.
+</Callout>
+
+## 2. Center of mass of separate objects
+
+The **center of mass** is the average position of a system's mass, weighted by how much mass is at each
+place. For objects along one axis, the equation sheet gives
+
+$$
+x_{\text{cm}} = \frac{\sum m_i x_i}{\sum m_i}
+$$
+
+![Three masses on an x-axis: 2 kg at x = 0, 3 kg at x = 2 m, and 5 kg at x = 6 m. The center of mass is marked at x = 3.6 m, closer to the 5 kg mass. Below: x_cm = (2·0 + 3·2 + 5·6)/(2 + 3 + 5) = 36/10 = 3.6 m.](./center-of-mass-line.svg)
+
+The center of mass sits closer to the heavier objects. It isn't the midpoint of the objects (3 m here), and
+it doesn't have to be where any object is.
+
+In two dimensions, find $x_{\text{cm}}$ and $y_{\text{cm}}$ separately with the same formula.
+
+## 3. Symmetry and composite shapes
+
+For a uniform object with a line of symmetry, the center of mass is on that line. A uniform rod's is at its
+middle, a uniform disk's or ring's is at its center, and a uniform rectangle's is where its diagonals cross.
+
+For a shape built from simple pieces, treat each piece as a point mass at its own center of mass, then use
+the formula:
+
+![An L-shaped uniform plate made of a 4 m by 1 m rectangle (4 kg, center at (2, 0.5)) and a 1 m by 3 m rectangle above its left end (3 kg, center at (0.5, 2.5)). The center of mass is at (1.36 m, 1.36 m), on the diagonal line of symmetry y = x and on the line joining the two pieces' centers, but outside the plate itself.](./l-shaped-plate.svg)
+
+The center of mass of the L is at (1.36 m, 1.36 m), which isn't on the plate at all. A ring, a boomerang,
+and a horseshoe are other shapes whose center of mass is in empty space.
+
+## 4. Objects with changing density
+
+When mass is spread out continuously, split the object into tiny pieces of mass $dm$ and replace the sum
+with an integral:
+
+$$
+x_{\text{cm}} = \frac{\int x\,dm}{\int dm}
+$$
+
+For a rod along the $x$-axis, the **linear mass density** $\lambda$ is the mass per unit length,
+$\lambda = dm/dx$ (on the sheet as $\lambda = \frac{d}{d\ell}m(\ell)$). So $dm = \lambda\,dx$, and
+
+$$
+M = \int_0^L \lambda\,dx \qquad x_{\text{cm}} = \frac{1}{M}\int_0^L x\,\lambda\,dx
+$$
+
+If $\lambda$ is constant, the center of mass is at $L/2$. If $\lambda$ grows along the rod, the center of
+mass moves toward the denser end.
+
+The same idea works in two or three dimensions: integrate a mass per unit area $\sigma$ over an area, or a mass
+per unit volume $\rho$ over a volume, to get the total mass ($M = \int \sigma\,dA$ or $M = \int \rho\,dV$). Rods
+are the usual case on the exam because the integral is one-dimensional.
+
+![A 2 m rod shaded darker toward the right, with linear density λ = 3x kg/m. A thin slice dm = λ dx is highlighted. The midpoint at 1 m is marked in grey and the center of mass at 4/3 m in red. Below: M = ∫ from 0 to 2 of 3x dx = 6 kg, and x_cm = (1/6)∫ from 0 to 2 of 3x² dx = 8/6 = 1.33 m.](./rod-density.svg)
+
+<Reveal label="Worked example: a rod with λ = 3x">
+
+**Question:** A rod lies along the $x$-axis from $x = 0$ to $x = 2$ m. Its linear mass density is
+$\lambda = 3x$, with $\lambda$ in kg/m and $x$ in meters. Find its mass and the location of its center of
+mass.
+
+**Answer:** The mass is the integral of the density:
+
+$$
+M = \int_0^2 3x\,dx = \left[\tfrac32 x^2\right]_0^2 = 6 \text{ kg}
+$$
+
+Then the center of mass:
+
+$$
+x_{\text{cm}} = \frac{1}{6}\int_0^2 x\,(3x)\,dx = \frac{1}{6}\left[x^3\right]_0^2 = \frac{8}{6} = 1.33 \text{ m}
+$$
+
+That's $\tfrac23$ of the way along the rod, past the midpoint and toward the heavier end, as expected.
+
+</Reveal>
+
+<Callout type="warning">
+Don't skip the denominator. $\int x\,\lambda\,dx$ has units of kg·m, not meters. Dividing by the total mass
+$M$ is what turns it into a position.
+</Callout>
+
+## 5. Why the center of mass matters
+
+The center of mass is the point that moves as if all the system's mass were there and every external force
+acted on it. That's why a free-body diagram can show a whole car or a whole person as a single dot, and why
+Newton's second law in the next lessons is written for the center of mass:
+$\vec a_{\text{cm}} = \vec F_{\text{net,ext}}/m_{\text{sys}}$.
+
+A consequence you'll use: **internal forces can't move the center of mass.** If two skaters at rest push off
+each other on frictionless ice, they fly apart, but their center of mass stays where it was.
+
+<Reveal label="Worked example: skaters pulling together">
+
+**Question:** A 60 kg skater and a 40 kg skater stand 5 m apart on frictionless ice and pull themselves
+together with a rope. Where do they meet, measured from the 60 kg skater's starting point?
+
+**Answer:** Only internal forces act horizontally (the rope's pull on each skater), so the center of mass
+doesn't move. Put the 60 kg skater at $x = 0$ and the 40 kg skater at $x = 5$ m:
+
+$$
+x_{\text{cm}} = \frac{60(0) + 40(5)}{100} = 2 \text{ m}
+$$
+
+They meet 2 m from the heavier skater's starting point. The lighter skater moves 3 m and the heavier one
+moves 2 m.
+
+</Reveal>

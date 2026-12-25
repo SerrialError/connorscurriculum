@@ -1,0 +1,242 @@
+---
+title: Circular Motion
+subject: apphysc-mech
+chapter: 2
+sections: ["2.10"]
+cedTopics: ["2.10"]
+order: 10
+authors: ["Claude"]
+summary: Centripetal and tangential acceleration, period and frequency, the forces behind circular motion on flat and banked curves, vertical loops, and conical pendulums, and circular orbits with Kepler's third law.
+resources:
+  - kind: reading
+    title: 4.4 Uniform and Nonuniform Circular Motion
+    url: https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-circular-motion
+    by: OpenStax University Physics Volume 1
+    why: Centripetal acceleration, the equations of motion for uniform circular motion, and an example combining centripetal and tangential acceleration.
+  - kind: reading
+    title: 6.3 Centripetal Force
+    url: https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force
+    by: OpenStax University Physics Volume 1
+    why: Worked examples of the friction needed on a flat curve and the ideal speed on a steeply banked curve.
+  - kind: reading
+    title: 13.4 Satellite Orbits and Energy
+    url: https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy
+    by: OpenStax University Physics Volume 1
+    why: Circular orbits from Newton's laws, with the International Space Station and finding Earth's mass from an orbit.
+  - kind: simulation
+    title: Gravity and Orbits
+    url: https://phet.colorado.edu/en/simulations/gravity-and-orbits
+    by: PhET Interactive Simulations
+    why: Orbits of Earth, the Moon, and a space station, built around predicting how the motion would change if gravity were stronger or weaker.
+---
+
+An object moving in a circle is always changing direction, so it's always accelerating, even at constant
+speed. That acceleration needs a net force toward the center. This lesson is about where that force comes
+from in each situation.
+
+## 1. Centripetal acceleration
+
+For an object moving in a circle of radius $r$ at speed $v$, the **centripetal acceleration** points toward
+the center and has magnitude
+
+$$
+a_c = \frac{v^2}{r} = r\omega^2
+$$
+
+(The $r\omega^2$ form uses angular speed, which is Unit 5. Both are on the equation sheet.)
+
+![An object moving counterclockwise around a dashed circle of radius r, shown at three points. At each point the velocity v is tangent to the circle and the centripetal acceleration a_c points toward the center. One lap of length 2πr takes one period T, so v = 2πr/T.](./uniform-circular-motion.svg)
+
+The velocity is always tangent to the circle; the acceleration is perpendicular to it. Because the
+acceleration has no component along the velocity, it changes the direction but not the speed. Doubling the
+speed quadruples $a_c$; doubling the radius at the same speed halves it.
+
+## 2. Period and frequency
+
+Uniform circular motion repeats. The **period** $T$ is the time for one revolution, and the **frequency** $f$
+is the number of revolutions per second (in hertz, Hz = 1/s):
+
+$$
+T = \frac{1}{f}
+$$
+
+In one period the object travels one circumference, $2\pi r$, so
+
+$$
+v = \frac{2\pi r}{T} = 2\pi r f \qquad a_c = \frac{v^2}{r} = \frac{4\pi^2 r}{T^2}
+$$
+
+These are derived from the sheet's equations, not listed on it.
+
+## 3. The net force toward the center
+
+Newton's second law along the direction toward the center:
+
+$$
+\sum F_{\text{toward center}} = m\frac{v^2}{r}
+$$
+
+The left side is made of **real forces**: tension, gravity, normal force, friction, or components of them.
+"Centripetal force" is the name for that net inward force, not an extra force. Never draw it on a free-body
+diagram.
+
+<Callout type="warning">
+There's no outward "centrifugal force" in an inertial frame. When a car turns left and you slide right, nothing
+pushes you right: you keep going straight (Newton's first law) until the door pushes you left, toward the
+center of the turn.
+</Callout>
+
+## 4. Cars on curves
+
+On a **flat** curve, the only horizontal force on the car is **static** friction from the road, pointing toward
+the center. (Static, because the tires aren't skidding sideways.) It must supply all of $mv^2/r$:
+
+![Two cars seen from behind, each turning with the center of the circle to the left. Flat curve: F_N up, mg down, and static friction f_s pointing toward the center; f_s = mv²/r ≤ μs mg, so v_max = √(μs g r). Banked curve at angle θ, no friction: F_N tilts toward the center and mg points down; F_N cos θ = mg and F_N sin θ = mv²/r, so tan θ = v²/(rg).](./curves.svg)
+
+$$
+\mu_s mg \ge \frac{mv^2}{r} \quad\Rightarrow\quad v_{\max} = \sqrt{\mu_s g r}
+$$
+
+Go faster and the road can't supply enough friction, so the car slides outward relative to the curve. The mass
+cancels: a truck and a sports car on the same tires and road have the same maximum speed.
+
+On a **banked** curve, the normal force tilts toward the center, so part of it does the turning. At one
+particular speed no friction is needed at all. With $F_N$ split into components:
+
+$$
+F_N\cos\theta = mg \qquad F_N\sin\theta = \frac{mv^2}{r} \quad\Rightarrow\quad \tan\theta = \frac{v^2}{rg}
+$$
+
+Faster than that speed, static friction points **down** the bank to help turn the car. Slower, it points
+**up** the bank to keep the car from sliding down. On a banked curve, components of both the normal force and
+friction can contribute to the centripetal force.
+
+<Reveal label="Worked example: flat and banked">
+
+**Question:** A curve has radius 40 m. (a) What's the fastest a car can take it if the road is flat and
+$\mu_s = 0.4$? (b) If the road is instead banked at 37° and icy (no friction), at what speed must the car go?
+(tan 37° = 0.75, $g = 10$ m/s²)
+
+**Answer:** (a) $v_{\max} = \sqrt{(0.4)(10)(40)} = \sqrt{160} = 12.6$ m/s.
+
+(b) $v^2 = rg\tan\theta = (40)(10)(0.75) = 300$, so $v = 17.3$ m/s. On the icy bank that's the only
+speed that works, but it's faster than friction allows on the flat road. Real banked roads have friction too, which
+widens the range of safe speeds around that value.
+
+</Reveal>
+
+## 5. Vertical circles
+
+In a vertical loop, gravity sometimes points toward the center and sometimes away, so the normal force (or
+tension) changes around the loop.
+
+![A cart on the inside of a vertical loop. At the top, the normal force from the track and gravity both point down, toward the center: F_N + mg = mv²/r, and the slowest possible speed is when F_N = 0, so v_min = √(gr). At the bottom, F_N points up and mg down: F_N − mg = mv²/r, so F_N = mg + mv²/r, more than mg.](./vertical-loop.svg)
+
+**At the top**, both the track's push and gravity point down, toward the center. As the cart slows, the track
+pushes less. The slowest the cart can go and still follow the track is when the track's push drops to zero and
+gravity alone provides the centripetal acceleration:
+
+$$
+mg = \frac{mv_{\min}^2}{r} \quad\Rightarrow\quad v_{\min} = \sqrt{gr}
+$$
+
+**At the bottom**, the normal force must hold the rider up **and** provide the centripetal force, so riders
+feel heavier: $F_N = mg + mv^2/r$.
+
+The same equations work for a ball on a string swung in a vertical circle, with tension in place of the
+normal force. The string is most likely to break at the bottom, where the tension is largest.
+
+<Reveal label="Worked example: a roller coaster loop">
+
+**Question:** A 50 kg rider goes around a loop of radius 10 m. (a) What is the minimum speed at the top? (b)
+At the bottom the rider moves at 20 m/s. What force does the seat exert on her there?
+
+**Answer:** (a) $v_{\min} = \sqrt{(10)(10)} = 10$ m/s.
+
+(b) $F_N - mg = mv^2/r$, so $F_N = 50\left(10 + \dfrac{20^2}{10}\right) = 50(50) = 2500$ N. That's five times her
+weight, so she feels five times heavier.
+
+</Reveal>
+
+## 6. Conical pendulums
+
+A ball on a string swinging in a horizontal circle traces out a cone. The string's tension has a vertical
+component that balances gravity and a horizontal component that points toward the center:
+
+![A ball on a string of length L swings in a horizontal circle, with the string at angle θ from vertical, so the radius is r = L sin θ. Free-body diagram: tension F_T along the string toward the support, and mg down. Vertical: F_T cos θ = mg. Toward the center: F_T sin θ = mv²/r. Dividing: tan θ = v²/(rg).](./conical-pendulum.svg)
+
+$$
+F_T\cos\theta = mg \qquad F_T\sin\theta = \frac{mv^2}{r} \quad\Rightarrow\quad \tan\theta = \frac{v^2}{rg}
+$$
+
+It's the same result as the frictionless banked curve, with tension doing the normal force's job. Keep track
+of which length is which: the radius of the circle is $r = L\sin\theta$, not the string length $L$.
+
+<Reveal label="Worked example: a conical pendulum's period">
+
+**Question:** A ball on a 1.0 m string moves in a horizontal circle with the string at 37° from vertical. Find
+its speed and the period of its motion. (sin 37° = 0.6, tan 37° = 0.75)
+
+**Answer:** The radius is $r = (1.0)(0.6) = 0.6$ m. Then $v^2 = rg\tan\theta = (0.6)(10)(0.75) = 4.5$, so
+$v = 2.1$ m/s. The period is $T = 2\pi r/v = 2\pi(0.6)/2.12 = 1.8$ s.
+
+</Reveal>
+
+## 7. Speeding up on a circle
+
+If the speed changes, the acceleration has a second part, the **tangential acceleration**, along the
+velocity:
+
+$$
+a_t = \frac{dv}{dt}
+$$
+
+The centripetal part still points to the center, and the total acceleration is their vector sum. Since the two
+are perpendicular,
+
+$$
+a = \sqrt{a_c^2 + a_t^2}
+$$
+
+![An object moving counterclockwise on a circular arc, speeding up. Its centripetal acceleration a_c = 8 m/s² points toward the center, and its tangential acceleration a_t = 6 m/s² points forward along the path. The total acceleration, a = 10 m/s², is the diagonal of the rectangle they form. With v = 4 m/s and r = 2 m: a_c = v²/r = 8 m/s², a_t = dv/dt = 6 m/s², and a = √(8² + 6²) = 10 m/s².](./tangential-acceleration.svg)
+
+The total acceleration points ahead of the center when the object speeds up and behind it when it slows down.
+It only points straight at the center when the speed is constant.
+
+## 8. Circular orbits
+
+A satellite in a circular orbit is in uniform circular motion with **gravity alone** as the centripetal force:
+
+$$
+\frac{GMm}{r^2} = \frac{mv^2}{r} \quad\Rightarrow\quad v = \sqrt{\frac{GM}{r}}
+$$
+
+The satellite's mass cancels: anything in that orbit moves at that speed. Substituting $v = 2\pi r/T$ gives
+**Kepler's third law** for circular orbits:
+
+$$
+T^2 = \frac{4\pi^2}{GM}\,r^3
+$$
+
+Here $M$ is the mass of the central body, the planet or star being orbited. Measure a moon's period and orbit
+radius and you can find the planet's mass.
+
+![T² in years squared plotted against r³ in AU cubed for Mercury, Venus, Earth, and Mars, using distances from the Sun and orbital periods from the NASA Planetary Fact Sheet. All four points lie on one straight line through the origin with slope 1 yr²/AU³, as T² = (4π²/GM_Sun) r³ predicts.](./kepler-third-law.svg)
+
+Graphing $T^2$ against $r^3$ is the standard way to linearize orbit data: the slope is $4\pi^2/GM$. In units
+of years and astronomical units the slope for the Sun is 1, which is why the planets line up so neatly.
+
+<Reveal label="Worked example: four times as far">
+
+**Question:** Satellite B orbits a planet at four times the orbital radius of satellite A. Compare their
+periods and speeds.
+
+**Answer:** $T^2 \propto r^3$, so $T_B^2 = 4^3\,T_A^2 = 64\,T_A^2$, and $T_B = 8T_A$.
+
+$v \propto 1/\sqrt{r}$, so $v_B = v_A/\sqrt4 = v_A/2$. Check with $v = 2\pi r/T$: four times the circumference
+in eight times the time is half the speed.
+
+</Reveal>
+
+Astronauts in orbit feel weightless for the same reason a person in a falling elevator does (Topic 2.6):
+gravity is the only force on them, and they and their spacecraft fall around Earth together.

@@ -280,9 +280,12 @@ skills from the Science Practices table. There are 7 units and 41 topics. `"veri
 both its `sections` and its `cedTopics`, so every topic maps to exactly one chapter. The OpenStax
 textbook's chapters don't line up with the units (kinematics is spread over its Chapters 2–4), so the
 lessons link the matching OpenStax sections under `resources` instead. Unit 1's `notOnAP` note comes
-from the 1.5 boundary statement: Mechanics analyzes motion quantitatively in two dimensions only.
+from the 1.5 boundary statement: Mechanics analyzes motion quantitatively in two dimensions only. Unit
+2's notes come from the boundary statements for 2.2 (no force components on free-body diagrams), 2.6
+(no proof of the shell theorem), 2.8 (springs only in series or only in parallel), and 2.10 (no Kepler's
+first or second law).
 
-**`progress.json`** lists Unit 1 as `current`. The course is self-studied (`selfStudy` in
+**`progress.json`** lists Unit 1 as finished and Unit 2 as `current`. The course is self-studied (`selfStudy` in
 `subjects.json`), so "current" is what the site's owner is working through. There's no `tests.json`
 or `reference.json` yet.
 

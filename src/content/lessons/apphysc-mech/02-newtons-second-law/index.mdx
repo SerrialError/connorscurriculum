@@ -1,0 +1,162 @@
+---
+title: Newton’s Second Law
+subject: apphysc-mech
+chapter: 2
+sections: ["2.5"]
+cedTopics: ["2.5"]
+order: 5
+authors: ["Claude"]
+summary: Net force and acceleration, a step-by-step method for force problems, connected objects and Atwood machines, and forces that change with time, solved with calculus.
+resources:
+  - kind: reading
+    title: 5.3 Newton’s Second Law
+    url: https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law
+    by: OpenStax University Physics Volume 1
+    why: The second law in component form, with examples including a rocket sled and the force on a soccer ball.
+  - kind: reading
+    title: 6.1 Solving Problems with Newton’s Laws
+    url: https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws
+    by: OpenStax University Physics Volume 1
+    why: Worked examples of two attached blocks, an Atwood machine, and a bathroom scale in an elevator.
+---
+
+When the forces on a system don't cancel, its velocity changes. Newton's second law says how fast:
+
+$$
+\vec a_{\text{sys}} = \frac{\sum \vec F}{m_{\text{sys}}} = \frac{\vec F_{\text{net}}}{m_{\text{sys}}}
+$$
+
+This is on the equation sheet. It's the most-used equation in the course.
+
+## 1. Reading the second law
+
+- The acceleration points in the **same direction as the net force**, not necessarily the direction of motion.
+  A ball thrown upward is moving up while its acceleration (and the net force, gravity) points down.
+- Double the net force and the acceleration doubles. Double the mass and it halves.
+- It works along each axis on its own: $\sum F_x = ma_x$ and $\sum F_y = ma_y$.
+- Only **external** forces count. Internal forces cancel in pairs (Newton's third law), so they can't change
+  the motion of the system's center of mass.
+- A newton is the force that gives 1 kg an acceleration of 1 m/s²: 1 N = 1 kg·m/s².
+
+## 2. A method that works every time
+
+1. **Choose the system.** One object, or several that move together.
+2. **Draw its free-body diagram.**
+3. **Choose axes**, one along the acceleration if you know its direction.
+4. **Write $\sum F = ma$ for each axis**, with forces along the positive direction positive.
+5. **Solve**, then check units and whether the answer makes sense in a limiting case.
+
+When several objects move together, use the system first: it gives the acceleration without the internal
+forces. Then use one object's free-body diagram to find a force between objects.
+
+![Top: a 4 kg block and a 2 kg block on a frictionless floor joined by a string, with 18 N pulling the 2 kg block forward. A dashed boundary around both: a = 18 N / 6 kg = 3 m/s². Bottom: the 4 kg block alone has only the tension T forward, so T = (4 kg)(3 m/s²) = 12 N. The 2 kg block has 18 N forward and T = 12 N backward; check: 18 − 12 = (2 kg)(3 m/s²).](./two-blocks-string.svg)
+
+## 3. Objects connected over a pulley
+
+A string over an ideal pulley changes direction but not tension, and the objects on each end have the same
+**magnitude** of acceleration. Take "positive" to be the direction each object moves when the system moves the
+way you expect: for the table block that's to the right, for the hanging block it's down.
+
+![A 3 kg block A on a frictionless table is tied by a string over a pulley at the table's edge to a 2 kg block B hanging below. A accelerates right and B accelerates down. A's free-body diagram: T right, F_N up, 30 N down. B's: T up, 20 N down. System: 20 N = (5 kg)a, so a = 4 m/s². A: T = (3 kg)(4) = 12 N. B: 20 − 12 = (2 kg)(4).](./block-and-hanging-mass.svg)
+
+The system "sees" only the forces along its direction of motion: B's weight pulls the system forward, and
+nothing on a frictionless table pulls back. The tension, 12 N, is **less** than B's weight, 20 N. If it
+weren't, B wouldn't accelerate downward.
+
+<Callout type="warning">
+The tension isn't $m_Bg$ unless the system isn't accelerating. A common mistake is to set the string's
+tension equal to the hanging weight, which only works in equilibrium.
+</Callout>
+
+An **Atwood machine** hangs two masses over one pulley. The heavier side goes down:
+
+![An Atwood machine: a 3 kg and a 5 kg block hang on either side of a pulley. The 3 kg block accelerates up and the 5 kg block down. Free-body diagrams: 3 kg has T up and 30 N down; 5 kg has T up and 50 N down. System: 50 − 30 = (8 kg)a, so a = 2.5 m/s². For the 3 kg block, T − 30 = (3)(2.5), so T = 37.5 N.](./atwood.svg)
+
+The tension, 37.5 N, lies between the two weights: larger than 30 N so the light block speeds up going up, and
+smaller than 50 N so the heavy block speeds up going down.
+
+<Reveal label="Worked example: the Atwood machine in symbols">
+
+**Question:** Masses $m_1 < m_2$ hang from an ideal pulley. Derive the acceleration and the tension, and
+check both in a limiting case.
+
+**Answer:** With the system moving so that $m_2$ goes down, the net force along the string is $m_2g - m_1g$
+and the mass being accelerated is $m_1 + m_2$:
+
+$$
+a = \frac{(m_2 - m_1)g}{m_1 + m_2}
+$$
+
+For $m_1$, which accelerates upward: $T - m_1g = m_1a$, so
+
+$$
+T = m_1(g + a) = \frac{2m_1m_2\,g}{m_1 + m_2}
+$$
+
+Checks: if $m_1 = m_2$, then $a = 0$ and $T = mg$, the equilibrium answer. If $m_1 \to 0$, then
+$a \to g$ (the heavy mass falls freely) and $T \to 0$.
+
+</Reveal>
+
+## 4. A block on a ramp pulled by a hanging mass
+
+Combining an incline with a pulley needs the same steps. Each object gets its own axes: along the slope for
+the block on the ramp, vertical for the hanging one.
+
+<Reveal label="Worked example: which way does it go?">
+
+**Question:** A 5 kg block sits on a frictionless ramp inclined at 37°. A string runs from it up the slope,
+over a pulley at the top, to a hanging 2 kg block. Find the acceleration and its direction.
+(sin 37° = 0.6, $g = 10$ m/s²)
+
+**Answer:** Compare the two forces that drive the system along the string. Call the ramp block's mass
+$m_1 = 5$ kg and the hanging block's $m_2 = 2$ kg. Pulling the ramp block down the slope:
+$m_1g\sin 37° = (5)(10)(0.6) = 30$ N. Pulling the hanging block down: $m_2g = 20$ N. The ramp side wins,
+so the 5 kg block slides down the slope and the 2 kg block rises.
+
+$$
+a = \frac{30 - 20}{5 + 2} = \frac{10}{7} = 1.4 \text{ m/s}^2
+$$
+
+Comparing the driving forces first saves you from guessing a direction and getting a negative answer, though
+a negative answer would also tell you the direction was wrong.
+
+</Reveal>
+
+## 5. Forces that change with time
+
+Calculus-based AP questions often give a force that depends on time. The second law still holds at every
+instant, so
+
+$$
+a(t) = \frac{F_{\text{net}}(t)}{m} \qquad v(t) = v_0 + \int_0^t a(t')\,dt'
+$$
+
+![Left: a graph of F = 6t newtons on a 2 kg object from t = 0 to 2 s, a straight line through the origin, with the area under it from 0 to 2 s shaded and labeled 12 N·s. Right: the velocity v = 1.5t², a parabola reaching 6 m/s at t = 2 s. The area under F–t divided by m gives the same 6 m/s.](./force-time.svg)
+
+<Reveal label="Worked example: F = 6t">
+
+**Question:** A 2 kg object starts from rest at $x = 0$ on a frictionless surface. A horizontal net force
+$F = 6t$ (newtons, with $t$ in seconds) acts on it. Find its velocity and position at $t = 2$ s.
+
+**Answer:** $a = F/m = 3t$. Integrate once for velocity and again for position:
+
+$$
+v(t) = \int_0^t 3t'\,dt' = 1.5t^2 \qquad x(t) = \int_0^t 1.5t'^2\,dt' = 0.5t^3
+$$
+
+At $t = 2$ s: $v = 6$ m/s and $x = 4$ m.
+
+The constant-acceleration equations would give the wrong answer here. They only apply when the net force is
+constant.
+
+</Reveal>
+
+The area under a net-force-versus-time graph, divided by the mass, is the change in velocity. That's the same
+idea as the area under an $a$–$t$ graph from Unit 1, and you'll see it again as impulse in Unit 4.
+
+<Callout type="ap-tip">
+When a derivation asks you to "start from a fundamental relationship," write $\sum F = ma$ (or
+$F_{\text{net}} = m\,dv/dt$) with the actual forces substituted in. Jumping straight to a formula like
+$a = g\sin\theta$ skips the step graders are looking for.
+</Callout>

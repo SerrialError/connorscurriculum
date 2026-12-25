@@ -16,7 +16,12 @@
     "number": 2,
     "title": "Force and Translational Dynamics",
     "cedTopics": ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10"],
-    "notOnAP": [],
+    "notOnAP": [
+      "Drawing force components on a free-body diagram. On the exam, each force is one straight arrow from the dot; components belong in your equations.",
+      "Proving or deriving Newton’s shell theorem. Use its results: no net force inside a uniform shell, and a shell or sphere acts like a point mass at its center from outside.",
+      "Equivalent spring constants for springs combined in both series and parallel. Only all-series or all-parallel arrangements are assessed.",
+      "Kepler’s first and second laws. Only the third law, for circular orbits, is assessed."
+    ],
     "sections": [
       { "id": "2.1", "title": "Systems and Center of Mass" },
       { "id": "2.2", "title": "Forces and Free-Body Diagrams" },

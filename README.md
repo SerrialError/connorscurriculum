@@ -6,7 +6,7 @@ A free study site for AP classes. **AP Chemistry** is written by students in the
 classmates' notes typed up from their notebooks, practice questions with worked explanations,
 practice exams in the format of the class tests, and links to the released AP free-response
 questions. **AP Physics C: Mechanics** is for self-study, with calculus-based lessons and practice
-questions unit by unit, starting with Unit 1 (Kinematics).
+questions unit by unit; Units 1 (Kinematics) and 2 (Force and Translational Dynamics) are written.
 
 Everything is tagged twice: by chapter and by topic in College Board's Course and Exam
 Description. AP Chemistry follows the textbook's chapters (Brown, LeMay et al., *Chemistry: The

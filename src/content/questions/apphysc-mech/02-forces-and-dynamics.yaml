@@ -1,0 +1,3784 @@
+# Practice questions for Unit 2 (Force and Translational Dynamics), AP Physics C: Mechanics. Original;
+# not taken from the textbook or College Board materials. Sections and cedTopics are the CED topics:
+# 2.1 Systems and Center of Mass, 2.2 Forces and Free-Body Diagrams, 2.3 Newton's Third Law, 2.4 Newton's
+# First Law, 2.5 Newton's Second Law, 2.6 Gravitational Force, 2.7 Kinetic and Static Friction, 2.8 Spring
+# Forces, 2.9 Resistive Forces, 2.10 Circular Motion. Everything here is on the AP exam, so every question
+# has AP topics. Prompts that need g say g = 10 m/s²; 37° and 53° use the 3-4-5 values from the equation
+# sheet's trig table (sin 37° = 0.6, cos 37° = 0.8). Figures are drawn by scripts/dynamics-figures.mjs.
+# calculation: true marks questions that need a numeric calculation.
+
+# ---------------------------------------------------------------------------
+# 2.1 Systems and center of mass
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-cm-three-on-line
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Three small objects lie on the $x$-axis: 1 kg at $x = 0$, 2 kg at $x = 3$ m, and 3 kg at $x = 5$ m. Where is their center of mass?
+  choices:
+    - { id: a, text: "x = 2.7 m" }
+    - { id: b, text: "x = 3.5 m" }
+    - { id: c, text: "x = 5.0 m" }
+    - { id: d, text: "x = 7.0 m" }
+  answer: b
+  explanation: |
+    $x_{\text{cm}} = \dfrac{(1)(0) + (2)(3) + (3)(5)}{1 + 2 + 3} = \dfrac{21}{6} = 3.5$ m.
+    (A) averages the three positions without weighting them by mass. (C) is just the position of the heaviest object. (D) divides by the number of objects (3) instead of the total mass (6 kg).
+
+- id: apphysc-mech-02-cm-triangle
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Three small objects sit in the $xy$-plane: 2 kg at $(0, 0)$, 2 kg at $(4\text{ m}, 0)$, and 4 kg at $(2\text{ m}, 3\text{ m})$. What are the coordinates of the system's center of mass?
+  choices:
+    - { id: a, text: "(2.0 m, 1.0 m)" }
+    - { id: b, text: "(1.5 m, 2.0 m)" }
+    - { id: c, text: "(2.0 m, 1.5 m)" }
+    - { id: d, text: "(2.0 m, 3.0 m)" }
+  answer: c
+  explanation: |
+    $x_{\text{cm}} = \dfrac{2(0) + 2(4) + 4(2)}{8} = 2.0$ m, which also follows from the left–right symmetry. $y_{\text{cm}} = \dfrac{2(0) + 2(0) + 4(3)}{8} = 1.5$ m.
+    (A) treats the three masses as equal ($y = 3/3$). (B) swaps the coordinates. (D) puts the center of mass at the heaviest object.
+
+- id: apphysc-mech-02-cm-rod-x-squared
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A rod lies along the $x$-axis from $x = 0$ to $x = L$. Its linear mass density is $\lambda = Cx^2$, where $C$ is a positive constant. Where is its center of mass?
+  choices:
+    - { id: a, text: "x = L/2" }
+    - { id: b, text: "x = 2L/3" }
+    - { id: c, text: "x = L/3" }
+    - { id: d, text: "x = 3L/4" }
+  answer: d
+  explanation: |
+    $x_{\text{cm}} = \dfrac{\int_0^L x\,\lambda\,dx}{\int_0^L \lambda\,dx} = \dfrac{C L^4/4}{C L^3/3} = \dfrac{3L}{4}$.
+    (A) is right only for a uniform rod. (B) is the answer for $\lambda \propto x$, a rod that gets denser more gradually. (C) is on the wrong side of the middle: the dense end is at $x = L$.
+
+- id: apphysc-mech-02-rod-mass-linear
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: rod-two-plus-x
+  prompt: |
+    A rod lies along the $x$-axis from $x = 0$ to $x = 3$ m. Its linear mass density is $\lambda = 2 + x$, with $\lambda$ in kg/m and $x$ in meters. What is the rod's mass?
+  choices:
+    - { id: a, text: "6.0 kg" }
+    - { id: b, text: "4.5 kg" }
+    - { id: c, text: "15 kg" }
+    - { id: d, text: "10.5 kg" }
+  answer: d
+  explanation: |
+    $M = \int_0^3 (2 + x)\,dx = \left[2x + \tfrac12 x^2\right]_0^3 = 6 + 4.5 = 10.5$ kg.
+    (A) uses only the density at $x = 0$ and (C) only the density at $x = 3$ m, each times the length. (B) integrates only the $x$ term and drops the constant 2.
+
+- id: apphysc-mech-02-rod-cm-linear
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: rod-two-plus-x
+  prompt: |
+    A rod lies along the $x$-axis from $x = 0$ to $x = 3$ m. Its linear mass density is $\lambda = 2 + x$, with $\lambda$ in kg/m and $x$ in meters. Where is its center of mass?
+  choices:
+    - { id: a, text: "x = 1.50 m" }
+    - { id: b, text: "x = 1.71 m" }
+    - { id: c, text: "x = 2.00 m" }
+    - { id: d, text: "x = 1.80 m" }
+  answer: b
+  explanation: |
+    The mass is $M = \int_0^3 (2 + x)\,dx = 10.5$ kg. Then $\int_0^3 x(2 + x)\,dx = \left[x^2 + \tfrac13 x^3\right]_0^3 = 9 + 9 = 18$ kg·m, so $x_{\text{cm}} = 18/10.5 = 1.71$ m, a little past the middle because the rod is denser on the right.
+    (A) is the midpoint, which would be right for a uniform rod. (C) is $2L/3$, the result for $\lambda \propto x$ with no constant term. (D) divides 18 by 10 instead of the mass.
+
+- id: apphysc-mech-02-cm-astronauts
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1", "2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Two astronauts float at rest together in deep space, far from any planet. They push off each other and drift apart in opposite directions. What happens to the center of mass of the two-astronaut system?
+  choices:
+    - { id: a, text: "It stays at rest where it was." }
+    - { id: b, text: "It moves toward the heavier astronaut." }
+    - { id: c, text: "It moves toward the lighter astronaut." }
+    - { id: d, text: "It moves briefly, then stops again." }
+  answer: a
+  explanation: |
+    The pushes are internal forces, a third-law pair that cancels for the system. With no external force, the center of mass doesn't accelerate, so it stays at rest. The astronauts move apart in a way that keeps it fixed: the lighter one moves farther.
+    (B), (C), and (D) all need a net external force on the system.
+
+- id: apphysc-mech-02-system-external
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1", "2.2"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A person pushes horizontally on block A, which pushes on block B in front of it. Both slide across a rough floor. If the system is chosen to be blocks A and B together, which forces on the system are external?
+  choices:
+    - { id: a, text: "The person's push, the force of A on B, and gravity on both" }
+    - { id: b, text: "The push, gravity, and the floor's normal and friction forces" }
+    - { id: c, text: "The force of A on B, the force of B on A, and the person's push" }
+    - { id: d, text: "Only gravity and the normal forces from the floor on each block" }
+  answer: b
+  explanation: |
+    External forces are exerted by objects outside the system: the person, Earth (gravity), and the floor (normal force and friction).
+    The forces between A and B are internal, so (A) and (C) are wrong. (D) leaves out the person's push and the floor's friction, which cross the system boundary.
+
+- id: apphysc-mech-02-cm-ice-pull
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An 80 kg adult and a 20 kg child stand 10 m apart on frictionless ice, holding opposite ends of a light rope. The adult pulls the rope hand over hand until the two meet. How far does the child move?
+  choices:
+    - { id: a, text: "2 m" }
+    - { id: b, text: "5 m" }
+    - { id: c, text: "8 m" }
+    - { id: d, text: "10 m" }
+  answer: c
+  explanation: |
+    Only internal forces act horizontally, so the center of mass stays put. With the adult at $x = 0$: $x_{\text{cm}} = \dfrac{80(0) + 20(10)}{100} = 2$ m. They meet there, so the adult moves 2 m and the child moves 8 m.
+    (A) is how far the adult moves. (B) assumes they meet in the middle, which would need equal masses. (D) assumes only the child moves, which would need the adult to be anchored.
+
+- id: apphysc-mech-02-cm-empty-space
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    For which of these uniform objects is the center of mass at a point where there is no material?
+  choices:
+    - { id: a, text: "A solid wooden sphere" }
+    - { id: b, text: "A solid rectangular brick" }
+    - { id: c, text: "A thin metal ring" }
+    - { id: d, text: "A straight steel rod" }
+  answer: c
+  explanation: |
+    By symmetry, each object's center of mass is at its geometric center. For the ring that's the middle of the hole, where there's no metal.
+    The centers of the sphere (A), brick (B), and rod (D) are inside the material.
+
+- id: apphysc-mech-02-cm-cut-corner
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A uniform square plate 2 m on a side has its lower-left corner at the origin and sides along the $x$- and $y$-axes. A 1 m × 1 m square is cut out of its upper-right corner. Where is the center of mass of the remaining L-shaped plate?
+  choices:
+    - { id: a, text: "(0.83 m, 0.83 m)" }
+    - { id: b, text: "(1.00 m, 1.00 m)" }
+    - { id: c, text: "(0.75 m, 0.75 m)" }
+    - { id: d, text: "(1.17 m, 1.17 m)" }
+  answer: a
+  explanation: |
+    Treat the removed square as negative mass. Let the full plate have mass 4 units with its center at (1, 1); the cut-out square has mass 1 unit centered at (1.5, 1.5). For the remaining 3 units:
+    $x_{\text{cm}} = \dfrac{4(1) - 1(1.5)}{4 - 1} = \dfrac{2.5}{3} = 0.83$ m, and $y_{\text{cm}}$ is the same by symmetry.
+    (B) is the center of the uncut plate. (C) is the midpoint between (0.5, 0.5) and (1, 1) with no weighting. (D) moves the center of mass toward the missing corner instead of away from it.
+
+- id: apphysc-mech-02-cm-acceleration-condition
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1", "2.5"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A system is made of several objects that push and pull on each other. Under what condition does the velocity of the system's center of mass change?
+  choices:
+    - { id: a, text: "When the objects inside the system exert large forces on each other" }
+    - { id: b, text: "When the objects inside the system move in different directions" }
+    - { id: c, text: "When the net force exerted on the system by its surroundings is not zero" }
+    - { id: d, text: "When any one object in the system speeds up or slows down" }
+  answer: c
+  explanation: |
+    Only a nonzero net external force changes the velocity of the center of mass: $\vec a_{\text{cm}} = \vec F_{\text{net,ext}}/m_{\text{sys}}$.
+    Internal forces (A) cancel in third-law pairs. Objects can move in different directions (B) or one can speed up while another slows down (D) with the center of mass moving at constant velocity.
+
+- id: apphysc-mech-02-cm-boat-walk
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 60 kg person stands at one end of a 4.0 m long, 140 kg boat floating at rest on still water. The person walks to the other end of the boat. Ignoring any horizontal force from the water, how far does the boat move relative to the water?
+  choices:
+    - { id: a, text: "2.0 m" }
+    - { id: b, text: "1.2 m" }
+    - { id: c, text: "1.7 m" }
+    - { id: d, text: "2.8 m" }
+  answer: b
+  explanation: |
+    No external horizontal force acts, so the center of mass of the person–boat system stays fixed. The person moves 4.0 m relative to the boat; call the boat's displacement $d$ (opposite the person), so the person moves $4.0 - d$ relative to the water. Then
+    $60(4.0 - d) = 140\,d$, so $240 = 200\,d$ and $d = 1.2$ m.
+    (C) is $60(4.0)/140$, which forgets that the person's displacement relative to the water is less than 4.0 m. (D) is how far the person moves relative to the water. (A) splits the 4.0 m equally between person and boat, which would need equal masses.
+
+- id: apphysc-mech-02-cm-decreasing-density
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A rod's linear mass density decreases steadily from its left end to its right end. Where is the rod's center of mass?
+  choices:
+    - { id: a, text: "To the left of the rod's midpoint" }
+    - { id: b, text: "Exactly at the rod's midpoint" }
+    - { id: c, text: "To the right of the rod's midpoint" }
+    - { id: d, text: "At the left end, where it is densest" }
+  answer: a
+  explanation: |
+    More of the mass is in the left half, so the weighted average position is left of the midpoint. It can't be at the very end (D), because there's mass all along the rod. The midpoint (B) is only right for a uniform rod.
+
+- id: apphysc-mech-02-cm-earth-moon
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Earth has mass $6.0 \times 10^{24}$ kg and radius $6.4 \times 10^6$ m. The Moon has mass $7.3 \times 10^{22}$ kg, and its center is $3.8 \times 10^8$ m from Earth's center. Where is the center of mass of the Earth–Moon system?
+  choices:
+    - { id: a, text: "About 1.9 × 10⁸ m from Earth's center, halfway to the Moon" }
+    - { id: b, text: "About 4.6 × 10⁶ m from Earth's center, beneath Earth's surface" }
+    - { id: c, text: "About 4.6 × 10⁶ m from Earth's surface, out in space toward the Moon" }
+    - { id: d, text: "Exactly at Earth's center, because the Moon's mass is negligible" }
+  answer: b
+  explanation: |
+    With Earth's center at $x = 0$: $x_{\text{cm}} = \dfrac{(7.3 \times 10^{22})(3.8 \times 10^8)}{6.0 \times 10^{24} + 7.3 \times 10^{22}} = 4.6 \times 10^6$ m. That's less than Earth's radius, so it's inside Earth, about 1,800 km below the surface.
+    (A) ignores the mass difference. (C) measures from the wrong place. (D) is close but not exact: the Moon's mass is about 1.2% of Earth's, enough to shift the center of mass by thousands of kilometers.
+
+- id: apphysc-mech-02-cm-rod-one-plus
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.1"]
+  cedTopics: ["2.1"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A rod lies along the $x$-axis from $x = 0$ to $x = L$. Its linear mass density is $\lambda = \lambda_0\left(1 + \dfrac{x}{L}\right)$, where $\lambda_0$ is a constant. Where is its center of mass?
+  choices:
+    - { id: a, text: "x = L/2" }
+    - { id: b, text: "x = 2L/3" }
+    - { id: c, text: "x = 7L/12" }
+    - { id: d, text: "x = 5L/9" }
+  answer: d
+  explanation: |
+    $M = \int_0^L \lambda_0\left(1 + \dfrac xL\right)dx = \dfrac32\lambda_0L$ and $\int_0^L x\,\lambda_0\left(1 + \dfrac xL\right)dx = \lambda_0\left(\dfrac{L^2}{2} + \dfrac{L^2}{3}\right) = \dfrac56\lambda_0L^2$. So $x_{\text{cm}} = \dfrac{5L^2/6}{3L/2} = \dfrac{5L}{9}$, a bit past the middle.
+    (A) is for a uniform rod. (B) is for $\lambda \propto x$, which is much more lopsided (zero density at $x = 0$). (C) averages the results for a uniform rod and a rod with $\lambda \propto x$, which isn't how a center of mass combines.
+
+# ---------------------------------------------------------------------------
+# 2.2 Forces and free-body diagrams
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-ball-rising-forces
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A ball has been thrown straight up and is still rising. Air resistance is negligible. Which forces act on the ball?
+  choices:
+    - { id: a, text: "Gravity downward and the force of the throw upward" }
+    - { id: b, text: "Only an upward force, larger than gravity, from the throw" }
+    - { id: c, text: "Gravity downward and nothing else" }
+    - { id: d, text: "No forces at all until the ball reaches the top" }
+  answer: c
+  explanation: |
+    Once the ball leaves the hand, nothing touches it, so the only force is gravity from Earth. The ball keeps rising because it's already moving upward, not because a force pushes it up.
+    (A) and (B) include a "force of the throw", but the hand's push stopped when the ball left it. (D) leaves out gravity, which is what slows the ball down.
+
+- id: apphysc-mech-02-fbd-incline-sliding-up
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.7"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A block was given a push and is now sliding **up** a rough incline that rises to the right, as shown. Which free-body diagram best shows the forces on the block while it slides up?
+  image: ./images/unit-2/incline-up-scene.svg
+  imageAlt: "A block on an incline rising to the right at 37°, with a velocity arrow pointing up the slope toward the upper right."
+  choices:
+    - id: a
+      text: "Normal force up and to the left, gravity down, friction up and to the right along the slope"
+      image: ./images/unit-2/incline-up-fbd-b.svg
+    - id: b
+      text: "Normal force straight up, gravity down, and friction down and to the left along the slope"
+      image: ./images/unit-2/incline-up-fbd-d.svg
+    - id: c
+      text: "Normal force up and to the left, gravity down, friction down and to the left along the slope"
+      image: ./images/unit-2/incline-up-fbd-a.svg
+    - id: d
+      text: "Normal force up and left, gravity down, friction down the slope, and a force up the slope"
+      image: ./images/unit-2/incline-up-fbd-c.svg
+  answer: c
+  explanation: |
+    Three things touch or pull on the block: Earth (gravity, straight down), and the incline, which pushes perpendicular to its surface (normal force, up and to the left) and along its surface opposite the sliding (kinetic friction, down the slope).
+    (A) points friction the wrong way: kinetic friction opposes the block's motion relative to the surface. (B) draws the normal force vertical, but it's perpendicular to the incline. (D) adds a "force of motion": nothing pushes the block up the slope once the push ends; it slides up because it's already moving.
+
+- id: apphysc-mech-02-push-down-normal
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.4"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A student pushes on a box at rest on a level floor. The push is directed downward at 30° below the horizontal, and the box doesn't move. How does the normal force from the floor compare with the box's weight $mg$?
+  choices:
+    - { id: a, text: "It is greater than mg, because the push presses the box into the floor." }
+    - { id: b, text: "It equals mg, because the normal force always equals the weight." }
+    - { id: c, text: "It is less than mg, because part of the push supports the box." }
+    - { id: d, text: "It equals the push, because the box isn't accelerating at all." }
+  answer: a
+  explanation: |
+    Vertically, the box is in equilibrium: $F_N = mg + F\sin 30°$. The downward part of the push adds to the weight, so the floor pushes up harder.
+    (B) assumes $F_N = mg$, which only holds when no other vertical forces act. (C) would be true for a push angled upward. (D) confuses the normal force with the applied force.
+
+- id: apphysc-mech-02-car-forward-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A car speeds up along a level road. Which object exerts the forward force on the car that causes it to speed up?
+  choices:
+    - { id: a, text: "The car's engine, which pushes the car forward" }
+    - { id: b, text: "The road, through friction on the tires" }
+    - { id: c, text: "The air, which pushes on the back of the car" }
+    - { id: d, text: "The car's wheels, which push the car forward" }
+  answer: b
+  explanation: |
+    The engine turns the wheels, and the tires push backward on the road. By Newton's third law the road pushes forward on the tires with static friction. That's the external force that accelerates the car.
+    The engine (A) and the wheels (D) are parts of the car, and a system can't exert a net force on itself. The air (C) pushes backward on a moving car, not forward.
+
+- id: apphysc-mech-02-fbd-hilltop
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2", "2.10"]
+  cedTopics: ["2.2", "2.10"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A car drives at constant speed over the top of a rounded hill. Which diagram best shows the vertical forces on the car at the very top? (The forward and backward forces on it are balanced and aren't shown.)
+  choices:
+    - id: a
+      text: "Upward normal force and downward gravitational force of equal length"
+      image: ./images/unit-2/hilltop-fbd-a.svg
+    - id: b
+      text: "Upward normal force longer than the downward gravitational force"
+      image: ./images/unit-2/hilltop-fbd-c.svg
+    - id: c
+      text: "Only a downward gravitational force, with no normal force drawn"
+      image: ./images/unit-2/hilltop-fbd-d.svg
+    - id: d
+      text: "Upward normal force shorter than the downward gravitational force"
+      image: ./images/unit-2/hilltop-fbd-b.svg
+  answer: d
+  explanation: |
+    At the top, the car is moving along a curve whose center is below it, so it has a centripetal acceleration downward. The net force must point down: $mg - F_N = mv^2/r$, so $F_N < mg$.
+    (A) would mean zero net force, which is only true on flat ground. (B) gives an upward net force, which happens at the bottom of a dip. (C) would only be true if the car were going fast enough to leave the road.
+
+- id: apphysc-mech-02-incline-axes
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A block slides down a straight incline. Which choice of coordinate axes makes Newton's second law simplest to apply?
+  choices:
+    - { id: a, text: "One axis parallel to the incline and one perpendicular to it" }
+    - { id: b, text: "One axis horizontal and one axis vertical, as usual" }
+    - { id: c, text: "One axis along the gravitational force and one along friction" }
+    - { id: d, text: "Any axes; every choice takes the same amount of work" }
+  answer: a
+  explanation: |
+    The acceleration is along the incline, so an axis parallel to it puts all of the acceleration on one axis and makes the perpendicular acceleration zero. The normal force and friction then lie along the axes too, and only gravity needs splitting into components.
+    With horizontal and vertical axes (B), the acceleration, the normal force, and friction all need components. (C) doesn't give perpendicular axes. (D) is true in principle (every choice gives the right answer) but not in effort.
+
+- id: apphysc-mech-02-incline-normal-calc
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 4.0 kg block rests on a rough incline at 37° above the horizontal. What is the magnitude of the normal force on the block? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "24 N" }
+    - { id: b, text: "40 N" }
+    - { id: c, text: "50 N" }
+    - { id: d, text: "32 N" }
+  answer: d
+  explanation: |
+    Perpendicular to the incline nothing accelerates, so $F_N = mg\cos 37° = (4.0)(10)(0.8) = 32$ N.
+    (A) uses sine, which gives the component of gravity along the slope (balanced here by static friction). (B) is the full weight, which only equals the normal force on level ground. (C) divides by cos 37° instead of multiplying.
+
+- id: apphysc-mech-02-contact-force-origin
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    At the scale of atoms, what causes the normal force a table exerts on a book resting on it?
+  choices:
+    - { id: a, text: "Gravitational attraction between the atoms of the book and the table" }
+    - { id: b, text: "Electric forces between the atoms at the two surfaces" }
+    - { id: c, text: "Air pressure trapped in the gap between the two surfaces" }
+    - { id: d, text: "The book's inertia resisting being pulled through the table" }
+  answer: b
+  explanation: |
+    Contact forces, including normal force, friction, and tension, are the large-scale result of electric forces between atoms. The electrons in the book's surface atoms repel those in the table's.
+    Gravity between the atoms (A) is far too weak. There's no trapped layer of air (C), and the atmosphere pushes on the book from all sides. Inertia (D) isn't a force.
+
+- id: apphysc-mech-02-puck-not-a-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.4"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A hockey puck slides across frictionless ice after being hit. Which of these should **not** appear on the puck's free-body diagram?
+  choices:
+    - { id: a, text: "The gravitational force exerted on it by Earth" }
+    - { id: b, text: "The upward normal force exerted by the ice" }
+    - { id: c, text: "The stick's forward push, which keeps it moving" }
+    - { id: d, text: "All three of these belong on the diagram" }
+  answer: c
+  explanation: |
+    The stick stopped touching the puck when it was hit. The puck keeps moving at constant velocity because no net force acts on it (Newton's first law), not because something pushes it.
+    Gravity (A) and the normal force (B) are real and balance each other, so (D) is wrong too.
+
+- id: apphysc-mech-02-elevator-box-constant
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.4"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A box sits on the floor of an elevator that is moving **upward at constant speed**. How does the normal force on the box compare with the gravitational force on it?
+  choices:
+    - { id: a, text: "The normal force is larger, because the elevator is moving up." }
+    - { id: b, text: "The normal force is smaller, because the box is moving away from Earth." }
+    - { id: c, text: "The two forces are equal, because the box's velocity is constant." }
+    - { id: d, text: "The normal force is zero, because the box is moving with the floor." }
+  answer: c
+  explanation: |
+    Constant velocity means zero acceleration, so the net force is zero and $F_N = mg$. The direction of motion doesn't matter.
+    (A) is true only while the elevator speeds up going up (or slows down going down). (B) mixes up motion with acceleration. (D) would mean the box is in free fall.
+
+- id: apphysc-mech-02-sled-rope-normal
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 10 kg sled on frictionless ice is pulled by a rope with a tension of 40 N directed 37° above the horizontal. What is the normal force exerted by the ice on the sled? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "76 N" }
+    - { id: b, text: "100 N" }
+    - { id: c, text: "124 N" }
+    - { id: d, text: "68 N" }
+  answer: a
+  explanation: |
+    The sled doesn't accelerate vertically: $F_N + 40\sin 37° = mg$, so $F_N = 100 - 24 = 76$ N.
+    (B) ignores the rope's upward pull. (C) adds the vertical part of the tension instead of subtracting it. (D) subtracts the horizontal part ($40\cos 37° = 32$ N) instead of the vertical part.
+
+- id: apphysc-mech-02-picture-frame-forces
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A picture frame hangs at rest from two strings, each attached to a separate nail. The frame doesn't touch the wall. How many forces should its free-body diagram show?
+  choices:
+    - { id: a, text: "Two: gravity and one combined tension" }
+    - { id: b, text: "Three: gravity and the tension from each string" }
+    - { id: c, text: "Four: gravity, two tensions, and a normal force" }
+    - { id: d, text: "Five: gravity, two tensions, and two nail forces" }
+  answer: b
+  explanation: |
+    The frame interacts with Earth (gravity) and with each string (one tension per string). Each string is a separate object, so each gets its own arrow.
+    (A) combines the strings into one force, which hides information. There's no normal force (C) because the frame doesn't touch the wall. The nails (D) pull on the strings, not on the frame.
+
+- id: apphysc-mech-02-block-against-wall
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2", "2.7"]
+  cedTopics: ["2.2", "2.7"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A block is held at rest against a vertical wall by a horizontal push $F$ perpendicular to the wall. If the push is doubled to $2F$ and the block stays at rest, what happens to the friction force exerted by the wall on the block?
+  choices:
+    - { id: a, text: "It doubles, because the normal force on the block doubles." }
+    - { id: b, text: "It stays the same, because it still just balances the block's weight." }
+    - { id: c, text: "It halves, because the stronger push now holds the block up." }
+    - { id: d, text: "It becomes zero, because the push alone now supports the block." }
+  answer: b
+  explanation: |
+    The block is in equilibrium vertically, and the only upward force is static friction, so $F_{f,s} = mg$ no matter how hard you push. Doubling the push doubles the normal force and so doubles the **maximum** static friction, $\mu_sF_N$, but the actual friction stays at $mg$.
+    (A) treats $\mu_sF_N$ as the friction instead of its maximum. (C) and (D) give the horizontal push a vertical role it can't have.
+
+- id: apphysc-mech-02-string-direction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A taut string is tied to a block. In which direction does the string's force on the block point?
+  choices:
+    - { id: a, text: "Along the string, away from the block" }
+    - { id: b, text: "Along the string, toward the block" }
+    - { id: c, text: "Perpendicular to the string" }
+    - { id: d, text: "Straight up, opposite to gravity" }
+  answer: a
+  explanation: |
+    A string can only pull, and it pulls along its own length. The arrow on the block's free-body diagram starts at the block and points out along the string.
+    (B) would be a push, which a string can't exert. (C) describes a normal force, and (D) is only true for a vertical string.
+
+- id: apphysc-mech-02-fbd-side-by-side
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A crate is pushed to the right by a person and pulled to the right by a rope. On an AP free-body diagram, how should these two forces be drawn?
+  choices:
+    - { id: a, text: "As one arrow labeled with the sum of the two forces" }
+    - { id: b, text: "As two arrows drawn on top of each other along one line" }
+    - { id: c, text: "As two separate arrows starting on the dot, side by side" }
+    - { id: d, text: "As horizontal and vertical components of each force" }
+  answer: c
+  explanation: |
+    The CED's rule: each force is its own straight arrow starting on the dot, and forces in the same direction are drawn side by side so both are visible.
+    A single combined arrow (A) hides one of the forces. Overlapping arrows (B) look like one force. Components (D) don't belong on the diagram.
+
+# ---------------------------------------------------------------------------
+# 2.3 Newton's third law
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-truck-car-collision
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A loaded truck collides head-on with a small car. During the collision, how does the force of the truck on the car compare with the force of the car on the truck?
+  choices:
+    - { id: a, text: "The truck's force on the car is larger, because the truck has more mass." }
+    - { id: b, text: "The car's force on the truck is larger, because the car decelerates more." }
+    - { id: c, text: "They are equal only if the two vehicles were moving at the same speed." }
+    - { id: d, text: "They are equal in size and opposite in direction at every instant." }
+  answer: d
+  explanation: |
+    The two forces are a third-law pair, so they're always equal and opposite, whatever the masses or speeds. The car's acceleration is larger only because the same force acts on a smaller mass.
+    (A) and (C) tie the forces to mass or speed, and (B) confuses the car's larger acceleration with a larger force.
+
+- id: apphysc-mech-02-weight-partner
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A book rests on a table. According to Newton's third law, what is the partner of the gravitational force Earth exerts on the book?
+  choices:
+    - { id: a, text: "The gravitational force the book exerts on Earth" }
+    - { id: b, text: "The normal force the table exerts on the book" }
+    - { id: c, text: "The force the book exerts downward on the table" }
+    - { id: d, text: "The normal force the floor exerts on the table" }
+  answer: a
+  explanation: |
+    Third-law partners are the same kind of force between the same two objects. Earth pulls the book down, so the book pulls Earth up, both gravitationally.
+    (B) is equal and opposite here, but it acts on the same object (the book) and is a different kind of force; it balances the weight because of the first law. (C) is the partner of the table's normal force on the book. (D) involves neither Earth nor the book.
+
+- id: apphysc-mech-02-contact-force-front
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: two-blocks-contact
+  prompt: |
+    On a frictionless floor, a horizontal 16 N push is applied to a 2 kg block, which pushes a 6 kg block in front of it. What is the magnitude of the force the 2 kg block exerts on the 6 kg block?
+  choices:
+    - { id: a, text: "4 N" }
+    - { id: b, text: "16 N" }
+    - { id: c, text: "8 N" }
+    - { id: d, text: "12 N" }
+  answer: d
+  explanation: |
+    Both blocks together: $a = 16/8 = 2$ m/s². The only horizontal force on the 6 kg block is the contact force, so it equals $(6)(2) = 12$ N.
+    (A) is the net force on the 2 kg block ($16 - 12$). (B) assumes the whole push passes through unchanged, which would leave nothing to accelerate the 2 kg block. (C) splits the push equally.
+
+- id: apphysc-mech-02-contact-force-swap
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: two-blocks-contact
+  prompt: |
+    A 2 kg block and a 6 kg block sit side by side on a frictionless floor. First, a horizontal 16 N push is applied to the 2 kg block, so it pushes the 6 kg block. Then the same push is applied from the other side to the 6 kg block instead. How does the contact force between the blocks in the second case compare with the first?
+  choices:
+    - { id: a, text: "It is the same, because the push and total mass haven't changed." }
+    - { id: b, text: "It is smaller: 4 N instead of 12 N." }
+    - { id: c, text: "It is larger: 12 N instead of 4 N." }
+    - { id: d, text: "It is the same, because the forces are a third-law pair." }
+  answer: b
+  explanation: |
+    The acceleration is 2 m/s² either way. The contact force is what accelerates the block in front. In the first case that's the 6 kg block: $(6)(2) = 12$ N. In the second case it's the 2 kg block: $(2)(2) = 4$ N.
+    (A) is right about the acceleration but not the contact force. (C) has the two cases reversed. (D) is true within each case (the two blocks push on each other equally), but it doesn't make the force the same in both cases.
+
+- id: apphysc-mech-02-tug-of-war
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    In a tug-of-war with a light rope, Team A drags Team B across the field. Which statement is correct?
+  choices:
+    - { id: a, text: "Team A pulls on the rope harder than Team B does." }
+    - { id: b, text: "The rope's tension is larger at Team A's end than at Team B's." }
+    - { id: c, text: "Team A pulls on Team B harder than Team B pulls on Team A." }
+    - { id: d, text: "The ground pushes Team A forward harder than it pushes Team B." }
+  answer: d
+  explanation: |
+    A light rope has the same tension everywhere, so it pulls on each team equally, and each team pulls on it equally. The difference is outside the rope: the ground's friction on Team A's feet is larger than the rope's pull, while the ground's friction on Team B is smaller than it.
+    (A) and (B) contradict the equal tension in a light rope, and (C) contradicts Newton's third law.
+
+- id: apphysc-mech-02-pairs-dont-cancel
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    The two forces in a Newton's third-law pair are equal and opposite. Why don't they cancel each other out?
+  choices:
+    - { id: a, text: "They do cancel, which is why objects keep a constant velocity." }
+    - { id: b, text: "One of them always acts slightly later than the other." }
+    - { id: c, text: "They act on two different objects, not on the same one." }
+    - { id: d, text: "One of them is always larger when one object is heavier." }
+  answer: c
+  explanation: |
+    Forces only cancel when they act on the same object. Each force in a pair acts on a different object, so each one affects only its own object's motion.
+    (A) confuses the third law with equilibrium. (B) and (D) are false: the forces in a pair are simultaneous and always equal in size.
+
+- id: apphysc-mech-02-ideal-string-tension
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Two blocks on a frictionless table are joined by a light, inextensible string. A force pulls the front block, and both accelerate together. How does the tension at the string's front end compare with the tension at its back end?
+  choices:
+    - { id: a, text: "They are equal, because the string's mass is negligible." }
+    - { id: b, text: "The front is larger, because it's closer to the applied force." }
+    - { id: c, text: "The back is larger, because it pulls the heavier load." }
+    - { id: d, text: "They are equal only if the two blocks have equal masses." }
+  answer: a
+  explanation: |
+    For any piece of the string, the difference in tension between its two ends equals its mass times its acceleration. With negligible mass, that difference is zero: an ideal string has the same tension everywhere, whatever the blocks' masses.
+    (B) and (C) would be true for a string with significant mass, and (D) ties the tension to the blocks, which don't affect this.
+
+- id: apphysc-mech-02-heavy-rope-midpoint
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A uniform rope of mass 3.0 kg and length 3.0 m lies straight on a frictionless floor. One end is pulled along the rope's length with a constant 18 N force. What is the tension at the rope's midpoint?
+  choices:
+    - { id: a, text: "18 N" }
+    - { id: b, text: "6 N" }
+    - { id: c, text: "12 N" }
+    - { id: d, text: "9 N" }
+  answer: d
+  explanation: |
+    The whole rope accelerates at $a = 18/3.0 = 6$ m/s². The trailing half has mass 1.5 kg, and the only horizontal force on it is the tension at the midpoint, so $T = (1.5)(6) = 9$ N.
+    (A) treats the rope as ideal, with the same tension everywhere. (B) is the acceleration's value, not a force. (C) would be the tension one-third of the way from the pulled end, where two-thirds of the rope trails behind.
+
+- id: apphysc-mech-02-hanging-rope-tension
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A uniform rope of mass 2.0 kg and length 4.0 m hangs at rest from a ceiling. What is the tension in the rope at a point 1.0 m above its bottom end? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "15 N" }
+    - { id: b, text: "5 N" }
+    - { id: c, text: "20 N" }
+    - { id: d, text: "10 N" }
+  answer: b
+  explanation: |
+    The tension at a point supports the rope below it. The bottom 1.0 m is a quarter of the rope, 0.5 kg, so $T = (0.5)(10) = 5$ N.
+    (A) is the tension 1.0 m below the ceiling, where 3.0 m of rope hangs below. (C) is the tension at the ceiling. (D) is the tension at the midpoint.
+
+- id: apphysc-mech-02-ideal-pulley
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A light string passes over an ideal pulley, which has negligible mass and a frictionless axle. What does the pulley do to the string's tension?
+  choices:
+    - { id: a, text: "It doubles the tension on the far side of the pulley." }
+    - { id: b, text: "It reduces the tension by the force needed to turn it." }
+    - { id: c, text: "It changes the direction of the string but not the tension." }
+    - { id: d, text: "It makes the tension equal to the weight of the lighter object." }
+  answer: c
+  explanation: |
+    An ideal pulley has no mass to accelerate and no friction to overcome, so the tension is the same on both sides. It only redirects the string.
+    (B) describes a real pulley with mass or friction (a Unit 5 topic). (A) and (D) have no basis.
+
+- id: apphysc-mech-02-block-on-heavy-rope
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 4.0 kg block hangs at rest from the bottom of a uniform 1.0 kg rope, whose top is tied to a ceiling. What is the tension at the rope's midpoint? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "40 N" }
+    - { id: b, text: "50 N" }
+    - { id: c, text: "25 N" }
+    - { id: d, text: "45 N" }
+  answer: d
+  explanation: |
+    The midpoint supports the block and the lower half of the rope: $(4.0 + 0.5)(10) = 45$ N.
+    (A) is the tension at the bottom of the rope, which holds only the block. (B) is the tension at the ceiling, which holds everything. (C) is half of (B), as if the tension fell to zero at the bottom.
+
+- id: apphysc-mech-02-apple-pulls-earth
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.6"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 0.20 kg apple falls from a tree. While it falls, what is the magnitude of the gravitational force the apple exerts on Earth? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "2.0 N" }
+    - { id: b, text: "Zero, because the apple's mass is tiny compared with Earth's" }
+    - { id: c, text: "A tiny force, smaller by the ratio of the two masses" }
+    - { id: d, text: "It depends on how far the apple has fallen" }
+  answer: a
+  explanation: |
+    Earth pulls the apple with $mg = (0.20)(10) = 2.0$ N, so by Newton's third law the apple pulls Earth with 2.0 N. Earth's acceleration from that force is tiny because its mass is huge, but the force isn't.
+    (B) and (C) confuse a small acceleration with a small force. (D) is wrong near the surface, where $g$ is effectively constant.
+
+- id: apphysc-mech-02-push-dashboard
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.1", "2.3"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A passenger in a car stopped on level ground with its brakes off pushes hard on the dashboard. Why doesn't the car roll forward?
+  choices:
+    - { id: a, text: "The push is far too small to overcome the car's large inertia." }
+    - { id: b, text: "The road's friction on the tires cancels the passenger's push." }
+    - { id: c, text: "Both the push and the seat's push back on the passenger are internal." }
+    - { id: d, text: "The dashboard pushes back with an equal force that cancels the push." }
+  answer: c
+  explanation: |
+    Take the car and passenger together as the system. The push on the dashboard and the seat's push on the passenger are internal, so they can't accelerate the system's center of mass. Only an external force, like one from the road, can.
+    (A) is wrong because any net external force, however small, would accelerate the car. (B) has no friction to cancel: with internal forces only, nothing needs balancing. (D) names a real third-law pair, but those two forces act on different objects and don't cancel; the reason is that both are internal.
+
+- id: apphysc-mech-02-horse-and-cart
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.3"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A horse pulls a cart forward, and the cart pulls back on the horse with an equal force. How can the horse and cart speed up together?
+  choices:
+    - { id: a, text: "The horse pulls the cart slightly before the cart pulls back on the horse." }
+    - { id: b, text: "The ground pushes the horse forward harder than the cart pulls it back." }
+    - { id: c, text: "The horse's pull on the cart is actually larger than the cart's pull back." }
+    - { id: d, text: "They can't; equal and opposite forces mean neither one accelerates." }
+  answer: b
+  explanation: |
+    Look at the horse alone: the cart pulls it back, and static friction from the ground (the partner of the horse's hooves pushing back on the ground) pushes it forward. When the ground's push is larger, the horse accelerates. For the horse–cart system, the forward friction on the horse exceeds the backward friction on the cart's wheels.
+    (A) and (C) contradict Newton's third law. (D) puts both forces of a pair on one object, where they'd cancel; they act on different objects.
+
+# ---------------------------------------------------------------------------
+# 2.4 Newton's first law
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-cruising-net-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A car travels along a straight, level highway at a constant 25 m/s. What is the net force on the car?
+  choices:
+    - { id: a, text: "Forward, just large enough to overcome air resistance" }
+    - { id: b, text: "Zero, because the car's velocity is constant" }
+    - { id: c, text: "Forward, and proportional to the car's speed" }
+    - { id: d, text: "Backward, because air resistance acts on the car" }
+  answer: b
+  explanation: |
+    Constant velocity means zero acceleration, so the net force is zero (Newton's first law). The road's forward push on the tires exactly balances air resistance and rolling friction.
+    (A) and (C) assume motion needs a net force; a forward net force would make the car speed up. (D) would make it slow down.
+
+- id: apphysc-mech-02-sign-symmetric
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 200 N sign hangs at rest from two cables. Each cable makes an angle of 30° with the horizontal, one on each side. What is the tension in each cable?
+  choices:
+    - { id: a, text: "100 N" }
+    - { id: b, text: "115 N" }
+    - { id: c, text: "400 N" }
+    - { id: d, text: "200 N" }
+  answer: d
+  explanation: |
+    The horizontal parts of the tensions cancel by symmetry. Vertically, $2T\sin 30° = 200$ N, so $2T(0.5) = 200$ and $T = 200$ N, as large as the whole weight.
+    (A) splits the weight equally, which would only work for vertical cables. (B) uses cos 30° instead of sin 30°. (C) is $200/\sin 30°$, which forgets that the two cables share the load.
+
+- id: apphysc-mech-02-horizontal-cable
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 60 N lamp hangs from a knot. One cable runs horizontally from the knot to a wall. A second cable runs from the knot up to the ceiling at 37° above the horizontal. What is the tension in the horizontal cable? (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "60 N" }
+    - { id: b, text: "100 N" }
+    - { id: c, text: "80 N" }
+    - { id: d, text: "45 N" }
+  answer: c
+  explanation: |
+    Only the angled cable can hold the lamp up: $T_2\sin 37° = 60$ N, so $T_2 = 100$ N. Horizontally, the flat cable balances the angled cable's horizontal part: $T_1 = T_2\cos 37° = (100)(0.8) = 80$ N.
+    (A) is the weight, which the horizontal cable can't support at all. (B) is the angled cable's tension. (D) multiplies the weight by tan 37° instead of dividing by it.
+
+- id: apphysc-mech-02-sled-unbalanced
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4", "2.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A sled on frictionless, level ice is pulled by a rope angled 30° above the horizontal. The sled stays on the ice. Which describes the forces and motion?
+  choices:
+    - { id: a, text: "Vertical forces balance; horizontal forces don't, so the sled speeds up along the ice." }
+    - { id: b, text: "Horizontal forces balance; vertical forces don't, so the sled rises off the ice." }
+    - { id: c, text: "All the forces balance, so the sled moves at a constant velocity along the ice." }
+    - { id: d, text: "No forces balance, so the sled speeds up at 30° above the horizontal." }
+  answer: a
+  explanation: |
+    The sled doesn't leave the ice, so the vertical forces (the normal force and the rope's upward part balancing gravity) sum to zero. Horizontally only the rope's forward part acts, so the sled accelerates along the ice. Its velocity changes only in the direction of the unbalanced force.
+    (B) contradicts the sled staying on the ice. (C) ignores the rope's unbalanced horizontal part. (D) would need an unbalanced vertical force too.
+
+- id: apphysc-mech-02-which-inertial
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Which observer is in an inertial reference frame (to a good approximation)?
+  choices:
+    - { id: a, text: "A rider on a merry-go-round that turns at a steady rate" }
+    - { id: b, text: "A driver in a car that is speeding up on a straight, level road" }
+    - { id: c, text: "A passenger on a city bus that is braking to a stop" }
+    - { id: d, text: "A passenger on a train at constant velocity on straight track" }
+  answer: d
+  explanation: |
+    An inertial frame is one in which Newton's first law holds; any frame moving at constant velocity relative to the ground qualifies. In the train, a ball set on the floor stays put.
+    The other three frames accelerate: the merry-go-round (A) changes direction constantly, and the car (B) and bus (C) change speed. In each, objects seem to start moving with no force on them.
+
+- id: apphysc-mech-02-bus-braking-ball
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A ball sits on the smooth floor of a bus moving at constant velocity. When the bus brakes, the ball rolls toward the front of the bus. How does an observer standing on the ground explain this?
+  choices:
+    - { id: a, text: "Braking creates a forward force on everything inside the bus." }
+    - { id: b, text: "The ball keeps moving at its old velocity while the bus slows down." }
+    - { id: c, text: "The floor pushes the ball forward when the bus starts to slow." }
+    - { id: d, text: "The ball's inertia is a force that pushes it forward during braking." }
+  answer: b
+  explanation: |
+    On a smooth floor, no horizontal force acts on the ball, so in the ground's inertial frame it keeps its velocity (Newton's first law). The bus slows down underneath it, so the ball moves toward the front relative to the bus.
+    (A) and (D) invent forces with nothing exerting them; inertia is a property, not a force. (C) has the floor pushing the wrong way, and a smooth floor exerts no horizontal force anyway.
+
+- id: apphysc-mech-02-third-force-equilibrium
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Three forces act on an object that stays at rest. One is 3 N toward the east, and another is 4 N toward the north. What is the third force?
+  choices:
+    - { id: a, text: "5 N, directed 53° south of west" }
+    - { id: b, text: "5 N, directed 37° south of west" }
+    - { id: c, text: "7 N, directed exactly southwest" }
+    - { id: d, text: "5 N, directed 53° north of east" }
+  answer: a
+  explanation: |
+    For zero net force, the third force must cancel the sum of the other two, $(3, 4)$ N. So it's $(-3, -4)$ N: 3 N west and 4 N south, with magnitude 5 N. Its angle below the west direction is $\tan^{-1}(4/3) = 53°$.
+    (B) uses $\tan^{-1}(3/4)$, measured from the wrong axis. (C) adds the magnitudes. (D) is the sum of the two given forces, not the force that cancels it.
+
+- id: apphysc-mech-02-spacecraft-coasting
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A spacecraft far from any star or planet moves at 2000 m/s. Its engines are then switched off. What happens to its motion?
+  choices:
+    - { id: a, text: "It gradually slows down and eventually stops." }
+    - { id: b, text: "It stops almost immediately without its engines." }
+    - { id: c, text: "It keeps moving at 2000 m/s in a straight line." }
+    - { id: d, text: "It keeps its speed but slowly curves off course." }
+  answer: c
+  explanation: |
+    With no net force, velocity stays constant, both speed and direction (Newton's first law). Nothing out there pushes back on the spacecraft.
+    (A) and (B) assume motion needs a force to keep going. (D) would need a sideways force to change the direction.
+
+- id: apphysc-mech-02-terminal-net-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4", "2.9"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A skydiver falls straight down at a constant terminal speed of 55 m/s. What is the net force on the skydiver?
+  choices:
+    - { id: a, text: "Downward and equal to the skydiver's weight" }
+    - { id: b, text: "Downward, but smaller than the skydiver's weight" }
+    - { id: c, text: "Upward, because air resistance is the larger force" }
+    - { id: d, text: "Zero, because the skydiver's velocity is constant" }
+  answer: d
+  explanation: |
+    At terminal speed the velocity doesn't change, so the net force is zero: air resistance up exactly balances gravity down.
+    (A) ignores air resistance. (B) describes the skydiver earlier, while still speeding up. (C) would slow the skydiver down, as happens right after a parachute opens.
+
+- id: apphysc-mech-02-clothesline-sag
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 20 N wet shirt hangs from the middle of a light clothesline. The two halves of the line each sag 5.0° below the horizontal. What is the tension in the line? (sin 5.0° = 0.087, cos 5.0° = 0.996)
+  choices:
+    - { id: a, text: "10 N" }
+    - { id: b, text: "20 N" }
+    - { id: c, text: "115 N" }
+    - { id: d, text: "230 N" }
+  answer: c
+  explanation: |
+    At the shirt, each half of the line pulls up with $T\sin 5.0°$, and together they hold the weight: $2T(0.087) = 20$ N, so $T = 115$ N. A nearly flat line needs a huge tension, because only a small part of each pull is vertical.
+    (A) splits the weight as if the line were vertical. (B) assumes the tension equals the weight. (D) forgets that two halves share the load.
+
+- id: apphysc-mech-02-crate-constant-push
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4", "2.7"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A worker pushes a crate across a level floor at a constant velocity with a horizontal force of 120 N. What is the friction force on the crate?
+  choices:
+    - { id: a, text: "120 N, opposite the push" }
+    - { id: b, text: "Less than 120 N, opposite the push, so the crate can move" }
+    - { id: c, text: "More than 120 N, because static friction is the larger kind" }
+    - { id: d, text: "It can't be found without the coefficient of friction" }
+  answer: a
+  explanation: |
+    Constant velocity means zero net force, so friction exactly balances the push: 120 N backward.
+    (B) assumes the crate needs a net forward force to keep moving; that would make it speed up. (C) is wrong because the crate is sliding, so friction is kinetic. (D) misses that equilibrium alone fixes the friction here.
+
+- id: apphysc-mech-02-sideways-net-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4", "2.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A puck slides east across frictionless ice at 3 m/s. A constant force toward the north then acts on it for 2 s. What happens to the puck's velocity during those 2 s?
+  choices:
+    - { id: a, text: "It turns to point north, and the eastward motion stops." }
+    - { id: b, text: "The eastward part stays 3 m/s while a northward part grows." }
+    - { id: c, text: "It keeps pointing east but the puck speeds up." }
+    - { id: d, text: "The eastward part shrinks while the northward part grows." }
+  answer: b
+  explanation: |
+    Forces balanced along one direction leave the velocity unchanged in that direction. Nothing acts east–west, so the eastward velocity stays 3 m/s. The northward force builds up a northward velocity, so the path curves north.
+    (A) and (D) need a westward force to remove the eastward motion. (C) would need the force to point east.
+
+- id: apphysc-mech-02-cable-angle-tension
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A heavy chandelier hangs at rest from two identical cables, each making the same angle $\theta$ with the **vertical**. Which change reduces the tension in each cable?
+  choices:
+    - { id: a, text: "Moving the attachment points farther apart, so θ increases" }
+    - { id: b, text: "Using shorter cables attached at the same two points" }
+    - { id: c, text: "Using cables twice as strong, so each holds more weight" }
+    - { id: d, text: "Moving the attachment points closer together, so θ decreases" }
+  answer: d
+  explanation: |
+    Vertically, $2T\cos\theta = mg$, so $T = \dfrac{mg}{2\cos\theta}$. Smaller $\theta$ means larger $\cos\theta$ and smaller tension; at $\theta = 0$ each cable carries $mg/2$.
+    (A) increases $\theta$ and so the tension. (B) pulls the chandelier up closer to the ceiling, which also increases $\theta$. (C) changes how much tension the cables can survive, not how much they carry.
+
+- id: apphysc-mech-02-incline-string-hold
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.2", "2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 5.0 kg block is held at rest on a frictionless incline at 37° by a string parallel to the incline. What is the tension in the string? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "30 N" }
+    - { id: b, text: "40 N" }
+    - { id: c, text: "50 N" }
+    - { id: d, text: "38 N" }
+  answer: a
+  explanation: |
+    Along the incline, the string balances gravity's component down the slope: $T = mg\sin 37° = (5.0)(10)(0.6) = 30$ N.
+    (B) is $mg\cos 37°$, which the normal force balances. (C) is the full weight. (D) is $mg\tan 37°$, which would be the force needed if the string were horizontal.
+
+# ---------------------------------------------------------------------------
+# 2.5 Newton's second law
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-force-mass-scaling
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A net force $F$ gives an object of mass $m$ an acceleration $a$. What acceleration does a net force $2F$ give an object of mass $m/2$?
+  choices:
+    - { id: a, text: "a" }
+    - { id: b, text: "2a" }
+    - { id: c, text: "4a" }
+    - { id: d, text: "a/4" }
+  answer: c
+  explanation: |
+    $a = F_{\text{net}}/m$. Doubling the force doubles the acceleration, and halving the mass doubles it again: $\dfrac{2F}{m/2} = 4\dfrac{F}{m} = 4a$.
+    (A) cancels the two changes instead of combining them. (B) accounts for only one change. (D) inverts both.
+
+- id: apphysc-mech-02-acceleration-at-top
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5", "2.6"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown straight up. Air resistance is negligible. What are the net force and acceleration of the ball at the top of its path, where it is momentarily at rest?
+  choices:
+    - { id: a, text: "Both are zero, because the ball is momentarily at rest" }
+    - { id: b, text: "The net force is zero, but the acceleration is g downward" }
+    - { id: c, text: "The net force is mg upward, and the acceleration is zero" }
+    - { id: d, text: "The net force is mg downward, and the acceleration is g downward" }
+  answer: d
+  explanation: |
+    Gravity is still the only force, so the net force is $mg$ downward and $a = g$ downward. Zero velocity doesn't mean zero acceleration: the velocity is changing from upward to downward.
+    (A) confuses being at rest for an instant with having no net force. (B) and (C) break $\vec F_{\text{net}} = m\vec a$, which says the two always point the same way and are zero together.
+
+- id: apphysc-mech-02-table-hanging-tension
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 6.0 kg block on a frictionless horizontal table is tied by a light string, over an ideal pulley at the table's edge, to a 4.0 kg block hanging below. The blocks are released from rest. What is the tension in the string? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "40 N" }
+    - { id: b, text: "24 N" }
+    - { id: c, text: "16 N" }
+    - { id: d, text: "20 N" }
+  answer: b
+  explanation: |
+    For the system, the hanging block's weight is the only force along the string: $40 = (10)a$, so $a = 4.0$ m/s². The string is the only horizontal force on the table block: $T = (6.0)(4.0) = 24$ N.
+    Check with the hanging block: $40 - 24 = 16 = (4.0)(4.0)$.
+    (A) is the hanging block's weight, which would be the tension only if nothing accelerated. (C) is the net force on the hanging block. (D) is half the weight, with no physical basis.
+
+- id: apphysc-mech-02-atwood-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: atwood-2-3
+  prompt: |
+    A 2.0 kg block and a 3.0 kg block hang from the ends of a light string over an ideal pulley. What is the magnitude of their acceleration after they are released? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "2.0 m/s²" }
+    - { id: b, text: "3.3 m/s²" }
+    - { id: c, text: "5.0 m/s²" }
+    - { id: d, text: "10 m/s²" }
+  answer: a
+  explanation: |
+    The net force on the system along the string is the difference in weights, $30 - 20 = 10$ N, and the total mass is 5.0 kg: $a = 10/5.0 = 2.0$ m/s².
+    (B) divides the 10 N by the heavier mass only. (C) divides it by 2.0 kg. (D) is free fall, which ignores the lighter block holding the heavier one back.
+
+- id: apphysc-mech-02-atwood-tension
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: atwood-2-3
+  prompt: |
+    A 2.0 kg block and a 3.0 kg block hang from the ends of a light string over an ideal pulley and are released. What is the tension in the string while they move? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "20 N" }
+    - { id: b, text: "30 N" }
+    - { id: c, text: "25 N" }
+    - { id: d, text: "24 N" }
+  answer: d
+  explanation: |
+    The acceleration is $a = (30 - 20)/5.0 = 2.0$ m/s². The 2.0 kg block accelerates upward: $T - 20 = (2.0)(2.0)$, so $T = 24$ N. Check with the 3.0 kg block: $30 - 24 = 6 = (3.0)(2.0)$.
+    (A) and (B) are the two weights; the tension must lie between them so the light block speeds up going up and the heavy one speeds up going down. (C) averages the weights, which isn't the same as the derived $2m_1m_2g/(m_1 + m_2)$.
+
+- id: apphysc-mech-02-incline-pulley-direction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: incline-pulley
+  prompt: |
+    In the figure, block A (5.0 kg) sits on a **frictionless** incline at 37°. It is tied by a light string over an ideal pulley to block B (4.0 kg), which hangs freely. The blocks are released from rest. What is block A's acceleration? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  image: ./images/unit-2/incline-pulley.svg
+  imageAlt: "Block A on an incline that rises to the right at 37°. A string runs from A up the slope, parallel to the incline, over a pulley at the top, and down to block B, which hangs beside the vertical side of the incline."
+  choices:
+    - { id: a, text: "1.1 m/s² down the incline" }
+    - { id: b, text: "4.4 m/s² up the incline" }
+    - { id: c, text: "1.1 m/s² up the incline" }
+    - { id: d, text: "2.0 m/s² up the incline" }
+  answer: c
+  explanation: |
+    Compare the forces that drive the system along the string. B's weight pulls with $(4.0)(10) = 40$ N; gravity pulls A down the slope with $(5.0)(10)(0.6) = 30$ N. B wins, so B goes down and A goes up the incline:
+    $a = \dfrac{40 - 30}{5.0 + 4.0} = 1.1$ m/s².
+    (A) has the direction backward. (B) leaves out the 30 N component holding A back. (D) divides the 10 N by A's mass alone.
+
+- id: apphysc-mech-02-incline-pulley-static
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5", "2.7"]
+  cedTopics: ["2.5", "2.7"]
+  difficulty: 3
+  authors: ["Claude"]
+  group: incline-pulley
+  prompt: |
+    In the figure, block A (5.0 kg) sits on an incline at 37°, tied by a light string over an ideal pulley to block B (2.0 kg), which hangs freely. The coefficient of static friction between A and the incline is 0.50. The blocks are released from rest. What happens? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  image: ./images/unit-2/incline-pulley.svg
+  imageAlt: "Block A on an incline that rises to the right at 37°. A string runs from A up the slope, parallel to the incline, over a pulley at the top, and down to block B, which hangs beside the vertical side of the incline."
+  choices:
+    - { id: a, text: "They stay at rest, with 10 N of static friction on A up the incline" }
+    - { id: b, text: "They stay at rest, with 20 N of static friction on A up the incline" }
+    - { id: c, text: "A slides down the incline with an acceleration of 1.4 m/s²" }
+    - { id: d, text: "They stay at rest, with 10 N of static friction on A down the incline" }
+  answer: a
+  explanation: |
+    Without friction, gravity would pull A down the slope with 30 N while B pulls it up with 20 N, so A would tend to slide down. To hold it, static friction must supply $30 - 20 = 10$ N **up** the slope. The maximum available is $\mu_sF_N = (0.50)(5.0)(10)(0.8) = 20$ N, which is more than enough, so nothing moves.
+    (B) gives the maximum static friction instead of the amount needed. (C) is the frictionless answer. (D) points friction the wrong way: it opposes the direction A would slide.
+
+- id: apphysc-mech-02-force-graph-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: force-time-graph
+  prompt: |
+    The graph shows the net force on a 2.0 kg object that starts from rest. The force always points in the same direction. What is the object's speed at $t = 6$ s?
+  image: ./images/unit-2/force-time-graph.svg
+  imageAlt: "Net force versus time from 0 to 7 s. The force rises in a straight line from 0 at t = 0 to 8 N at t = 2 s, stays at 8 N until t = 4 s, falls in a straight line to 0 at t = 6 s, and stays at 0 until t = 7 s."
+  choices:
+    - { id: a, text: "32 m/s" }
+    - { id: b, text: "16 m/s" }
+    - { id: c, text: "12 m/s" }
+    - { id: d, text: "4 m/s" }
+  answer: b
+  explanation: |
+    The area under the net-force graph divided by the mass is the change in velocity. The area from 0 to 6 s is a trapezoid: $\tfrac12(8)(2) + (8)(2) + \tfrac12(8)(2) = 8 + 16 + 8 = 32$ N·s. So $\Delta v = 32/2.0 = 16$ m/s.
+    (A) forgets to divide by the mass. (C) stops the area at 4 s. (D) is the largest acceleration, $8/2.0$ m/s², not a speed.
+
+- id: apphysc-mech-02-force-graph-max-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  group: force-time-graph
+  prompt: |
+    The graph shows the net force on an object that starts from rest. The force always points in the same direction. At what time does the object first reach its greatest speed?
+  image: ./images/unit-2/force-time-graph.svg
+  imageAlt: "Net force versus time from 0 to 7 s. The force rises in a straight line from 0 at t = 0 to 8 N at t = 2 s, stays at 8 N until t = 4 s, falls in a straight line to 0 at t = 6 s, and stays at 0 until t = 7 s."
+  choices:
+    - { id: a, text: "t = 2 s, when the force first reaches its maximum" }
+    - { id: b, text: "t = 3 s, halfway through the constant force" }
+    - { id: c, text: "t = 4 s, when the force starts to decrease" }
+    - { id: d, text: "t = 6 s, when the force drops to zero" }
+  answer: d
+  explanation: |
+    As long as the net force points forward, the object keeps speeding up, even while the force is decreasing. It stops speeding up only when the force reaches zero at 6 s, and then it keeps that speed.
+    (A), (B), and (C) confuse the largest force (largest acceleration) with the largest speed.
+
+- id: apphysc-mech-02-force-polynomial
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5", "1.2"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 3.0 kg object starts from rest. For $0 \le t \le 2$ s, the net force on it is $F = 12 - 3t^2$, with $F$ in newtons and $t$ in seconds. What is the object's speed at $t = 2$ s?
+  choices:
+    - { id: a, text: "0 m/s" }
+    - { id: b, text: "8.0 m/s" }
+    - { id: c, text: "5.3 m/s" }
+    - { id: d, text: "2.7 m/s" }
+  answer: c
+  explanation: |
+    $a = F/m = 4 - t^2$. Integrating from rest: $v(t) = \int_0^t (4 - t'^2)\,dt' = 4t - \tfrac13 t^3$, so $v(2) = 8 - \tfrac83 = 5.3$ m/s.
+    (A) is the acceleration at 2 s, not the speed. (B) treats the acceleration as a constant 4 m/s². (D) is $\tfrac83$, the part that was subtracted.
+
+- id: apphysc-mech-02-elevator-slowing-cable
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5", "2.6"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An 800 kg elevator is moving **upward** and slowing down at 2.0 m/s². What is the tension in its cable? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "9600 N" }
+    - { id: b, text: "8000 N" }
+    - { id: c, text: "1600 N" }
+    - { id: d, text: "6400 N" }
+  answer: d
+  explanation: |
+    Slowing down while moving up means the acceleration points down. With up as positive, $T - mg = m(-2.0)$, so $T = 800(10 - 2.0) = 6400$ N.
+    (A) uses an upward acceleration, as when the elevator speeds up going up. (B) assumes constant velocity. (C) is only $ma$.
+
+- id: apphysc-mech-02-three-blocks-tension
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Three blocks of 1.0 kg, 2.0 kg, and 3.0 kg sit in a line on a frictionless floor, joined by light strings in that order. A 12 N force pulls the 3.0 kg block away from the others. What is the tension in the string between the 2.0 kg and 3.0 kg blocks?
+  choices:
+    - { id: a, text: "2.0 N" }
+    - { id: b, text: "6.0 N" }
+    - { id: c, text: "10 N" }
+    - { id: d, text: "12 N" }
+  answer: b
+  explanation: |
+    All three: $a = 12/6.0 = 2.0$ m/s². That string pulls the 1.0 kg and 2.0 kg blocks together, so $T = (3.0)(2.0) = 6.0$ N.
+    (A) is the tension in the other string, which pulls only the 1.0 kg block. (C) would be $12 - 2$, which has no physical meaning here. (D) treats the strings as if the full force passed through them.
+
+- id: apphysc-mech-02-pull-at-angle-frictionless
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.4", "2.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A block of mass $m$ on a frictionless horizontal surface is pulled by a force $F$ directed at angle $\theta$ above the horizontal. The block stays on the surface. What is its acceleration?
+  choices:
+    - { id: a, text: "F cos θ / m" }
+    - { id: b, text: "F / m" }
+    - { id: c, text: "F sin θ / m" }
+    - { id: d, text: "(F cos θ − mg) / m" }
+  answer: a
+  explanation: |
+    The block accelerates horizontally, and only the horizontal component of $F$ points that way: $F\cos\theta = ma$. Vertically the forces balance, so they don't affect the acceleration.
+    (B) uses the whole force. (C) uses the vertical component. (D) subtracts gravity, which acts perpendicular to the motion.
+
+- id: apphysc-mech-02-limiting-case
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A block of mass $m_1$ on a frictionless incline at angle $\theta$ is tied over an ideal pulley at the top to a hanging block of mass $m_2$. A student derives $a = \dfrac{(m_2 - m_1\sin\theta)\,g}{m_1 + m_2}$. What does this give for $\theta = 0$, and does it make sense?
+  choices:
+    - { id: a, text: "a = 0, as for two blocks whose weights balance each other exactly" }
+    - { id: b, text: "a = m₂g/m₁, as for one block pulled by the other's weight" }
+    - { id: c, text: "a = m₂g/(m₁ + m₂), as for a table block pulled by a hanging block" }
+    - { id: d, text: "a = g, matching the hanging block falling freely as if nothing held it" }
+  answer: c
+  explanation: |
+    With $\theta = 0$, $\sin\theta = 0$, so $a = \dfrac{m_2 g}{m_1 + m_2}$. A flat incline is a level table, and that's exactly the acceleration of a table block pulled by a hanging block: the hanging weight accelerates both masses. The check passes.
+    (A), (B), and (D) don't follow from the expression with $\sin 0 = 0$.
+
+- id: apphysc-mech-02-two-forces-angle
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5", "1.1"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Two horizontal forces act on a 2.0 kg puck on frictionless ice: 6.0 N toward the east and 8.0 N toward the north. What is the puck's acceleration?
+  choices:
+    - { id: a, text: "7.0 m/s² toward the northeast" }
+    - { id: b, text: "5.0 m/s² at 53° north of east" }
+    - { id: c, text: "5.0 m/s² at 37° north of east" }
+    - { id: d, text: "1.0 m/s² toward the north" }
+  answer: b
+  explanation: |
+    The net force is $\sqrt{6.0^2 + 8.0^2} = 10$ N at $\tan^{-1}(8/6) = 53°$ north of east. Then $a = 10/2.0 = 5.0$ m/s² in that direction.
+    (A) adds the magnitudes as if the forces were parallel. (C) measures the angle from the wrong axis. (D) subtracts the forces as if they were opposite.
+
+- id: apphysc-mech-02-decreasing-force-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A cart moving forward is pushed by a forward net force that steadily decreases to zero. What happens to the cart's speed while the force decreases?
+  choices:
+    - { id: a, text: "It decreases, because the force is getting smaller." }
+    - { id: b, text: "It stays constant, because the force is changing." }
+    - { id: c, text: "It decreases to zero along with the force." }
+    - { id: d, text: "It keeps increasing, but more and more slowly." }
+  answer: d
+  explanation: |
+    As long as the net force points forward, the acceleration points forward and the cart speeds up. A smaller force means a smaller acceleration, so the speed grows more slowly, and stops growing when the force reaches zero.
+    (A) and (C) treat force as what sets the speed instead of the rate of change of velocity. (B) has no basis.
+
+- id: apphysc-mech-02-incline-pulley-constant-velocity
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4", "2.7"]
+  cedTopics: ["2.4", "2.7"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: incline-pulley
+  prompt: |
+    In the figure, block A (5.0 kg) is on an incline at 37°, tied by a light string over an ideal pulley to block B, which hangs freely. The coefficient of kinetic friction between A and the incline is 0.25. Once given a push, A slides **up** the incline at constant velocity. What is the mass of block B? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  image: ./images/unit-2/incline-pulley.svg
+  imageAlt: "Block A on an incline that rises to the right at 37°. A string runs from A up the slope, parallel to the incline, over a pulley at the top, and down to block B, which hangs beside the vertical side of the incline."
+  choices:
+    - { id: a, text: "4.0 kg" }
+    - { id: b, text: "3.0 kg" }
+    - { id: c, text: "2.0 kg" }
+    - { id: d, text: "5.0 kg" }
+  answer: a
+  explanation: |
+    Constant velocity means zero net force on each block, so the tension equals B's weight, $T = m_Bg$. For A sliding up, gravity's component and kinetic friction both point down the slope: $T = m_Ag\sin 37° + \mu_km_Ag\cos 37° = 30 + 10 = 40$ N. So $m_B = 40/10 = 4.0$ kg.
+    (B) ignores friction. (C) points friction up the slope, as it would if A slid down. (D) sets B's mass equal to A's.
+
+- id: apphysc-mech-02-monkey-rope
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.3", "2.5"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A light rope passes over an ideal pulley. A monkey of mass $m$ hangs from one end, and a block of the same mass $m$ hangs from the other, balanced at rest. The monkey starts climbing up the rope. What happens to the block?
+  choices:
+    - { id: a, text: "It stays where it is, since the monkey only moves along the rope." }
+    - { id: b, text: "It moves down, since the monkey pulls the rope toward itself." }
+    - { id: c, text: "It rises with the same velocity as the monkey at every instant." }
+    - { id: d, text: "It rises, but more slowly than the monkey, since it isn't climbing." }
+  answer: c
+  explanation: |
+    To climb, the monkey pulls down on the rope harder than its weight, so the tension $T$ rises above $mg$. The rope has the same tension on both sides of the ideal pulley, so the block and the monkey feel the same net force, $T - mg$, upward. With equal masses they have equal accelerations from rest, and so equal velocities: both rise together.
+    (A) ignores that the climbing raises the tension. (B) gets the direction wrong: the rope pulls the block up, never down. (D) treats the climbing as an advantage, but only the rope acts on each, with the same force.
+
+- id: apphysc-mech-02-accelerating-wedge
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.2", "2.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A block sits on the frictionless face of a wedge inclined at 37°. The wedge is pushed horizontally, toward the side the block would slide down, so that the block stays at rest relative to the wedge. What is the wedge's acceleration? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "6.0 m/s²" }
+    - { id: b, text: "7.5 m/s²" }
+    - { id: c, text: "8.0 m/s²" }
+    - { id: d, text: "13 m/s²" }
+  answer: b
+  explanation: |
+    Only gravity and the normal force act on the block, and the block accelerates horizontally with the wedge. Vertically: $F_N\cos 37° = mg$. Horizontally: $F_N\sin 37° = ma$. Dividing: $a = g\tan 37° = 10(0.75) = 7.5$ m/s².
+    (A) is $g\sin 37°$, the block's acceleration down a stationary incline. (C) is $g\cos 37°$. (D) divides by tan 37° instead of multiplying.
+
+- id: apphysc-mech-02-atwood-in-elevator
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.5"]
+  cedTopics: ["2.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An Atwood machine, a 2.0 kg block and a 3.0 kg block hung over an ideal pulley, is mounted inside an elevator that accelerates upward at 2.0 m/s². What is the magnitude of the blocks' acceleration **relative to the elevator**? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "2.0 m/s²" }
+    - { id: b, text: "1.6 m/s²" }
+    - { id: c, text: "4.4 m/s²" }
+    - { id: d, text: "2.4 m/s²" }
+  answer: d
+  explanation: |
+    Work in the ground's frame. Let $a_r$ be the acceleration relative to the elevator, with the 2.0 kg block rising. Then the 2.0 kg block accelerates up at $2.0 + a_r$ and the 3.0 kg block at $2.0 - a_r$:
+    $T - 20 = 2.0(2.0 + a_r)$ and $T - 30 = 3.0(2.0 - a_r)$. Subtracting the second from the first: $10 = -2.0 + 5.0\,a_r$, so $a_r = 2.4$ m/s². Equivalently, $a_r = \dfrac{(m_2 - m_1)(g + a)}{m_1 + m_2} = \dfrac{(1.0)(12)}{5.0}$.
+    (A) ignores the elevator's acceleration. (B) uses $g - a$, as if the elevator accelerated downward. (C) is the 2.0 kg block's acceleration relative to the ground, $2.0 + 2.4$.
+
+
+# ---------------------------------------------------------------------------
+# 2.6 Gravitational force
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-gravity-double-distance
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Two spheres attract each other with a gravitational force $F$. The distance between their centers is doubled. What is the new force?
+  choices:
+    - { id: a, text: "F/4" }
+    - { id: b, text: "F/2" }
+    - { id: c, text: "2F" }
+    - { id: d, text: "4F" }
+  answer: a
+  explanation: |
+    $F_g = Gm_1m_2/r^2$, so doubling $r$ divides the force by $2^2 = 4$.
+    (B) treats the force as inversely proportional to $r$, not $r^2$. (C) and (D) have the force growing with distance.
+
+- id: apphysc-mech-02-gravity-masses-and-distance
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    Two spheres attract each other with a gravitational force $F$. Both masses are doubled, and the distance between their centers is also doubled. What is the new force?
+  choices:
+    - { id: a, text: "F/2" }
+    - { id: b, text: "2F" }
+    - { id: c, text: "F" }
+    - { id: d, text: "4F" }
+  answer: c
+  explanation: |
+    Doubling both masses multiplies the force by $2 \times 2 = 4$; doubling the distance divides it by $2^2 = 4$. The two changes cancel: $\dfrac{G(2m_1)(2m_2)}{(2r)^2} = F$.
+    (A) and (B) count the mass change as a factor of 2 instead of 4, or the distance change as 2 instead of 4. (D) ignores the change in distance.
+
+- id: apphysc-mech-02-g-three-radii
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    At Earth's surface, $g = 10$ m/s². A satellite is at a height of $2R$ **above Earth's surface**, where $R$ is Earth's radius. What is the gravitational field strength there?
+  choices:
+    - { id: a, text: "5.0 m/s²" }
+    - { id: b, text: "1.1 m/s²" }
+    - { id: c, text: "2.5 m/s²" }
+    - { id: d, text: "3.3 m/s²" }
+  answer: b
+  explanation: |
+    The distance from Earth's center is $R + 2R = 3R$. Field strength goes as $1/r^2$, so it's $10/3^2 = 1.1$ m/s².
+    (C) uses $2R$ as the distance from the center, measuring from the surface instead. (D) divides by 3 instead of 9. (A) divides by 2.
+
+- id: apphysc-mech-02-small-planet-g
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A planet has $\tfrac18$ of Earth's mass and $\tfrac12$ of Earth's radius. If $g = 10$ m/s² at Earth's surface, what is $g$ at this planet's surface?
+  choices:
+    - { id: a, text: "2.5 m/s²" }
+    - { id: b, text: "1.3 m/s²" }
+    - { id: c, text: "20 m/s²" }
+    - { id: d, text: "5.0 m/s²" }
+  answer: d
+  explanation: |
+    $g = GM/R^2$. The smaller mass multiplies $g$ by $\tfrac18$, and the smaller radius multiplies it by $1/(\tfrac12)^2 = 4$. Together: $10 \times \tfrac18 \times 4 = 5.0$ m/s².
+    (A) uses the radius factor as 2 instead of 4. (B) applies only the mass factor. (C) inverts both factors: $10 \times 8 / 4$.
+
+- id: apphysc-mech-02-elevator-slowing-down
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.5", "2.6"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 50 kg person stands on a scale in an elevator that is moving **downward** and slowing down at 3.0 m/s². What does the scale read? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "350 N" }
+    - { id: b, text: "500 N" }
+    - { id: c, text: "650 N" }
+    - { id: d, text: "150 N" }
+  answer: c
+  explanation: |
+    Slowing down while moving down means the acceleration points **up**. With up as positive, $F_N - mg = ma$, so $F_N = 50(10 + 3.0) = 650$ N. The scale reads the normal force.
+    (A) takes the acceleration as downward, which goes with the direction of motion rather than the change in velocity. (B) assumes no acceleration. (D) is only $ma$.
+
+- id: apphysc-mech-02-iss-weightless
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6", "2.10"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Astronauts aboard a space station in low Earth orbit float around the cabin. Why do they appear weightless?
+  choices:
+    - { id: a, text: "They and the station fall together, with gravity the only force." }
+    - { id: b, text: "There is no gravity at the height of the station's orbit." }
+    - { id: c, text: "Earth's gravity is balanced by an outward centrifugal force." }
+    - { id: d, text: "The station's walls shield the astronauts from Earth's gravity." }
+  answer: a
+  explanation: |
+    Gravity is the only force on the astronauts and the station, so they fall around Earth with the same acceleration, and nothing pushes back on the astronauts. A system appears weightless when gravity is the only force acting.
+    (B) is false: at that height $g$ is still close to 90% of its surface value, and it's what keeps the station in orbit. (C) invents a force; in an inertial frame there's no centrifugal force. (D) is false: nothing shields gravity.
+
+- id: apphysc-mech-02-inside-shell
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A small object is placed inside a thin, uniform, hollow spherical shell of mass $M$, closer to one side than the other. What is the net gravitational force the shell exerts on it?
+  choices:
+    - { id: a, text: "Toward the nearer side of the shell" }
+    - { id: b, text: "Toward the center of the shell" }
+    - { id: c, text: "Toward the farther side of the shell" }
+    - { id: d, text: "Zero, wherever the object is inside" }
+  answer: d
+  explanation: |
+    By the shell theorem, the net gravitational force anywhere inside a uniform shell is zero. The nearer part of the shell is closer but has less mass in any given direction; the farther part has more mass but is farther away, and the two effects cancel exactly.
+    (A), (B), and (C) each assume one part of the shell wins.
+
+- id: apphysc-mech-02-inside-planet-quarter
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A planet of uniform density has a gravitational field of 8.0 N/kg at its surface. What is the field strength at a point inside the planet, one-quarter of the way from the center to the surface?
+  choices:
+    - { id: a, text: "0 N/kg" }
+    - { id: b, text: "2.0 N/kg" }
+    - { id: c, text: "128 N/kg" }
+    - { id: d, text: "4.0 N/kg" }
+  answer: b
+  explanation: |
+    Inside a uniform sphere, only the mass closer to the center pulls, and $g$ is proportional to $r$: $g = (GM/R^3)\,r$. At $r = R/4$, $g = 8.0/4 = 2.0$ N/kg.
+    (A) applies the shell result to the whole planet. (C) uses the outside rule, $1/r^2$, inside. (D) halves the field, which has no basis here.
+
+- id: apphysc-mech-02-tunnel-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6", "2.8"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    Imagine a straight tunnel drilled through the center of a planet of uniform density. An object in the tunnel is a distance $r$ from the center, with $r$ less than the planet's radius. How does the gravitational force on it depend on $r$, and what does that resemble?
+  choices:
+    - { id: a, text: "It's proportional to 1/r², just as outside the planet, like a point mass." }
+    - { id: b, text: "It's constant everywhere in the tunnel, like the force near Earth's surface." }
+    - { id: c, text: "It's proportional to r and points toward the center, like a spring force." }
+    - { id: d, text: "It's zero everywhere in the tunnel, like the force inside a hollow shell." }
+  answer: c
+  explanation: |
+    Only the mass inside radius $r$ pulls: $M_{\text{inside}} = Mr^3/R^3$. So $F = \dfrac{GM_{\text{inside}}m}{r^2} = \dfrac{GMm}{R^3}r$, directed toward the center. As a component, $F = -\left(\dfrac{GMm}{R^3}\right)r$, the same form as Hooke's law, $F = -kx$.
+    (A) uses the outside rule inside. (B) treats the planet as if all its mass always pulled from the same distance. (D) applies the shell theorem to a solid sphere.
+
+- id: apphysc-mech-02-field-units
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Gravitational field strength can be given in N/kg. Which unit is it equivalent to?
+  choices:
+    - { id: a, text: "m/s²" }
+    - { id: b, text: "kg·m/s²" }
+    - { id: c, text: "N·m²/kg²" }
+    - { id: d, text: "m/s" }
+  answer: a
+  explanation: |
+    $1\ \text{N} = 1\ \text{kg·m/s}^2$, so $1\ \text{N/kg} = 1\ \text{m/s}^2$. That's why the field strength equals the acceleration of an object on which gravity is the only force.
+    (B) is the newton itself. (C) is the unit of $G$. (D) is a velocity.
+
+- id: apphysc-mech-02-equal-fall-masses
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.5", "2.6"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    With air resistance negligible, a bowling ball and a marble dropped together hit the ground at the same time. Which explanation is correct?
+  choices:
+    - { id: a, text: "Gravity pulls equally on every object, whatever its mass." }
+    - { id: b, text: "The bowling ball's larger inertia cancels out the effect of gravity." }
+    - { id: c, text: "Heavy objects fall faster, but the difference is too small to notice." }
+    - { id: d, text: "Gravitational and inertial mass are equal, so mass cancels from a = F/m." }
+  answer: d
+  explanation: |
+    The gravitational force is proportional to gravitational mass, and the resistance to acceleration is set by inertial mass. Experiments show these are equal, so in $a = \dfrac{GMm/r^2}{m}$ the mass cancels and every object has the same acceleration.
+    (A) is false: the bowling ball feels a much larger gravitational force. (B) gets the idea half right but says inertia "cancels" gravity, which would mean no acceleration. (C) contradicts the observation.
+
+- id: apphysc-mech-02-equivalence-rocket
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    An astronaut in a windowless rocket in deep space, far from any planet, releases a ball. The rocket is accelerating "upward" at 10 m/s². What does the astronaut observe, and what can she conclude?
+  choices:
+    - { id: a, text: "The ball floats in place, so she can tell she's in deep space." }
+    - { id: b, text: "The ball falls to the floor at 10 m/s², just as it would on Earth's surface." }
+    - { id: c, text: "The ball falls slower than on Earth, so she can tell the rocket is accelerating." }
+    - { id: d, text: "The ball moves sideways, revealing that the frame is not inertial." }
+  answer: b
+  explanation: |
+    Once released, the ball has no force on it and keeps its velocity, while the floor accelerates up toward it at 10 m/s². Relative to the rocket, the ball falls at 10 m/s². By the equivalence principle, no experiment inside the closed rocket can tell this apart from sitting at rest in a 10 N/kg gravitational field.
+    (A) would be true if the rocket weren't accelerating. (C) and (D) claim a difference that the equivalence principle says can't be detected.
+
+- id: apphysc-mech-02-earth-moon-balance
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Earth's mass is 81 times the Moon's. Their centers are a distance $d$ apart. At what distance from Earth's center, along the line joining them, do the gravitational pulls of Earth and the Moon on a spacecraft cancel?
+  choices:
+    - { id: a, text: "0.90 d" }
+    - { id: b, text: "0.50 d" }
+    - { id: c, text: "0.99 d" }
+    - { id: d, text: "0.10 d" }
+  answer: a
+  explanation: |
+    At distance $x$ from Earth: $\dfrac{G(81M)m}{x^2} = \dfrac{GMm}{(d - x)^2}$, so $\dfrac{x}{d - x} = \sqrt{81} = 9$, giving $x = 0.90\,d$.
+    (B) ignores the mass difference. (C) uses the mass ratio without the square root: $81/82$. (D) is the distance from the Moon, not from Earth.
+
+- id: apphysc-mech-02-planet-mass-from-g
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A planet has a radius of $4.0 \times 10^6$ m, and the gravitational field at its surface is 5.0 N/kg. What is the planet's mass? ($G = 6.67 \times 10^{-11}$ N·m²/kg²)
+  choices:
+    - { id: a, text: "3.0 × 10¹⁷ kg" }
+    - { id: b, text: "4.8 × 10³⁰ kg" }
+    - { id: c, text: "1.2 × 10²⁴ kg" }
+    - { id: d, text: "8.0 × 10¹³ kg" }
+  answer: c
+  explanation: |
+    $g = GM/R^2$, so $M = \dfrac{gR^2}{G} = \dfrac{(5.0)(4.0 \times 10^6)^2}{6.67 \times 10^{-11}} = \dfrac{8.0 \times 10^{13}}{6.67 \times 10^{-11}} = 1.2 \times 10^{24}$ kg.
+    (A) uses $R$ instead of $R^2$. (B) uses $R^3$. (D) forgets to divide by $G$.
+
+- id: apphysc-mech-02-scale-measures
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    What quantity does a bathroom scale actually measure when you stand on it?
+  choices:
+    - { id: a, text: "Your mass, whatever the scale is doing" }
+    - { id: b, text: "The gravitational force Earth exerts on you" }
+    - { id: c, text: "The net force on you at that moment" }
+    - { id: d, text: "The normal force it exerts on you" }
+  answer: d
+  explanation: |
+    A scale measures how hard it pushes on you: the normal force, your apparent weight. It equals the gravitational force only when you aren't accelerating vertically.
+    (A) is wrong because the reading changes in an accelerating elevator although your mass doesn't. (B) is the usual reading at rest, but not what the scale responds to. (C) is zero when you stand still, while the scale reads your weight.
+
+- id: apphysc-mech-02-g-constant-why
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A ball falls 20 m to the ground. Why is it reasonable to treat the gravitational force on it as constant during the fall?
+  choices:
+    - { id: a, text: "The ball's mass doesn't change as it falls." }
+    - { id: b, text: "Its distance from Earth's center barely changes." }
+    - { id: c, text: "Gravity doesn't depend on distance near a planet." }
+    - { id: d, text: "Air resistance balances any change in gravity." }
+  answer: b
+  explanation: |
+    $F_g$ depends on the distance from Earth's center, about $6.4 \times 10^6$ m. A 20 m fall changes that distance by about three parts per million, so the force changes by a negligible amount.
+    (A) is true but doesn't address distance. (C) is false: gravity always depends on distance; the change is just too small to matter here. (D) has no basis.
+
+- id: apphysc-mech-02-touching-spheres
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    Two identical uniform solid spheres, each of mass $M$ and radius $R$, rest touching each other. What is the magnitude of the gravitational force between them?
+  choices:
+    - { id: a, text: "GM²/(4R²)" }
+    - { id: b, text: "GM²/R²" }
+    - { id: c, text: "GM²/(2R²)" }
+    - { id: d, text: "Infinite, because they touch" }
+  answer: a
+  explanation: |
+    From outside, each uniform sphere acts like a point mass at its center (the shell theorem). The centers are $2R$ apart, so $F = \dfrac{GM^2}{(2R)^2} = \dfrac{GM^2}{4R^2}$.
+    (B) uses the radius as the separation, which measures to the surface. (C) squares only the $R$, not the 2. (D) treats $r$ as the gap between the surfaces, which is zero, instead of the distance between centers.
+
+- id: apphysc-mech-02-same-density-planet
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.6"]
+  cedTopics: ["2.6"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A planet has the same average density as Earth but twice Earth's radius. How does the gravitational field strength at its surface compare with Earth's?
+  choices:
+    - { id: a, text: "Half as strong" }
+    - { id: b, text: "Four times as strong" }
+    - { id: c, text: "Twice as strong" }
+    - { id: d, text: "Eight times as strong" }
+  answer: c
+  explanation: |
+    With the same density, mass scales with volume: $M \propto R^3$, so the planet has $2^3 = 8$ times Earth's mass. Then $g = GM/R^2$ is multiplied by $8/2^2 = 2$. In general, $g = \tfrac43\pi G\rho R$ for a uniform sphere.
+    (A) keeps Earth's mass and divides by $R$ instead of $R^2$. (B) divides the 8 times larger mass by $R$ instead of $R^2$. (D) accounts for the larger mass but not the larger radius.
+
+
+# ---------------------------------------------------------------------------
+# 2.7 Kinetic and static friction
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-static-friction-value
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.7"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 10 kg box rests on a level floor. The coefficient of static friction is 0.60. A worker pushes horizontally on it with 30 N, and it doesn't move. What is the friction force on the box? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "60 N" }
+    - { id: b, text: "30 N" }
+    - { id: c, text: "0 N" }
+    - { id: d, text: "90 N" }
+  answer: b
+  explanation: |
+    The box is in equilibrium, so static friction exactly balances the push: 30 N. Static friction can be anything up to $\mu_sF_N = (0.60)(100) = 60$ N, and it only needs 30 N here.
+    (A) is the maximum static friction, not the actual value; 60 N of friction against a 30 N push would accelerate the box backward. (C) ignores friction. (D) adds the push and the maximum.
+
+- id: apphysc-mech-02-does-it-slide
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.5", "2.7"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An 8.0 kg crate rests on a level floor with $\mu_s = 0.50$ and $\mu_k = 0.30$. A horizontal 50 N push is applied. What is the crate's acceleration? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "0 m/s², because static friction holds it" }
+    - { id: b, text: "1.3 m/s²" }
+    - { id: c, text: "3.3 m/s²" }
+    - { id: d, text: "6.3 m/s²" }
+  answer: c
+  explanation: |
+    First check whether it moves. The maximum static friction is $(0.50)(80) = 40$ N, less than the 50 N push, so the crate slides. Then friction is kinetic, $(0.30)(80) = 24$ N, and $a = (50 - 24)/8.0 = 3.3$ m/s².
+    (A) gets the comparison wrong. (B) uses static friction (40 N) for a sliding crate. (D) ignores friction.
+
+- id: apphysc-mech-02-brick-face
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.7"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A brick slides across a floor on its wide face. It is then turned to slide on its narrow face, with the same floor and the same speed. How does the kinetic friction force compare?
+  choices:
+    - { id: a, text: "It's larger on the narrow face, where the pressure is greater." }
+    - { id: b, text: "It's larger on the wide face, where more surface touches the floor." }
+    - { id: c, text: "It's smaller on the narrow face, since less brick touches the floor." }
+    - { id: d, text: "It's the same, because friction doesn't depend on the contact area." }
+  answer: d
+  explanation: |
+    $F_{f,k} = \mu_kF_N$. The normal force equals the brick's weight either way, and $\mu_k$ depends only on the materials, so friction doesn't change. In this model, friction doesn't depend on the area of contact.
+    (A), (B), and (C) all make friction depend on area.
+
+- id: apphysc-mech-02-angle-of-repose
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.7"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A coin rests on a book. One edge of the book is slowly raised, and the coin begins to slide when the cover makes an angle of 37° with the horizontal. What is the coefficient of static friction between the coin and the cover? (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "0.75" }
+    - { id: b, text: "0.60" }
+    - { id: c, text: "0.80" }
+    - { id: d, text: "1.33" }
+  answer: a
+  explanation: |
+    Just before slipping, static friction is at its maximum and balances gravity along the slope: $mg\sin\theta = \mu_s mg\cos\theta$, so $\mu_s = \tan 37° = 0.6/0.8 = 0.75$.
+    (B) is sin 37° and (C) is cos 37°. (D) is $1/\tan 37°$, the ratio upside down.
+
+- id: apphysc-mech-02-slide-down-53
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.5", "2.7"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A block slides down a rough incline at 53° above the horizontal. The coefficient of kinetic friction is 0.50. What is the block's acceleration? Use $g = 10$ m/s². (sin 53° = 0.8, cos 53° = 0.6)
+  choices:
+    - { id: a, text: "8.0 m/s²" }
+    - { id: b, text: "5.0 m/s²" }
+    - { id: c, text: "11 m/s²" }
+    - { id: d, text: "4.0 m/s²" }
+  answer: b
+  explanation: |
+    Along the slope: $ma = mg\sin 53° - \mu_k mg\cos 53°$, so $a = 10(0.8 - 0.50 \times 0.6) = 10(0.5) = 5.0$ m/s² down the slope.
+    (A) ignores friction. (C) adds friction instead of subtracting it, which would describe a block sliding up. (D) uses sin 53° in place of cos 53° in the friction term.
+
+- id: apphysc-mech-02-launched-up-incline
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["1.3", "2.5", "2.7"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A block is launched up a rough incline at 37° with an initial speed of 8.0 m/s. The coefficient of kinetic friction is 0.25. How far along the incline does it slide before stopping? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "5.3 m" }
+    - { id: b, text: "3.2 m" }
+    - { id: c, text: "8.0 m" }
+    - { id: d, text: "4.0 m" }
+  answer: d
+  explanation: |
+    Going up, gravity's component and friction both point down the slope: $a = g(\sin 37° + \mu_k\cos 37°) = 10(0.6 + 0.2) = 8.0$ m/s². Then $0 = 8.0^2 - 2(8.0)d$, so $d = 64/16 = 4.0$ m.
+    (A) ignores friction ($a = 6$ m/s²). (B) uses $a = g$. (C) forgets the factor of 2 in $v^2 = v_0^2 + 2a\Delta x$.
+
+- id: apphysc-mech-02-constant-velocity-incline
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.4", "2.7"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    Once given a small nudge, a block slides down an incline at angle $\theta$ with **constant velocity**. What is the coefficient of kinetic friction between the block and the incline?
+  choices:
+    - { id: a, text: "sin θ" }
+    - { id: b, text: "cos θ" }
+    - { id: c, text: "tan θ" }
+    - { id: d, text: "1 / tan θ" }
+  answer: c
+  explanation: |
+    Constant velocity means zero net force along the slope: $mg\sin\theta = \mu_k mg\cos\theta$, so $\mu_k = \tan\theta$.
+    (A) and (B) each keep only one side of the balance. (D) inverts the ratio.
+
+- id: apphysc-mech-02-pull-angle-friction-value
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.2", "2.7"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 20 kg crate slides across a level floor while being pulled by a rope with a tension of 100 N, directed 37° above the horizontal. The coefficient of kinetic friction is 0.40. What is the friction force on the crate? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "56 N" }
+    - { id: b, text: "80 N" }
+    - { id: c, text: "104 N" }
+    - { id: d, text: "32 N" }
+  answer: a
+  explanation: |
+    The rope lifts part of the weight: $F_N = mg - T\sin 37° = 200 - 60 = 140$ N. Then $F_{f,k} = (0.40)(140) = 56$ N.
+    (B) uses $F_N = mg$. (C) adds the rope's vertical pull instead of subtracting it. (D) multiplies $\mu_k$ by the rope's horizontal component, which has nothing to do with the normal force.
+
+- id: apphysc-mech-02-crate-truck-friction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.5", "2.7"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 50 kg crate rides on the flat bed of a truck. The coefficient of static friction between them is 0.40. The truck speeds up at 3.0 m/s², and the crate doesn't slip. What friction force does the truck bed exert on the crate? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "200 N, forward" }
+    - { id: b, text: "150 N, backward" }
+    - { id: c, text: "200 N, backward" }
+    - { id: d, text: "150 N, forward" }
+  answer: d
+  explanation: |
+    Static friction is the only horizontal force on the crate, and the crate accelerates forward with the truck, so friction points forward: $F_{f,s} = ma = (50)(3.0) = 150$ N. That's less than the 200 N maximum, so it holds.
+    (A) and (C) give the maximum static friction, $\mu_s mg$. (B) and (C) point friction backward, but a backward force on the crate would slow it down while the truck sped up.
+
+- id: apphysc-mech-02-stacked-max-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.5", "2.7"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 1.0 kg block sits on top of a 3.0 kg block, which rests on a frictionless floor. The coefficient of static friction between the blocks is 0.20. A horizontal force pulls the bottom block. What is the largest force that can be applied without the top block slipping? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "2.0 N" }
+    - { id: b, text: "8.0 N" }
+    - { id: c, text: "6.0 N" }
+    - { id: d, text: "40 N" }
+  answer: b
+  explanation: |
+    Static friction is the only horizontal force on the top block, so its largest acceleration is $\mu_s g = (0.20)(10) = 2.0$ m/s². If the blocks move together, the force on the bottom block accelerates both: $F = (4.0)(2.0) = 8.0$ N.
+    (A) is the maximum friction force itself, which accelerates only the top block. (C) accelerates only the bottom block at 2.0 m/s². (D) is the total weight of both blocks, which doesn't limit a horizontal force on a frictionless floor.
+
+- id: apphysc-mech-02-walking-friction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.3", "2.7"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    You start walking forward from rest on a level sidewalk. In which direction is the friction force the sidewalk exerts on your foot?
+  choices:
+    - { id: a, text: "Backward, because friction always opposes motion" }
+    - { id: b, text: "Downward, into the sidewalk" }
+    - { id: c, text: "Forward, the direction you speed up" }
+    - { id: d, text: "There is no friction on a planted foot" }
+  answer: c
+  explanation: |
+    Your foot pushes backward on the sidewalk. Static friction from the sidewalk pushes your foot forward (the third-law partner), and that's the external force that speeds you up.
+    (A) misstates the rule: friction opposes slipping between surfaces, not the motion of the person. (B) describes no friction force; friction is parallel to the surface. (D) is wrong because a planted foot that doesn't slip has static friction on it.
+
+- id: apphysc-mech-02-harder-to-start
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.7"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    It takes a larger push to get a heavy box moving across a floor than to keep it moving at constant speed. Why?
+  choices:
+    - { id: a, text: "Maximum static friction exceeds kinetic friction." }
+    - { id: b, text: "The box's mass decreases once it starts to move." }
+    - { id: c, text: "The normal force is larger when the box is at rest." }
+    - { id: d, text: "Kinetic friction grows as the box speeds up." }
+  answer: a
+  explanation: |
+    For most pairs of surfaces $\mu_s > \mu_k$, so the push needed to break the box loose, $\mu_sF_N$, is more than the push needed to keep it sliding, $\mu_kF_N$.
+    (B) and (C) are false: neither the mass nor the normal force changes. (D) is the opposite of what the push shows, and kinetic friction doesn't depend on speed in this model.
+
+- id: apphysc-mech-02-friction-as-push-grows
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.7"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A horizontal push on a box at rest is slowly increased from zero until the box just starts to slide, and then held steady. Which describes the friction force on the box?
+  choices:
+    - { id: a, text: "It stays at μₖF_N the whole time, then jumps up when the box starts to slide." }
+    - { id: b, text: "It stays at μₛF_N the whole time, then drops to zero once the box slides." }
+    - { id: c, text: "It is zero until the box starts to move, then jumps up to μₖF_N." }
+    - { id: d, text: "It grows equal to the push up to μₛF_N, then drops to μₖF_N once it slides." }
+  answer: d
+  explanation: |
+    While the box is at rest, static friction matches the push exactly, so it grows with the push. At $\mu_sF_N$ the box breaks loose, and friction drops to the kinetic value $\mu_kF_N$, which is smaller.
+    (A) and (B) treat friction as fixed while the box is at rest. (C) ignores static friction, and (B) also ignores kinetic friction.
+
+- id: apphysc-mech-02-wall-min-push
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.4", "2.7"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg block is held against a vertical wall by a horizontal push perpendicular to the wall. The coefficient of static friction between the block and the wall is 0.50. What is the smallest push that keeps the block from sliding down? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "10 N" }
+    - { id: b, text: "20 N" }
+    - { id: c, text: "40 N" }
+    - { id: d, text: "30 N" }
+  answer: c
+  explanation: |
+    The push sets the normal force, $F_N = F$. Static friction must hold up the weight, 20 N, and it can be at most $\mu_sF_N = 0.50F$. So $0.50F \ge 20$ N, and $F \ge 40$ N.
+    (A) multiplies the weight by $\mu_s$ instead of dividing. (B) is the weight, which would need $\mu_s = 1$. (D) adds $\mu_s mg$ to the weight, mixing the horizontal and vertical directions.
+
+- id: apphysc-mech-02-rest-on-incline-friction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.4", "2.7"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 3.0 kg block rests on an incline at 37°. The coefficient of static friction is 0.90. What is the friction force on the block? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "18 N up the incline" }
+    - { id: b, text: "22 N up the incline" }
+    - { id: c, text: "24 N up the incline" }
+    - { id: d, text: "18 N down the incline" }
+  answer: a
+  explanation: |
+    The block is at rest, so friction balances gravity's component down the slope: $F_{f,s} = mg\sin 37° = (3.0)(10)(0.6) = 18$ N, pointing up the incline. The maximum, $\mu_smg\cos 37° = 21.6$ N, isn't needed.
+    (B) is that maximum, not the actual friction. (C) is $mg\cos 37°$, the normal force. (D) has the right size but the wrong direction.
+
+- id: apphysc-mech-02-kinetic-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.7"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A hockey puck slides across rough ice, slowing from 10 m/s to 2 m/s. Using the AP model of friction, how does the kinetic friction force change as the puck slows?
+  choices:
+    - { id: a, text: "It decreases in proportion to the speed." }
+    - { id: b, text: "It stays the same the whole time." }
+    - { id: c, text: "It increases as the puck slows down." }
+    - { id: d, text: "It drops to zero just before the puck stops." }
+  answer: b
+  explanation: |
+    $F_{f,k} = \mu_kF_N$ doesn't depend on speed, so it's constant as long as the puck slides, and the puck slows with constant deceleration.
+    (A) describes a velocity-dependent resistive force (Topic 2.9), not friction. (C) and (D) have no basis in the model.
+
+- id: apphysc-mech-02-wall-angled-push
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.4", "2.7"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg block is held against a vertical wall by a push $F$ directed 37° **above** the horizontal, into the wall. The coefficient of static friction between the block and the wall is 0.50. What is the smallest $F$ that keeps the block from sliding down? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "40 N" }
+    - { id: b, text: "20 N" }
+    - { id: c, text: "33 N" }
+    - { id: d, text: "100 N" }
+  answer: b
+  explanation: |
+    The horizontal part of the push sets the normal force, $F_N = F\cos 37° = 0.8F$. At the minimum push, the block is about to slide down, so static friction is at its maximum and points up. Vertically: $F\sin 37° + \mu_sF\cos 37° = mg$, so $F(0.6 + 0.4) = 20$ N and $F = 20$ N.
+    (A) is the answer for a horizontal push, which gets no help from an upward component. (C) uses only the push's upward part and ignores friction. (D) has friction pointing down, which is the condition for the block to start sliding **up**.
+
+
+- id: apphysc-mech-02-stacked-floor-friction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7"]
+  cedTopics: ["2.5", "2.7"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg block sits on a 3.0 kg block. The coefficient of static friction between the blocks is 0.40, and the coefficient of kinetic friction between the bottom block and the floor is 0.20. A horizontal force pulls the bottom block so that both slide across the floor together. What is the largest force for which the top block doesn't slip? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "30 N" }
+    - { id: b, text: "20 N" }
+    - { id: c, text: "26 N" }
+    - { id: d, text: "8.0 N" }
+  answer: a
+  explanation: |
+    Static friction is the only horizontal force on the top block, so the pair can accelerate at most $\mu_sg = 4.0$ m/s². The floor's normal force on the bottom block supports both blocks, 50 N, so floor friction is $(0.20)(50) = 10$ N. For both blocks together: $F - 10 = (5.0)(4.0)$, so $F = 30$ N.
+    (B) ignores the floor's friction. (C) computes floor friction from the bottom block's weight alone. (D) is the maximum static friction on the top block.
+
+
+# ---------------------------------------------------------------------------
+# 2.8 Spring forces
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-spring-constant-hang
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg mass hangs at rest from a vertical spring, stretching it 0.040 m from its relaxed length. What is the spring constant? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "50 N/m" }
+    - { id: b, text: "5000 N/m" }
+    - { id: c, text: "500 N/m" }
+    - { id: d, text: "0.80 N/m" }
+  answer: c
+  explanation: |
+    In equilibrium the spring force balances the weight: $k(0.040) = (2.0)(10)$, so $k = 20/0.040 = 500$ N/m.
+    (A) divides the mass, not the weight, by the stretch. (B) slips a factor of 10. (D) multiplies the weight by the stretch.
+
+- id: apphysc-mech-02-spring-double-stretch
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    An ideal spring exerts a force $F$ when it is stretched a distance $x$ from its relaxed length. What force does it exert when stretched $2x$?
+  choices:
+    - { id: a, text: "F/2" }
+    - { id: b, text: "2F" }
+    - { id: c, text: "4F" }
+    - { id: d, text: "F" }
+  answer: b
+  explanation: |
+    For an ideal spring the force is proportional to the stretch, $|F_s| = k|\Delta x|$, so doubling the stretch doubles the force.
+    (C) squares the factor, as for spring energy (Unit 3), not force. (A) and (D) don't follow Hooke's law.
+
+- id: apphysc-mech-02-series-300-600
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Springs with constants 300 N/m and 600 N/m are connected end to end (in series). What is their equivalent spring constant?
+  choices:
+    - { id: a, text: "900 N/m" }
+    - { id: b, text: "450 N/m" }
+    - { id: c, text: "150 N/m" }
+    - { id: d, text: "200 N/m" }
+  answer: d
+  explanation: |
+    $\dfrac{1}{k_{\text{eq}}} = \dfrac{1}{300} + \dfrac{1}{600} = \dfrac{3}{600}$, so $k_{\text{eq}} = 200$ N/m, smaller than either spring.
+    (A) is the parallel rule. (B) averages the two. (C) halves the smaller constant, which would be right only for two identical 300 N/m springs.
+
+- id: apphysc-mech-02-parallel-300-600
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Springs with constants 300 N/m and 600 N/m hang side by side and are attached to the same bar, so they stretch together (in parallel). What is their equivalent spring constant?
+  choices:
+    - { id: a, text: "900 N/m" }
+    - { id: b, text: "200 N/m" }
+    - { id: c, text: "450 N/m" }
+    - { id: d, text: "300 N/m" }
+  answer: a
+  explanation: |
+    Each spring stretches the same distance $x$, and their forces add: $F = (300 + 600)x$, so $k_{\text{eq}} = 900$ N/m.
+    (B) is the series rule. (C) averages them. (D) uses only the weaker spring.
+
+- id: apphysc-mech-02-graph-ab-series
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: spring-graphs-ab
+  prompt: |
+    The graph shows the force needed to stretch two ideal springs, A and B. The springs are connected end to end (in series). What is the equivalent spring constant?
+  image: ./images/unit-2/spring-graphs-ab.svg
+  imageAlt: "Force versus stretch for springs A and B, both straight lines through the origin. Line A reaches 20 N at a stretch of 0.5 m. Line B reaches 5 N at 0.5 m."
+  choices:
+    - { id: a, text: "50 N/m" }
+    - { id: b, text: "25 N/m" }
+    - { id: c, text: "8 N/m" }
+    - { id: d, text: "10 N/m" }
+  answer: c
+  explanation: |
+    From the slopes, $k_A = 20/0.5 = 40$ N/m and $k_B = 5/0.5 = 10$ N/m. In series, $\dfrac{1}{k_{\text{eq}}} = \dfrac{1}{40} + \dfrac{1}{10} = \dfrac{5}{40}$, so $k_{\text{eq}} = 8$ N/m.
+    (A) is the parallel combination. (B) averages them. (D) is spring B alone; the series combination must be softer than the softer spring.
+
+- id: apphysc-mech-02-graph-ab-parallel-hang
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.4", "2.8"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: spring-graphs-ab
+  prompt: |
+    The graph shows the force needed to stretch two ideal springs, A and B. The springs hang side by side from a ceiling, attached at the bottom to the same light bar, and a 2.0 kg mass hangs from the bar. How far does the bar move down from where it was with the springs relaxed? Use $g = 10$ m/s².
+  image: ./images/unit-2/spring-graphs-ab.svg
+  imageAlt: "Force versus stretch for springs A and B, both straight lines through the origin. Line A reaches 20 N at a stretch of 0.5 m. Line B reaches 5 N at 0.5 m."
+  choices:
+    - { id: a, text: "2.5 m" }
+    - { id: b, text: "0.40 m" }
+    - { id: c, text: "0.50 m" }
+    - { id: d, text: "0.25 m" }
+  answer: b
+  explanation: |
+    $k_A = 40$ N/m and $k_B = 10$ N/m, so in parallel $k_{\text{eq}} = 50$ N/m. The bar stretches both springs until $50x = 20$ N, so $x = 0.40$ m. Check: A carries $40(0.40) = 16$ N and B carries $10(0.40) = 4$ N, which add to 20 N.
+    (A) uses the series constant, 8 N/m. (C) uses spring A alone. (D) has each spring carrying half the weight with the stretch set by A, which can't be, since both stretch the same amount.
+
+- id: apphysc-mech-02-cut-spring-thirds
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    An ideal spring with spring constant $k$ is cut into three equal pieces. What is the spring constant of one piece?
+  choices:
+    - { id: a, text: "k/3" }
+    - { id: b, text: "k" }
+    - { id: c, text: "k/9" }
+    - { id: d, text: "3k" }
+  answer: d
+  explanation: |
+    The original spring is three pieces in series. Under a force $F$, each piece stretches a third of the total, so each piece is three times as stiff: $\dfrac1k = \dfrac{1}{k'} + \dfrac{1}{k'} + \dfrac{1}{k'}$ gives $k' = 3k$.
+    (A) has it backward: shorter springs are stiffer. (B) treats $k$ as fixed by the material alone. (C) divides by 3 twice.
+
+- id: apphysc-mech-02-series-softest
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Several ideal springs with different spring constants are connected end to end in series. How does the equivalent spring constant compare with the individual constants?
+  choices:
+    - { id: a, text: "It is smaller than the smallest individual constant." }
+    - { id: b, text: "It is between the smallest and largest constants." }
+    - { id: c, text: "It equals the average of the individual constants." }
+    - { id: d, text: "It is larger than the largest individual constant." }
+  answer: a
+  explanation: |
+    In series, every spring feels the full force and the stretches add, so the combination stretches more than any one spring would. A larger stretch for the same force means a smaller $k$: $1/k_{\text{eq}} = \sum 1/k_i$ is larger than any single $1/k_i$.
+    (D) describes springs in parallel. (B) and (C) don't follow from either rule.
+
+- id: apphysc-mech-02-compressed-force-direction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A block on a frictionless table is attached to a horizontal spring whose other end is fixed to a wall on the left. The block is pushed toward the wall, compressing the spring, and held there. In which direction does the spring push on the block?
+  choices:
+    - { id: a, text: "Left, toward the wall" }
+    - { id: b, text: "Up, perpendicular to the spring" }
+    - { id: c, text: "Right, away from the wall" }
+    - { id: d, text: "No direction; a compressed spring exerts no force" }
+  answer: c
+  explanation: |
+    A spring always pushes or pulls toward its relaxed length. Compressed toward the wall, it pushes the block back out, to the right. That's the meaning of the minus sign in $F_s = -k\Delta x$: $\Delta x$ is negative (to the left), so the force is positive (to the right).
+    (A) is the direction for a stretched spring. (B) and (D) don't describe a spring force.
+
+- id: apphysc-mech-02-stretch-vs-force-slope
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Students hang different weights from a spring and graph the stretch (vertical axis) against the hanging weight (horizontal axis). Their best-fit line has a slope of 0.020 m/N. What is the spring constant?
+  choices:
+    - { id: a, text: "0.020 N/m" }
+    - { id: b, text: "500 N/m" }
+    - { id: c, text: "2.0 N/m" }
+    - { id: d, text: "50 N/m" }
+  answer: d
+  explanation: |
+    Hooke's law gives stretch $= (1/k)\times$ weight, so the slope of stretch against weight is $1/k$. Then $k = 1/0.020 = 50$ N/m.
+    (A) takes the slope itself as $k$, which would be right only with the axes switched. (B) and (C) misplace the decimal.
+
+- id: apphysc-mech-02-nonideal-spring
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Which spring would be described as **nonideal**?
+  choices:
+    - { id: a, text: "A light spring that stretches 1 cm for every 2 N, up to 10 N" }
+    - { id: b, text: "A light spring whose force grows faster than its stretch" }
+    - { id: c, text: "A light, stiff spring with a very large spring constant" }
+    - { id: d, text: "A light, soft spring with a very small spring constant" }
+  answer: b
+  explanation: |
+    An ideal spring has negligible mass and a force proportional to its stretch. A spring whose force grows faster than its stretch doesn't follow Hooke's law, so it's nonideal. A spring with significant mass would be nonideal too.
+    (A) is exactly proportional over that range. (C) and (D) can be ideal whatever the size of $k$.
+
+- id: apphysc-mech-02-series-total-stretch
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.4", "2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 100 N/m spring hangs from the ceiling, and a 200 N/m spring hangs from its bottom end. A 6.0 N weight hangs at rest from the lower spring. How far below its unstretched position is the weight?
+  choices:
+    - { id: a, text: "0.090 m" }
+    - { id: b, text: "0.020 m" }
+    - { id: c, text: "0.060 m" }
+    - { id: d, text: "0.045 m" }
+  answer: a
+  explanation: |
+    Both light springs carry the full 6.0 N. The top one stretches $6.0/100 = 0.060$ m and the bottom one $6.0/200 = 0.030$ m, for 0.090 m in all. The series formula agrees: $k_{\text{eq}} = 66.7$ N/m and $6.0/66.7 = 0.090$ m.
+    (B) uses the parallel constant, 300 N/m. (C) counts only the top spring. (D) has each spring carrying half the weight, which is how parallel springs share a load, not series springs.
+
+- id: apphysc-mech-02-spring-scale-two-masses
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.3", "2.8"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A light spring scale is connected by strings that run over two ideal pulleys, one on each side, to a 5.0 kg mass hanging at each end. Everything is at rest. What does the scale read? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "100 N, the total weight of both masses" }
+    - { id: b, text: "0 N, because the two pulls cancel" }
+    - { id: c, text: "25 N, half of one mass's weight" }
+    - { id: d, text: "50 N, the weight of one mass" }
+  answer: d
+  explanation: |
+    Each string holds up a 5.0 kg mass at rest, so each has a tension of 50 N. A scale reads the tension pulling on it, and it's pulled with 50 N at each end, just as if one end were tied to a wall and the other held one mass.
+    (A) adds the two pulls, but the second pull is only what holds the scale still. (B) confuses the net force on the scale, which is zero, with its reading. (C) splits one weight between the scale's two ends.
+
+- id: apphysc-mech-02-spring-on-incline
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.4", "2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg block rests on a frictionless incline at 37°. It is held by a spring with $k = 300$ N/m, which runs parallel to the incline to a post at the top. How much is the spring stretched? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "0.053 m" }
+    - { id: b, text: "0.040 m" }
+    - { id: c, text: "0.067 m" }
+    - { id: d, text: "0.032 m" }
+  answer: b
+  explanation: |
+    Along the incline, the spring force balances gravity's component down the slope: $kx = mg\sin 37° = (2.0)(10)(0.6) = 12$ N, so $x = 12/300 = 0.040$ m.
+    (A) uses cos 37°, the component into the surface. (C) uses the full weight. (D) multiplies the weight by both sin 37° and cos 37°.
+
+- id: apphysc-mech-02-spring-in-elevator
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.5", "2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 1.0 kg mass hangs from a spring with $k = 200$ N/m inside an elevator that is accelerating upward at 2.0 m/s². The mass moves with the elevator. How much is the spring stretched? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "0.050 m" }
+    - { id: b, text: "0.040 m" }
+    - { id: c, text: "0.060 m" }
+    - { id: d, text: "0.010 m" }
+  answer: c
+  explanation: |
+    With up as positive, $kx - mg = ma$, so $kx = m(g + a) = (1.0)(12) = 12$ N and $x = 12/200 = 0.060$ m. The spring stretches more than at rest because it must also accelerate the mass upward.
+    (A) is the stretch at rest or at constant velocity. (B) uses a downward acceleration. (D) counts only $ma$.
+
+- id: apphysc-mech-02-block-between-springs
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A block on a frictionless table is attached between two horizontal springs whose far ends are fixed to walls: a 100 N/m spring on its left and a 300 N/m spring on its right. Both springs are relaxed. The block is moved 0.050 m to the right. What is the net force the springs exert on it?
+  choices:
+    - { id: a, text: "10 N to the left" }
+    - { id: b, text: "3.8 N to the left" }
+    - { id: c, text: "20 N to the left" }
+    - { id: d, text: "20 N to the right" }
+  answer: c
+  explanation: |
+    The left spring is stretched 0.050 m and pulls the block left with $(100)(0.050) = 5.0$ N. The right spring is compressed 0.050 m and pushes it left with $(300)(0.050) = 15$ N. Both forces point back toward equilibrium, so they add: 20 N to the left. The pair acts like one spring of $100 + 300 = 400$ N/m, the parallel rule, because both springs have the same displacement.
+    (A) subtracts the two forces, as if they pointed opposite ways. (B) uses the series constant, 75 N/m. (D) has the right size but points away from equilibrium.
+
+
+# ---------------------------------------------------------------------------
+# 2.9 Resistive forces
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-drag-graph-k
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  group: drag-velocity-graph
+  prompt: |
+    A 0.50 kg object is dropped from rest. Air exerts a resistive force $\vec F_r = -k\vec v$ on it, and its velocity is graphed below. What is the value of $k$? Use $g = 10$ m/s².
+  image: ./images/unit-2/drag-velocity-graph.svg
+  imageAlt: "Velocity versus time from 0 to 10 s. The velocity starts at 0 at point P (t = 0), rises steeply at first, passes point Q at t = 2 s, and levels off toward a dashed horizontal line at 20 m/s, nearly reaching it at point R (t = 8 s)."
+  choices:
+    - { id: a, text: "4.0 kg/s" }
+    - { id: b, text: "0.25 kg/s" }
+    - { id: c, text: "10 kg/s" }
+    - { id: d, text: "0.025 kg/s" }
+  answer: b
+  explanation: |
+    The velocity levels off at the terminal speed, 20 m/s, where drag balances gravity: $kv_T = mg$, so $k = \dfrac{(0.50)(10)}{20} = 0.25$ kg/s.
+    (A) is the inverse, $v_T/mg$. (C) multiplies the terminal speed by the mass. (D) drops the factor of $g$.
+
+- id: apphysc-mech-02-drag-graph-max-accel
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 1
+  authors: ["Claude"]
+  group: drag-velocity-graph
+  prompt: |
+    The graph shows the velocity of an object dropped from rest with air resistance. At which labeled point is the object's acceleration greatest?
+  image: ./images/unit-2/drag-velocity-graph.svg
+  imageAlt: "Velocity versus time from 0 to 10 s. The velocity starts at 0 at point P (t = 0), rises steeply at first, passes point Q at t = 2 s, and levels off toward a dashed horizontal line at 20 m/s, nearly reaching it at point R (t = 8 s)."
+  choices:
+    - { id: a, text: "P, where the graph is steepest" }
+    - { id: b, text: "Q, in the middle of the curve" }
+    - { id: c, text: "R, where the speed is greatest" }
+    - { id: d, text: "It's the same at all three points" }
+  answer: a
+  explanation: |
+    Acceleration is the slope of the velocity graph, which is steepest at P. At release there's no drag yet, so the acceleration is $g$; as drag grows, the net force and the slope shrink.
+    (C) confuses the largest speed with the largest acceleration. (D) would be true without air resistance.
+
+- id: apphysc-mech-02-drag-graph-net-force
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  group: drag-velocity-graph
+  prompt: |
+    A 0.50 kg object dropped from rest feels a resistive force $\vec F_r = -k\vec v$ with $k = 0.25$ kg/s. At point Q on the graph its velocity is 12.6 m/s. What is the net force on it at Q? Use $g = 10$ m/s².
+  image: ./images/unit-2/drag-velocity-graph.svg
+  imageAlt: "Velocity versus time from 0 to 10 s. The velocity starts at 0 at point P (t = 0), rises steeply at first, passes point Q at t = 2 s, and levels off toward a dashed horizontal line at 20 m/s, nearly reaching it at point R (t = 8 s)."
+  choices:
+    - { id: a, text: "5.0 N downward" }
+    - { id: b, text: "3.2 N upward" }
+    - { id: c, text: "1.8 N downward" }
+    - { id: d, text: "Zero" }
+  answer: c
+  explanation: |
+    Gravity is $mg = 5.0$ N down; drag is $kv = (0.25)(12.6) = 3.2$ N up. The net force is $5.0 - 3.2 = 1.8$ N downward, so the object is still speeding up, just more slowly than at first.
+    (A) ignores drag, which is true only at P. (B) is the drag force alone. (D) is the net force at terminal speed, which Q hasn't reached.
+
+- id: apphysc-mech-02-drag-initial-accel
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 1
+  authors: ["Claude"]
+  group: drag-velocity-graph
+  prompt: |
+    A ball is dropped from rest. Air exerts a resistive force proportional to its speed. What is the ball's acceleration at the instant it is released?
+  choices:
+    - { id: a, text: "Zero, because the ball isn't moving yet" }
+    - { id: b, text: "Less than g, because air resistance acts" }
+    - { id: c, text: "Greater than g, because the air pushes it" }
+    - { id: d, text: "Exactly g, because there's no drag yet" }
+  answer: d
+  explanation: |
+    At release $v = 0$, so the drag force $kv$ is zero and gravity is the only force: $a = g$. Drag only appears once the ball is moving.
+    (A) confuses zero velocity with zero acceleration. (B) is true a moment later. (C) has the air pushing the wrong way.
+
+- id: apphysc-mech-02-double-mass-terminal
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    Two balls of the same size and shape are dropped through a liquid. The resistive force on each is $-k\vec v$ with the same $k$, and ball 2 has twice the mass of ball 1. How do their terminal speeds compare?
+  choices:
+    - { id: a, text: "They are equal, since the balls are the same size." }
+    - { id: b, text: "Ball 2's terminal speed is twice ball 1's." }
+    - { id: c, text: "Ball 2's terminal speed is √2 times ball 1's." }
+    - { id: d, text: "Ball 2's terminal speed is half of ball 1's." }
+  answer: b
+  explanation: |
+    At terminal speed $kv_T = mg$, so $v_T = mg/k$ is proportional to the mass. Twice the mass gives twice the terminal speed.
+    (A) ignores the mass. (C) is the answer for a drag force proportional to $v^2$. (D) inverts the relationship.
+
+- id: apphysc-mech-02-quadratic-terminal
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    An 80 kg skydiver falls through air that exerts a drag force of magnitude $cv^2$, with $c = 0.25$ kg/m. What is the skydiver's terminal speed? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "3200 m/s" }
+    - { id: b, text: "14 m/s" }
+    - { id: c, text: "57 m/s" }
+    - { id: d, text: "28 m/s" }
+  answer: c
+  explanation: |
+    At terminal speed the net force is zero: $cv_T^2 = mg$, so $v_T = \sqrt{mg/c} = \sqrt{800/0.25} = \sqrt{3200} = 57$ m/s.
+    (A) forgets the square root. (B) is $\sqrt{mgc}$, with $c$ on the wrong side. (D) is $\sqrt{mg}$, which leaves out $c$.
+
+- id: apphysc-mech-02-coasting-boat-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: coasting-boat-200
+  prompt: |
+    A 200 kg boat moving at 8.0 m/s shuts off its motor. The water exerts a resistive force $-k\vec v$ with $k = 50$ kg/s, and no other horizontal force acts. What is the boat's speed 4.0 s later?
+  choices:
+    - { id: a, text: "2.9 m/s" }
+    - { id: b, text: "5.1 m/s" }
+    - { id: c, text: "4.0 m/s" }
+    - { id: d, text: "0 m/s" }
+  answer: a
+  explanation: |
+    Separating variables in $m\,dv/dt = -kv$ gives $v = v_0e^{-kt/m}$. Here $kt/m = (50)(4.0)/200 = 1$, so $v = 8.0\,e^{-1} = 2.9$ m/s.
+    (D) treats the initial deceleration, $kv_0/m = 2$ m/s², as constant, which would stop the boat at exactly 4.0 s. (C) halves the speed. (B) uses $v_0(1 - e^{-kt/m})$, the shape for an object falling from rest.
+
+- id: apphysc-mech-02-coasting-boat-distance
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: coasting-boat-200
+  prompt: |
+    A 200 kg boat moving at 8.0 m/s shuts off its motor. The water exerts a resistive force $-k\vec v$ with $k = 50$ kg/s, and no other horizontal force acts. How far does the boat travel after the motor shuts off?
+  choices:
+    - { id: a, text: "16 m" }
+    - { id: b, text: "Infinitely far, because it never stops" }
+    - { id: c, text: "20 m" }
+    - { id: d, text: "32 m" }
+  answer: d
+  explanation: |
+    $x(t) = \int_0^t v_0e^{-kt'/m}\,dt' = \dfrac{mv_0}{k}\left(1 - e^{-kt/m}\right)$. As $t \to \infty$ this approaches $\dfrac{mv_0}{k} = \dfrac{(200)(8.0)}{50} = 32$ m. The boat never quite stops, but its total distance is finite.
+    (A) uses constant deceleration of 2 m/s²: $v_0^2/(2a) = 16$ m. (B) confuses "never stops" with "goes forever". (C) is how far it goes in the first 4.0 s, $32(1 - e^{-1}) = 20$ m.
+
+- id: apphysc-mech-02-time-constant
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  authors: ["Claude"]
+  group: drag-falling-derivation
+  prompt: |
+    An object of mass $m$ falls from rest with a resistive force $-k\vec v$, so that $v(t) = v_T\left(1 - e^{-kt/m}\right)$. What is true at the time $t = m/k$?
+  choices:
+    - { id: a, text: "The object has reached its terminal speed exactly." }
+    - { id: b, text: "The object's speed is half its terminal speed." }
+    - { id: c, text: "The object's speed is about 63% of its terminal speed." }
+    - { id: d, text: "The net force on the object has just become zero." }
+  answer: c
+  explanation: |
+    At $t = m/k$, $v = v_T(1 - e^{-1}) = 0.63\,v_T$. The terminal speed is approached but never reached in finite time, so (A) and (D) are wrong. Half the terminal speed (B) comes earlier, at $t = (m/k)\ln 2 \approx 0.69\,m/k$.
+
+- id: apphysc-mech-02-separate-variables
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  authors: ["Claude"]
+  group: drag-falling-derivation
+  prompt: |
+    For an object falling with a resistive force, Newton's second law gives $m\dfrac{dv}{dt} = mg - kv$. Which equation correctly separates the variables so both sides can be integrated?
+  choices:
+    - { id: a, text: "dv = (g − kv/m) dt, then integrate each side separately" }
+    - { id: b, text: "dv / (g − kv/m) = dt" }
+    - { id: c, text: "dv / dt = g − kv/m, then integrate with respect to v" }
+    - { id: d, text: "m dv = (mg − k) v dt" }
+  answer: b
+  explanation: |
+    Separation of variables puts every $v$ on one side and every $t$ on the other. Dividing by $m$ and then by $(g - kv/m)$ gives $\dfrac{dv}{g - kv/m} = dt$, and each side can now be integrated over matching limits.
+    (A) still has $v$ on the right, multiplied by $dt$, so the right side can't be integrated without already knowing $v(t)$. (C) is the original equation, not separated. (D) factors incorrectly: $mg - kv$ isn't $(mg - k)v$.
+
+- id: apphysc-mech-02-drag-up-down-time
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown straight up and later returns to the same height. Air resistance is **not** negligible. How does the time the ball takes to go up compare with the time it takes to come down?
+  choices:
+    - { id: a, text: "Going up takes less time." }
+    - { id: b, text: "Going up takes more time." }
+    - { id: c, text: "The two times are equal." }
+    - { id: d, text: "It depends on the ball's mass." }
+  answer: a
+  explanation: |
+    On the way up, drag and gravity both point down, so the ball slows at more than $g$. On the way down, drag points up, so it speeds up at less than $g$. Covering the same distance with a larger acceleration takes less time, so the trip up is shorter; the ball also lands slower than it was thrown.
+    (C) would be true without drag. (B) reverses the effect. (D) changes how big the difference is, but not which trip is shorter.
+
+- id: apphysc-mech-02-drag-rising-accel
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown straight up, and air exerts a resistive force on it. While the ball is still rising, how does the magnitude of its acceleration compare with $g$?
+  choices:
+    - { id: a, text: "It is less than g, because drag opposes gravity." }
+    - { id: b, text: "It equals g, because only gravity sets acceleration." }
+    - { id: c, text: "It is zero, because the ball moves upward." }
+    - { id: d, text: "It is greater than g, because drag adds to gravity." }
+  answer: d
+  explanation: |
+    While the ball rises, drag points down (opposite the velocity), the same way as gravity. The net force is $mg + kv$ down, so $|a| = g + kv/m > g$.
+    (A) describes the way down, when drag points up. (B) ignores drag. (C) confuses the direction of motion with the acceleration.
+
+- id: apphysc-mech-02-which-solution
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A block slides on a horizontal surface where the only horizontal force is a resistive force, so $\dfrac{dv}{dt} = -\dfrac{k}{m}v$, and its initial speed is $v_0$. Which function is the block's velocity?
+  choices:
+    - { id: a, text: "v(t) = v₀(1 − e^(−kt/m))" }
+    - { id: b, text: "v(t) = v₀ − (k/m)t" }
+    - { id: c, text: "v(t) = v₀ e^(−kt/m)" }
+    - { id: d, text: "v(t) = v₀ e^(kt/m)" }
+  answer: c
+  explanation: |
+    Check each one: $v = v_0e^{-kt/m}$ gives $dv/dt = -\dfrac{k}{m}v_0e^{-kt/m} = -\dfrac{k}{m}v$, and $v(0) = v_0$. Both conditions hold.
+    (A) starts at zero, which is the falling-from-rest shape. (B) has a constant deceleration that doesn't depend on $v$. (D) grows instead of decaying, since its derivative is $+\dfrac{k}{m}v$.
+
+- id: apphysc-mech-02-drag-k-units
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    In the resistive force $\vec F_r = -k\vec v$, what are the SI units of $k$?
+  choices:
+    - { id: a, text: "N/m" }
+    - { id: b, text: "kg/s" }
+    - { id: c, text: "kg/m" }
+    - { id: d, text: "N·s" }
+  answer: b
+  explanation: |
+    $k = F/v$, so its units are $\dfrac{\text{N}}{\text{m/s}} = \dfrac{\text{kg·m/s}^2}{\text{m/s}} = \text{kg/s}$.
+    (A) is the unit of a spring constant. (C) is the unit of $c$ in a drag force $cv^2$. (D) is the unit of impulse.
+
+- id: apphysc-mech-02-falling-accel-function
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 2
+  authors: ["Claude"]
+  group: drag-falling-derivation
+  prompt: |
+    An object of mass $m$ falls from rest with a resistive force $-k\vec v$. Its velocity is $v(t) = \dfrac{mg}{k}\left(1 - e^{-kt/m}\right)$. What is its acceleration as a function of time?
+  choices:
+    - { id: a, text: "a(t) = g(1 − e^(−kt/m))" }
+    - { id: b, text: "a(t) = g, constant the whole time" }
+    - { id: c, text: "a(t) = (mg/k) e^(−kt/m)" }
+    - { id: d, text: "a(t) = g e^(−kt/m)" }
+  answer: d
+  explanation: |
+    $a = \dfrac{dv}{dt} = \dfrac{mg}{k}\cdot\dfrac{k}{m}e^{-kt/m} = g\,e^{-kt/m}$. It starts at $g$ and decays toward zero as the object approaches terminal speed.
+    (A) grows instead of decaying. (B) ignores drag. (C) forgets the factor $k/m$ from the chain rule; its units are m/s, not m/s².
+
+- id: apphysc-mech-02-faster-than-terminal
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A ball is thrown straight **down** from a balloon with a speed greater than its terminal speed. Air exerts a resistive force $-k\vec v$ on it. What happens to the ball afterward?
+  choices:
+    - { id: a, text: "It slows down toward its terminal speed, with an upward acceleration that shrinks." }
+    - { id: b, text: "It keeps speeding up, because gravity still pulls it downward the whole time." }
+    - { id: c, text: "It moves at constant speed, because it's already past its terminal speed." }
+    - { id: d, text: "It slows down until it stops, then falls again and speeds up to terminal speed." }
+  answer: a
+  explanation: |
+    Above terminal speed, the drag $kv$ is larger than $mg$, so the net force points up and the ball slows down. As it slows, drag shrinks, so the upward net force and the deceleration shrink too. The speed approaches $v_T = mg/k$ from above.
+    (B) ignores that drag now exceeds gravity. (C) misreads terminal speed as a speed the ball keeps once it passes it. (D) would need the ball to slow below $v_T$, but the upward net force shrinks to zero as the speed approaches $v_T$, so it never gets there.
+
+- id: apphysc-mech-02-coasting-half-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.9"]
+  cedTopics: ["2.9"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 300 kg boat coasts with its motor off. The water exerts a resistive force $-k\vec v$ with $k = 60$ kg/s, and no other horizontal force acts. How long does it take the boat's speed to fall to half its initial value?
+  choices:
+    - { id: a, text: "3.5 s" }
+    - { id: b, text: "5.0 s" }
+    - { id: c, text: "2.5 s" }
+    - { id: d, text: "6.9 s" }
+  answer: a
+  explanation: |
+    $v = v_0e^{-kt/m}$. Setting $v = v_0/2$: $e^{-kt/m} = \tfrac12$, so $t = \dfrac{m}{k}\ln 2 = (5.0)(0.693) = 3.5$ s. The answer doesn't depend on the initial speed.
+    (B) is the time constant $m/k$, when the speed has fallen to $e^{-1} \approx 37\%$. (C) is half the time constant. (D) is $(m/k)\ln 4$, the time to fall to a quarter of the initial speed.
+
+
+# ---------------------------------------------------------------------------
+# 2.10 Circular motion
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-ac-car-curve
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A car rounds a curve of radius 50 m at a constant speed of 20 m/s. What is the magnitude of its acceleration?
+  choices:
+    - { id: a, text: "0 m/s², because its speed is constant" }
+    - { id: b, text: "0.4 m/s²" }
+    - { id: c, text: "8.0 m/s²" }
+    - { id: d, text: "2.5 m/s²" }
+  answer: c
+  explanation: |
+    The car changes direction, so it accelerates toward the center: $a_c = v^2/r = 20^2/50 = 8.0$ m/s².
+    (A) confuses constant speed with constant velocity. (B) is $v/r$. (D) is $r/v$.
+
+- id: apphysc-mech-02-ac-double-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A runner on a circular track doubles her speed while staying on the same circle. By what factor does her centripetal acceleration change?
+  choices:
+    - { id: a, text: "It is multiplied by 4." }
+    - { id: b, text: "It is multiplied by 2." }
+    - { id: c, text: "It stays the same." }
+    - { id: d, text: "It is divided by 2." }
+  answer: a
+  explanation: |
+    $a_c = v^2/r$, so doubling $v$ with the same $r$ multiplies $a_c$ by $2^2 = 4$.
+    (B) treats $a_c$ as proportional to $v$. (C) ignores the speed. (D) inverts the dependence.
+
+- id: apphysc-mech-02-stone-two-revs
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A stone on a string is swung in a horizontal circle of radius 0.50 m at 2.0 revolutions per second. What is its centripetal acceleration?
+  choices:
+    - { id: a, text: "6.3 m/s²" }
+    - { id: b, text: "79 m/s²" }
+    - { id: c, text: "13 m/s²" }
+    - { id: d, text: "20 m/s²" }
+  answer: b
+  explanation: |
+    The speed is $v = 2\pi rf = 2\pi(0.50)(2.0) = 6.28$ m/s, so $a_c = v^2/r = 6.28^2/0.50 = 79$ m/s². Equivalently, $a_c = 4\pi^2rf^2$.
+    (A) is the speed, not the acceleration. (C) is $2\pi rf^2$, missing a factor of $2\pi$. (D) is $v^2r$, which multiplies by the radius instead of dividing.
+
+- id: apphysc-mech-02-flat-curve-max-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.7", "2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A car rounds a flat, unbanked curve of radius 90 m. The coefficient of static friction between the tires and the road is 0.40. What is the fastest the car can go without skidding? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "36 m/s" }
+    - { id: b, text: "6.0 m/s" }
+    - { id: c, text: "9.5 m/s" }
+    - { id: d, text: "19 m/s" }
+  answer: d
+  explanation: |
+    Static friction provides the centripetal force: $\mu_smg \ge mv^2/r$, so $v_{\max} = \sqrt{\mu_sgr} = \sqrt{(0.40)(10)(90)} = \sqrt{360} = 19$ m/s.
+    (A) is $\mu_sr$, which leaves out $g$ and the square root. (B) is $\sqrt{\mu_s r}$, which leaves out $g$. (C) is half the right answer.
+
+- id: apphysc-mech-02-banked-design-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A curve of radius 120 m is banked at 37°. At what speed can a car take the curve with no friction needed? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8, tan 37° = 0.75)
+  choices:
+    - { id: a, text: "30 m/s" }
+    - { id: b, text: "40 m/s" }
+    - { id: c, text: "27 m/s" }
+    - { id: d, text: "31 m/s" }
+  answer: a
+  explanation: |
+    With no friction, the normal force's vertical part balances gravity ($F_N\cos\theta = mg$) and its horizontal part provides the centripetal force ($F_N\sin\theta = mv^2/r$). Dividing: $v^2 = rg\tan\theta = (120)(10)(0.75) = 900$, so $v = 30$ m/s.
+    (B) divides by tan 37° instead of multiplying. (C) uses sin 37° and (D) uses cos 37° in place of the tangent.
+
+- id: apphysc-mech-02-banked-too-fast
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.7", "2.10"]
+  difficulty: 2
+  authors: ["Claude"]
+  group: banked-curve-friction
+  prompt: |
+    A car takes a banked curve **faster** than the speed at which no friction is needed. In which direction does static friction from the road act on the car?
+  choices:
+    - { id: a, text: "Up the bank, away from the center of the curve" }
+    - { id: b, text: "Forward, in the direction the car is moving" }
+    - { id: c, text: "Down the bank, toward the center of the curve" }
+    - { id: d, text: "There is no friction on a banked curve" }
+  answer: c
+  explanation: |
+    Going faster needs a larger centripetal force than the normal force's horizontal part can give. Without friction the car would slide up and out, so static friction points down the bank, and its horizontal part adds to the inward force.
+    (A) is the direction when the car goes slower than the design speed. (B) has nothing to do with turning. (D) is only true at exactly the design speed.
+
+- id: apphysc-mech-02-loop-min-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A roller coaster car goes around the inside of a vertical loop of radius 6.4 m. What is the minimum speed it must have at the top to stay on the track? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "64 m/s" }
+    - { id: b, text: "8.0 m/s" }
+    - { id: c, text: "0 m/s" }
+    - { id: d, text: "11 m/s" }
+  answer: b
+  explanation: |
+    At the minimum speed the track's push drops to zero and gravity alone provides the centripetal force: $mg = mv^2/r$, so $v = \sqrt{gr} = \sqrt{64} = 8.0$ m/s.
+    (A) forgets the square root. (C) would let the car fall off the track. (D) is $\sqrt{2gr}$, which mixes in an energy result that doesn't apply here.
+
+- id: apphysc-mech-02-loop-top-normal
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 60 kg rider goes over the top of a vertical loop of radius 10 m, upside down, at 15 m/s. What force does the seat exert on the rider at the top? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "1950 N" }
+    - { id: b, text: "1350 N" }
+    - { id: c, text: "600 N" }
+    - { id: d, text: "750 N" }
+  answer: d
+  explanation: |
+    At the top both the seat's push and gravity point down, toward the center: $F_N + mg = mv^2/r$. So $F_N = 60\left(\dfrac{15^2}{10} - 10\right) = 60(22.5 - 10) = 750$ N.
+    (A) adds $mg$ instead of subtracting it, which is the bottom-of-the-loop equation. (B) is the full centripetal force $mv^2/r$, ignoring gravity's share. (C) is the rider's weight.
+
+- id: apphysc-mech-02-vertical-circle-bottom
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg ball on a 1.0 m string is swung in a vertical circle. At the bottom of the circle it moves at 6.0 m/s. What is the tension in the string there? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "92 N" }
+    - { id: b, text: "72 N" }
+    - { id: c, text: "52 N" }
+    - { id: d, text: "20 N" }
+  answer: a
+  explanation: |
+    At the bottom the tension points up, toward the center, and gravity points down: $T - mg = mv^2/r$. So $T = 2.0(10 + 36) = 92$ N.
+    (B) is $mv^2/r$ alone, leaving out the weight the string also supports. (C) subtracts the weight, which is the top-of-the-circle equation. (D) is the weight alone.
+
+- id: apphysc-mech-02-conical-tension
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 0.50 kg ball on a string moves in a horizontal circle as a conical pendulum, with the string at 37° from the vertical. What is the tension in the string? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "5.0 N" }
+    - { id: b, text: "8.3 N" }
+    - { id: c, text: "6.3 N" }
+    - { id: d, text: "3.8 N" }
+  answer: c
+  explanation: |
+    The ball doesn't move vertically, so the tension's vertical part balances gravity: $T\cos 37° = mg$, giving $T = 5.0/0.8 = 6.3$ N. The horizontal part, $T\sin 37° = 3.8$ N, is the centripetal force.
+    (A) is the weight, which the tension must exceed because only part of it is vertical. (B) divides by sin 37°. (D) is the horizontal part of the tension, not the tension.
+
+- id: apphysc-mech-02-tangential-plus-centripetal
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A car on a circular track of radius 50 m is speeding up. At one instant its speed is 10 m/s and its speed is increasing at 1.5 m/s². What is the magnitude of its total acceleration at that instant?
+  choices:
+    - { id: a, text: "3.5 m/s²" }
+    - { id: b, text: "2.5 m/s²" }
+    - { id: c, text: "2.0 m/s²" }
+    - { id: d, text: "1.5 m/s²" }
+  answer: b
+  explanation: |
+    The centripetal part is $a_c = v^2/r = 100/50 = 2.0$ m/s², toward the center. The tangential part is 1.5 m/s², along the velocity. They're perpendicular: $a = \sqrt{2.0^2 + 1.5^2} = 2.5$ m/s².
+    (A) adds them as if they were parallel. (C) is the centripetal part only and (D) the tangential part only.
+
+- id: apphysc-mech-02-string-released
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.4", "2.10"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A ball is swung in a horizontal circle on a string, viewed from above. The string breaks when the ball is at the northernmost point of the circle, moving east. Ignoring gravity's effect on the vertical motion, which way does the ball move just after the string breaks?
+  choices:
+    - { id: a, text: "North, directly away from the center" }
+    - { id: b, text: "South, toward the center" }
+    - { id: c, text: "Northeast, between the two" }
+    - { id: d, text: "East, tangent to the circle" }
+  answer: d
+  explanation: |
+    Once the string breaks, no horizontal force acts, so the ball keeps the velocity it had: east, tangent to the circle (Newton's first law).
+    (A) and (C) assume an outward "centrifugal" force, which doesn't exist in an inertial frame. (B) would need the string still pulling.
+
+- id: apphysc-mech-02-orbit-two-radii
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.6", "2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A satellite orbits Earth in a circle of radius $2R$, where $R = 6.4 \times 10^6$ m is Earth's radius. At Earth's surface $g = 10$ m/s². What is the satellite's orbital speed?
+  choices:
+    - { id: a, text: "8.0 km/s" }
+    - { id: b, text: "11 km/s" }
+    - { id: c, text: "5.7 km/s" }
+    - { id: d, text: "4.0 km/s" }
+  answer: c
+  explanation: |
+    Gravity provides the centripetal force: $\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$, so $v = \sqrt{GM/r}$. Using $GM = gR^2$ and $r = 2R$: $v = \sqrt{gR/2} = \sqrt{(10)(3.2 \times 10^6)} = 5.7 \times 10^3$ m/s.
+    (A) is the speed for an orbit at Earth's surface, $\sqrt{gR}$. (B) is $\sqrt{2gR}$. (D) halves the surface value, but speed goes as $1/\sqrt{r}$, not $1/r$.
+
+- id: apphysc-mech-02-kepler-nine-times
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    Moon A orbits a planet in a circle of radius $r$ with period $T$. Moon B orbits the same planet in a circle of radius $9r$. What is Moon B's period?
+  choices:
+    - { id: a, text: "27T" }
+    - { id: b, text: "9T" }
+    - { id: c, text: "3T" }
+    - { id: d, text: "81T" }
+  answer: a
+  explanation: |
+    Kepler's third law: $T^2 \propto r^3$. So $T_B^2 = 9^3\,T^2 = 729\,T^2$, and $T_B = 27T$.
+    (B) treats $T$ as proportional to $r$. (C) treats $T$ as proportional to $\sqrt{r}$. (D) treats $T$ as proportional to $r^2$.
+
+- id: apphysc-mech-02-planet-mass-from-moon
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.6", "2.10"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A moon orbits a planet in a circle of radius $4.0 \times 10^8$ m with a period of $2.0 \times 10^6$ s. What is the planet's mass? ($G = 6.67 \times 10^{-11}$ N·m²/kg²)
+  choices:
+    - { id: a, text: "2.4 × 10²³ kg" }
+    - { id: b, text: "9.5 × 10²⁴ kg" }
+    - { id: c, text: "1.5 × 10²⁴ kg" }
+    - { id: d, text: "1.9 × 10³¹ kg" }
+  answer: b
+  explanation: |
+    From $T^2 = \dfrac{4\pi^2}{GM}r^3$: $M = \dfrac{4\pi^2r^3}{GT^2} = \dfrac{(39.5)(6.4 \times 10^{25})}{(6.67 \times 10^{-11})(4.0 \times 10^{12})} = 9.5 \times 10^{24}$ kg.
+    (A) leaves out the $4\pi^2$. (C) uses $2\pi$ instead of $4\pi^2$. (D) uses $T$ instead of $T^2$.
+
+- id: apphysc-mech-02-orbit-mass-independent
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    Two satellites orbit Earth in circles of the same radius. Satellite 2 has twice the mass of satellite 1. How do their orbital speeds compare?
+  choices:
+    - { id: a, text: "Satellite 2 is faster, because gravity pulls it harder." }
+    - { id: b, text: "Satellite 2 is slower, because it has more inertia." }
+    - { id: c, text: "Satellite 2 is faster by a factor of √2." }
+    - { id: d, text: "They are the same, because the mass cancels." }
+  answer: d
+  explanation: |
+    $\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$ gives $v = \sqrt{GM/r}$, with no dependence on the satellite's mass $m$. The larger gravitational force on satellite 2 is exactly what its larger inertia needs.
+    (A) and (B) each consider only one side of that balance. (C) has no basis.
+
+- id: apphysc-mech-02-slowing-on-curve
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  authors: ["Claude"]
+  prompt: |
+    A car brakes while driving around a circular curve, so it is slowing down. Which describes the direction of its acceleration?
+  choices:
+    - { id: a, text: "Straight toward the center of the curve" }
+    - { id: b, text: "Straight backward, opposite the velocity" }
+    - { id: c, text: "Partly toward the center and partly backward" }
+    - { id: d, text: "Partly away from the center and partly backward" }
+  answer: c
+  explanation: |
+    The acceleration has a centripetal part toward the center (the car is turning) and a tangential part opposite the velocity (it's slowing down). The total is the vector sum, which points inward and backward.
+    (A) is true only at constant speed. (B) ignores the turning. (D) points the centripetal part the wrong way.
+
+- id: apphysc-mech-02-conical-period-angle
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    Two conical pendulums have strings of the same length $L$. Pendulum 1 swings with its string at a larger angle from the vertical than pendulum 2. Which one has the shorter period?
+  choices:
+    - { id: a, text: "Pendulum 1, the one at the larger angle" }
+    - { id: b, text: "Pendulum 2, the one at the smaller angle" }
+    - { id: c, text: "Neither; the periods are equal for equal lengths" }
+    - { id: d, text: "It depends on the masses of the two bobs" }
+  answer: a
+  explanation: |
+    From $\tan\theta = v^2/(rg)$ with $r = L\sin\theta$ and $v = 2\pi r/T$: $\tan\theta = \dfrac{4\pi^2 L\sin\theta}{gT^2}$, so $T = 2\pi\sqrt{\dfrac{L\cos\theta}{g}}$. A larger angle means a smaller $\cos\theta$ and a shorter period.
+    (B) reverses the dependence. (C) would be true only for small swings of an ordinary pendulum, not here. (D) is wrong because the mass cancels.
+
+- id: apphysc-mech-02-hilltop-lose-contact
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.10"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A car drives over the top of a rounded hill whose top is part of a vertical circle of radius 40 m. Above what speed will the car lose contact with the road at the top? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "400 m/s" }
+    - { id: b, text: "28 m/s" }
+    - { id: c, text: "20 m/s" }
+    - { id: d, text: "6.3 m/s" }
+  answer: c
+  explanation: |
+    At the top, $mg - F_N = mv^2/r$. The road can only push, so $F_N \ge 0$, which requires $v^2 \le gr$. Above $v = \sqrt{gr} = \sqrt{400} = 20$ m/s, gravity alone can't supply the centripetal force, and the car leaves the road.
+    (A) forgets the square root. (B) is $\sqrt{2gr}$. (D) is $\sqrt{r}$, leaving out $g$.
+
+- id: apphysc-mech-02-banked-too-slow-friction
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.7", "2.10"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: banked-curve-friction
+  prompt: |
+    A 1000 kg car rounds a curve of radius 50 m, banked at 37°, at a constant 10 m/s. The tires don't slip. What is the static friction force on the car? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+  choices:
+    - { id: a, text: "6000 N up the bank" }
+    - { id: b, text: "4400 N up the bank" }
+    - { id: c, text: "4400 N down the bank" }
+    - { id: d, text: "1600 N up the bank" }
+  answer: b
+  explanation: |
+    The centripetal acceleration is $v^2/r = 2.0$ m/s², horizontal and toward the center. Use axes along and perpendicular to the bank. Down the bank, gravity contributes $mg\sin 37° = 6000$ N, and the required acceleration has a component $a\cos 37° = 1.6$ m/s² in that direction. So $6000 - F_f = (1000)(1.6)$, giving $F_f = 4400$ N up the bank. (The normal force is $mg\cos 37° + ma\sin 37° = 9200$ N.) The car is slower than the no-friction speed ($\sqrt{rg\tan 37°} = 19$ m/s), so friction keeps it from sliding down.
+    (A) ignores the circular motion and treats the car as parked. (C) has the direction backward, which would apply above 19 m/s. (D) is the $ma$ component along the bank, not the friction.
+
+
+- id: apphysc-mech-02-rotor-ride
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.7", "2.10"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    In an amusement-park rotor, riders stand against the inside wall of a vertical cylinder of radius 2.5 m that spins about its axis. Once it spins fast enough, the floor drops away and the riders stay pinned to the wall. The coefficient of static friction between a rider and the wall is 0.40. What is the minimum speed of the wall for riders not to slide down? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "3.2 m/s" }
+    - { id: b, text: "5.0 m/s" }
+    - { id: c, text: "63 m/s" }
+    - { id: d, text: "7.9 m/s" }
+  answer: d
+  explanation: |
+    The wall's normal force points toward the axis and provides the centripetal force: $F_N = mv^2/r$. Static friction holds the rider up: $mg \le \mu_sF_N = \mu_smv^2/r$. So $v \ge \sqrt{\dfrac{gr}{\mu_s}} = \sqrt{\dfrac{(10)(2.5)}{0.40}} = \sqrt{62.5} = 7.9$ m/s.
+    (A) is $\sqrt{\mu_sgr}$, the flat-curve formula, which has $\mu_s$ on the wrong side. (B) is $\sqrt{gr}$, the minimum speed at the top of a loop. (C) forgets the square root.
+
+
+# ---------------------------------------------------------------------------
+# Free response
+# ---------------------------------------------------------------------------
+
+- id: apphysc-mech-02-frq-falling-with-drag
+  type: frq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2", "2.9"]
+  cedTopics: ["2.2", "2.5", "2.9"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  group: drag-falling-derivation
+  prompt: |
+    A small ball of mass $m$ is released from rest at $t = 0$ high above the ground. Air exerts a resistive force $\vec F_r = -k\vec v$ on it, where $k$ is a positive constant. Take downward as positive.
+  parts:
+    - label: a
+      points: 2
+      prompt: Draw a free-body diagram of the ball at a time when it is moving downward. Draw each force as a separate arrow starting on a dot, and label each force.
+      scoring:
+        - "A downward arrow for the gravitational force (F_g or mg) and an upward arrow for the resistive force (F_r or kv), with no other forces."
+        - "Both arrows start on the dot and are labeled; no components or extra forces such as ma."
+    - label: b
+      points: 1
+      prompt: Write a differential equation that relates the ball's velocity $v$ to time $t$.
+      scoring:
+        - "m dv/dt = mg − kv (or an equivalent form)."
+    - label: c
+      points: 3
+      prompt: Derive an expression for the ball's velocity $v(t)$ in terms of $m$, $k$, $g$, and $t$.
+      scoring:
+        - "Separates the variables, e.g. dv/(g − kv/m) = dt or dv/(v − mg/k) = −(k/m) dt."
+        - "Integrates with limits that match the initial conditions: v from 0 to v, t from 0 to t."
+        - "v(t) = (mg/k)(1 − e^(−kt/m))."
+    - label: d
+      points: 1
+      prompt: Derive an expression for the ball's terminal speed $v_T$.
+      scoring:
+        - "Sets the net force to zero (mg = kv_T), or takes t → ∞ in part (c): v_T = mg/k."
+    - label: e
+      points: 2
+      prompt: Sketch the ball's velocity as a function of time from $t = 0$ until long after it reaches terminal speed. Label the terminal speed on the vertical axis and give the slope of the graph at $t = 0$.
+      scoring:
+        - "A curve starting at the origin, increasing and concave down, approaching a horizontal asymptote labeled mg/k (or v_T) without crossing it."
+        - "The initial slope is labeled g (the tangent at t = 0 has slope g)."
+    - label: f
+      points: 1
+      prompt: For $m = 0.20$ kg and $k = 0.10$ kg/s, calculate the time it takes the ball to reach 90% of its terminal speed. Use $g = 10$ m/s².
+      scoring:
+        - "0.90 = 1 − e^(−t/2.0 s), so t = (2.0 s) ln 10 = 4.6 s."
+  explanation: |
+    (a) Only two things act on the ball: Earth (gravity, down) and the air (drag, up, opposite the velocity).
+
+    (b) With down as positive, $\sum F = mg - kv = m\,\dfrac{dv}{dt}$.
+
+    (c) Rewrite as $\dfrac{dv}{v - mg/k} = -\dfrac{k}{m}\,dt$ and integrate from $(0, 0)$ to $(t, v)$: $\ln\left(\dfrac{mg/k - v}{mg/k}\right) = -\dfrac{k}{m}t$. Solving, $v(t) = \dfrac{mg}{k}\left(1 - e^{-kt/m}\right)$.
+
+    (d) At terminal speed the acceleration is zero: $mg = kv_T$, so $v_T = mg/k$. The same result comes from letting $t \to \infty$ in (c).
+
+    (e) At $t = 0$ there's no drag, so $dv/dt = g$. The slope then decreases as drag grows, and $v$ approaches $mg/k$.
+
+    (f) $m/k = 2.0$ s and $v_T = 20$ m/s. Setting $1 - e^{-t/2.0} = 0.90$ gives $e^{-t/2.0} = 0.10$, so $t = 2.0\ln 10 = 4.6$ s.
+
+- id: apphysc-mech-02-frq-table-and-hanging-block
+  type: frq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2", "2.5", "2.7"]
+  cedTopics: ["2.2", "2.3", "2.5", "2.7"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    Block 1, of mass $M$, rests on a horizontal table. The coefficient of kinetic friction between block 1 and the table is $\mu_k$. A light string tied to block 1 runs horizontally over an ideal pulley at the table's edge to block 2, of mass $m$, which hangs freely. When the blocks are released from rest, block 2 moves downward. Air resistance is negligible.
+  parts:
+    - label: a
+      points: 3
+      prompt: Draw free-body diagrams for block 1 and for block 2, each on its own dot. Draw each force as a separate arrow starting on the dot, and label each force. The relative lengths of the arrows on block 2's diagram should reflect the relative magnitudes of the forces.
+      scoring:
+        - "Block 1: gravity down, normal force up, tension toward the pulley, and friction opposite the tension, with no extra forces."
+        - "Block 2: gravity down and tension up, with no extra forces."
+        - "On block 2's diagram the gravity arrow is longer than the tension arrow, since block 2 accelerates downward."
+    - label: b
+      points: 3
+      prompt: Derive an expression for the magnitude of the blocks' acceleration in terms of $M$, $m$, $\mu_k$, and physical constants, as appropriate. Begin your derivation by writing Newton's second law for each block or for the system.
+      scoring:
+        - "Writes Newton's second law consistent with part (a): T − μ_kMg = Ma and mg − T = ma, or (mg − μ_kMg) = (M + m)a for the system."
+        - "Uses F_f = μ_kF_N with F_N = Mg."
+        - "a = (m − μ_kM)g / (M + m)."
+    - label: c
+      points: 2
+      prompt: On one set of axes, sketch block 2's speed as a function of time from release, (i) for the situation described, and (ii) if the table were frictionless, with everything else the same. Label each line.
+      scoring:
+        - "Both graphs are straight lines starting at the origin (constant acceleration from rest)."
+        - "The frictionless line (ii) is steeper than line (i)."
+    - label: d
+      points: 2
+      prompt: Explain how your expression from part (b) is consistent with your sketch in part (c).
+      scoring:
+        - "Setting μ_k = 0 in the expression gives a = mg/(M + m)."
+        - "mg/(M + m) is larger than (m − μ_kM)g/(M + m), and the slope of a speed–time graph is the acceleration, so the frictionless line must be steeper."
+    - label: e
+      points: 2
+      prompt: Block 2 hits the floor after falling a distance $h$, and the string goes slack. Block 1 keeps sliding until friction stops it, without reaching the pulley. Derive an expression for the distance block 1 slides after block 2 hits the floor, in terms of $M$, $m$, $\mu_k$, $h$, and physical constants, as appropriate.
+      scoring:
+        - "Speed when block 2 lands: v² = 2ah, with a from part (b)."
+        - "After that, block 1 decelerates at μ_kg, so d = v²/(2μ_kg) = (m − μ_kM)h / [μ_k(M + m)]."
+  explanation: |
+    (a) Block 1 touches the table (normal force and friction) and the string (tension), and Earth pulls it down. Block 2 touches only the string. Because block 2 speeds up downward, $mg > T$.
+
+    (b) Block 1: $T - \mu_kMg = Ma$. Block 2: $mg - T = ma$. Adding them eliminates $T$: $mg - \mu_kMg = (M + m)a$, so $a = \dfrac{(m - \mu_kM)g}{M + m}$.
+
+    (c) Both accelerations are constant, so both speed graphs are straight lines from the origin. Without friction the acceleration is larger, so line (ii) is steeper.
+
+    (d) With $\mu_k = 0$ the numerator grows from $(m - \mu_kM)g$ to $mg$, and the denominator is unchanged, so the acceleration (the slope of the speed graph) is larger.
+
+    (e) After falling $h$ from rest, $v^2 = 2ah$. Then the only horizontal force on block 1 is friction, so it decelerates at $\mu_kg$ and slides $d = \dfrac{v^2}{2\mu_kg} = \dfrac{ah}{\mu_kg} = \dfrac{(m - \mu_kM)h}{\mu_k(M + m)}$.
+
+- id: apphysc-mech-02-frq-whirling-puck
+  type: frq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.4", "2.10"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    Students want to find the mass $m$ of a puck. The puck slides on a horizontal, nearly frictionless air table, tied to a light string. The string passes through a small, smooth hole at the center of the table to a hanging block of mass $M$ underneath. The students give the puck a push so that it moves in a horizontal circle of radius $r = 0.50$ m around the hole while the hanging block stays at rest. They repeat this with different hanging masses, adjusting the puck's speed each time so that the radius stays 0.50 m, and record the period $T$ of the puck's motion:
+
+    | Hanging mass $M$ (kg) | Period $T$ (s) |
+    |---|---|
+    | 0.10 | 2.24 |
+    | 0.20 | 1.56 |
+    | 0.30 | 1.29 |
+    | 0.40 | 1.10 |
+  parts:
+    - label: a
+      points: 2
+      prompt: Describe how the students could measure the period $T$ of the puck's motion, including one way to reduce the uncertainty in their measurement.
+      scoring:
+        - "Times the puck with a stopwatch (or video) over a known number of revolutions, keeping the radius at 0.50 m, e.g. with a mark on the table."
+        - "Reduces uncertainty, e.g. timing 10 revolutions and dividing by 10, or repeating each trial and averaging."
+    - label: b
+      points: 2
+      prompt: Indicate what quantities the students could graph to produce a straight line, and explain how they could use the slope of that line to find $m$.
+      scoring:
+        - "The hanging block is at rest, so the tension is Mg, and the tension provides the centripetal force: Mg = m(4π²r/T²). Graph Mg (vertical) against 1/T² (horizontal), or an equivalent linearization."
+        - "The slope is 4π²mr, so m = slope / (4π²r)."
+    - label: c
+      points: 3
+      prompt: Use the data to calculate an experimental value for the mass of the puck. Use $g = 10$ m/s².
+      scoring:
+        - "Computes 1/T² values: 0.199, 0.411, 0.601, 0.826 s⁻² (with Mg = 1.0, 2.0, 3.0, 4.0 N)."
+        - "Finds a best-fit slope of about 4.8 N·s² (accept 4.5 to 5.1 N·s²)."
+        - "m = slope/(4π² × 0.50 m) ≈ 0.24 kg (accept 0.22 to 0.26 kg, consistent with the slope)."
+    - label: d
+      points: 2
+      prompt: A student claims that if the radius were doubled to 1.00 m with the same hanging mass, the period would also double. Do you agree? Justify your answer.
+      scoring:
+        - "Disagrees."
+        - "With the same tension Mg, T² = 4π²mr/(Mg), so T is proportional to √r: doubling r multiplies T by √2 (about 1.4), not 2."
+    - label: e
+      points: 1
+      prompt: Describe one source of error that would make the tension in the string differ from $Mg$, and state whether it would make the calculated mass too large or too small.
+      scoring:
+        - "Friction where the string rubs the edge of the hole changes the tension on the puck's side, e.g. the tension on the puck is less than Mg, so m (from Mg = 4π²mr/T²) comes out too large. (Other well-reasoned sources with the correct effect earn the point.)"
+  explanation: |
+    (a) Any method that times several full revolutions and divides works. Timing many revolutions reduces the relative effect of reaction time.
+
+    (b) For the hanging block at rest, $T_{\text{string}} = Mg$. For the puck, $T_{\text{string}} = m\dfrac{v^2}{r} = m\dfrac{4\pi^2r}{T^2}$. So $Mg = (4\pi^2mr)\dfrac{1}{T^2}$: a graph of $Mg$ against $1/T^2$ is a line through the origin with slope $4\pi^2mr$.
+
+    (c) The $1/T^2$ values are 0.199, 0.411, 0.601, and 0.826 s⁻². A least-squares line through $(1/T^2, Mg)$ has slope 4.82 N·s². Then $m = \dfrac{4.82}{4\pi^2(0.50)} = 0.24$ kg.
+
+    (d) From (b), $T = 2\pi\sqrt{\dfrac{mr}{Mg}}$, so $T \propto \sqrt r$. Doubling the radius makes the period $\sqrt2 \approx 1.4$ times as long.
+
+    (e) If friction at the hole reduces the tension reaching the puck, the actual centripetal force is less than $Mg$. Using $Mg$ overstates the force, so the calculated $m$ is too large.
+
+- id: apphysc-mech-02-frq-banked-curve-friction
+  type: frq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.7", "2.10"]
+  cedTopics: ["2.7", "2.10"]
+  difficulty: 3
+  authors: ["Claude"]
+  group: banked-curve-friction
+  prompt: |
+    A car of mass $m$ drives around a curve of radius $R$ at constant speed. The road is banked at angle $\theta$ above the horizontal, and the coefficient of static friction between the tires and the road is $\mu_s$.
+  parts:
+    - label: a
+      points: 2
+      prompt: |
+        A second curve has the same radius and the same $\mu_s$ but is flat. Indicate whether the fastest speed at which a car can take the banked curve without sliding is greater than, less than, or equal to the fastest speed on the flat curve. Justify your answer using qualitative reasoning, without referring to equations.
+      scoring:
+        - "Greater on the banked curve."
+        - "On the flat curve only friction pushes the car toward the center. On the banked curve part of the normal force also points toward the center, adding to friction's inward part, so a larger centripetal force, and a larger speed, is possible."
+    - label: b
+      points: 4
+      prompt: |
+        Derive an expression for the fastest speed $v_{\max}$ at which the car can take the banked curve without sliding, in terms of $R$, $\theta$, $\mu_s$, and physical constants, as appropriate.
+      scoring:
+        - "Friction at its maximum, μ_sF_N, points down the bank (the car is on the verge of sliding up and out)."
+        - "Vertical: F_N cos θ − μ_sF_N sin θ − mg = 0."
+        - "Toward the center: F_N sin θ + μ_sF_N cos θ = mv²/R."
+        - "v_max = √[gR(sin θ + μ_s cos θ)/(cos θ − μ_s sin θ)]."
+    - label: c
+      points: 2
+      prompt: Explain how your expression from part (b) is consistent with your answer to part (a).
+      scoring:
+        - "Setting θ = 0 gives v_max = √(μ_s gR), the flat-road result."
+        - "For θ > 0 (with v_max finite), dividing the top and bottom by cos θ gives (tan θ + μ_s)/(1 − μ_s tan θ), which is greater than μ_s, so v_max is larger than on the flat road."
+  explanation: |
+    (a) Turning requires a net force toward the center. On a flat road that comes from friction alone. On a banked road the normal force tilts toward the center, so it supplies part of the inward force and friction (pointing down the bank) adds the rest. More inward force allows a higher speed.
+
+    (b) At the maximum speed the car is about to slide up the bank, so static friction is at its maximum and points down the bank. Vertically: $F_N\cos\theta - \mu_sF_N\sin\theta = mg$. Toward the center: $F_N\sin\theta + \mu_sF_N\cos\theta = mv^2/R$. Dividing the second equation by the first eliminates $F_N$ and $m$:
+    $$
+    v_{\max} = \sqrt{gR\,\frac{\sin\theta + \mu_s\cos\theta}{\cos\theta - \mu_s\sin\theta}}
+    $$
+
+    (c) For $\theta = 0$ the fraction is $\mu_s/1$, giving the flat-road result $\sqrt{\mu_sgR}$. For $\theta > 0$, dividing the top and bottom by $\cos\theta$ gives $\dfrac{\tan\theta + \mu_s}{1 - \mu_s\tan\theta}$, which is greater than $\mu_s$ whenever the denominator is positive, so $v_{\max}$ increases, as argued in (a). If $\cos\theta \le \mu_s\sin\theta$, the expression blows up: on a steep enough bank the car can't slide up and out at any speed.

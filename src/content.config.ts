@@ -110,6 +110,9 @@ const lessons = defineCollection({
         kind: z.enum(['lesson', 'notes', 'review']).default('lesson'),
         draft: z.boolean().default(false),
         summary: z.string().optional(),
+        // Sections of the class textbook the lesson matches, e.g. ["5.3", "6.1"], for a class whose
+        // chapters are AP units rather than the book's chapters (its `sections` are AP topics).
+        bookSections: z.array(z.string().regex(/^\d+\.\d+$/, 'bookSections are textbook sections like "5.3"')).default([]),
         // The photos or documents (images or PDFs) the page was typed up from, relative to its
         // folder, e.g. originals/page-1.jpg. Shown at the end of the page.
         originals: z.array(z.object({ file: z.string().min(1), caption: z.string().min(1).optional() })).default([]),

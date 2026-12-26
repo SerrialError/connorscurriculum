@@ -14,6 +14,8 @@ export const subjectSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, 'subject id must be lowercase letters, digits, or dashes'),
   name: z.string().min(1),
   textbook: z.string().min(1),
+  /** Where to read the textbook, for one that's free online. Linked where the book is named. */
+  textbookUrl: z.url({ protocol: /^https$/ }).optional(),
   /**
    * The official AP Course and Exam Description (College Board's PDF) that ced.json follows,
    * linked from the AP topics page. Only for a class with a ced.json.

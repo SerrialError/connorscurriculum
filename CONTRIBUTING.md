@@ -71,6 +71,7 @@ Every lesson and question has both kinds of tag:
 | `subject` | Subject id from `src/data/subjects.json` | `apchem` |
 | `chapter` | Chapter number from `src/data/<subject>/chapters.json` (a textbook chapter, or an AP unit in AP Physics C: Mechanics) | `14` |
 | `sections` | Optional textbook sections (AP topics in AP Physics C: Mechanics). Checked once that chapter's section list is filled in. | `["14.3"]` |
+| `bookSections` | AP Physics C: Mechanics lessons only: the OpenStax sections the lesson matches, since its `sections` are AP topics. | `["5.3", "6.1"]` |
 | `cedTopics` | AP CED topic ids from `src/data/<subject>/ced.json`. **Required**; `[]` means "class only, not on the AP exam". | `["5.2", "5.3"]` |
 | `authors` | At least one name | `["Jordan"]` |
 | `sample` | Optional. `true` only for content written to show the format (see [Sample content](#sample-content)). | `true` |

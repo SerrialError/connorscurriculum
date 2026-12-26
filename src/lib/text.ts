@@ -14,6 +14,9 @@ export function truncate(text: string, max: number): string {
 /** Sorts ids like topics and sections in reading order: "5.2" before "5.10". */
 export const byId = (a: string, b: string): number => a.localeCompare(b, undefined, { numeric: true });
 
+/** Textbook sections as references: "§5.3, §6.1". */
+export const sectionRefs = (ids: string[]): string => ids.map((s) => `§${s}`).join(', ');
+
 /** What a class calls its chapters: the word, its plural, and the form compact labels use. */
 export interface ChapterWord {
   one: string;

@@ -2,6 +2,7 @@
 import { type Lesson, getSubjectData, groupLessons, isSample, lessonHref, topicIds } from '../lib/content';
 import TopicBadges from './TopicBadges.astro';
 import TopicLegend from './TopicLegend.astro';
+import { sectionRefs } from '../lib/text';
 
 interface Props {
   lessons: Lesson[];
@@ -41,6 +42,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
             <div class="meta">
               <span class="small muted">
                 {showChapter && <>{chapterShort} {l.data.chapter}{l.data.sections.length > 0 && <> · §{l.data.sections.join(', ')}</>} · </>}
+                {l.data.bookSections.length > 0 && <>Textbook {sectionRefs(l.data.bookSections)} · </>}
                 {isSample(l) ? 'sample page, not class material' : <>by {l.data.authors.join(', ')}</>}
               </span>
               <TopicBadges subject={l.data.subject.id} topics={topicIds(l)} />

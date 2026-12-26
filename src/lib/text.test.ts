@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterName, chapterRange, plural, truncate } from './text';
+import { chapterName, chapterRange, plural, sectionRefs, truncate } from './text';
 
 describe('plural', () => {
   it('adds an s except for one', () => {
@@ -38,5 +38,13 @@ describe('chapterRange', () => {
     expect(chapterRange([8, 9], { long: true })).toBe('Chapters 8–9');
     expect(chapterRange([7], { long: true })).toBe('Chapter 7');
     expect(chapterRange([6, 7], { nbsp: true })).toBe('Ch.\u00a06–7');
+  });
+});
+
+describe('sectionRefs', () => {
+  it('marks each section', () => {
+    expect(sectionRefs(['5.3', '6.1'])).toBe('§5.3, §6.1');
+    expect(sectionRefs(['9.6'])).toBe('§9.6');
+    expect(sectionRefs([])).toBe('');
   });
 });

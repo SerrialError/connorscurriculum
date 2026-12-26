@@ -1,0 +1,125 @@
+---
+title: Newton’s Third Law
+subject: apphysc-mech
+chapter: 2
+sections: ["2.3"]
+cedTopics: ["2.3"]
+bookSections: ["5.5"]
+order: 3
+authors: ["Claude"]
+summary: Third-law force pairs and how to tell them from balanced forces, contact forces between blocks, ideal strings and pulleys, and tension in a rope that has mass.
+resources:
+  - kind: reading
+    title: 5.5 Newton’s Third Law
+    url: https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law
+    by: OpenStax University Physics Volume 1
+    why: Worked examples on choosing the system, including a cart pushed by a person, where the force from the floor on the person's feet is what speeds the system up.
+  - kind: simulation
+    title: Gravity Force Lab
+    url: https://phet.colorado.edu/en/simulations/gravity-force-lab
+    by: PhET Interactive Simulations
+    why: Change either mass and the force on each one changes together, always equal and opposite, even when one mass is much larger.
+---
+
+Forces come in pairs. Whenever object A pushes or pulls on object B, B pushes or pulls on A with a force of the
+same size in the opposite direction:
+
+$$
+\vec F_{\text{A on B}} = -\vec F_{\text{B on A}}
+$$
+
+That's Newton's third law. It's short, but most mistakes with it come from pairing the wrong two forces.
+
+## 1. What a third-law pair looks like
+
+The two forces in a pair
+
+- are the **same size** and **opposite** in direction,
+- are the **same kind** of force (both gravitational, both normal, both friction),
+- act on **different objects**, so they never appear on the same free-body diagram.
+
+The last point is the important one. Because the two forces act on different objects, they **never cancel**.
+Each one affects only the object it acts on.
+
+![Three panels. Forces on a book resting on a table: F table on book up (blue) and F Earth on book down (green). Force on the table: F book on table down (blue). Force on Earth: F book on Earth up (green). The blue pair are normal forces and the green pair are gravitational forces. The two forces on the book balance but are not a pair, because they act on the same object and are different kinds of force.](./third-law-pairs.svg)
+
+The book's weight and the table's normal force are equal here, but that's Newton's **first** law at work (the
+book isn't accelerating), not the third. Put the book in an accelerating elevator and the normal force
+changes while the weight doesn't. The real partner of the book's weight is the book's pull **up on Earth**.
+
+<Callout type="warning">
+"Equal and opposite" isn't enough to make a pair. Check that the two forces act on different objects and are
+the same kind. If both arrows are on one free-body diagram, they aren't a third-law pair.
+</Callout>
+
+## 2. Equal forces, different effects
+
+A truck and a small car collide. The force of the truck on the car equals the force of the car on the truck,
+at every instant. The car's acceleration is much larger only because its mass is smaller:
+$a = F/m$ with the same $F$.
+
+The same reasoning settles tug-of-war. The rope pulls each team with the same tension, so the rope can't
+decide the winner. The team that wins is the one whose feet get the larger friction force from the **ground**.
+Draw a free-body diagram of each team and the difference shows up there, not in the rope.
+
+## 3. Objects pushing on each other
+
+When objects touch, the contact forces between them are a third-law pair. Solve these problems by taking the
+whole group as one system first, then looking at one object.
+
+![A hand pushes a 3 kg block A with 10 N to the right on a frictionless floor; A pushes on a 2 kg block B in front of it. Horizontal forces on A: 10 N from the hand to the right and 4 N from B to the left. Horizontal force on B: 4 N from A to the right. Both blocks accelerate at 10 N / 5 kg = 2 m/s²; B needs 2 kg × 2 m/s² = 4 N; check A: 10 − 4 = 6 N = 3 kg × 2 m/s².](./pushing-blocks.svg)
+
+The contact force (4 N) is less than the hand's push (10 N), because part of the push accelerates A. The
+contact force is whatever it takes to accelerate the block in front. If the hand pushed on B from the other
+side instead, A would be in front, and the contact force would be $3 \times 2 = 6$ N.
+
+The forces between A and B are internal when both blocks are the system. That's why the system equation
+$10 = 5a$ doesn't contain them: **internal forces don't change the motion of the system's center of mass.**
+
+## 4. Tension in strings and ropes
+
+Tension is what holds a string together. Each tiny piece of string pulls on the pieces next to it, and those
+pulls are third-law pairs. The string pulls on whatever is tied to each end.
+
+The exam convention is that strings are **ideal** unless the question says otherwise:
+
+- An **ideal string** has negligible mass and doesn't stretch. Its tension is the **same everywhere** along it,
+  and objects tied together by it move with the same speed and acceleration.
+- An **ideal pulley** has negligible mass and a frictionless axle. It changes the direction of the string but
+  not its tension.
+
+Why does a massless string have the same tension everywhere? Take any small piece of it. The pieces on either
+side pull it with tensions $T_1$ and $T_2$, so $T_2 - T_1 = m_{\text{piece}}\,a$. If the piece has no mass,
+$T_1 = T_2$ whatever the acceleration.
+
+## 5. A rope with mass
+
+When a rope's mass matters, its tension changes along its length, because each piece of rope must also
+support or accelerate the rope below or behind it.
+
+![A rope of mass M and length L hangs from a ceiling. The bottom piece of length y, with mass My/L, is highlighted. Its free-body diagram has the tension T(y) up and its weight (My/L)g down, so T(y) = Mgy/L. A graph of T against y is a straight line from 0 at the free end to Mg at the ceiling.](./hanging-rope.svg)
+
+The tension at any point holds up everything below it. At the free bottom end there's nothing below, so the
+tension is zero; at the ceiling it holds the whole rope, $Mg$. In between it grows linearly:
+
+$$
+T(y) = \left(\frac{M}{L}\right) g\, y
+$$
+
+<Reveal label="Worked example: pulling a heavy rope">
+
+**Question:** A uniform rope of mass 2 kg and length 4 m lies on a frictionless floor. A worker pulls one end
+horizontally with a 12 N force. Find the rope's acceleration and the tension 1 m from the far (trailing) end.
+
+**Answer:** The whole rope is the system: $12 = 2a$, so $a = 6$ m/s².
+
+The last 1 m of rope has mass $(2 \text{ kg})(1/4) = 0.5$ kg, and the only horizontal force on it is the
+tension from the rope ahead of it:
+
+$$
+T = (0.5 \text{ kg})(6 \text{ m/s}^2) = 3 \text{ N}
+$$
+
+The tension falls from 12 N at the pulled end to 0 at the trailing end.
+
+</Reveal>

@@ -15,7 +15,7 @@ import HybridCards from '../../../components/HybridCards.astro';
 import { lessonFilterQuery } from '../../../lib/lesson-filter';
 import { pickQuery, practiceStarts } from '../../../lib/practice/links';
 import { lessonPractice } from '../../../lib/practice/lessons';
-import { chapterName } from '../../../lib/text';
+import { chapterName, sectionRefs } from '../../../lib/text';
 import Base from '../../../layouts/Base.astro';
 import {
   type Lesson,
@@ -92,6 +92,11 @@ const testPractice = test && testQuestions > 0 ? practiceStarts({ test: test.id 
 const sample = isSample(lesson);
 const byLine = sample ? '' : byline(lesson);
 const ahead = !isTaught(data, chapter.number);
+// Where the lesson is in the textbook: its sections, or for a class whose chapters are AP units
+// (so its sections are AP topics), the book sections it lists and the book's name.
+const bookRef = data.terms.textbookSections
+  ? lesson.data.sections.length > 0 && `Textbook ${sectionRefs(lesson.data.sections)}`
+  : lesson.data.bookSections.length > 0 && `${data.subject.textbook} ${sectionRefs(lesson.data.bookSections)}`;
 ---
 
 <Base
@@ -115,9 +120,9 @@ const ahead = !isTaught(data, chapter.number);
     {/* A review sheet with no topics covers a whole test, not class-only material. */}
     <TopicBadges subject={subject} topics={topics} classOnlyBadge={lesson.data.kind !== 'review'} />
     {/* "Textbook §7.2 · By Jaya": where it is in the book, and who wrote it. */}
-    {(byLine || lesson.data.sections.length > 0) && (
+    {(byLine || bookRef) && (
       <p class="small muted byline" data-pagefind-ignore>
-        {[data.terms.textbookSections && lesson.data.sections.length > 0 && `Textbook §${lesson.data.sections.join(', §')}`, byLine].filter(Boolean).join(' · ')}
+        {[bookRef, byLine].filter(Boolean).join(' · ')}
       </p>
     )}
     {/* Said here rather than in every notes file, and kept out of search excerpts. */}

@@ -1,0 +1,132 @@
+---
+title: Forces and Free-Body Diagrams
+subject: apphysc-mech
+chapter: 2
+sections: ["2.2"]
+cedTopics: ["2.2"]
+bookSections: ["5.1", "5.6", "5.7"]
+order: 2
+authors: ["Claude"]
+summary: What a force is, the common contact forces, and how to draw free-body diagrams the way the AP exam scores them, including tilted axes for inclines.
+resources:
+  - kind: reading
+    title: 5.7 Drawing Free-Body Diagrams
+    url: https://openstax.org/books/university-physics-volume-1/pages/5-7-drawing-free-body-diagrams
+    by: OpenStax University Physics Volume 1
+    why: A step-by-step strategy with three examples, including two blocks in contact and two blocks on an incline.
+  - kind: reading
+    title: 5.6 Common Forces
+    url: https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces
+    by: OpenStax University Physics Volume 1
+    why: Normal force, tension, friction, and spring force in one place, with a worked example of weight on an incline.
+  - kind: simulation
+    title: "Forces and Motion: Basics"
+    url: https://phet.colorado.edu/en/simulations/forces-and-motion-basics
+    by: PhET Interactive Simulations
+    why: Push objects with and without friction and watch the force arrows and their sum change as you do.
+---
+
+A free-body diagram is the most useful drawing in mechanics, and AP free-response questions ask for one
+almost every year. This lesson is about getting the forces right and drawing them the way graders expect.
+
+## 1. A force is an interaction
+
+A force is a push or pull that one object exerts on another. Every force has
+
+- an object that exerts it and an object it acts on,
+- a size (in newtons, N) and a direction, so it's a vector.
+
+Naming a force by both objects, like $\vec F_{\text{table on book}}$, keeps you honest. If you can't name
+what's doing the pushing or pulling, it isn't a force. "The force of motion" and "the force of inertia" fail
+this test.
+
+An object **can't exert a net force on itself.** You can't lift yourself by pulling up on your own belt, and a
+car's engine doesn't push the car: the engine turns the wheels, the tires push back on the road, and the
+**road** pushes the car forward.
+
+## 2. The forces you'll meet
+
+| Force | Exerted by | Direction |
+|---|---|---|
+| Gravitational force $\vec F_g$ | Earth (or another mass), with no contact | Toward the center of the Earth (down) |
+| Normal force $\vec F_N$ | A surface the object touches | Perpendicular to the surface, away from it |
+| Friction $\vec F_f$ | A surface the object touches | Parallel to the surface (Topic 2.7) |
+| Tension $\vec F_T$ | A string, rope, or cable | Along the string, away from the object |
+| Spring force $\vec F_s$ | A spring | Toward the spring's relaxed length (Topic 2.8) |
+| Drag or resistive force | Air or a fluid | Opposite the velocity (Topic 2.9) |
+
+Every force in the table except gravity is a **contact force**. At the atomic scale, contact forces are
+electric: the electrons in the surface atoms repel the electrons in the object. You don't need the details,
+just the idea that a surface pushes back as hard as it needs to, up to its breaking point.
+
+Normal force and tension adjust to the situation. A table pushes up on a book with exactly the force needed
+to keep the book from falling through it. Don't assume $F_N = mg$; find it from the other forces.
+
+## 3. Drawing a free-body diagram
+
+1. **Pick one object** (or one system).
+2. Draw it as a **dot**, which stands for its center of mass.
+3. Find everything **touching** it: each contact gives one force (sometimes two, normal and friction).
+4. Add the **non-contact** forces: gravity, in this course.
+5. Draw each force as an arrow **starting on the dot** and pointing the way the force acts. Label each one.
+
+![Three situations and their free-body diagrams. A book resting on a table: F_N up and F_g down, equal length. A crate pulled to the right by a rope at 37° on a rough floor: F_T at 37°, a shorter F_N up, F_g down, and friction F_f to the left. A ball in flight: only F_g down; the velocity is not drawn because it is not a force.](./fbd-examples.svg)
+
+Look at the crate. The rope pulls up a little, so the floor doesn't have to push up as hard, and $F_N$ is
+shorter than $F_g$. Relative arrow lengths should match the physics when you know it.
+
+Look at the ball. Once it leaves the hand, nothing is touching it, so gravity is the only force. There's no
+"upward force from the throw": the hand's push ended when the ball left it.
+
+## 4. What the AP exam accepts
+
+The CED's boundary statement sets the rules for free-body diagrams on the exam:
+
+- Each force is a **single straight arrow** that starts on the dot and points in the direction of the force.
+- Draw the **forces only, not their components**.
+- Two forces in the same direction are drawn **side by side, not overlapping**.
+
+![Left, accepted: a sled with F_push and F_T both to the right drawn as two parallel arrows side by side, plus F_N up and F_g down, every arrow starting on the dot. Right, three versions that lose the point: dashed component arrows added to a tension force; two same-direction forces drawn on top of each other so they look like one; and an extra arrow labeled ma.](./fbd-rules.svg)
+
+$m\vec a$ never goes on a free-body diagram. It's what the forces add up to, not one of them. The same goes for
+"centripetal force" in Topic 2.10: it's the net force toward the center, made of the real forces you've
+already drawn.
+
+## 5. From diagram to equations
+
+Once the diagram is done, choose axes and write Newton's second law along each one. The CED's advice: **put
+one axis along the acceleration.** For something sliding on a ramp, that means tilting the axes so $x$ runs
+along the slope.
+
+![Left: a block on a frictionless 37° incline with its free-body diagram (F_N perpendicular to the surface, F_g straight down) and tilted axes, +x down the slope and +y perpendicular to it. Right: the components used in the equations, drawn separately as dashed arrows: mg sin θ down the slope and mg cos θ into the surface, with θ marked between F_g and the perpendicular. Along the slope, mg sin θ = ma, so a = g sin θ = 6 m/s². Across the slope, F_N = mg cos θ.](./incline-axes.svg)
+
+With tilted axes, $\vec F_N$ lies entirely along $+y$, the acceleration lies entirely along $+x$, and only
+gravity needs splitting. The angle between $\vec F_g$ and the $-y$ axis equals the incline angle $\theta$, so
+
+$$
+F_{g,x} = mg\sin\theta \quad \text{(down the slope)} \qquad F_{g,y} = -mg\cos\theta \quad \text{(into the slope)}
+$$
+
+A quick check that you haven't swapped sine and cosine: on a flat surface ($\theta = 0$) the pull along the
+surface must vanish, and $\sin 0 = 0$.
+
+<Reveal label="Worked example: a crate on a ramp">
+
+**Question:** A 20 kg crate slides down a frictionless ramp inclined at 30°. Find its acceleration and the
+normal force on it. Use $g = 10$ m/s².
+
+**Answer:** Tilted axes, $+x$ down the slope.
+
+Along the slope: $mg\sin 30° = ma$, so $a = (10)(0.5) = 5$ m/s² down the slope. The mass cancels, so every
+object slides down a frictionless 30° ramp at the same rate.
+
+Across the slope: $F_N - mg\cos 30° = 0$, so $F_N = (20)(10)(0.866) = 173$ N, less than the crate's weight of
+200 N.
+
+</Reveal>
+
+<Callout type="ap-tip">
+When an FRQ asks you to "draw a free-body diagram" and then "derive an expression", graders check that the
+forces in your equations match the forces on your diagram. A force that appears in one but not the other
+costs points in both parts.
+</Callout>

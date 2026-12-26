@@ -1,0 +1,124 @@
+---
+title: Newton’s First Law
+subject: apphysc-mech
+chapter: 2
+sections: ["2.4"]
+cedTopics: ["2.4"]
+bookSections: ["5.2", "6.1"]
+order: 4
+authors: ["Claude"]
+summary: Net force, translational equilibrium, why constant velocity needs no net force, solving for tensions in hanging objects, and what makes a reference frame inertial.
+resources:
+  - kind: reading
+    title: 5.2 Newton’s First Law
+    url: https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law
+    by: OpenStax University Physics Volume 1
+    why: Inertia, inertial reference frames, and equilibrium, with an example about when the first law applies to a car.
+  - kind: reading
+    title: 6.1 Solving Problems with Newton’s Laws
+    url: https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws
+    by: OpenStax University Physics Volume 1
+    why: Its "Particle Equilibrium" section works through a traffic light held by two cables at different angles.
+  - kind: simulation
+    title: "Forces and Motion: Basics"
+    url: https://phet.colorado.edu/en/simulations/forces-and-motion-basics
+    by: PhET Interactive Simulations
+    why: Practice telling balanced forces from unbalanced ones and predicting the motion of an object with zero net force, two of its stated learning goals.
+---
+
+Newton's first law says what happens when the forces on a system cancel: **its velocity doesn't change.** It
+keeps the same speed in the same direction, and if it's at rest, it stays at rest.
+
+## 1. Net force
+
+The net force is the vector sum of every force on the system:
+
+$$
+\vec F_{\text{net}} = \sum \vec F = \vec F_1 + \vec F_2 + \cdots
+$$
+
+Add forces by components, as with any vectors. A system is in **translational equilibrium** when the net
+force is zero, which means each component is zero separately:
+
+$$
+\sum F_x = 0 \qquad \sum F_y = 0
+$$
+
+## 2. Constant velocity means zero net force
+
+The first law is about velocity, not about being at rest. All three of these systems have zero net force:
+
+![Three free-body diagrams with zero net force. A lamp hanging at rest: tension up equals gravity down, v = 0. A car at a steady 25 m/s: the road's forward push equals air resistance backward, and the normal force equals gravity; v is constant to the right. A skydiver at terminal speed: air resistance up equals gravity down; v is constant and downward.](./zero-net-force.svg)
+
+The car is the one people get wrong. A car cruising on a level road at constant speed is **not** being pushed
+forward by a net force. The road's push forward exactly cancels the air resistance and rolling friction. If
+the net force were forward, the car would be speeding up.
+
+<Callout type="warning">
+Motion doesn't need a force to keep it going. An object moving to the right with no net force keeps moving to
+the right. A net force is needed to **change** the velocity: to speed up, slow down, or turn.
+</Callout>
+
+## 3. Balanced in one direction, unbalanced in another
+
+The forces can cancel along one axis and not another. The velocity then changes only along the unbalanced
+axis.
+
+A projectile is the clearest case. With no air resistance, nothing acts horizontally, so the horizontal
+velocity stays constant (first law), while gravity changes the vertical velocity. That's why projectile motion
+splits into the two independent parts you used in Unit 1.
+
+Another: a sled pulled by a rope angled above the horizontal on frictionless ice. Vertically, the normal force
+plus the rope's upward pull balance gravity. Horizontally, the rope's forward pull is unbalanced, so the sled
+speeds up along the ice.
+
+## 4. Hanging objects
+
+Equilibrium problems often ask for tensions in cables. Draw the free-body diagram of the point where the
+cables meet (the knot), then write $\sum F_x = 0$ and $\sum F_y = 0$.
+
+![A 100 N sign hangs from a knot held by two cables: cable 1 at 37° above horizontal to the left and cable 2 at 53° above horizontal to the right. The knot's free-body diagram has T1 = 60 N up and to the left, T2 = 80 N up and to the right, and 100 N down. Drawn tip to tail, the three forces close into a 3-4-5 right triangle, so the net force is zero.](./hanging-sign.svg)
+
+<Reveal label="Worked example: the tensions in the two cables">
+
+**Question:** A 100 N sign hangs from two cables, one at 37° and one at 53° above the horizontal, as in the
+figure. Find the tension in each. (sin 37° = cos 53° = 0.6, cos 37° = sin 53° = 0.8)
+
+**Answer:** Forces on the knot, with $x$ to the right and $y$ up:
+
+$$
+x:\quad T_2\cos 53° - T_1\cos 37° = 0 \quad\Rightarrow\quad 0.6\,T_2 = 0.8\,T_1 \quad\Rightarrow\quad T_2 = \tfrac43 T_1
+$$
+
+$$
+y:\quad T_1\sin 37° + T_2\sin 53° = 100 \quad\Rightarrow\quad 0.6\,T_1 + 0.8\left(\tfrac43 T_1\right) = 100
+$$
+
+So $\tfrac53 T_1 = 100$, giving $T_1 = 60$ N and $T_2 = 80$ N.
+
+Check: the steeper cable carries more of the load, and the tip-to-tail triangle closes as a 3-4-5 triangle
+(60, 80, 100). The cables meet at a right angle, which is why the numbers are so clean.
+
+</Reveal>
+
+Two things to notice. Neither tension is half the weight, and the two tensions add to more than the weight
+(140 N), because their horizontal parts cancel each other and do nothing to hold up the sign. The flatter the
+cables, the larger the tensions: a perfectly horizontal cable could never hold anything up.
+
+## 5. Inertial reference frames
+
+Newton's first law doesn't hold for every observer. Imagine a ball sitting on the floor of a van that suddenly
+speeds up, with the floor slippery enough to treat as frictionless:
+
+![Left, from the ground: the van speeds up to the right while the ball on its floor stays at the same place on the road, because no horizontal force acts on it. Newton's first law holds. Right, from inside the van: the ball speeds up toward the back of the van with no force pushing it. Newton's first law fails, so the van's frame is not inertial.](./inertial-frames.svg)
+
+To someone on the ground, nothing pushes the ball horizontally, so it stays where it is and the van moves
+forward under it. To someone in the van, the ball starts rolling backward with no force causing it. The first
+law works for the person on the ground and fails for the person in the van.
+
+An **inertial reference frame** is one in which Newton's first law holds: objects with no net force keep a
+constant velocity. Any frame moving at constant velocity relative to an inertial frame is also inertial. A
+frame that accelerates (a van speeding up, a car turning, a spinning merry-go-round) is not.
+
+Every AP question uses an inertial frame unless it says otherwise, and so does every lesson in this unit. The
+ground is close enough to inertial for everyday motion.

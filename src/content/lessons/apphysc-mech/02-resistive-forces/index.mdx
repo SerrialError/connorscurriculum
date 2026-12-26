@@ -1,0 +1,158 @@
+---
+title: Resistive Forces
+subject: apphysc-mech
+chapter: 2
+sections: ["2.9"]
+cedTopics: ["2.9"]
+bookSections: ["6.4"]
+order: 9
+authors: ["Claude"]
+summary: Velocity-dependent drag, terminal velocity, and solving Newton's second law as a differential equation by separating variables, for an object coasting to a stop and one falling from rest.
+resources:
+  - kind: reading
+    title: 6.4 Drag Force and Terminal Speed
+    url: https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed
+    by: OpenStax University Physics Volume 1
+    why: Terminal velocity of a skydiver, and a section on the calculus of velocity-dependent forces with a motorboat that coasts after its motor stops.
+---
+
+So far air resistance has been "negligible unless otherwise stated." This topic is the "otherwise." A
+resistive force depends on velocity, so the acceleration changes as the object speeds up or slows down, and
+the constant-acceleration equations no longer apply. Calculus does the work instead.
+
+## 1. A force that depends on velocity
+
+The CED's model is a resistive force proportional to velocity and opposite to it:
+
+$$
+\vec F_r = -k\vec v
+$$
+
+Here $k$ is a positive constant with units of N/(m/s) = kg/s. (It has nothing to do with a spring constant;
+the CED uses the same letter. Some problems call it $b$.) The faster the object moves, the larger the force,
+and it always opposes the motion.
+
+This model fits slow motion through a fluid, like a small bead sinking in oil or a boat coasting at low
+speed. Faster motion through air is closer to a force proportional to $v^2$, which shows up in terminal speed
+questions too.
+
+## 2. Terminal velocity
+
+Drop an object from rest with drag acting on it:
+
+![Three free-body diagrams of a falling ball. Just released, v = 0: only mg acts, so a = g. Speeding up, at half of terminal speed: the drag kv is half of mg, so a = g/2. At terminal speed: kv equals mg, so a = 0.](./drag-sequence.svg)
+
+At first $v = 0$, so there's no drag and $a = g$. As the object speeds up, drag grows and the net force
+shrinks, so it keeps speeding up, but more and more slowly. It approaches the speed at which drag balances
+gravity and the net force is zero. That's the **terminal velocity**:
+
+$$
+kv_T = mg \quad\Rightarrow\quad v_T = \frac{mg}{k}
+$$
+
+For a force proportional to $v^2$, say $cv^2$, the same reasoning gives $cv_T^2 = mg$, so $v_T = \sqrt{mg/c}$.
+Either way: **set the net force to zero** and solve for the speed. Heavier objects (with the same shape) have
+higher terminal speeds.
+
+<Callout type="note">
+Terminal velocity is approached but never quite reached. In practice, after a few multiples of $m/k$ the
+object is moving at its terminal speed to within a percent or two.
+</Callout>
+
+## 3. Solving for v(t): falling from rest
+
+To get the velocity at every time, write Newton's second law with down as positive:
+
+$$
+m\frac{dv}{dt} = mg - kv
+$$
+
+This is a **differential equation**: it relates $v$ to its own derivative. The CED's method is **separation
+of variables**: get everything with $v$ on one side and everything with $t$ on the other, then integrate both
+sides over matching limits. Rewrite the right side as $-k(v - v_T)$, using $v_T = mg/k$:
+
+$$
+\frac{dv}{v - v_T} = -\frac{k}{m}\,dt
+$$
+
+The object starts at $v = 0$ at $t = 0$ and has velocity $v$ at time $t$. Integrate with those limits, using
+$\int \frac{dx}{x + a} = \ln|x + a|$ from the equation sheet:
+
+$$
+\int_0^v \frac{dv'}{v' - v_T} = -\frac{k}{m}\int_0^t dt' \quad\Rightarrow\quad \ln\left(\frac{v_T - v}{v_T}\right) = -\frac{k}{m}t
+$$
+
+Take the exponential of both sides and solve for $v$:
+
+$$
+v(t) = v_T\left(1 - e^{-kt/m}\right) = \frac{mg}{k}\left(1 - e^{-kt/m}\right)
+$$
+
+Differentiate for the acceleration: $a(t) = \dfrac{dv}{dt} = g\,e^{-kt/m}$.
+
+![Two graphs for a 2 kg ball with k = 4 kg/s dropped from rest. Left: velocity rises from 0 and levels off toward the terminal speed of 5 m/s (dashed line). A dashed tangent line from the origin with slope g reaches 5 m/s at t = 0.5 s, and the curve is at 3.2 m/s at t = m/k = 0.5 s. Right: acceleration starts at g = 10 m/s² and decays toward 0. Equations: v(t) = (mg/k)(1 − e^(−kt/m)) and a(t) = g e^(−kt/m).](./terminal-velocity-graphs.svg)
+
+Features of these graphs that AP questions ask about:
+
+- At $t = 0$, the slope of $v(t)$ is $g$: no drag yet.
+- $v(t)$ approaches $v_T$ as a horizontal **asymptote** and never crosses it.
+- $a(t)$ starts at $g$ and decays to zero.
+- The **time constant** $m/k$ sets how quickly it happens. At $t = m/k$, the velocity has reached
+  $1 - e^{-1} \approx 63\%$ of $v_T$.
+
+## 4. Coasting to a stop
+
+If drag is the **only** horizontal force, as for a boat whose motor cuts out, Newton's second law is
+
+$$
+m\frac{dv}{dt} = -kv \quad\Rightarrow\quad \frac{dv}{v} = -\frac{k}{m}\,dt
+$$
+
+Integrating from $v_0$ at $t = 0$ to $v$ at time $t$: $\ln(v/v_0) = -kt/m$, so
+
+$$
+v(t) = v_0\,e^{-kt/m}
+$$
+
+Integrate once more for position, starting at $x = 0$:
+
+$$
+x(t) = \int_0^t v_0 e^{-kt'/m}\,dt' = \frac{mv_0}{k}\left(1 - e^{-kt/m}\right)
+$$
+
+![Two graphs for a 500 kg boat with k = 100 kg/s coasting from 10 m/s. Left: velocity decays exponentially from 10 m/s, reaching 3.7 m/s at t = 5 s and approaching zero. Right: position rises and levels off toward mv0/k = 50 m (dashed line). Equations: v(t) = v0 e^(−kt/m) and x(t) = (mv0/k)(1 − e^(−kt/m)).](./coasting-graphs.svg)
+
+The boat never quite stops, but it never passes $x = mv_0/k$ either: the total distance is finite.
+
+<Reveal label="Worked example: a coasting boat">
+
+**Question:** A 500 kg boat moving at 10 m/s cuts its motor. The water exerts a resistive force $-kv$ with
+$k = 100$ kg/s. How fast is it moving after 5 s, how far has it gone by then, and how far does it go in total?
+
+**Answer:** The time constant is $m/k = 5$ s.
+
+$v(5) = 10\,e^{-1} = 3.7$ m/s.
+
+$x(5) = \dfrac{(500)(10)}{100}\left(1 - e^{-1}\right) = 50(0.632) = 31.6$ m.
+
+As $t \to \infty$, $e^{-kt/m} \to 0$, so the total distance is $mv_0/k = 50$ m.
+
+</Reveal>
+
+## 5. Going up and coming down
+
+Throw a ball straight up with drag acting. On the way up, gravity and drag **both** point down, so the
+ball slows faster than $g$. On the way down, drag points up and opposes gravity, so the ball speeds up slower
+than $g$. As a result:
+
+- the ball rises to a lower height than it would without drag,
+- it takes **less** time going up than coming down,
+- it lands **slower** than it was thrown.
+
+At the very top, $v = 0$, so drag is zero and the acceleration is exactly $g$ for that instant.
+
+<Callout type="ap-tip">
+When a question gives a resistive force, start from $\sum F = m\,dv/dt$ with the forces written out. Then
+separate variables, and **write the limits of integration** that come from the initial conditions. The limits
+are often worth a point by themselves.
+</Callout>

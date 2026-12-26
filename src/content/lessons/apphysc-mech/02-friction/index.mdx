@@ -1,0 +1,146 @@
+---
+title: Kinetic and Static Friction
+subject: apphysc-mech
+chapter: 2
+sections: ["2.7"]
+cedTopics: ["2.7"]
+bookSections: ["6.2"]
+order: 7
+authors: ["Claude"]
+summary: Kinetic and static friction, why the normal force isn't always mg, friction on inclines, the angle at which a block starts to slip, and stacked blocks held together by static friction.
+resources:
+  - kind: reading
+    title: 6.2 Friction
+    url: https://openstax.org/books/university-physics-volume-1/pages/6-2-friction
+    by: OpenStax University Physics Volume 1
+    why: A table of real friction coefficients, friction on inclines, and worked examples including a crate on an accelerating truck.
+  - kind: simulation
+    title: "Forces and Motion: Basics"
+    url: https://phet.colorado.edu/en/simulations/forces-and-motion-basics
+    by: PhET Interactive Simulations
+    why: Its friction screen shows the friction force growing to match your push until the object breaks loose, then dropping once it slides.
+---
+
+Friction is the force a surface exerts **along** itself, parallel to the contact. It comes in two kinds:
+kinetic friction when surfaces slide past each other, and static friction when they don't.
+
+## 1. Kinetic friction
+
+When two surfaces slide against each other, each feels a kinetic friction force opposite its motion
+**relative to the other surface**. Its size is
+
+$$
+F_{f,k} = \mu_k F_N
+$$
+
+- $\mu_k$, the **coefficient of kinetic friction**, depends on the two materials. It has no units.
+- Kinetic friction doesn't depend on speed (in this course) or on the area of contact. A brick slides with the
+  same friction on its wide face as on its narrow face.
+- $F_N$ is the normal force, **not** necessarily $mg$.
+
+## 2. Static friction
+
+Static friction acts when surfaces are in contact but **not** sliding relative to each other. It takes
+whatever size and direction are needed to stop them from slipping, up to a maximum:
+
+$$
+F_{f,s} \le \mu_s F_N
+$$
+
+The equation sheet combines both kinds as $|\vec F_f| \le |\mu \vec F_N|$: the equality is for kinetic
+friction and for static friction at the point of slipping.
+
+Static friction is usually stronger than kinetic friction for the same surfaces: $\mu_s > \mu_k$. That's why
+a heavy box is harder to get moving than to keep moving.
+
+![Friction force on a 5 kg box (F_N = 50 N, μs = 0.5, μk = 0.4) plotted against a horizontal push from 0 to 40 N. Static friction matches the push in a straight line up to the maximum, μs F_N = 25 N. There the box breaks loose and friction drops to the kinetic value, μk F_N = 20 N, which stays constant for larger pushes. A 30 N push then gives a = (30 − 20)/5 = 2 m/s².](./friction-vs-push.svg)
+
+<Callout type="warning">
+$\mu_sF_N$ is the **maximum** static friction, not its value. A 5 kg box with $\mu_s = 0.5$ pushed with 10 N
+feels 10 N of static friction, not 25 N. If friction were 25 N, the box would accelerate backward.
+</Callout>
+
+To decide what happens, compare the push needed to hold the object still with $\mu_sF_N$:
+
+- If the force static friction would need is **at most** $\mu_sF_N$, nothing slides and static friction is
+  exactly that force.
+- If it's more, the object slides, and friction is $\mu_kF_N$.
+
+## 3. The normal force changes
+
+Friction depends on $F_N$, and $F_N$ depends on every vertical force. Pulling up at an angle lifts some of the
+weight off the surface; pushing down at an angle presses harder.
+
+![A 10 kg crate pulled with 50 N at 37° above horizontal across a floor with μk = 0.5. Free-body diagram: F_T = 50 N at 37°, F_N = 70 N up, F_g = 100 N down, F_f = 35 N backward. Vertical: F_N + 50 sin 37° = 100, so F_N = 70 N, not 100 N. Horizontal: 50 cos 37° − μk F_N = 40 − 35 = 5 N = (10 kg)a, so a = 0.5 m/s².](./pull-at-angle.svg)
+
+Pulling at an angle trades some forward force for less friction. Here it pays off: the same 50 N pulled
+horizontally would give $F_N = 100$ N and kinetic friction of 50 N, so a sliding crate wouldn't speed up at all.
+
+## 4. Friction on an incline
+
+On a slope, $F_N = mg\cos\theta$ (if nothing else pushes into or away from the surface), so friction's maximum
+is $\mu mg\cos\theta$. Friction points along the slope, opposite the sliding, or opposite the direction the
+block would slide if there were no friction.
+
+![Two blocks on rough 37° inclines with μk = 0.25. Sliding down: friction points up the slope, and a = g(sin θ − μk cos θ) = 4 m/s² down the slope. Sliding up after a push: friction points down the slope, and a = g(sin θ + μk cos θ) = 8 m/s² down the slope. Each free-body diagram has F_N perpendicular to the slope, F_g straight down, and F_f along the slope.](./incline-friction.svg)
+
+A block pushed up a rough incline slows down faster than it speeds up coming back down, because gravity and
+friction both point down the slope on the way up, but oppose each other on the way down.
+
+<Reveal label="Worked example: the angle at which a block starts to slip">
+
+**Question:** A block rests on a board. One end of the board is slowly raised. Show that the block starts to
+slide when $\tan\theta = \mu_s$.
+
+**Answer:** While the block is still, static friction up the slope balances gravity's pull down the slope:
+
+$$
+F_{f,s} = mg\sin\theta \qquad F_N = mg\cos\theta
+$$
+
+Static friction can't exceed $\mu_s F_N = \mu_s mg\cos\theta$. The block is on the verge of slipping when
+friction reaches that maximum:
+
+$$
+mg\sin\theta = \mu_s mg\cos\theta \quad\Rightarrow\quad \tan\theta = \mu_s
+$$
+
+The mass cancels, so a heavy block and a light one of the same material start sliding at the same angle. This
+is a standard lab for measuring $\mu_s$: raise the board until the block moves and take the tangent of the
+angle. For $\mu_s = 0.75$ that's 37°.
+
+</Reveal>
+
+Once it's sliding, the block's acceleration is $g(\sin\theta - \mu_k\cos\theta)$. Since $\mu_k < \mu_s$, a
+block that just broke loose speeds up rather than sliding at constant speed. A block slides down at
+**constant velocity** when $\tan\theta = \mu_k$, which is a way to measure $\mu_k$.
+
+## 5. Static friction can make things move
+
+Static friction often points the **same way** as the motion. When you walk, your shoe pushes backward on the
+ground, and static friction from the ground pushes you forward. A car's tires work the same way.
+
+Stacked blocks are the classic AP case. Pull the bottom block, and static friction from it is the only
+horizontal force that can drag the top block along:
+
+![A 2 kg block sits on a 4 kg block on a frictionless floor, with μs = 0.3 between the blocks. A force F pulls the bottom block to the right. Horizontal forces: on the top block, static friction f_s to the right; on the bottom block, F to the right and f_s to the left (the third-law partner). For the top block, f_s = (2 kg)a ≤ 0.3(20 N) = 6 N, so a ≤ 3 m/s². Both together: F = (6 kg)a ≤ 18 N. Above 18 N the top block slips.](./block-on-block.svg)
+
+The top block can't accelerate faster than friction allows, $\mu_s g = 3$ m/s². Pull the bottom block harder
+than 18 N and the top block slides backward **relative to the bottom block**, though it still moves forward
+relative to the floor, now with kinetic friction.
+
+<Reveal label="Worked example: a crate on a truck bed">
+
+**Question:** A crate sits on the flat bed of a truck, with $\mu_s = 0.4$ between them. What is the largest
+acceleration the truck can have without the crate sliding?
+
+**Answer:** Static friction is the only horizontal force on the crate, so it supplies all of the crate's
+acceleration: $F_{f,s} = ma$. With $F_N = mg$, the limit is
+
+$$
+ma \le \mu_s mg \quad\Rightarrow\quad a_{\max} = \mu_s g = (0.4)(10) = 4 \text{ m/s}^2
+$$
+
+Friction on the crate points **forward**, the direction the truck accelerates.
+
+</Reveal>

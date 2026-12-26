@@ -1,0 +1,168 @@
+---
+title: Gravitational Force
+subject: apphysc-mech
+chapter: 2
+sections: ["2.6"]
+cedTopics: ["2.6"]
+bookSections: ["5.4", "13.1", "13.2"]
+order: 6
+authors: ["Claude"]
+summary: Newton's law of gravitation, gravitational field strength, weight and apparent weight in elevators, inertial and gravitational mass, and the force inside a spherical shell and a uniform sphere.
+resources:
+  - kind: reading
+    title: 13.1 Newton’s Law of Universal Gravitation
+    url: https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation
+    by: OpenStax University Physics Volume 1
+    why: The law itself, the Cavendish experiment that first measured G, and examples with satellites and galaxies.
+  - kind: reading
+    title: 13.2 Gravitation Near Earth’s Surface
+    url: https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface
+    by: OpenStax University Physics Volume 1
+    why: How g changes with height, the gravitational field, and why g decreases linearly as you go down inside a planet of uniform density.
+  - kind: simulation
+    title: Gravity Force Lab
+    url: https://phet.colorado.edu/en/simulations/gravity-force-lab
+    by: PhET Interactive Simulations
+    why: Change the two masses and their separation and read the force, to see the product of the masses and the inverse square for yourself.
+---
+
+Every object with mass attracts every other object with mass. Near Earth's surface that attraction is just
+"weight", but the same law holds for apples, moons, and satellites.
+
+## 1. Newton's law of universal gravitation
+
+The gravitational force between two objects with masses $m_1$ and $m_2$, whose centers are a distance $r$
+apart, has magnitude
+
+$$
+|\vec F_g| = G\frac{m_1m_2}{r^2} \qquad G = 6.67 \times 10^{-11}\ \text{N·m}^2/\text{kg}^2
+$$
+
+Both the law and $G$ are on the equation sheet. The force
+
+- is always **attractive**,
+- acts along the line joining the two **centers of mass**,
+- is a third-law pair: Earth pulls you exactly as hard as you pull Earth.
+
+Because $r$ is squared, distance matters a lot. Doubling the separation divides the force by 4; tripling it
+divides the force by 9. Doubling either mass doubles the force.
+
+<Callout type="warning">
+$r$ is measured between **centers**, not surfaces. A satellite 300 km above Earth is about 6,700 km from
+Earth's center, so its distance isn't 300 km.
+</Callout>
+
+## 2. Gravitational field
+
+A gravitational field describes what a mass does to the space around it. The **field strength** at a point is
+the gravitational force on a small test mass $m$ there, divided by $m$:
+
+$$
+g = \frac{F_g}{m} = \frac{GMm/r^2}{m} = \frac{GM}{r^2}
+$$
+
+This is a derived equation, not on the sheet: start from $F_g/m$ and Newton's law when you need it. The field
+points toward the center of the mass that creates it.
+
+![A planet of mass M with field arrows in eight directions at distances 1.5R, 2R, and 3R from its center. Every arrow points toward the center, and the arrows get much shorter with distance: each is g = GM/r² at its tip, so doubling r cuts g to a quarter.](./gravitational-field.svg)
+
+Field strength is measured in N/kg, which is the same as m/s². If gravity is the only force on an object, its
+acceleration equals the field strength there. That's why $g$ shows up both as "the acceleration of a falling
+object" and as "the gravitational field at Earth's surface".
+
+**Weight** is the gravitational force a planet exerts on a nearby object: $F_g = mg$.
+
+## 3. When g is constant
+
+Near Earth's surface the distance from Earth's center hardly changes as an object moves, so the
+gravitational force is effectively constant and $g = 10$ m/s² (the equation sheet lists 9.8; this course uses
+10, as the CED does). Over large distances, such as a rocket's climb to orbit, $g$ changes and you must use
+$GM/r^2$.
+
+<Reveal label="Worked example: how g scales">
+
+**Question:** On Earth's surface $g = 10$ m/s². (a) What is $g$ at a height equal to Earth's radius $R$
+above the surface? (b) What is $g$ on the surface of a planet with twice Earth's mass and twice its radius?
+
+**Answer:** (a) At that height the distance from Earth's center is $2R$. $g$ goes as $1/r^2$, so it falls by
+a factor of $2^2 = 4$: $g = 2.5$ m/s².
+
+(b) $g = GM/R^2$. Doubling $M$ doubles $g$; doubling $R$ divides it by 4. Overall $g$ is $2/4 = \tfrac12$ of
+Earth's: 5 m/s².
+
+Ratio reasoning like this is faster than plugging in numbers, and AP questions use it often.
+
+</Reveal>
+
+## 4. Apparent weight
+
+A bathroom scale doesn't measure the gravitational force on you. It measures how hard it pushes up on you,
+the **normal force**. That's your **apparent weight**, and it equals $mg$ only when you aren't accelerating
+vertically.
+
+![Four free-body diagrams of a 60 kg person on a scale in an elevator, each with F_g = 600 N down. At rest or moving at constant velocity, F_N = 600 N. Accelerating upward at 2 m/s², F_N = 720 N. Accelerating downward at 2 m/s², F_N = 480 N. In free fall with the cable cut, F_N = 0. The scale reads the normal force.](./elevator.svg)
+
+With up as positive, Newton's second law for the person gives
+
+$$
+F_N - mg = ma \quad\Rightarrow\quad F_N = m(g + a)
+$$
+
+For upward acceleration ($a > 0$) you feel heavier; for downward acceleration ($a < 0$) you feel lighter.
+The **direction of the acceleration** is what matters, not the direction of motion. An elevator slowing down
+on its way up has a downward acceleration, so you feel lighter, just as when it starts moving down.
+
+A system **appears weightless** when no forces act on it at all, like a probe drifting in deep space, or when
+gravity is the only force on it, as in a freely falling elevator or an orbiting spacecraft. In free fall or orbit, gravity is still acting (it's what keeps the spacecraft in orbit); there's just nothing
+pushing back.
+
+## 5. Inertial mass, gravitational mass, and the equivalence principle
+
+Mass plays two roles:
+
+- **Inertial mass** measures how hard an object is to accelerate: the $m$ in $F = ma$.
+- **Gravitational mass** measures how strongly it's attracted by gravity: the $m$ in $GMm/r^2$.
+
+Nothing in Newton's laws says these must be equal, but experiments show they are, to better than one part in
+a trillion. That's why every object falls with the same acceleration: in $a = F_g/m = (GMm/r^2)/m$, the two
+masses cancel.
+
+The **equivalence principle** takes this further: an observer in a closed, accelerating room can't tell the
+difference between the room's acceleration and a gravitational field. A person in a spaceship accelerating at
+10 m/s² in deep space stands on the floor exactly as if the ship were parked on Earth.
+
+## 6. Spheres and shells
+
+Newton's **shell theorem** describes the gravitational force from a uniform spherical shell of mass (you need
+the results, not a proof):
+
+- **Outside** the shell, it pulls as if all its mass were a point at its center.
+- **Inside** the shell, the net force is **zero**, anywhere inside.
+
+![Left: a point mass m inside a thin spherical shell, with two narrow cones through it. The near patch of shell is small and close; the far patch is large and far away. Their pulls cancel exactly, so the net force inside a shell is zero. Right: a point mass m at distance r from the center of a uniform solid sphere of radius R. Only the inner sphere of radius r (shaded) pulls on it; the outer shell exerts no net force. M_inside = M r³/R³, so F = GMm r/R³, which grows in proportion to r.](./shell-theorem.svg)
+
+A solid sphere is a set of nested shells. For an object **inside** a uniform solid sphere at distance $r$ from
+the center, the shells outside $r$ pull with zero net force, and the mass inside $r$ acts as a point at the
+center. With uniform density $\rho$, the mass inside is the density times the volume inside, which is the same
+fraction of the total mass as of the total volume:
+
+$$
+M_{\text{inside}} = \rho\cdot\tfrac43\pi r^3 = M\frac{r^3}{R^3} \qquad F = \frac{G M_{\text{inside}}\, m}{r^2} = \frac{GMm}{R^3}\,r
+$$
+
+Inside, the force is **proportional to $r$**, and it points toward the center. Written as a vector component,
+$F = -\left(\dfrac{GMm}{R^3}\right) r$, which has the same form as a spring force, $-kx$ (Topic 2.8).
+
+![Field strength g divided by its surface value, plotted against distance r from the center of a uniform planet from 0 to 4R. Inside (shaded, r less than R) it rises in a straight line from 0 at the center to 1 at the surface. Outside it falls as 1/r²: 1/4 at 2R and 1/9 at 3R.](./field-inside-outside.svg)
+
+<Reveal label="Worked example: halfway to the center">
+
+**Question:** Model Earth as a uniform sphere with $g = 10$ m/s² at its surface. What is the gravitational
+field halfway to the center? What would it be at a height of $R/2$ above the surface?
+
+**Answer:** Inside, $g$ is proportional to $r$, so at $r = R/2$ it's half the surface value: 5 m/s².
+
+Outside, $g$ goes as $1/r^2$. At height $R/2$ the distance from the center is $1.5R$, so
+$g = 10/1.5^2 = 4.4$ m/s². Going up by $R/2$ weakens the field more than going down by $R/2$.
+
+</Reveal>

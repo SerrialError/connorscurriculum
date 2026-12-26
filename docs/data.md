@@ -9,7 +9,7 @@ For lessons and questions, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 | File | What it holds |
 |---|---|
-| `subjects.json` | Every class: `id`, `name`, `textbook`, for an AP class `standardsUrl` (the CED PDF), and optionally `chapterWord` and `selfStudy` (see [Adding a subject](#adding-a-subject)) |
+| `subjects.json` | Every class: `id`, `name`, `textbook` (and `textbookUrl` if it's free online), for an AP class `standardsUrl` (the CED PDF), and optionally `chapterWord` and `selfStudy` (see [Adding a subject](#adding-a-subject)) |
 | `<subject>/chapters.json` | Textbook chapters, their sections, the CED topics each one teaches, and "not on AP" notes |
 | `<subject>/ced.json` | AP units, topics, exam weights, and science practices |
 | `<subject>/progress.json` | Chapters the class has finished or is on now, topics it skipped, last year's course |
@@ -278,8 +278,9 @@ skills from the Science Practices table. There are 7 units and 41 topics. `"veri
 
 **`chapters.json`** has one entry per AP unit (chapters 1–7 are Units 1–7), with that unit's topics as
 both its `sections` and its `cedTopics`, so every topic maps to exactly one chapter. The OpenStax
-textbook's chapters don't line up with the units (kinematics is spread over its Chapters 2–4), so the
-lessons link the matching OpenStax sections under `resources` instead. Unit 1's `notOnAP` note comes
+textbook's chapters don't line up with the units (kinematics is spread over its Chapters 2–4), so each
+lesson lists its OpenStax sections in `bookSections` (shown as "Textbook §5.3, §6.1" on the lesson and
+in lesson lists) and links them under `resources`. Unit 1's `notOnAP` note comes
 from the 1.5 boundary statement: Mechanics analyzes motion quantitatively in two dimensions only. Unit
 2's notes come from the boundary statements for 2.2 (no force components on free-body diagrams), 2.6
 (no proof of the shell theorem), 2.8 (springs only in series or only in parallel), and 2.10 (no Kepler's

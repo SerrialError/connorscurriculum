@@ -10,6 +10,7 @@
     "id": "apphysc-mech",
     "name": "AP Physics C: Mechanics",
     "textbook": "University Physics Volume 1 (OpenStax)",
+    "textbookUrl": "https://openstax.org/details/books/university-physics-volume-1",
     "standardsUrl": "https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-course-and-exam-description.pdf",
     "chapterWord": "Unit",
     "selfStudy": true,

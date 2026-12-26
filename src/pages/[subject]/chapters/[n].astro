@@ -81,6 +81,12 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
 
   <section id="lessons" aria-labelledby="lessons-h">
     <h2 id="lessons-h">{data.subject.selfStudy ? 'Lessons' : 'Lessons and notes'}</h2>
+    {lessons.some((l) => l.data.bookSections.length > 0) && (
+      <p class="small muted book-note">
+        Each lesson lists the sections it matches in the textbook,{' '}
+        {data.subject.textbookUrl ? <a href={data.subject.textbookUrl}><em>{data.subject.textbook}</em></a> : <em>{data.subject.textbook}</em>}.
+      </p>
+    )}
     {/* One line for an empty chapter, covering both lessons and practice questions. */}
     <LessonList
       lessons={lessons}
@@ -214,6 +220,9 @@ const frqMatches = matchFrqs(frqs, new Set(chapter.cedTopics));
   }
   .sections {
     margin-top: 1.5rem;
+  }
+  .book-note {
+    margin: -0.25rem 0 0.75rem;
   }
   .sections summary {
     cursor: pointer;

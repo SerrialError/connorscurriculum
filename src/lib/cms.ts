@@ -64,6 +64,19 @@ export function lessonCollection(data: SubjectData) {
         default: [],
         hint: 'Optional, e.g. 14.3',
       },
+      // A class whose sections are AP topics names the textbook sections separately.
+      ...(data.terms.textbookSections
+        ? []
+        : [
+            {
+              name: 'bookSections',
+              label: 'Textbook sections',
+              widget: 'list',
+              required: false,
+              default: [],
+              hint: `Optional: the sections of ${data.subject.textbook} this lesson matches, e.g. 5.3`,
+            },
+          ]),
       {
         name: 'kind',
         label: 'Kind',

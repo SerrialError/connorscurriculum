@@ -39,7 +39,8 @@ alone.
   pages say "Unit 1", and `"selfStudy": true` drops "in class" from progress labels. `progress.json`
   `current` is the unit Connor is on. Only write content for units he asks for; so far, Units 1 and 2.
 - **Textbook**: OpenStax *University Physics Volume 1*, free online. It doesn't follow the units
-  (kinematics is its Chapters 2–4), so lessons link the matching OpenStax sections under `resources`.
+  (kinematics is its Chapters 2–4), so each lesson lists its OpenStax sections in `bookSections`
+  (shown on the lesson and in lesson lists) and links them under `resources`.
   Check each URL and title by fetching the page (a made-up slug returns 404).
 - **Equation sheet**: the CED appendix's "Table of Information: Equations" (the last pages of the PDF).
   It gives the three constant-acceleration equations, $\Delta x = \int v\,dt$, $\Delta v = \int a\,dt$,

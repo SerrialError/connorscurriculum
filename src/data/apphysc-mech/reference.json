@@ -5,7 +5,7 @@
     "label": "Official exam reference information",
     "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf",
     "note": "College Board's current sheet, also printed in the appendix of the course description",
-    "differences": "Laid out for screens, one equation per line, with the circle and triangle diagrams redrawn. The trigonometry, prefix, and unit tables and the conventions from the sheet's first page come last. The geometry key follows the shapes, and the unit symbols are a two-column table."
+    "differences": "Same content as the official sheet, laid out for screens with the two diagrams redrawn. The tables and exam conventions from its first page come last here."
   },
   "sections": [
     {

@@ -246,7 +246,6 @@ const equationGroupSchema = z.object({
   figure: z.object({ file: z.string().regex(/^[a-z0-9-]+\.svg$/), alt: z.string().min(1) }).optional(),
 });
 
-
 /**
  * One box of the official sheet. Its parts show in this order: a sentence and bullet notes,
  * groups, equations beside their key and constants, then tables. A section needs at least one.

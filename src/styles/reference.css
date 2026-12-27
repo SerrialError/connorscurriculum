@@ -207,6 +207,13 @@
     margin-top: 0;
   }
 }
+/* With three columns of at least 16rem (3 × 16rem + 2 gaps), a diagram fits beside its equations
+   in one column, so the shape keeps to its own cell and leaves no blank strip. */
+@container (min-width: 50.5rem) {
+  .sheet .eq-groups:not(.keyed) .eq-group:has(.sheet-fig) {
+    grid-column: auto;
+  }
+}
 .sheet .eq-groups.keyed {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;

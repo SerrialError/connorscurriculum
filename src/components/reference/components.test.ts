@@ -9,7 +9,12 @@ import EquationSheet from './EquationSheet.astro';
 import ReferencePanel from './ReferencePanel.astro';
 
 const registry = loadRegistry();
-const decode = (s: string) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+/** HTML text as a reader sees it: named and numeric (decimal or hex) entities decoded. */
+const decode = (s: string) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) =>
+    e[0] !== '#' ? (NAMED[e] ?? m) : String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1))),
+  );
 const withReference = [...registry.values()].filter((d) => d.reference);
 let container: AstroContainer;
 beforeAll(async () => {

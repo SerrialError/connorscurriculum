@@ -109,11 +109,12 @@ export function normalize(s: string): Normalized {
 /** TeX commands that only lay math out: typed into the box, they're dropped ("\ce{H2O}" → "H2O"). */
 const TEX_LAYOUT = /\\(?:ce|pu|text|textrm|mathrm|mathbf|mathit|operatorname|rm|bf|left|right|frac|dfrac|tfrac|sqrt|vec|hat|bar|overline|overrightarrow|displaystyle|cdot|times|quad|qquad|degree|circ)(?![a-z])/gi;
 /** A Greek letter's name before a TeX subscript or superscript ("mu_k"), read like the letter (μ_k → "mu k"). */
-const GREEK_SUB = new RegExp(`(${[...new Set(Object.values(GREEK))].join('|')})(?=[_^])`, 'g');
+const GREEK_NAMES = new Set(Object.values(GREEK));
+const GREEK_SUB = new RegExp(`(${[...GREEK_NAMES].join('|')})(?=[_^])`, 'g');
 
 /** What a student typed, ready to match. */
 export interface Query {
-  /** The words, normalized; a question matches when it has every one. */
+  /** The words, normalized; a question matches when it has every one. A word can be two ("delta g"). */
   words: string[];
   /** All the words together, for ranking whole-phrase matches higher. */
   phrase: string;
@@ -144,14 +145,24 @@ export function parseQuery(typed: string): Query {
     .replace(/[{}]/g, '');
   const { text } = normalize(tex);
   const all = text.split(' ').filter(Boolean);
-  const kept = all.filter((w) => !FILLER.has(w));
-  const words = [...new Set(kept.length ? kept : all)];
+  const useAll = all.every((w) => FILLER.has(w));
+  // A lone letter, or a short one after a Greek letter, is matched together with the word before
+  // it ("ΔG" → "delta g", "mol/L" → "mol l"), so the "g" of a "(g)" doesn't count.
+  const words: string[] = [];
+  all.forEach((w, k) => {
+    if (!useAll && FILLER.has(w)) return;
+    const prev = all[k - 1];
+    const prevKept = prev !== undefined && (useAll || !FILLER.has(prev));
+    const joins = prevKept && /^\p{L}+$/u.test(w) && (w.length === 1 || (w.length <= SHORT && GREEK_NAMES.has(prev)));
+    if (joins) words[words.length - 1] += ` ${w}`;
+    else words.push(w);
+  });
   // The phrase without filler at either end ("the Atwood machine one" → "atwood machine"), but
   // with it in between ("speed of light").
   const first = all.findIndex((w) => !FILLER.has(w));
   const last = all.findLastIndex((w) => !FILLER.has(w));
   const phrase = text.length >= MIN_QUERY ? (first < 0 ? text : all.slice(first, last + 1).join(' ')) : '';
-  return { words: phrase ? words : [], phrase, id: /^[a-z0-9-]*-[a-z0-9-]*$/.test(raw) && /[a-z0-9]/.test(raw) ? raw : null };
+  return { words: phrase ? [...new Set(words)] : [], phrase, id: /^[a-z0-9-]*-[a-z0-9-]*$/.test(raw) && /[a-z0-9]/.test(raw) ? raw : null };
 }
 
 /** A question's text, normalized once when the index loads. */
@@ -181,7 +192,7 @@ export interface SearchHit {
   missing: string[];
 }
 
-/** Words this short count only as whole words: "ma" isn't in "mass", nor "on" in "friction". */
+/** Words this short count only as whole words: "ma" isn't in "mass", nor "on" in "friction" (and "delta g" isn't in "delta gas"). */
 const SHORT = 2;
 /** Endings tried off a word that isn't found: "inclined" → "incline", "planes" → "plane". */
 const ENDINGS = ['ing', 'es', 'ed', 's', 'd'];
@@ -190,7 +201,7 @@ const FEW = 10;
 
 /** A typed word, then shorter forms of it (without a common ending), each at least 4 letters. */
 function forms(word: string): string[] {
-  if (/\d/.test(word)) return [word];
+  if (/[\d ]/.test(word)) return [word];
   return [word, ...ENDINGS.filter((e) => word.endsWith(e) && word.length - e.length >= 4).map((e) => word.slice(0, -e.length))];
 }
 
@@ -199,8 +210,9 @@ const endsWord = (text: string, at: number) => at === text.length || text[at] ==
 
 /**
  * Where a typed word is in normalized text, as [start, length, score]: 4 as a whole word ("h2o" in
- * "h2o"), 3 at the start of one ("h2o" in "h2o2", or a shorter form like "incline" in "inclined"),
- * 1 inside one. Shorter forms count only at the start of a word, and short words only whole.
+ * "h2o", or a shorter form: "plane" for "planes"), 2 at the start of one ("h2o" in "h2o2", "friction"
+ * in "frictionless"), 1 inside one. Shorter forms count only at the start of a word, and short words
+ * (or two words ending in a short one) only whole.
  */
 function* occurrences(text: string, word: string): Generator<[number, number, number]> {
   const all = forms(word);
@@ -208,8 +220,9 @@ function* occurrences(text: string, word: string): Generator<[number, number, nu
     const f = all[n]!;
     for (let i = text.indexOf(f); i >= 0; i = text.indexOf(f, i + 1)) {
       const start = startsWord(text, i);
-      if (f.length <= SHORT ? !(start && endsWord(text, i + f.length)) : !start && n > 0) continue;
-      yield [i, f.length, start ? (n === 0 && endsWord(text, i + f.length) ? 4 : 3) : 1];
+      const whole = start && endsWord(text, i + f.length);
+      if (f.length - f.lastIndexOf(' ') - 1 <= SHORT ? !whole : !start && n > 0) continue;
+      yield [i, f.length, whole ? 4 : start ? 2 : 1];
     }
   }
 }
@@ -293,8 +306,9 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
 /**
  * Where the query's words are in `text` (any text, not normalized), as [start, end) ranges in it,
  * sorted and merged: what the results list highlights. Where the whole phrase is, only it is marked
- * (so "delta H" doesn't also mark the Δ of a ΔE); otherwise each word, but never a lone letter. A
- * formula found whole isn't also marked where it starts another ("H2O" marks H₂O, not H₂O₂).
+ * (so "delta H" doesn't also mark the Δ of a ΔE); otherwise each word, whole where it starts one
+ * ("friction" marks all of "frictionless"), but never a lone letter. A formula found whole isn't also
+ * marked where it starts another ("H2O" marks H₂O, not H₂O₂).
  */
 export function matchRanges(text: string, query: Query): [number, number][] {
   if (!query.words.length) return [];
@@ -307,7 +321,16 @@ export function matchRanges(text: string, query: Query): [number, number][] {
     for (const w of query.words.filter((w) => w.length > 1)) {
       const found = [...occurrences(norm, w)];
       const whole = /\d/.test(w) && found.some(([, , score]) => score === 4);
-      for (const [i, length, score] of found) if (!whole || score === 4) spans.push([i, length]);
+      for (const [i, length, score] of found) {
+        if (whole && score !== 4) continue;
+        let end = i + length;
+        // A word found at the start of a longer one marks all of it ("friction" marks "frictionless").
+        if (score === 2 && !/\d/.test(w)) {
+          const space = norm.indexOf(' ', end);
+          end = space < 0 ? norm.length : space;
+        }
+        spans.push([i, end - i]);
+      }
     }
   }
   const ranges = spans.map(([i, length]): [number, number] => {

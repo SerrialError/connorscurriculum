@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyFilters } from './filters';
-import { againLabel, answerRestLabel, areaLabel, describeScope, describeSet, filterChips, listNumbers, retryWords } from './labels';
+import { againLabel, answerRestLabel, areaLabel, describeScope, describeSet, filterChips, listNumbers, retryWords, searchScope } from './labels';
 import type { PracticeTest } from './types';
 import { parseFilters } from './url';
 import { tests as fixtureTests } from './test-fixtures';
@@ -87,5 +87,14 @@ describe('listNumbers', () => {
     expect(listNumbers([4])).toBe('4');
     expect(listNumbers([4, 17])).toBe('4 and 17');
     expect(listNumbers([4, 17, 30])).toBe('4, 17, and 30');
+  });
+});
+
+describe('searchScope', () => {
+  it('quotes the typed words, shortened if long', () => {
+    expect(searchScope('  atwood ')).toBe('Search “atwood”');
+    const label = searchScope('how many moles of water form when hydrogen gas burns in oxygen');
+    expect(label.length).toBeLessThan(52);
+    expect(label.endsWith('…”')).toBe(true);
   });
 });

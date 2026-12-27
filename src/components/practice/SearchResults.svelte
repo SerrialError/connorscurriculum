@@ -18,7 +18,7 @@
   import { tick } from 'svelte';
   import { emptyFilters } from '../../lib/practice/filters';
   import { highlight } from '../../lib/practice/highlight';
-  import { DIFFICULTY_LABELS, SEARCH_FAILED, SEARCH_LOADING, TYPE_LABELS } from '../../lib/practice/labels';
+  import { DIFFICULTY_LABELS, SEARCH_FAILED, SEARCH_LOADING, TYPE_LABELS, quoteSearch } from '../../lib/practice/labels';
   import type { QuestionText } from '../../lib/practice/question-text';
   import { MIN_QUERY, parseQuery, searchQuestions, toSearchable } from '../../lib/practice/search';
   import type { QuestionMeta } from '../../lib/practice/types';
@@ -38,7 +38,7 @@
   }
 
   let { all, text, query, status = $bindable(), onfound }: Props = $props();
-  const { searchIndex, otherClasses, topicTitles, units, laterChapters, terms } = getCourse();
+  const { subject, searchIndex, otherClasses, topicTitles, units, laterChapters, terms } = getCourse();
 
   /** Matches shown at first, and added by each "Show more". */
   const PAGE = 10;
@@ -60,7 +60,14 @@
   /** Which search this is, to tell whether a set was started from these same matches. */
   const searchKey = $derived(`${parsed.words.join(' ')}|${parsed.id ?? ''}`);
   /** The class an id from another class is in ("apchem-05-…" typed in AP Physics): it's found there. */
-  const elsewhere = $derived(otherClasses.find((c) => parsed.id?.startsWith(`${c.id}-`)));
+  // The class with the longest id the typed id starts with, this one included, in case one class's
+  // id begins another's ("apphysc-mech-…" isn't from a class "apphysc").
+  const elsewhere = $derived.by(() => {
+    const from = [subject, ...otherClasses.map((c) => c.id)]
+      .filter((id) => parsed.id?.startsWith(`${id}-`))
+      .sort((a, b) => b.length - a.length)[0];
+    return otherClasses.find((c) => c.id === from);
+  });
   const hits = $derived(data && searching && !elsewhere ? searchQuestions(data.index, parsed) : []);
   /** How many matches show: one page whenever the search changes (or as many as before a set started from them). */
   let shown = $derived.by(() => (started?.query === searchKey ? started.shown : PAGE));
@@ -136,9 +143,14 @@
   /** The search ignores the filters, and says so. */
   const everywhere = `in all ${terms.chapter.many.toLowerCase()}`;
 
-  /** The words every match lacks, when none has them all: said once in the status, not on each card. */
+  /**
+   * The words every match lacks, when none has them all: said once in the status, not on each card.
+   * Only one or two: a longer list reads better on the cards.
+   */
   const lacking = $derived(
-    hits.length > 0 && hits.every((h) => h.missing.length && h.missing.join(' ') === hits[0]!.missing.join(' ')) ? hits[0]!.missing : [],
+    hits.length > 0 && hits[0]!.missing.length <= 2 && hits.every((h) => h.missing.length && h.missing.join(' ') === hits[0]!.missing.join(' '))
+      ? hits[0]!.missing
+      : [],
   );
 
   /** "3 questions match in all chapters", and how many more have only some of the words. */
@@ -160,7 +172,6 @@
   }
 
   $effect(() => {
-    const typed = truncate(query.trim(), 40);
     status = !searching
       ? query.trim()
         ? `Type at least ${MIN_QUERY} letters.`
@@ -172,7 +183,7 @@
         : !data
           ? SEARCH_LOADING
           : hits.length === 0
-            ? `No questions match “${typed}”. Try fewer or different words.`
+            ? `No questions match ${quoteSearch(query)}. Try fewer or different words.`
             : found() +
               (hits.length > visible.length ? ` Showing the best ${visible.length}.` : '');
   });
@@ -229,9 +240,9 @@
           {/if}
         {/each}
         <p class="hit-foot">
-          <!-- Named with its id, so a screen reader's list of links tells them apart. -->
+          <!-- Named with the start of its prompt, so a screen reader's list of links tells them apart. -->
           <a class="hit-link" href={link(hit.id)} data-id={hit.id} onclick={(e) => open(e, hit.id)}>
-            Practice this question<span class="visually-hidden">: {hit.id}</span> <span aria-hidden="true">→</span>
+            Practice this question<span class="visually-hidden">: {truncate(entry.prompt, 80)}</span> <span aria-hidden="true">→</span>
           </a>
           {#if hit.byId}
             <mark class="hit-id small">{hit.id}</mark>

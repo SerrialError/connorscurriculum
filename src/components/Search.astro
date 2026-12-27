@@ -72,8 +72,10 @@ const practice = (subject ? [subject] : subjectIds()).map((s) => ({ name: getSub
 
     /** "Find “atwood” in practice questions": a link per class to Practice's search for the words. */
     function showPracticeLink(q: string) {
-      practiceFind.hidden = !q;
-      if (!q) return;
+      // From 2 characters, as Practice searches (MIN_QUERY in lib/practice/search.ts, not imported
+      // so this site-wide script stays self-contained).
+      practiceFind.hidden = q.length < 2;
+      if (practiceFind.hidden) return;
       const link = (p: { name: string; href: string }, text: string) => {
         const a = document.createElement('a');
         a.href = `${p.href}?${new URLSearchParams({ q })}`;

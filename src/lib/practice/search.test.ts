@@ -63,11 +63,20 @@ describe('parseQuery', () => {
 
   it('drops TeX layout commands and reads Greek commands by name', () => {
     expect(parseQuery('\\ce{H2O}').words).toEqual(['h2o']);
-    expect(parseQuery('$\\Delta H$').words).toEqual(['delta', 'h']);
+    expect(parseQuery('$\\Delta H$').words).toEqual(['delta h']);
     expect(parseQuery('\\frac{1}{2}').words).toEqual(['1', '2']);
     expect(parseQuery('H_2O').words).toEqual(['h2o']);
     expect(parseQuery('Fe^{3+}').words).toEqual(['fe3']);
     expect(parseQuery('F_N').words).toEqual(['fn']);
+  });
+
+  it('keeps a lone letter, or a short one after a Greek letter, with the word before it', () => {
+    expect(parseQuery('ΔG').words).toEqual(['delta g']);
+    expect(parseQuery('ΔEN').words).toEqual(['delta en']);
+    expect(parseQuery('mol/L').words).toEqual(['mol l']);
+    expect(parseQuery('x component').words).toEqual(['x', 'component']);
+    // Not across a filler word: "the component of v" may read "component v" in no question.
+    expect(parseQuery('component of v').words).toEqual(['component', 'v']);
   });
 
   it('needs two characters', () => {
@@ -140,6 +149,25 @@ describe('searchQuestions', () => {
     expect(ids('decomposed')).toEqual(['chem-05-002']);
   });
 
+  it('matches a Greek letter and its variable together', () => {
+    const idx = [
+      toSearchable({ id: 'x-1', prompt: 'ΔH for 2 H₂(g) + O₂(g)' }),
+      toSearchable({ id: 'x-2', prompt: 'Find ΔG° for the reaction.' }),
+      toSearchable({ id: 'x-3', prompt: 'ΔE for a gas' }),
+      toSearchable({ id: 'x-4', prompt: 'Compare ΔEN values.' }),
+    ];
+    const found = (typed: string) => searchQuestions(idx, parseQuery(typed)).map((h) => h.id);
+    expect(found('ΔG')).toEqual(['x-2']);
+    expect(found('delta g')).toEqual(['x-2']);
+    expect(found('ΔE')).toEqual(['x-3']);
+    expect(found('ΔEN')).toEqual(['x-4']);
+  });
+
+  it('ranks a whole word above the start of a longer one', () => {
+    const idx = [toSearchable({ id: 'x-1', prompt: 'A frictionless incline.' }), toSearchable({ id: 'x-2', prompt: 'Kinetic friction on an incline.' })];
+    expect(searchQuestions(idx, parseQuery('incline friction')).map((h) => h.id)).toEqual(['x-2', 'x-1']);
+  });
+
   it('matches a short word only as a whole word', () => {
     const idx = [toSearchable({ id: 'x-1', prompt: 'Find the mass.' }), toSearchable({ id: 'x-2', prompt: 'Use F = ma.' })];
     expect(searchQuestions(idx, parseQuery('F = ma')).map((h) => h.id)).toEqual(['x-2']);
@@ -210,7 +238,7 @@ describe('searchQuestions', () => {
 describe('matchRanges', () => {
   it('marks each word where it is, merged', () => {
     expect(marked('Two blocks hang from an Atwood machine.', 'atwood machine')).toBe('Two blocks hang from an [Atwood machine].');
-    expect(marked('Blocks and blocks', 'block')).toBe('[Block]s and [block]s');
+    expect(marked('Blocks and blocks', 'block')).toBe('[Blocks] and [blocks]');
   });
 
   it('marks whole original characters for subscripts and Greek letters', () => {
@@ -224,12 +252,13 @@ describe('matchRanges', () => {
     expect(marked('Friction at a pH of 7', 'block ph')).toBe('Friction at a [pH] of 7');
     expect(marked('H₂O and H₂O₂', 'h2o')).toBe('[H₂O] and H₂O₂');
     expect(marked('Only H₂O₂', 'h2o')).toBe('Only [H₂O]₂');
-    expect(marked('An inclined plane', 'incline')).toBe('An [incline]d plane');
+    expect(marked('An inclined plane', 'incline')).toBe('An [inclined] plane');
+    expect(marked('A frictionless track', 'friction')).toBe('A [frictionless] track');
   });
 
   it('marks a one-letter word only as part of the whole phrase', () => {
     expect(marked('The heat of ΔH', 'delta h')).toBe('The heat of [ΔH]');
-    expect(marked('Delta and the H', 'delta h')).toBe('[Delta] and the H');
+    expect(marked('Delta and the H', 'delta h')).toBe('Delta and the H');
   });
 
   it('handles characters outside the Basic Multilingual Plane', () => {

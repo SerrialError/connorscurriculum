@@ -64,7 +64,8 @@ The dev server doesn't survive a session restart. `curl -sI` it before giving Co
 - Practice ships no Markdown or KaTeX: question HTML is pre-rendered (`lib/practice/build.ts`) and fetched
   per chapter from `pages/[subject]/practice/questions/[chapter].json.ts`; the page carries only metadata,
   as one JSON string. Filters live in the URL (`lib/practice/url.ts`) and must never start a set by
-  themselves.
+  themselves. "Find a question" (`lib/practice/search.ts`) fetches every question's plain text from
+  `pages/[subject]/practice/search.json.ts` the first time a student types, never with the page.
 - 3D viewers (`components/molecule/`, three.js) release their WebGL context off screen; pages with many
   shapes use flat SVGs (`lib/svg-model.ts`). New client libraries go in `vite.optimizeDeps`.
 - A new MDX component goes in `pages/[subject]/lessons/[slug].astro`, the editor preview

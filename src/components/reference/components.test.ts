@@ -8,6 +8,7 @@ import EquationSheet from './EquationSheet.astro';
 import ReferencePanel from './ReferencePanel.astro';
 
 const registry = loadRegistry();
+const decode = (s: string) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const withReference = [...registry.values()].filter((d) => d.reference);
 let container: AstroContainer;
 beforeAll(async () => {
@@ -24,10 +25,13 @@ describe('the equation sheet', () => {
   it.each(withReference.map((d) => [d.subject.id, d] as const))('renders all of %s', async (_, d) => {
     const html = await container.renderToString(EquationSheet, { props: { reference: d.reference!, figures: d.referenceFigures } });
     expect(html).not.toContain('katex-error');
+    // Headings and labels as text, whatever Astro escapes.
+    const text = (tag: string) => [...html.matchAll(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`, 'g'))].map((m) => decode(m[1]!));
+    const headings = text('h3');
     for (const s of d.reference!.sections) {
-      if (s.title) expect(html).toContain(`<h3 class="sheet-h">${s.title.replace(/'/g, '&#39;')}</h3>`);
-      for (const n of s.notes) expect(html).toContain(n);
-      for (const g of s.groups) if (g.label) expect(html).toContain(g.label);
+      if (s.title) expect(headings).toContain(s.title);
+      for (const n of s.notes) expect(text('li')).toContain(n);
+      for (const g of s.groups) if (g.label) expect(text('p')).toContain(g.label);
     }
     // Each figure is inlined (so it can follow the theme) and labelled for screen readers.
     for (const [file, svg] of d.referenceFigures) {
@@ -43,6 +47,9 @@ describe('the equation sheet', () => {
     expect([...d.referenceFigures.keys()].sort()).toEqual(['circle-arc.svg', 'right-triangle.svg']);
     const html = await container.renderToString(EquationSheet, { props: { reference: d.reference!, figures: d.referenceFigures } });
     expect(html.match(/<div class="sheet-fig" role="img" aria-label="[^"]+"/g)).toHaveLength(2);
+    // The trig table's sin, cos, and tan label their rows; the three one-table boxes can share a row.
+    expect(html.match(/<th scope="row">/g)).toHaveLength(3);
+    expect(html.match(/class="sheet-section table-box"/g)).toHaveLength(3);
   });
 });
 

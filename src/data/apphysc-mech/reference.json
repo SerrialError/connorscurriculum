@@ -5,7 +5,7 @@
     "label": "Official exam reference information",
     "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf",
     "note": "College Board's current sheet, also printed in the appendix of the course description",
-    "differences": "Same constants, equations, tables, and conventions as the official sheet, laid out for screens with one equation per line. The tables and conventions from its first page are moved to the end, the circle diagram sits with the circle formulas, and the unit symbols are a two-column table."
+    "differences": "Same constants, equations, tables, and conventions as the official sheet, laid out for screens with one equation per line. The tables and conventions from its first page come last, with the trigonometry table first; the circle and triangle diagrams are redrawn, the circle one beside the circle formulas; and the unit symbols are a two-column table."
   },
   "sections": [
     {
@@ -216,6 +216,7 @@
       "title": "Values of trigonometric functions for common angles",
       "tables": [
         {
+          "rowHeaders": true,
           "columns": ["$\\theta$", "0°", "30°", "37°", "45°", "53°", "60°", "90°"],
           "rows": [
             ["$\\sin\\theta$", "0", "$1/2$", "$3/5$", "$\\sqrt{2}/2$", "$4/5$", "$\\sqrt{3}/2$", "1"],

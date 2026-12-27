@@ -14,12 +14,16 @@ interface Props {
 
 // Section titles are h3s: they sit under the page's or the panel's h2.
 const { reference, figures } = Astro.props;
+type Section = Reference['sections'][number];
+/** A box that is one table and nothing else: it can share a row with the next one (reference.css). */
+const isTableBox = (s: Section) =>
+  s.tables.length === 1 && !s.intro && [s.notes, s.groups, s.equations, s.key, s.constants].every((part) => part.length === 0);
 ---
 
 <div class="sheet">
   {
     reference.sections.map((s) => (
-      <section class="sheet-section">
+      <section class:list={['sheet-section', { 'table-box': isTableBox(s) }]}>
         {s.title && <h3 class="sheet-h">{s.title}</h3>}
         {s.intro && <p class="sheet-intro">{s.intro}</p>}
         {s.notes.length > 0 && (
@@ -47,17 +51,17 @@ const { reference, figures } = Astro.props;
             ))}
           </div>
         )}
-        {s.equations.length > 0 ? (
-          <div class="sheet-cols">
-            <ul class="equations">
-              {s.equations.map((e) => (
-                <li set:html={tex(e)} />
-              ))}
-            </ul>
+        {[s.equations, s.key, s.constants].some((part) => part.length > 0) && (
+          <div class:list={['sheet-main', { 'sheet-cols': s.equations.length > 0 }]}>
+            {s.equations.length > 0 && (
+              <ul class="equations">
+                {s.equations.map((e) => (
+                  <li set:html={tex(e)} />
+                ))}
+              </ul>
+            )}
             <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />
           </div>
-        ) : (
-          <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />
         )}
         {s.tables.length > 0 && (
           <div class="unit-tables">
@@ -71,26 +75,26 @@ const { reference, figures } = Astro.props;
                     ))}
                   </ul>
                 ) : (
-                  <table>
-                    {t.columns && (
-                      <thead>
-                        <tr>
-                          {t.columns.map((c) => (
-                            <th scope="col" set:html={cell(c)} />
-                          ))}
-                        </tr>
-                      </thead>
-                    )}
-                    <tbody>
-                      {t.rows.map((r) => (
-                        <tr>
-                          {r.map((c) => (
-                            <td set:html={cell(c)} />
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div class="table-scroll">
+                    <table>
+                      {t.columns && (
+                        <thead>
+                          <tr>
+                            {t.columns.map((c) => (
+                              <th scope="col" set:html={cell(c)} />
+                            ))}
+                          </tr>
+                        </thead>
+                      )}
+                      <tbody>
+                        {t.rows.map((r) => (
+                          <tr>
+                            {r.map((c, i) => (i === 0 && t.rowHeaders ? <th scope="row" set:html={cell(c)} /> : <td set:html={cell(c)} />))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </div>
             ))}

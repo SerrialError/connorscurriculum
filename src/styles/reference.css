@@ -3,12 +3,27 @@
    scoped under its part's class. */
 
 /* EquationSheet */
+/* Boxes stack, except that boxes holding one table each sit side by side when they fit, as the
+   prefix, unit, and trig tables do on the printed sheet. */
 .sheet {
   container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2rem;
 }
 .sheet .sheet-section {
+  flex: 1 1 100%;
+  min-width: 0;
   padding: 0.9rem 0 1rem;
   border-top: 1px solid var(--border);
+}
+.sheet .sheet-section.table-box {
+  flex-basis: auto;
+}
+/* Its table sets its width, not its heading (the trig one is long): the heading wraps instead. */
+.sheet .table-box .sheet-h {
+  width: min-content;
+  min-width: 100%;
 }
 .sheet .sheet-section:first-child {
   border-top: 0;
@@ -127,21 +142,31 @@
   gap: 1rem 1.25rem;
   align-items: start;
 }
+/* Plain ruled rows, not the boxed tables of lessons (global.css); a wide one scrolls sideways. */
+.sheet .table-scroll {
+  overflow-x: auto;
+}
 .sheet table {
+  display: table;
   width: 100%;
+  margin: 0;
   border-collapse: collapse;
   font-size: 0.85em;
+}
+.sheet th,
+.sheet td {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
 }
 .sheet th {
   text-align: left;
   font-weight: 600;
   color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  padding: 0.2rem 0.4rem 0.2rem 0;
+  padding: 0.2rem 0.75rem 0.2rem 0;
 }
 .sheet td {
-  padding: 0.15rem 0.4rem 0.15rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0.15rem 0.75rem 0.15rem 0;
 }
 .sheet .sheet-intro {
   margin: 0 0 0.3rem;
@@ -170,8 +195,7 @@
   padding-top: 1rem;
   border-top: 1px dashed var(--border);
 }
-.sheet .eq-groups + .sheet-key,
-.sheet .eq-groups + .sheet-cols {
+.sheet .eq-groups + .sheet-main {
   margin-top: 1rem;
 }
 .sheet .sheet-fig {

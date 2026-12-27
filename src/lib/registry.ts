@@ -224,7 +224,13 @@ const symbolKeySchema = z.array(z.tuple([z.string().min(1), z.string().min(1)]))
  * headers may hold inline math in $…$.
  */
 const referenceTableSchema = z.union([
-  z.object({ title: z.string().min(1).optional(), columns: z.array(z.string().min(1)).min(1).optional(), rows: z.array(z.array(z.string())).min(1) }),
+  z.object({
+    title: z.string().min(1).optional(),
+    columns: z.array(z.string().min(1)).min(1).optional(),
+    rows: z.array(z.array(z.string())).min(1),
+    /** The first cell of each row labels it ("sin θ" in a table of trig values). */
+    rowHeaders: z.boolean().default(false),
+  }),
   z.object({ title: z.string().min(1).optional(), math: z.array(z.string().min(1)).min(1) }),
 ]);
 

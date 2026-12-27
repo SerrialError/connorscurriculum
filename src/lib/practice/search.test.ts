@@ -88,10 +88,13 @@ describe('parseQuery', () => {
   it('recognizes question ids', () => {
     expect(parseQuery('apchem-09-sg-12').id).toBe('apchem-09-sg-12');
     expect(parseQuery('09-SG-12').id).toBe('09-sg-12');
+    expect(parseQuery('`apchem-09-sg-12`.').id).toBe('apchem-09-sg-12');
     expect(parseQuery('only-vectors').id).toBe('only-vectors');
     expect(parseQuery('apchem 01 sg round').id).toBeNull();
     expect(parseQuery('delta H').id).toBeNull();
-    expect(parseQuery('-sg-').id).toBe('-sg-');
+    expect(parseQuery('-sg-12').id).toBe('-sg-12');
+    // Ions, not ids.
+    for (const ion of ['Cl-', 'e-', 'NO3-', '-sg-']) expect(parseQuery(ion).id).toBeNull();
     expect(parseQuery('atwood').id).toBeNull();
     expect(parseQuery('ΔH = 5').id).toBeNull();
   });
@@ -217,6 +220,8 @@ describe('searchQuestions', () => {
     expect(ids('09-sg-12')).toEqual(['chem-09-sg-12']);
     expect(ids('phys-02')).toEqual(['phys-02-001', 'phys-02-002', 'phys-02-003']);
     expect(ids('chem 09 sg 12')).toEqual(['chem-09-sg-12']);
+    // Only from the start of one of the id's words.
+    expect(ids('em-09-sg-12')).toEqual([]);
   });
 
   it('finds a question by the words in its id', () => {

@@ -9,6 +9,7 @@
   // button or a question's link is pressed. The page carries just the box: the matching and the
   // results (SearchResults) load when it's first focused or typed in.
   import { onMount } from 'svelte';
+  import { on } from 'svelte/events';
   import type { QuestionText } from '../../lib/practice/question-text';
   import { SEARCH_FAILED, SEARCH_LOADING } from '../../lib/practice/labels';
   import type { QuestionMeta } from '../../lib/practice/types';
@@ -77,7 +78,7 @@
   }
 </script>
 
-<section class="find" role="search" aria-labelledby="find-h" onkeydown={onKey} bind:this={root}>
+<section class="find" role="search" aria-labelledby="find-h" bind:this={root} {@attach (el) => on(el, 'keydown', onKey)}>
   <h2 id="find-h" class="section-h"><label for="find-q">Find a question</label></h2>
   <input
     id="find-q"

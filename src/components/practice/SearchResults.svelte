@@ -53,7 +53,7 @@
   let loaded = $state(0);
   let root = $state<HTMLElement | null>(null);
 
-  const byId = new Map(all.map((q) => [q.id, q]));
+  const byId = $derived(new Map(all.map((q) => [q.id, q])));
   const entryById = $derived(new Map((data?.entries ?? []).map((e) => [e.id, e])));
   const parsed = $derived(parseQuery(query));
   const searching = $derived(parsed.words.length > 0 || parsed.id !== null);
@@ -174,7 +174,7 @@
   $effect(() => {
     status = !searching
       ? query.trim()
-        ? `Type at least ${MIN_QUERY} letters.`
+        ? `Type at least ${MIN_QUERY} letters or numbers.`
         : ''
       : elsewhere
         ? `That id is from ${elsewhere.name}.`

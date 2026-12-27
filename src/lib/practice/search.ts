@@ -119,9 +119,9 @@ export interface Query {
   /** All the words together, for ranking whole-phrase matches higher. */
   phrase: string;
   /**
-   * The typed text if it could be (part of) a question id: "apchem-09-sg-12", "09-sg-12", "-sg-".
-   * Ids are hyphenated words, so it needs a hyphen and no spaces. (Spaced words like "09 sg 12"
-   * still find the id through its words.)
+   * The typed text if it could be (part of) a question id: "apchem-09-sg-12", "09-sg-12", "sg-12".
+   * Ids are hyphenated words, so it needs a hyphen between two of them and no spaces: "Cl-" and
+   * "e-" are ions, not ids. (Spaced words like "09 sg 12" still find the id through its words.)
    */
   id: string | null;
 }
@@ -162,7 +162,9 @@ export function parseQuery(typed: string): Query {
   const first = all.findIndex((w) => !FILLER.has(w));
   const last = all.findLastIndex((w) => !FILLER.has(w));
   const phrase = text.length >= MIN_QUERY ? (first < 0 ? text : all.slice(first, last + 1).join(' ')) : '';
-  return { words: phrase ? [...new Set(words)] : [], phrase, id: /^[a-z0-9-]*-[a-z0-9-]*$/.test(raw) && /[a-z0-9]/.test(raw) ? raw : null };
+  // An id pasted with quotes, backticks, or a full stop after it is still an id.
+  const id = raw.replace(/^[^a-z0-9-]+|[^a-z0-9-]+$/g, '');
+  return { words: phrase ? [...new Set(words)] : [], phrase, id: /^-?[a-z0-9]+(?:-[a-z0-9]+)+-?$/.test(id) ? id : null };
 }
 
 /** A question's text, normalized once when the index loads. */
@@ -254,7 +256,8 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
   /** How many questions have each word. */
   const counts = query.words.map(() => 0);
   index.forEach((q, order) => {
-    const byId = !!query.id && q.id.includes(query.id);
+    // From the start of one of the id's words: "sg-12" is in "apchem-09-sg-12", "h-hybrid" isn't in "…-oh-hybrid".
+    const byId = !!query.id && `-${q.id}`.includes(query.id.startsWith('-') ? query.id : `-${query.id}`);
     if (!byId && !query.words.length) return;
     let score = 0;
     const extras = new Set<number>();

@@ -166,3 +166,36 @@ Outside, $g$ goes as $1/r^2$. At height $R/2$ the distance from the center is $1
 $g = 10/1.5^2 = 4.4$ m/s². Going up by $R/2$ weakens the field more than going down by $R/2$.
 
 </Reveal>
+
+### When the density changes with depth
+
+Real planets are denser near the center. If the density depends only on the distance from the center,
+$\rho(r)$, the planet is still a set of nested shells, each uniform, so the shell theorem still applies: only
+the mass inside $r$ pulls, as if it were at the center. A thin shell of radius $r'$ and thickness $dr'$ has
+volume $4\pi r'^2\,dr'$, so
+
+$$
+M(r) = \int_0^r \rho(r')\,4\pi r'^2\,dr' \qquad\qquad g(r) = \frac{G\,M(r)}{r^2}
+$$
+
+<Reveal label="Worked example: a planet with a dense core">
+
+**Question:** A planet of radius $R$ has density $\rho(r) = \rho_0\left(1 - \dfrac{r}{2R}\right)$, so it is
+$\rho_0$ at the center and $\rho_0/2$ at the surface. Find its mass and the field $g(r)$ inside it.
+
+**Answer:** Add up the shells:
+
+$$
+M(r) = 4\pi\rho_0\int_0^r \left(r'^2 - \frac{r'^3}{2R}\right)dr' = 4\pi\rho_0\left(\frac{r^3}{3} - \frac{r^4}{8R}\right)
+$$
+
+At $r = R$ the bracket is $R^3\left(\tfrac13 - \tfrac18\right) = \tfrac{5}{24}R^3$, so $M = \tfrac{5\pi}{6}\rho_0R^3$.
+Inside,
+
+$$
+g(r) = \frac{G\,M(r)}{r^2} = 4\pi G\rho_0\left(\frac{r}{3} - \frac{r^2}{8R}\right)
+$$
+
+That's no longer proportional to $r$. The linear rule $g \propto r$ only works for uniform density.
+
+</Reveal>

@@ -750,6 +750,28 @@
     Two forces act: thrust up and gravity, 20 N, down. $a = \dfrac{30 - 5t - 20}{2.0} = 5 - 2.5t$. The upward speed grows until $a = 0$ at $t = 2$ s: $v = \int_0^2 (5 - 2.5t)\,dt = 10 - 5 = 5.0$ m/s.
     (B) multiplies the starting acceleration, 5 m/s², by 2 s. (C) leaves gravity off the free-body diagram, so the drone speeds up until $t = 6$ s. (D) is the speed at 1 s, before the acceleration reaches zero.
 
+- id: apphysc-mech-02-crane-lift-off
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.2"]
+  cedTopics: ["2.2", "2.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 5.0 kg crate rests on the floor. Starting at $t = 0$, a crane cable pulls straight up on it with a tension $T = 20t$ (newtons, seconds). How high above the floor is the crate at $t = 4.0$ s? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "6.8 m" }
+    - { id: b, text: "3.4 m" }
+    - { id: c, text: "2.3 m" }
+    - { id: d, text: "1.1 m" }
+  answer: c
+  explanation: |
+    While the crate is on the floor, the forces on it are $T$ up, $mg$ down, and the normal force $F_N = mg - T = 50 - 20t$ up. The crate doesn't move until $F_N$ reaches zero, at $t = 2.5$ s. After that, $a = \dfrac{20t - 50}{5.0} = 4t - 10$, and starting from rest at 2.5 s,
+    $$v = \int_{2.5}^{t}(4t' - 10)\,dt' = 2t^2 - 10t + 12.5 = 2(t - 2.5)^2 \qquad y = \int_{2.5}^{4.0} 2(t - 2.5)^2\,dt = \tfrac23(1.5)^3 = 2.25 \text{ m}$$
+    (A) holds the speed at its final value, $v(4) = 4.5$ m/s, for the whole 1.5 s. (B) uses the average acceleration, 3 m/s², as if it were constant. (D) integrates $2(t - 2.5)^2$ to $\tfrac13(t - 2.5)^3$, dropping the factor of 2.
+
 # ---------------------------------------------------------------------------
 # 2.3 Newton's third law
 # ---------------------------------------------------------------------------
@@ -1282,6 +1304,48 @@
   explanation: |
     Constant velocity means zero net force, so the pull equals the friction: $F = \mu_kmg = (0.20 + 0.10x)(100)$. With $x = 2.0t$, $F = 20 + 20t$, so $dF/dt = 20$ N/s. (By the chain rule, $\dfrac{dF}{dt} = \dfrac{dF}{dx}\dfrac{dx}{dt} = (10\text{ N/m})(2.0\text{ m/s})$.)
     (B) leaves out $dx/dt$. (C) assumes constant velocity needs a constant force, but the friction it has to balance keeps growing. (D) leaves out the normal force, $mg$.
+
+- id: apphysc-mech-02-scale-reads-weight
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4", "2.5"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 60 kg passenger stands on a scale in an elevator. Starting from rest at $t = 0$, the elevator's height is $y = 0.4t^2 - \dfrac{t^3}{45}$ (meters, seconds). At what time does the scale first read exactly the passenger's weight, 600 N, and what is the elevator doing then? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "At 6.0 s, moving up at 2.4 m/s" }
+    - { id: b, text: "At 12 s, momentarily at rest" }
+    - { id: c, text: "At 6.0 s, moving up at 4.8 m/s" }
+    - { id: d, text: "At 0 s, while still at rest" }
+  answer: a
+  explanation: |
+    The scale reads the weight when the net force on the passenger is zero, which means zero acceleration, not zero velocity. $v = dy/dt = 0.8t - \dfrac{t^2}{15}$ and $a = dv/dt = 0.8 - \dfrac{2t}{15}$, so $a = 0$ at $t = 6.0$ s. Then $v = 4.8 - 2.4 = 2.4$ m/s upward: the elevator is moving at its top speed, at that instant with balanced forces.
+    (B) sets $v = 0$ instead of $a = 0$. (C) drops the $t^2/15$ term when finding $v$. (D) assumes forces balance whenever the object is at rest; at $t = 0$ the acceleration is 0.8 m/s², so the scale reads 648 N.
+
+- id: apphysc-mech-02-puck-in-train
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.4"]
+  cedTopics: ["2.4"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A puck sits on the frictionless floor of a train car, and nothing horizontal touches it. A passenger measures its position relative to the car as $x' = 3.0 - 0.25t^4$ (meters, seconds), with $+x'$ toward the front of the train. What is the train's acceleration relative to the ground at $t = 2.0$ s?
+  choices:
+    - { id: a, text: "12 m/s² toward the front" }
+    - { id: b, text: "12 m/s² toward the back" }
+    - { id: c, text: "8.0 m/s² toward the front" }
+    - { id: d, text: "Zero, since no force acts on the puck" }
+  answer: a
+  explanation: |
+    No horizontal force acts on the puck, so in the ground's inertial frame its acceleration is zero (Newton's first law). Its position relative to the car is $x' = x_{\text{puck}} - x_{\text{train}}$, so $\dfrac{d^2x'}{dt^2} = 0 - a_{\text{train}}$. Here $\dfrac{d^2x'}{dt^2} = -3t^2 = -12$ m/s² at 2.0 s, so $a_{\text{train}} = +12$ m/s², toward the front. The car's frame isn't inertial, which is why the puck accelerates in it with no force.
+    (B) takes the puck's acceleration relative to the car as the train's. (C) uses the first derivative, $t^3 = 8$, as the acceleration. (D) applies the first law in the car's frame, where it doesn't hold.
 
 # ---------------------------------------------------------------------------
 # 2.5 Newton's second law
@@ -2701,6 +2765,48 @@
     At 2.0 s, $x = 0.40$ m, so the spring pulls back with $kx = 20$ N, and $a = d^2x/dt^2 = 0.20$ m/s². Newton's second law: $F_{\text{hand}} - 20 = (2.0)(0.20)$, so $F_{\text{hand}} = 20.4$ N.
     (B) ignores the block's acceleration. (C) ignores the spring. (D) subtracts $ma$ instead of adding it.
 
+- id: apphysc-mech-02-series-bucket-filling
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.8"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A bucket hangs from two light springs connected end to end (in series). The upper spring, $k_1 = 300$ N/m, is attached to the ceiling, and the lower spring, $k_2 = 600$ N/m, holds the bucket. Sand pours into the bucket at a steady 0.30 kg/s, slowly enough that the bucket's acceleration and the sand's impact are negligible. How fast are the bucket and the point where the springs join moving downward? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "Bucket 1.5 cm/s; junction 0.50 cm/s" }
+    - { id: b, text: "Bucket 0.33 cm/s; junction 1.0 cm/s" }
+    - { id: c, text: "Bucket 1.5 cm/s; junction 1.0 cm/s" }
+    - { id: d, text: "Bucket 1.5 cm/s; junction 0.75 cm/s" }
+  answer: c
+  explanation: |
+    Light springs in series carry the same force, here the weight $mg$ of the bucket and sand. The upper spring stretches $x_1 = mg/k_1$, and the junction moves down by that much, so it moves at $\dfrac{dx_1}{dt} = \dfrac{g}{k_1}\dfrac{dm}{dt} = \dfrac{(10)(0.30)}{300} = 0.010$ m/s. The bucket moves down by both stretches, $mg\left(\dfrac1{k_1} + \dfrac1{k_2}\right) = \dfrac{mg}{200\text{ N/m}}$, so it moves at $\dfrac{(10)(0.30)}{200} = 0.015$ m/s.
+    (A) uses the lower spring's constant for the junction. (B) adds the spring constants as if the springs were in parallel ($k = 900$ N/m) for the bucket. (D) puts the junction halfway down, which is only true for identical springs.
+
+- id: apphysc-mech-02-spring-on-cart
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.8"]
+  cedTopics: ["2.5", "2.8"]
+  difficulty: 1
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg block sits on the frictionless bed of a cart, tied to the cart's front wall by a spring with $k = 400$ N/m. The cart starts from rest with position $x = 0.25t^4$ (meters, seconds), and the block keeps the cart's acceleration (ignore any bouncing). How far is the spring stretched at $t = 2.0$ s?
+  choices:
+    - { id: a, text: "4.0 cm" }
+    - { id: b, text: "6.0 cm" }
+    - { id: c, text: "3.0 cm" }
+    - { id: d, text: "2.0 cm" }
+  answer: b
+  explanation: |
+    The cart's acceleration is $d^2x/dt^2 = 3t^2 = 12$ m/s² at 2.0 s. The spring is the only horizontal force on the block, so $kx = ma$ and $x = \dfrac{(2.0)(12)}{400} = 0.060$ m.
+    (A) uses the velocity, $dx/dt = t^3 = 8$, as the acceleration. (C) leaves out the block's mass, $x = a/k$. (D) uses the average acceleration over the first 2.0 s, $v/t = 4$ m/s².
+
 # ---------------------------------------------------------------------------
 # 2.9 Resistive forces
 # ---------------------------------------------------------------------------
@@ -3528,6 +3634,27 @@
   explanation: |
     $v = ds/dt = 3t^2 = 3.0$ m/s and $a_t = d^2s/dt^2 = 6t = 6.0$ m/s², along the velocity. $a_c = v^2/r = 9/3 = 3.0$ m/s², perpendicular to it. The angle from the velocity is $\tan^{-1}(3.0/6.0) = 27°$.
     (B) measures from the inward direction instead of from the velocity. (C) assumes the acceleration on a circle is always perpendicular to the velocity, which is true only at constant speed. (D) leaves out the centripetal part.
+
+- id: apphysc-mech-02-turntable-coin-slip
+  type: mcq
+  subject: apphysc-mech
+  chapter: 2
+  sections: ["2.10"]
+  cedTopics: ["2.7", "2.10"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A coin sits 0.50 m from the center of a horizontal turntable. Starting from rest at $t = 0$, the turntable turns through an angle $\theta = 3t^2$ (radians, seconds). The coefficient of static friction between the coin and the turntable is 0.50. At what time does the coin start to slide? Use $g = 10$ m/s².
+  choices:
+    - { id: a, text: "0.33 s" }
+    - { id: b, text: "0.53 s" }
+    - { id: c, text: "0.94 s" }
+    - { id: d, text: "0.47 s" }
+  answer: d
+  explanation: |
+    The coin's speed is $v = r\,\dfrac{d\theta}{dt} = (0.50)(6t) = 3t$ m/s, so its tangential acceleration is $a_t = dv/dt = 3.0$ m/s² and its centripetal acceleration is $a_c = v^2/r = 18t^2$. Static friction supplies both, so it must provide $m\sqrt{a_c^2 + a_t^2}$, and at most it can give $\mu_s mg$, an acceleration of 5.0 m/s². Sliding starts when $\sqrt{a_c^2 + 9} = 5$, so $a_c = 4.0$ m/s²: $18t^2 = 4$ and $t = 0.47$ s.
+    (B) ignores the tangential acceleration ($18t^2 = 5$). (C) takes the angular speed as $\theta/t = 3t$ instead of $d\theta/dt = 6t$. (A) adds the two accelerations as numbers, $a_c + a_t = 5$, instead of as perpendicular vectors.
 
 # ---------------------------------------------------------------------------
 # Free response

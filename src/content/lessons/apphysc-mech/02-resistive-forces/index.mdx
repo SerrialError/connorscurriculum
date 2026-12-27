@@ -139,6 +139,24 @@ As $t \to \infty$, $e^{-kt/m} \to 0$, so the total distance is $mv_0/k = 50$ m.
 
 </Reveal>
 
+### Drag proportional to v²
+
+At higher speeds the drag is closer to $cv^2$. Separating variables still works. For coasting with only this
+force,
+
+$$
+m\frac{dv}{dt} = -cv^2 \quad\Rightarrow\quad \int_{v_0}^{v}\frac{dv'}{v'^2} = -\frac{c}{m}\int_0^t dt'
+\quad\Rightarrow\quad \frac1v - \frac1{v_0} = \frac{c}{m}\,t
+$$
+
+so $v(t) = \dfrac{v_0}{1 + cv_0t/m}$. Integrating that with $\int\frac{dx}{x + a} = \ln|x + a|$ gives the
+distance, $x(t) = \dfrac{m}{c}\ln\left(1 + \dfrac{cv_0t}{m}\right)$. Unlike the $-kv$ case, the speed falls
+off as $1/t$ rather than exponentially, and the distance keeps growing without limit, slowly.
+
+The same steps handle drag plus a constant force, such as kinetic friction $\mu_k mg$ on a sliding object:
+$m\,dv/dt = -(\mu_k mg + kv)$ separates into $\dfrac{dv}{\mu_k mg + kv} = -\dfrac{dt}{m}$, an integral of the
+$\int dx/(x + a)$ form.
+
 ## 5. Going up and coming down
 
 Throw a ball straight up with drag acting. On the way up, gravity and drag **both** point down, so the

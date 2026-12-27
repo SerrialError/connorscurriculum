@@ -124,7 +124,7 @@
   chapter: 2
   sections: ["2.1"]
   cedTopics: ["2.1"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   group: rod-two-plus-x
@@ -211,7 +211,7 @@
   sections: ["2.1"]
   cedTopics: ["2.1"]
   difficulty: 3
-  calculation: true
+  group: semicircle-cm
   authors: ["Claude"]
   prompt: |
     A thin uniform wire of linear density $\lambda$ is bent into a semicircle of radius $R$, centered on the origin in the region $y \ge 0$. A piece of the wire at angle $\theta$ from the $+x$-axis has mass $dm = \lambda R\,d\theta$ and height $y = R\sin\theta$. Where is the wire's center of mass?
@@ -232,7 +232,7 @@
   sections: ["2.1"]
   cedTopics: ["2.1"]
   difficulty: 3
-  calculation: true
+  group: semicircle-cm
   authors: ["Claude"]
   prompt: |
     A thin uniform plate is a half-disk of radius $R$: the region $x^2 + y^2 \le R^2$ with $y \ge 0$. Using horizontal strips of width $2\sqrt{R^2 - y^2}$ and thickness $dy$, find $y_{cm}$.
@@ -337,7 +337,6 @@
   sections: ["2.1"]
   cedTopics: ["2.1"]
   difficulty: 3
-  calculation: true
   authors: ["Claude"]
   prompt: |
     A rod lies along the $x$-axis from $x = 0$ to $x = L$. Its linear mass density decreases toward the right end as $\lambda = \lambda_0\left(1 - \dfrac{x}{L}\right)^2$. Where is its center of mass?
@@ -378,7 +377,7 @@
   chapter: 2
   sections: ["2.1"]
   cedTopics: ["2.1"]
-  difficulty: 3
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
     A rod lies along the $x$-axis from $x = 0$ to $x = L$. Its linear mass density is $\lambda = \lambda_0\left(1 + \dfrac{x}{L}\right)$, where $\lambda_0$ is a constant. Where is its center of mass?
@@ -400,7 +399,6 @@
   sections: ["2.1"]
   cedTopics: ["2.1"]
   difficulty: 2
-  calculation: true
   authors: ["Claude"]
   prompt: |
     A rod lies along the $x$-axis from $x = 0$ to $x = L$, with linear mass density $\lambda = \lambda_0\sqrt{x/L}$. Where is its center of mass?
@@ -420,7 +418,7 @@
   chapter: 2
   sections: ["2.1"]
   cedTopics: ["2.1"]
-  difficulty: 3
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
     A solid uniform cone has height $h$ and base radius $R$. Its apex is at the origin and its axis lies along the $x$-axis, so a thin disk at distance $x$ from the apex has radius $Rx/h$. Where is its center of mass?
@@ -502,14 +500,14 @@
   prompt: |
     A 4.0 kg box rests on a frictionless floor. Starting at $t = 0$, a student pushes on it with a force $F = 8t$ (newtons, seconds) directed 37° **below** the horizontal. What are the box's speed and the normal force on it at $t = 2.0$ s? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
   choices:
-    - { id: a, text: "4.0 m/s, with a normal force of 49.6 N" }
+    - { id: a, text: "4.0 m/s, with a normal force of 40 N" }
     - { id: b, text: "3.2 m/s, with a normal force of 40 N" }
     - { id: c, text: "3.2 m/s, with a normal force of 49.6 N" }
     - { id: d, text: "6.4 m/s, with a normal force of 49.6 N" }
   answer: c
   explanation: |
     Horizontally, $ma = F\cos 37°$, so $a = \dfrac{0.8(8t)}{4.0} = 1.6t$ and $v = \int_0^2 1.6t\,dt = 0.8(2)^2 = 3.2$ m/s. Vertically there's no acceleration, so $F_N = mg + F\sin 37° = 40 + 0.6(16) = 49.6$ N.
-    (A) puts the whole push into the horizontal direction. (B) leaves the push's downward component out of the normal force. (D) multiplies the acceleration at 2 s, 3.2 m/s², by 2 s, as if it had been constant.
+    (A) treats the push as horizontal, so all of it speeds up the box and none of it presses down. (B) leaves the push's downward component out of the normal force. (D) multiplies the acceleration at 2 s, 3.2 m/s², by 2 s, as if it had been constant.
 
 - id: apphysc-mech-02-car-forward-force
   type: mcq
@@ -1378,7 +1376,7 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1800,16 +1798,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 4.0 kg box starts from rest on a frictionless floor. A horizontal force $F = 6t$ (newtons, seconds) pushes it. How far does it move in the first 4.0 s?
+    A 4.0 kg box starts from rest on a frictionless floor. A horizontal force $F = 6t^2$ (newtons, seconds) pushes it. How far does it move in the first 4.0 s?
   choices:
-    - { id: a, text: "16 m" }
-    - { id: b, text: "48 m" }
-    - { id: c, text: "32 m" }
-    - { id: d, text: "24 m" }
+    - { id: a, text: "32 m" }
+    - { id: b, text: "192 m" }
+    - { id: c, text: "96 m" }
+    - { id: d, text: "64 m" }
   answer: a
   explanation: |
-    $a = F/m = 1.5t$, so $v = \int_0^t 1.5t'\,dt' = 0.75t^2$ and $x = \int_0^t 0.75t'^2\,dt' = 0.25t^3 = 16$ m at 4.0 s.
-    (B) uses $\tfrac12at^2$ with the acceleration at 4.0 s, 6 m/s². (C) writes $v = at = 1.5t^2$ instead of integrating the acceleration, then integrates that. (D) uses $\tfrac12vt$ with $v(4) = 12$ m/s, which works only for a constant acceleration.
+    $a = F/m = 1.5t^2$, so $v = \int_0^t 1.5t'^2\,dt' = 0.5t^3$ and $x = \int_0^t 0.5t'^3\,dt' = 0.125t^4 = 32$ m at 4.0 s.
+    (B) uses $\tfrac12at^2$ with the acceleration at 4.0 s, 24 m/s². (C) writes $v = at = 1.5t^3$ instead of integrating the acceleration, then integrates that. (D) uses $\tfrac12vt$ with $v(4) = 32$ m/s, which works only for a constant acceleration.
 
 - id: apphysc-mech-02-force-reverses-return-time
   type: mcq
@@ -1839,6 +1837,7 @@
   sections: ["2.5"]
   cedTopics: ["2.5"]
   difficulty: 3
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A 3.0 kg puck starts from rest at $x = 0$ on frictionless ice. A machine pushes it with a net force $F = 6\cos(2t)$ (newtons, $t$ in seconds). Which describes its motion?
@@ -1863,6 +1862,7 @@
   sections: ["2.6"]
   cedTopics: ["2.6"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
     Two spheres attract each other with a gravitational force $F$ when their centers are a distance $r$ apart. Using $dF/dr$, by about what percent does the force change if the distance increases by 1%?
@@ -2009,7 +2009,7 @@
   chapter: 2
   sections: ["2.6"]
   cedTopics: ["2.1", "2.6"]
-  difficulty: 3
+  difficulty: 2
   group: nonuniform-planet
   authors: ["Claude"]
   prompt: |
@@ -2087,25 +2087,25 @@
     (A) would be true if the rocket weren't accelerating. (C) and (D) claim a difference that the equivalence principle says can't be detected.
 
 
-- id: apphysc-mech-02-rod-gravity-integral
+- id: apphysc-mech-02-uniform-planet-field-slopes
   type: mcq
   subject: apphysc-mech
   chapter: 2
   sections: ["2.6"]
-  cedTopics: ["2.1", "2.6"]
-  difficulty: 3
+  cedTopics: ["2.6"]
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
-    A thin uniform rod of mass $M$ lies on the $x$-axis from $x = L$ to $x = 2L$. A small object of mass $m$ sits at the origin. By adding up the forces from pieces $dm = (M/L)\,dx$, find the magnitude of the gravitational force on the object.
+    A uniform planet has radius $R$ and gravitational field $g_s$ at its surface. What is the rate of change of the field with distance from the center, $dg/dr$, just inside the surface and just outside it?
   choices:
-    - { id: a, text: '$\dfrac{GMm}{4L^2}$' }
-    - { id: b, text: '$\dfrac{GMm}{L^2}$' }
-    - { id: c, text: '$\dfrac{4GMm}{9L^2}$' }
-    - { id: d, text: '$\dfrac{GMm}{2L^2}$' }
-  answer: d
+    - { id: a, text: '$g_s/R$ just inside, $-g_s/R$ just outside' }
+    - { id: b, text: '$g_s/R$ just inside, $-2g_s/R$ just outside' }
+    - { id: c, text: '$0$ just inside, $-2g_s/R$ just outside' }
+    - { id: d, text: '$3g_s/R$ just inside, $-2g_s/R$ just outside' }
+  answer: b
   explanation: |
-    Every piece pulls along $+x$, so the forces add: $F = \int_L^{2L} \dfrac{Gm(M/L)}{x^2}\,dx = \dfrac{GMm}{L}\left[-\dfrac1x\right]_L^{2L} = \dfrac{GMm}{L}\left(\dfrac1L - \dfrac1{2L}\right) = \dfrac{GMm}{2L^2}$.
-    (B) puts all the mass at the near end, and (A) at the far end. (C) puts it at the center of mass, $1.5L$; that shortcut works for spheres, not rods, because $1/x^2$ weights the near pieces more.
+    Inside a uniform planet the mass within $r$ is $M r^3/R^3$, so $g = \dfrac{GM(r)}{r^2} = g_s\dfrac rR$ and $\dfrac{dg}{dr} = \dfrac{g_s}{R}$. Outside, $g = g_s\dfrac{R^2}{r^2}$, so $\dfrac{dg}{dr} = -\dfrac{2g_sR^2}{r^3}$, which is $-\dfrac{2g_s}{R}$ at $r = R$. The field peaks at the surface, and it falls off outside twice as steeply as it grows inside.
+    (A) drops the 2 from the power rule when differentiating $1/r^2$. (C) uses the result for a hollow shell, which has no field inside. (D) differentiates the mass inside, which grows as $r^3$, instead of the field.
 
 - id: apphysc-mech-02-inverse-r-density
   type: mcq
@@ -2113,15 +2113,15 @@
   chapter: 2
   sections: ["2.6"]
   cedTopics: ["2.1", "2.6"]
-  difficulty: 3
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
     A planet of radius $R$ has density $\rho(r) = \rho_0\dfrac Rr$. How does the gravitational field strength inside the planet depend on the distance $r$ from its center? Treat the planet as nested thin shells, each uniform.
   choices:
     - { id: a, text: "It is the same at every r inside the planet" }
-    - { id: b, text: "It is proportional to r" }
-    - { id: c, text: "It is proportional to 1/r²" }
-    - { id: d, text: "It is proportional to r²" }
+    - { id: b, text: "It grows in proportion to r, from zero at the center" }
+    - { id: c, text: "It falls off as 1/r², like the field outside" }
+    - { id: d, text: "It grows in proportion to r², fastest near the surface" }
   answer: a
   explanation: |
     The mass inside $r$ is $M(r) = \int_0^r \rho_0\dfrac{R}{r'}4\pi r'^2\,dr' = 2\pi\rho_0Rr^2$. By the shell theorem, $g(r) = \dfrac{GM(r)}{r^2} = 2\pi G\rho_0R$, which doesn't depend on $r$.
@@ -2148,25 +2148,26 @@
     $g = GM/r^2$, so $\dfrac{dg}{dr} = -\dfrac{2g}{r}$. Over $\Delta r = 20$ m, $|\Delta g| \approx \dfrac{2(10)(20)}{6.4 \times 10^6} = 6.3 \times 10^{-5}$ N/kg, less than a thousandth of a percent of $g$. That's why the force can be treated as constant.
     (B) drops the 2 from the power rule. (A) puts $R$ in kilometers while $\Delta r$ is in meters. (D) overstates it: $g$ does change, just by too little to matter.
 
-- id: apphysc-mech-02-ring-axis-max
+- id: apphysc-mech-02-density-from-field
   type: mcq
   subject: apphysc-mech
   chapter: 2
   sections: ["2.6"]
-  cedTopics: ["2.6"]
+  cedTopics: ["2.1", "2.6"]
   difficulty: 3
   authors: ["Claude"]
   prompt: |
-    A thin uniform ring of mass $M$ and radius $a$ lies in a plane. A small mass $m$ sits on the ring's axis, a distance $z$ from its center. Every piece of the ring is $\sqrt{z^2 + a^2}$ away, and the sideways pulls cancel, so the net force is $F(z) = \dfrac{GMmz}{(z^2 + a^2)^{3/2}}$, toward the center. At what $z$ is the force largest?
+    Measurements inside a planet of radius $R$ show that its gravitational field grows with distance from the center as $g(r) = g_s\sqrt{r/R}$, where $g_s$ is the field at the surface. Treating the planet as nested thin shells, each uniform, how does its density $\rho$ depend on $r$?
   choices:
-    - { id: a, text: "At the center, z = 0" }
-    - { id: b, text: "z = a/√2" }
-    - { id: c, text: "z = a" }
-    - { id: d, text: "z = √2 a" }
-  answer: b
+    - { id: a, text: '$\rho \propto \sqrt r$, densest at the surface' }
+    - { id: b, text: '$\rho \propto r^{3/2}$, densest at the surface' }
+    - { id: c, text: '$\rho \propto 1/\sqrt r$, densest at the center' }
+    - { id: d, text: '$\rho$ is the same at every $r$' }
+  answer: c
   explanation: |
-    $\dfrac{dF}{dz} = GMm\left[(z^2 + a^2)^{-3/2} - 3z^2(z^2 + a^2)^{-5/2}\right] = GMm\,\dfrac{a^2 - 2z^2}{(z^2 + a^2)^{5/2}}$, which is zero at $z = a/\sqrt2$.
-    (A) is where the force is zero: the pulls from all around the ring cancel. (C) and (D) are where the derivative is negative, past the maximum.
+    By the shell theorem, $g = GM(r)/r^2$, so the mass inside $r$ is $M(r) = \dfrac{g\,r^2}{G} = \dfrac{g_s}{G\sqrt R}\,r^{5/2}$. A shell of thickness $dr$ adds $dM = \rho\,4\pi r^2\,dr$, so
+    $$\rho = \frac{1}{4\pi r^2}\frac{dM}{dr} = \frac{1}{4\pi r^2}\cdot\frac{5g_s}{2G\sqrt R}\,r^{3/2} = \frac{5g_s}{8\pi G\sqrt R}\,r^{-1/2}$$
+    (A) assumes the density follows the same shape as the field. (B) takes $dM/dr$ as the density without dividing by the shell's area, $4\pi r^2$. (D) is the uniform planet, whose field grows in proportion to $r$, not $\sqrt r$.
 
 - id: apphysc-mech-02-mass-inside-radius
   type: mcq
@@ -2485,7 +2486,7 @@
   answer: d
   explanation: |
     $m\dfrac{dv}{dt} = -\mu_kmg - kv$, so $\dfrac{dv}{dt} = -(2.0 + 0.20v) = -0.20(v + 10)$. Separate and integrate with $\int\dfrac{dv}{v + a} = \ln(v + a)$: $\ln\dfrac{v + 10}{20} = -0.20t$. The sled stops when $v = 0$: $t = 5\ln 2 = 3.5$ s.
-    (B) ignores the air resistance. (C) uses the starting deceleration, 4.0 m/s², as if it stayed constant; it falls as the sled slows. (A) is true for drag alone, but friction doesn't fade, so the sled stops in a finite time.
+    (B) uses only the air resistance, at its starting value $kv_0/m = 2.0$ m/s², and leaves out friction. (C) uses the starting deceleration, 4.0 m/s², as if it stayed constant; it falls as the sled slows. (A) is true for drag alone, but friction doesn't fade, so the sled stops in a finite time.
 
 - id: apphysc-mech-02-pressed-block-stop-time
   type: mcq
@@ -2709,7 +2710,7 @@
   subject: apphysc-mech
   chapter: 2
   sections: ["2.8"]
-  cedTopics: ["2.3", "2.8"]
+  cedTopics: ["2.1", "2.8"]
   difficulty: 3
   authors: ["Claude"]
   prompt: |
@@ -2717,12 +2718,12 @@
   choices:
     - { id: a, text: '$\dfrac{2Mg}{k}$' }
     - { id: b, text: '$\dfrac{Mg}{k}$' }
-    - { id: c, text: '$\dfrac{Mg}{4k}$' }
+    - { id: c, text: '$\dfrac{Mg}{3k}$' }
     - { id: d, text: '$\dfrac{Mg}{2k}$' }
   answer: d
   explanation: |
     The tension at distance $s$ from the bottom holds up the mass below: $T(s) = Mg\,s/L$. That piece stretches by $\dfrac{T\,ds}{kL} = \dfrac{Mg\,s\,ds}{kL^2}$. Adding up the pieces: $\Delta L = \dfrac{Mg}{kL^2}\int_0^L s\,ds = \dfrac{Mg}{2k}$. The top pieces stretch a lot and the bottom ones hardly at all.
-    (B) is the stretch if all the mass hung from the bottom of a massless spring. (C) applies the average tension, $Mg/2$, to only the top half of the spring, which has spring constant $2k$. (A) multiplies by 2 instead of dividing.
+    (B) is the stretch if all the mass hung from the bottom of a massless spring. (C) takes the tension as growing like $s^2$, $T = Mg\,s^2/L^2$, and integrates $s^2\,ds$, which gives a factor of $\tfrac13$. (A) multiplies by 2 instead of dividing.
 
 - id: apphysc-mech-02-spring-end-pulled-slip-time
   type: mcq
@@ -2991,7 +2992,7 @@
   answer: c
   explanation: |
     The question is about distance, not time, so write the acceleration as $v\,dv/dx$: $mv\dfrac{dv}{dx} = -kv$, which gives $\dfrac{dv}{dx} = -\dfrac km = -0.25$ s⁻¹. The speed drops by the same amount for every meter: $v = 8.0 - 0.25(16) = 4.0$ m/s.
-    (D) treats the initial deceleration, $kv_0/m = 2$ m/s², as constant, so $v^2 = 64 - 2(2)(16) = 0$. (A) assumes the speed falls exponentially with distance, $8.0\,e^{-16/32}$, the way it does with time. (B) puts the distance in place of the time in $v_0e^{-kt/m}$.
+    (D) treats the initial deceleration, $kv_0/m = 2$ m/s², as constant, so $v^2 = 64 - 2(2)(16) = 0$. (A) replaces $t$ with $x/v_0 = 2.0$ s in $v_0e^{-kt/m}$, as if the boat covered the 16 m at its initial speed: $8.0\,e^{-0.5}$. (B) puts the distance in place of the time in $v_0e^{-kt/m}$.
 
 
 - id: apphysc-mech-02-coasting-boat-distance
@@ -3362,26 +3363,26 @@
     (A) is the direction when the car goes slower than the design speed. (B) has nothing to do with turning. (D) is only true at exactly the design speed.
 
 
-- id: apphysc-mech-02-loop-min-speed
+- id: apphysc-mech-02-loop-top-seat-force
   type: mcq
   subject: apphysc-mech
   chapter: 2
   sections: ["2.10"]
-  cedTopics: ["2.10"]
-  difficulty: 1
+  cedTopics: ["2.2", "2.10"]
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A roller coaster car goes around the inside of a vertical loop of radius 6.4 m. What is the minimum speed it must have at the top to stay on the track? Use $g = 10$ m/s².
+    A 60 kg rider in a roller coaster car goes over the top of a vertical loop of radius 6.4 m, upside down on the inside of the track. Near the top, the distance the car has traveled along the track is $s = 12t - 0.5t^2$ (meters, seconds), with $t = 0$ at the top. What normal force does the seat exert on the rider at the top? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "64 m/s" }
-    - { id: b, text: "8.0 m/s" }
-    - { id: c, text: "0 m/s" }
-    - { id: d, text: "11 m/s" }
+    - { id: a, text: "1950 N" }
+    - { id: b, text: "750 N" }
+    - { id: c, text: "1350 N" }
+    - { id: d, text: "600 N" }
   answer: b
   explanation: |
-    At the minimum speed the track's push drops to zero and gravity alone provides the centripetal force: $mg = mv^2/r$, so $v = \sqrt{gr} = \sqrt{64} = 8.0$ m/s.
-    (A) forgets the square root. (C) would let the car fall off the track. (D) is $\sqrt{2gr}$, which mixes in an energy result that doesn't apply here.
+    The speed is $v = ds/dt = 12 - t$, which is 12 m/s at the top. (The car is also slowing, $d^2s/dt^2 = -1$ m/s², but that acceleration is along the track and doesn't enter the radial equation.) At the top, the seat's push and gravity both point down, toward the center: $F_N + mg = \dfrac{mv^2}{r}$, so $F_N = 60\left(\dfrac{144}{6.4} - 10\right) = 60(22.5 - 10) = 750$ N.
+    (A) adds the weight instead of subtracting it, which is the equation for the bottom of the loop. (C) leaves out gravity. (D) assumes the seat just holds up the rider's weight.
 
 
 - id: apphysc-mech-02-loop-top-normal
@@ -3498,6 +3499,7 @@
   sections: ["2.10"]
   cedTopics: ["2.6", "2.10"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
     For a satellite in a circular orbit, gravity provides the centripetal force: $\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$. Using $dv/dr$, about how does the orbital speed change if the orbit's radius increases by 1%?

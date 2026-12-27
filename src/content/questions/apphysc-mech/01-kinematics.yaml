@@ -51,14 +51,14 @@
   explanation: |
     $v = dx/dt = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$, so she turns around at 1 s and 3 s. The positions are $x(0) = 0$, $x(1) = 4$ m, $x(3) = 0$, and $x(4) = 4$ m.
     Distance: $4 + 4 + 4 = 12$ m, so the average speed is $12/4 = 3$ m/s. Displacement: $x(4) - x(0) = 4$ m, so the average velocity is $4/4 = 1$ m/s.
-    (A) uses the displacement as the distance, skipping the turnarounds. (B) takes the displacement at 3 s, when she's back at the start, instead of at 4 s. (D) splits the trip at only one turnaround (4 m out and 4 m back).
+    (A) uses the displacement as the distance, skipping the turnarounds. (B) takes the displacement at 3 s, when she's back at the start, instead of at 4 s. (D) counts the first two legs, 4 m out and 4 m back, but leaves out the last 4 m, from 3 s to 4 s.
 
-- id: apphysc-mech-01-two-legs
+- id: apphysc-mech-01-displacement-from-velocity-2d
   type: mcq
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 1
   calculation: true
   authors: ["Claude"]
@@ -79,7 +79,7 @@
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 1
   calculation: true
   authors: ["Claude"]
@@ -100,7 +100,7 @@
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 2
   calculation: true
   authors: ["Claude"]
@@ -116,7 +116,7 @@
     $\vec a = d\vec v/dt = (-6t)\,\hat\imath + 8\,\hat\jmath$, which is $-6\,\hat\imath + 8\,\hat\jmath$ m/s² at 1 s. Its magnitude is $\sqrt{36 + 64} = 10$ m/s². It points up and to the left (second quadrant), 53° above the $-x$-axis, which is $180° - 53° = 127°$.
     (A) ignores the minus sign on $a_x$. (B) is the velocity at 1 s, $-3\,\hat\imath + 8\,\hat\jmath$, not its derivative. (C) is what a calculator gives for $\tan^{-1}(8/(-6)) = -53°$, which lands in the wrong quadrant.
 
-- id: apphysc-mech-01-a-minus-2b
+- id: apphysc-mech-01-velocity-from-position-2d
   type: mcq
   subject: apphysc-mech
   chapter: 1
@@ -142,7 +142,7 @@
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 2
   calculation: true
   authors: ["Claude"]
@@ -163,7 +163,7 @@
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 2
   calculation: true
   authors: ["Claude"]
@@ -199,12 +199,12 @@
     The sum is largest when the vectors point the same way (5 + 12 = 17 m) and smallest when they point opposite ways (12 − 5 = 7 m). Every value in between is possible at some angle, including 13 m when they're perpendicular. 19 m is more than 17 m, so it's impossible.
 
 
-- id: apphysc-mech-01-third-displacement
+- id: apphysc-mech-01-robot-return-time
   type: mcq
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 2
   calculation: true
   authors: ["Claude"]
@@ -225,7 +225,7 @@
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 2
   calculation: true
   authors: ["Claude"]
@@ -265,12 +265,12 @@
     Differentiate and take the dot product. For (A), $\vec v = (-6\sin 2t)\,\hat\imath + (6\cos 2t)\,\hat\jmath$, so $\vec r\cdot\vec v = -18\cos 2t\sin 2t + 18\sin 2t\cos 2t = 0$ at every $t$. That's a circle: the distance from the origin never changes, and $\vec r\cdot\vec v = \tfrac12\,d(r^2)/dt$.
     (B) has $\vec v = 3\,\hat\imath + 3\,\hat\jmath$, parallel to $\vec r$. (C) is an ellipse: $\vec v = (-6\sin 2t)\,\hat\imath + (4\cos 2t)\,\hat\jmath$ gives $\vec r\cdot\vec v = -10\sin 2t\cos 2t$, zero only at a few instants. (D) gives $\vec r\cdot\vec v = 2t^3 + 4t$, which is positive for every $t > 0$.
 
-- id: apphysc-mech-01-hike-resultant
+- id: apphysc-mech-01-drone-displacement-2d
   type: mcq
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 3
   calculation: true
   authors: ["Claude"]
@@ -312,7 +312,7 @@
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 2
   calculation: true
   authors: ["Claude"]
@@ -333,7 +333,7 @@
   subject: apphysc-mech
   chapter: 1
   sections: ["1.1"]
-  cedTopics: ["1.1", "1.2"]
+  cedTopics: ["1.1", "1.2", "1.5"]
   difficulty: 2
   calculation: true
   authors: ["Claude"]
@@ -443,7 +443,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -507,20 +507,20 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 3
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
     A particle's velocity is $v(t) = t^2 - 4t + 3$ (m/s, $t$ in seconds) for $0 \le t \le 4$ s. During which times is it **speeding up**?
   choices:
-    - { id: a, text: "Only from 0 to 1 s" }
+    - { id: a, text: "From 0 to 1 s and from 2 to 3 s" }
     - { id: b, text: "From 1 to 2 s and from 3 to 4 s" }
-    - { id: c, text: "Only from 2 to 4 s" }
-    - { id: d, text: "Only from 1 to 3 s" }
+    - { id: c, text: "From 0 to 1 s and from 3 to 4 s" }
+    - { id: d, text: "From 1 to 2 s and from 2 to 3 s" }
   answer: b
   explanation: |
     $v = (t - 1)(t - 3)$ is positive before 1 s, negative from 1 to 3 s, and positive after 3 s. $a = 2t - 4$ is negative before 2 s and positive after.
     Speeding up needs $v$ and $a$ with the same sign: both negative from 1 to 2 s, and both positive from 3 to 4 s.
-    (A) is when $v > 0$ and $a < 0$, slowing down. (C) is when $a > 0$, and (D) when $v < 0$; neither sign alone decides it.
+    (A) is when $v$ and $a$ have opposite signs, which is slowing down. (C) is when $v > 0$, and (D) is when $v < 0$; the sign of $v$ alone doesn't decide it.
 
 
 - id: apphysc-mech-01-velocity-from-acceleration
@@ -529,7 +529,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -551,7 +551,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -595,7 +595,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -608,7 +608,7 @@
   answer: b
   explanation: |
     $\Delta x = \int_0^\infty 8e^{-t/2}\,dt = 8\left[-2e^{-t/2}\right]_0^\infty = 8(0 - (-2)) = 16$ m. (The integral of $e^{ax}$ is on the equation sheet.)
-    The velocity shrinks fast enough that the total distance is finite (D). (A) divides by 2 instead of multiplying, and (C) is just the initial speed times 1 s.
+    The velocity shrinks fast enough that the total distance is finite (D). (A) divides by 2 instead of multiplying. (C) treats the velocity as falling in a straight line from 8 m/s to zero over one time constant, 2 s, and takes the triangle's area.
 
 
 - id: apphysc-mech-01-sine-acceleration
@@ -617,7 +617,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -727,6 +727,7 @@
   sections: ["1.2"]
   cedTopics: ["1.2"]
   difficulty: 3
+  group: chain-rule-accel
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -748,6 +749,7 @@
   sections: ["1.2"]
   cedTopics: ["1.2"]
   difficulty: 3
+  group: chain-rule-accel
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -822,7 +824,7 @@
   chapter: 1
   sections: ["1.3"]
   cedTopics: ["1.3"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   group: velocity-graph-a
   authors: ["Claude"]
@@ -945,7 +947,7 @@
   chapter: 1
   sections: ["1.3"]
   cedTopics: ["1.3"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   group: acceleration-graph-a
   authors: ["Claude"]
@@ -957,12 +959,12 @@
     - { id: a, text: "12 m" }
     - { id: b, text: "18 m" }
     - { id: c, text: "27 m" }
-    - { id: d, text: "36 m" }
+    - { id: d, text: "42 m" }
   answer: c
   explanation: |
     Work out the velocity graph first: it rises from 0 to 6 m/s over 0–2 s, stays at 6 m/s for 2–4 s, and falls from 6 m/s to 0 over 4–7 s. The velocity never goes negative, so distance equals displacement.
     Areas under the velocity graph: $\tfrac12(2)(6) + 2(6) + \tfrac12(3)(6) = 6 + 12 + 9 = 27$ m.
-    (A) is the middle part only. (B) stops at 4 s. (D) treats the cart as moving at 6 m/s for the whole 6 s after 1 s.
+    (A) is the middle part only. (B) stops at 4 s. (D) uses the top speed, 6 m/s, for the whole 7 s.
 
 
 - id: apphysc-mech-01-motion-diagram-direction
@@ -1119,6 +1121,7 @@
   sections: ["1.3"]
   cedTopics: ["1.2", "1.3"]
   difficulty: 1
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A ball thrown straight up has height $y(t) = 12t - 5t^2$, with $y$ in meters and $t$ in seconds. What are its velocity and acceleration at the highest point of its path?
@@ -1181,6 +1184,7 @@
   cedTopics: ["1.2", "1.3"]
   difficulty: 3
   group: braking-bt
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A car's brakes build up gradually, so while braking its acceleration is $a = -bt$, where $b$ is a positive constant and $t$ is the time since braking began. From speed $v_0$ it stops in a distance $d$. How far does it travel before stopping if it brakes the same way from speed $2v_0$?
@@ -1194,7 +1198,7 @@
     $v = v_0 - \tfrac12 bt^2$, so it stops at $T = \sqrt{2v_0/b}$. The distance is $\int_0^T \left(v_0 - \tfrac12 bt^2\right)dt = v_0T - \tfrac16 bT^3 = v_0T - \tfrac16 bT\cdot\frac{2v_0}{b} = \tfrac23 v_0T$. Since $T \propto \sqrt{v_0}$, the distance is proportional to $v_0^{3/2}$, and doubling $v_0$ multiplies it by $2^{3/2} = 2.8$.
     (B) is the result for a constant deceleration, where the distance goes as $v_0^2$. (A) treats the distance as proportional to the speed. (D) is the factor for the stopping time, $\sqrt2$, not the distance.
 
-- id: apphysc-mech-01-four-times-height
+- id: apphysc-mech-01-ct-distance-scaling
   type: mcq
   subject: apphysc-mech
   chapter: 1
@@ -1207,12 +1211,12 @@
   choices:
     - { id: a, text: "8T" }
     - { id: b, text: "2.8T" }
-    - { id: c, text: "4T" }
+    - { id: c, text: "1.7T" }
     - { id: d, text: "2T" }
   answer: d
   explanation: |
     Integrate twice from rest: $v = \tfrac12 ct^2$ and $x = \tfrac16 ct^3$. The distance goes as $t^3$, so 8 times the distance takes $8^{1/3} = 2$ times as long: $2T$.
-    (B) is $\sqrt8\,T$, the answer for a constant acceleration, where $x \propto t^2$. (A) treats distance as proportional to time. (C) takes $x \propto t^{3/2}$, as if $x$ grew like $v$.
+    (B) is $\sqrt8\,T$, the answer for a constant acceleration, where $x \propto t^2$. (A) treats distance as proportional to time. (C) integrates one time too many, taking $x \propto t^4$, so the time is $8^{1/4}T = 1.7T$.
 
 - id: apphysc-mech-01-derive-v-squared
   type: mcq
@@ -1221,18 +1225,19 @@
   sections: ["1.3"]
   cedTopics: ["1.2", "1.3"]
   difficulty: 2
+  group: chain-rule-accel
   authors: ["Claude"]
   prompt: |
     For a constant acceleration $a$, which method derives $v^2 = v_0^2 + 2a(x - x_0)$ directly with calculus?
   choices:
-    - { id: a, text: "Write a = v dv/dx by the chain rule, then integrate v dv = a dx from (x₀, v₀) to (x, v)" }
+    - { id: a, text: "Write a = v dv/dx, then integrate v dv = a dx from (x₀, v₀) to (x, v)" }
     - { id: b, text: "Integrate v = v₀ + at with respect to t from 0 to t, then solve the result for v" }
     - { id: c, text: "Differentiate x = x₀ + v₀t + ½at² with respect to x, then set a = dv/dt" }
     - { id: d, text: "Square v = v₀ + at, then replace at with a = dv/dt and integrate with respect to t" }
   answer: a
   explanation: |
     $a = \dfrac{dv}{dt} = \dfrac{dv}{dx}\dfrac{dx}{dt} = v\dfrac{dv}{dx}$. With $a$ constant, $\int_{v_0}^{v} v\,dv = a\int_{x_0}^{x} dx$ gives $\tfrac12(v^2 - v_0^2) = a(x - x_0)$, which is the equation. It has no $t$ in it because time was never introduced.
-    (B) gives $x = x_0 + v_0t + \tfrac12 at^2$, the position equation. (C) differentiates with respect to the wrong variable: $x$ depends on $t$, and $dx/dx = 1$ says nothing new. (D) mixes up a constant $a$ with $dv/dt$ inside a squared expression; it doesn't lead to a usable result without eliminating $t$ by algebra, which isn't the calculus step.
+    (B) gives $x = x_0 + v_0t + \tfrac12 at^2$, the position equation. (C) differentiates with respect to the wrong variable: $x$ depends on $t$, and $dx/dx = 1$ says nothing new. (D) doesn't work: squaring gives $v^2 = v_0^2 + 2v_0at + a^2t^2$, and those $t$ terms only become $2a(x - x_0)$ by substituting the position equation, which is algebra, not an integral.
 
 # ---------------------------------------------------------------------------
 # 1.4 Reference frames and relative motion
@@ -1417,15 +1422,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A flatbed truck's position along a straight road is $x_T = 2t + 0.5t^3$ (meters, seconds). At $t = 1$ s a tube on the flatbed launches a ball straight up at 10 m/s relative to the truck. Where does the ball land relative to the tube? Ignore air resistance and use $g = 10$ m/s².
+    A flatbed truck's position along a straight road is $x_T = 2t + 0.5t^3$ (meters, seconds). At $t = 1$ s a tube on the flatbed launches a ball straight up at 10 m/s relative to the truck. When the ball comes back down to the height of the tube, where is it relative to the tube? Ignore air resistance and use $g = 10$ m/s².
   choices:
-    - { id: a, text: "Back in the tube" }
+    - { id: a, text: "Back at the tube" }
     - { id: b, text: "6 m behind the tube" }
     - { id: c, text: "10 m behind the tube" }
     - { id: d, text: "10 m ahead of the tube" }
   answer: c
   explanation: |
-    At launch the ball shares the truck's horizontal velocity, $dx_T/dt = 2 + 1.5t^2 = 3.5$ m/s, and keeps it. It's in the air $2(10)/10 = 2$ s, landing at $x = x_T(1) + 3.5(2) = 2.5 + 7 = 9.5$ m. By $t = 3$ s the truck is at $x_T(3) = 6 + 13.5 = 19.5$ m, so the ball lands 10 m behind the tube.
+    At launch the ball shares the truck's horizontal velocity, $dx_T/dt = 2 + 1.5t^2 = 3.5$ m/s, and keeps it. It takes $2(10)/10 = 2$ s to come back down to the tube's height, at $x = x_T(1) + 3.5(2) = 2.5 + 7 = 9.5$ m. By $t = 3$ s the truck is at $x_T(3) = 6 + 13.5 = 19.5$ m, so the ball is 10 m behind the tube.
     (A) would be right only if the truck kept a constant velocity. (B) treats the truck's acceleration as a constant 3 m/s², its value at launch, but $a_T = 3t$ keeps growing. (D) gets the direction backward: the truck speeds up, so it pulls ahead of the ball.
 
 - id: apphysc-mech-01-two-cars-perpendicular
@@ -1795,14 +1800,14 @@
   choices:
     - { id: a, text: "7.2 m/s, where it crosses y = 0" }
     - { id: b, text: "7.2 m/s, at the crests and troughs" }
-    - { id: c, text: "7.0 m/s, where it crosses y = 0" }
+    - { id: c, text: "6.0 m/s, where it crosses y = 0" }
     - { id: d, text: "10 m/s, where it crosses y = 0" }
   answer: a
   explanation: |
     $v_x = 4$ m/s and $v_y = 6\cos 2t$ m/s, so $|\vec v|^2 = 16 + 36\cos^2 2t$. That's largest when $\cos 2t = \pm1$, which is when $\sin 2t = 0$ and $y = 0$: $|\vec v| = \sqrt{52} = 7.2$ m/s.
-    (B) puts the maximum where $v_y = 0$, which is the slowest point (4 m/s). (C) adds $v_x$ to the amplitude of $y$, 3 m, instead of $v_y$'s amplitude. (D) adds the components, $4 + 6$, instead of combining them as perpendicular vectors.
+    (B) puts the maximum where $v_y = 0$, which is the slowest point (4 m/s). (C) uses only the largest $v_y$, leaving out $v_x$. (D) adds the components, $4 + 6$, instead of combining them as perpendicular vectors.
 
-- id: apphysc-mech-01-path-shape
+- id: apphysc-mech-01-path-45-degrees
   type: mcq
   subject: apphysc-mech
   chapter: 1

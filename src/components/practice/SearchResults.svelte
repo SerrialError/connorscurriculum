@@ -57,9 +57,11 @@
   const entryById = $derived(new Map((data?.entries ?? []).map((e) => [e.id, e])));
   const parsed = $derived(parseQuery(query));
   const searching = $derived(parsed.words.length > 0 || parsed.id !== null);
+  /** Which search this is, to tell whether a set was started from these same matches. */
+  const searchKey = $derived(`${parsed.words.join(' ')}|${parsed.id ?? ''}`);
   const hits = $derived(data && searching ? searchQuestions(data.index, parsed) : []);
   /** How many matches show: one page whenever the search changes (or as many as before a set started from them). */
-  let shown = $derived.by(() => (started?.query === parsed.phrase + parsed.id ? started.shown : PAGE));
+  let shown = $derived.by(() => (started?.query === searchKey ? started.shown : PAGE));
   const visible = $derived(hits.slice(0, shown));
   const toPractice = $derived(hits.slice(0, MAX_SET).map((h) => h.id));
 
@@ -98,7 +100,7 @@
 
   // Back from a set started here: focus what started it, in view.
   $effect(() => {
-    if (!started || !visible.length || started.query !== parsed.phrase + parsed.id) return;
+    if (!started || !visible.length || started.query !== searchKey) return;
     const { target } = started;
     started = null;
     void tick().then(() => {
@@ -109,7 +111,7 @@
   });
 
   function practice(ids: string[], target: string) {
-    started = { query: parsed.phrase + parsed.id, target, shown };
+    started = { query: searchKey, target, shown };
     onfound(ids);
   }
 
@@ -129,6 +131,9 @@
     if (mark) highlight(el, parsed);
   };
 
+  /** The search ignores the filters, and says so. */
+  const everywhere = `in all ${terms.chapter.many.toLowerCase()}`;
+
   $effect(() => {
     const typed = truncate(query.trim(), 40);
     status = !searching
@@ -142,8 +147,8 @@
           : hits.length === 0
             ? `No questions match “${typed}”. Try fewer or different words.`
             : hits.length > visible.length
-              ? `${plural(hits.length, 'question')} match. Showing the best ${visible.length}.`
-              : `${plural(hits.length, 'question')} ${hits.length === 1 ? 'matches' : 'match'}.`;
+              ? `${plural(hits.length, 'question')} match ${everywhere}. Showing the best ${visible.length}.`
+              : `${plural(hits.length, 'question')} ${hits.length === 1 ? 'matches' : 'match'} ${everywhere}.`;
   });
 </script>
 
@@ -175,31 +180,32 @@
             {/each}
           </p>
         {/if}
-        <!-- Found by its id: the id is what matched, so the text isn't marked. -->
-        <div class="hit-prompt" id={`hit-${hit.id}`} {@attach marked(full?.promptHtml, entry.prompt, !hit.byId)}></div>
+        <!-- Found by its id: the id is what matched, so the text isn't marked. Otherwise the id's words are marked too. -->
+        <div class="hit-prompt" data-scroll-x="Question" {@attach marked(full?.promptHtml, entry.prompt, !hit.byId)}></div>
         {#each hit.extras.slice(0, 2) as i (i)}
           {#if entry.choices}
             {@const c = full?.type === 'mcq' ? full.choices[i] : undefined}
-            <p class="hit-extra small">
+            <p class="hit-extra small" data-scroll-x={`Choice ${entry.choices[i]!.label.toUpperCase()}`}>
               <span class="extra-label">Choice {entry.choices[i]!.label.toUpperCase()}</span>
               <span {@attach marked(c?.html, entry.choices[i]!.text)}></span>
             </p>
           {:else if entry.parts}
             {@const p = full?.type === 'frq' ? full.parts[i] : undefined}
-            <div class="hit-extra small">
+            <div class="hit-extra small" data-scroll-x={`Part ${entry.parts[i]!.label}`}>
               <span class="extra-label">Part {entry.parts[i]!.label}</span>
               <div {@attach marked(p?.promptHtml, entry.parts[i]!.text)}></div>
             </div>
           {/if}
         {/each}
         <p class="hit-foot">
-          <a class="hit-link" href={link(hit.id)} data-id={hit.id} aria-describedby={`hit-${hit.id}`} onclick={(e) => open(e, hit.id)}>
-            Practice this question <span aria-hidden="true">→</span>
+          <!-- Named with the start of its question, so a screen reader's list of links tells them apart. -->
+          <a class="hit-link" href={link(hit.id)} data-id={hit.id} onclick={(e) => open(e, hit.id)}>
+            Practice this question<span class="visually-hidden">: {truncate(entry.prompt, 60)}</span> <span aria-hidden="true">→</span>
           </a>
           {#if hit.byId}
             <mark class="hit-id small">{hit.id}</mark>
           {:else}
-            <span class="hit-id small muted">{hit.id}</span>
+            <span class="hit-id small muted" {@attach marked(undefined, hit.id)}></span>
           {/if}
         </p>
       </li>

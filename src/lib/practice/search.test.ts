@@ -49,7 +49,12 @@ describe('normalize', () => {
 
 describe('parseQuery', () => {
   it('splits words and keeps the phrase', () => {
-    expect(parseQuery('  Atwood  Machine ')).toMatchObject({ words: ['atwood', 'machine'], phrase: 'atwood machine', id: 'atwood-machine' });
+    expect(parseQuery('  Atwood  Machine ')).toMatchObject({ words: ['atwood', 'machine'], phrase: 'atwood machine', id: null });
+  });
+
+  it('leaves out filler words, unless that leaves nothing', () => {
+    expect(parseQuery('the Atwood machine one').words).toEqual(['atwood', 'machine']);
+    expect(parseQuery('the one').words).toEqual(['the', 'one']);
   });
 
   it('drops TeX layout commands and reads Greek commands by name', () => {
@@ -71,7 +76,8 @@ describe('parseQuery', () => {
     expect(parseQuery('apchem-09-sg-12').id).toBe('apchem-09-sg-12');
     expect(parseQuery('09-SG-12').id).toBe('09-sg-12');
     expect(parseQuery('only-vectors').id).toBe('only-vectors');
-    expect(parseQuery('apchem 01 sg round').id).toBe('apchem-01-sg-round');
+    expect(parseQuery('apchem 01 sg round').id).toBeNull();
+    expect(parseQuery('delta H').id).toBeNull();
     expect(parseQuery('-sg-').id).toBe('-sg-');
     expect(parseQuery('atwood').id).toBeNull();
     expect(parseQuery('ΔH = 5').id).toBeNull();
@@ -130,6 +136,17 @@ describe('searchQuestions', () => {
     expect(ids('09-sg-12')).toEqual(['chem-09-sg-12']);
     expect(ids('phys-02')).toEqual(['phys-02-001', 'phys-02-002', 'phys-02-003']);
     expect(ids('chem 09 sg 12')).toEqual(['chem-09-sg-12']);
+  });
+
+  it('finds a question by the words in its id', () => {
+    const idx = [toSearchable({ id: 'chem-05-hess-reverse', prompt: 'Reverse the first reaction.' }), toSearchable({ id: 'chem-05-other', prompt: 'Use Hess’s law.' })];
+    // The question that names it in its text comes first.
+    expect(searchQuestions(idx, parseQuery('hess')).map((h) => h.id)).toEqual(['chem-05-other', 'chem-05-hess-reverse']);
+    expect(searchQuestions(idx, parseQuery('hess reverse'))[0]).toEqual({ id: 'chem-05-hess-reverse', extras: [], byId: false });
+  });
+
+  it('ignores filler words', () => {
+    expect(ids('the atwood machine one')).toEqual(['phys-02-001']);
   });
 
   it('finds nothing for a query that is too short', () => {

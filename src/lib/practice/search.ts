@@ -4,7 +4,9 @@
 // math written out ("H₂O", "Δx = ∫v dt"). Matching is forgiving: case, accents, subscripts and
 // superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H), TeX typed
 // into the box (\ce{H2O}, Fe^{3+}), and punctuation are all ignored. One-letter words (the "H"
-// in "delta H") only match at the start of a word, and aren't highlighted on their own.
+// in "delta H") only match at the start of a word, and aren't highlighted on their own. Filler
+// words ("the Atwood machine one") are left out, and the words in a question's id count too
+// ("hess" finds apchem-05-hess-reverse-double).
 
 /** A choice or an FRQ part: its label ("a") and text. */
 export interface Labeled {
@@ -97,8 +99,9 @@ export interface Query {
   /** All the words together, for ranking whole-phrase matches higher. */
   phrase: string;
   /**
-   * The typed text if it could be (part of) a question id, with spaces as hyphens: "apchem-09-sg-12",
-   * "09 sg 12", "-sg-". Ids are hyphenated words, so it needs a hyphen (or a space) somewhere.
+   * The typed text if it could be (part of) a question id: "apchem-09-sg-12", "09-sg-12", "-sg-".
+   * Ids are hyphenated words, so it needs a hyphen and no spaces. (Spaced words like "09 sg 12"
+   * still find the id through its words.)
    */
   id: string | null;
 }
@@ -106,15 +109,19 @@ export interface Query {
 /** The shortest query that searches: one character matches nearly everything. */
 export const MIN_QUERY = 2;
 
+/** Words that only pad out a description of a question: dropped unless nothing else is typed. */
+const FILLER = new Set(['the', 'a', 'an', 'of', 'one', 'ones', 'that', 'which', 'with', 'about', 'question', 'problem']);
+
 export function parseQuery(typed: string): Query {
   const raw = typed.trim().toLowerCase();
   // "\Delta" reads as "delta" once the backslash is dropped; the layout commands go, and so do
   // braces ("Fe^{3+}" → "Fe3+").
   const { text } = normalize(raw.replace(TEX_LAYOUT, ' ').replace(/\}\s*\{/g, ' ').replace(/[\\$]/g, ' ').replace(/[{}]/g, ''));
-  const words = [...new Set(text.split(' ').filter(Boolean))];
+  const typedWords = [...new Set(text.split(' ').filter(Boolean))];
+  const kept = typedWords.filter((w) => !FILLER.has(w));
+  const words = kept.length ? kept : typedWords;
   const phrase = text.length >= MIN_QUERY ? text : '';
-  const id = raw.replace(/\s+/g, '-');
-  return { words: phrase ? words : [], phrase, id: /^[a-z0-9-]*-[a-z0-9-]*$/.test(id) && /[a-z0-9]/.test(id) ? id : null };
+  return { words: phrase ? words : [], phrase, id: /^[a-z0-9-]*-[a-z0-9-]*$/.test(raw) && /[a-z0-9]/.test(raw) ? raw : null };
 }
 
 /** A question's text, normalized once when the index loads. */
@@ -123,12 +130,15 @@ export interface Searchable {
   prompt: string;
   /** Choices or FRQ parts. */
   extras: string[];
+  /** The id's words ("apchem 05 hess reverse double"). */
+  idWords: string;
 }
 
 export const toSearchable = (e: SearchEntry): Searchable => ({
   id: e.id,
   prompt: normalize(e.prompt).text,
   extras: (e.choices ?? e.parts ?? []).map((x) => normalize(x.text).text),
+  idWords: normalize(e.id).text,
 });
 
 export interface SearchHit {
@@ -158,7 +168,8 @@ function wordScore(text: string, word: string): number {
 
 /**
  * The questions matching `query`, best first: an id match, then questions with the whole phrase,
- * then those with the most words at the start of a word, prompt matches counting double. Ties keep
+ * then those with the most words at the start of a word, prompt matches counting double (and the
+ * id's words least: they only find a question its text doesn't name). Ties keep
  * the index's order (by chapter, as the questions are listed).
  */
 export function searchQuestions(index: Searchable[], query: Query): SearchHit[] {
@@ -179,8 +190,9 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
         if (s && !inPrompt) extras.add(i);
         best = Math.max(best, s);
       });
-      if (!inPrompt && !best) return;
-      score += inPrompt * 2 + best;
+      const inId = inPrompt || best ? 0 : wordScore(q.idWords, w);
+      if (!inPrompt && !best && !inId) return;
+      score += inPrompt * 2 + best + inId / 4;
     }
     if (query.words.length > 1) {
       if (q.prompt.includes(query.phrase)) score += 20;

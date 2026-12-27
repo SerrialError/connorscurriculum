@@ -625,6 +625,7 @@ button.button {
 
 /* Small pill buttons in the header (Search, theme) and the search dialog. */
 .icon-button {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;

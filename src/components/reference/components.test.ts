@@ -2,6 +2,7 @@
 // render them, for every class that has a reference.json (with or without a periodic table).
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { url } from '../../lib/content';
 import { hasTopics } from '../../lib/features';
 import { loadRegistry } from '../../lib/registry';
 import EquationSheet from './EquationSheet.astro';
@@ -61,7 +62,7 @@ describe('the Reference panel', () => {
     expect(html).toMatch(/<h2 id="ref-title" class="ref-title"[^>]*>Reference<\/h2>/);
     expect(html.match(/class="ref-official"/g)).toHaveLength(1);
     expect(html).toContain('href="https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf"');
-    expect(html).toContain('data-source="/apphysc-mech/reference/"');
+    expect(html).toContain(`data-source="${url('apphysc-mech/reference/')}"`);
   });
 
   it('keeps the equations and periodic table tabs where there is a table', async () => {

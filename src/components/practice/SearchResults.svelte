@@ -134,6 +134,22 @@
   /** The search ignores the filters, and says so. */
   const everywhere = `in all ${terms.chapter.many.toLowerCase()}`;
 
+  /** "3 questions match in all chapters", and how many more have only some of the words. */
+  function found(complete: number, total: number): string {
+    const close = total - complete;
+    const some = `${plural(close, 'question')} ${close === 1 ? 'has' : 'have'} some of the words`;
+    if (!complete) return `No question has every word. ${some}, ${everywhere}.`;
+    const all = `${plural(complete, 'question')} ${complete === 1 ? 'matches' : 'match'} ${everywhere}`;
+    return close ? `${all}, and ${some.replace(/^\d+ questions?/, `${close} more`)}.` : `${all}.`;
+  }
+
+  /** Show the next page of matches, and move to the first of them. */
+  function showMore() {
+    const first = shown;
+    shown += PAGE;
+    void tick().then(() => root?.querySelectorAll<HTMLElement>('a.hit-link')[first]?.focus());
+  }
+
   $effect(() => {
     const typed = truncate(query.trim(), 40);
     status = !searching
@@ -146,9 +162,8 @@
           ? SEARCH_LOADING
           : hits.length === 0
             ? `No questions match “${typed}”. Try fewer or different words.`
-            : hits.length > visible.length
-              ? `${plural(hits.length, 'question')} match ${everywhere}. Showing the best ${visible.length}.`
-              : `${plural(hits.length, 'question')} ${hits.length === 1 ? 'matches' : 'match'} ${everywhere}.`;
+            : found(hits.filter((h) => !h.missing.length).length, hits.length) +
+              (hits.length > visible.length ? ` Showing the best ${visible.length}.` : '');
   });
 </script>
 
@@ -161,7 +176,7 @@
 {/if}
 
 {#if visible.length > 0}
-  <ol id="find-results" class="plain-list hits" bind:this={root}>
+  <ol id="find-results" class="plain-list hits" aria-label="Matching questions" bind:this={root}>
     {#each visible as hit (hit.id)}
       {@const meta = byId.get(hit.id)!}
       {@const entry = entryById.get(hit.id)!}
@@ -170,6 +185,7 @@
         <p class="hit-meta small muted">
           {TYPE_LABELS[meta.type]} · {terms.chapter.short}&nbsp;{meta.chapter} · {DIFFICULTY_LABELS[meta.difficulty]}
           {#if laterChapters.includes(meta.chapter)}· not taught yet{/if}
+          {#if hit.missing.length}· Missing: <s>{hit.missing.join(', ')}</s>{/if}
         </p>
         {#if units.length > 0}
           <p class="badges hit-topics">
@@ -212,7 +228,7 @@
     {/each}
   </ol>
   {#if hits.length > visible.length}
-    <button class="link-button small more" type="button" onclick={() => (shown += PAGE)}>
+    <button class="link-button small more" type="button" onclick={showMore}>
       Show {Math.min(PAGE, hits.length - visible.length)} more
     </button>
   {/if}

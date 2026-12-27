@@ -48,7 +48,7 @@
     failed && query.trim() ? SEARCH_FAILED : !Results && query.trim() ? SEARCH_LOADING : status,
   );
 
-  /** ↓ and ↑ move between the box and the matches' links; Escape clears the box. */
+  /** ↓ and ↑ move between the box, "Practice all", the matches' links, and "Show more"; Escape clears the box. */
   function onKey(e: KeyboardEvent) {
     if (e.key === 'Escape' && query) {
       e.preventDefault();
@@ -57,7 +57,7 @@
       return;
     }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const stops = [input!, ...(root?.querySelectorAll<HTMLElement>('a.hit-link') ?? [])];
+    const stops = [input!, ...(root?.querySelectorAll<HTMLElement>('.practice-all button, a.hit-link, button.more') ?? [])];
     const i = stops.indexOf(document.activeElement as HTMLElement);
     if (i < 0 || stops.length < 2) return;
     e.preventDefault();
@@ -65,8 +65,8 @@
   }
 </script>
 
-<section class="find" aria-labelledby="find-label" onkeydown={onKey} bind:this={root}>
-  <label id="find-label" class="section-h" for="find-q">Find a question</label>
+<section class="find" role="search" aria-labelledby="find-h" onkeydown={onKey} bind:this={root}>
+  <h2 id="find-h" class="section-h"><label for="find-q">Find a question</label></h2>
   <input
     id="find-q"
     class="search-input"
@@ -91,9 +91,8 @@
   .find {
     margin-bottom: 1.25rem;
   }
-  .find > .section-h {
-    display: block;
-    font-weight: 700;
+  .find > .section-h label {
+    cursor: pointer;
   }
   .search-input {
     max-width: 40rem;

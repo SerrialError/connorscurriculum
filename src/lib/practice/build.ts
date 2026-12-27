@@ -88,10 +88,13 @@ export async function toPractice(subject: string, q: Question): Promise<Practice
   };
 }
 
-/** The question's words for search: prompt, choices, and parts as plain text (no explanation). */
+/**
+ * The question's words for search: prompt, choices, and parts as plain text (no explanation). A
+ * picture choice's text describes the picture for screen readers, and isn't searched.
+ */
 export async function searchEntry(q: Question): Promise<SearchEntry> {
   const prompt = await renderPlainText(q.data.prompt);
   const labeled = (items: { label: string; text: string }[]) => Promise.all(items.map(async (x) => ({ label: x.label, text: await renderPlainText(x.text) })));
-  if (q.data.type === 'mcq') return { id: q.id, prompt, choices: await labeled(q.data.choices.map((c) => ({ label: c.id, text: c.text }))) };
+  if (q.data.type === 'mcq') return { id: q.id, prompt, choices: await labeled(q.data.choices.map((c) => ({ label: c.id, text: c.image ? '' : c.text }))) };
   return { id: q.id, prompt, parts: await labeled(q.data.parts.map((p) => ({ label: p.label, text: p.prompt }))) };
 }

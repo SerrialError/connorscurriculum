@@ -16,7 +16,8 @@ const marked = (text: string, typed: string) => {
 
 describe('normalize', () => {
   it('ignores case, accents, and punctuation', () => {
-    expect(normalize('An Atwood’s machine: two blocks, one pulley!').text).toBe('an atwoods machine two blocks one pulley');
+    expect(normalize('An Atwood’s machine: two blocks, one pulley!').text).toBe('an atwood machine two blocks one pulley');
+    expect(normalize("Hess's law, don't").text).toBe('hess law dont');
     expect(normalize('Modèle  de  Bohr').text).toBe('modele de bohr');
   });
 
@@ -32,7 +33,9 @@ describe('normalize', () => {
   });
 
   it('drops TeX sub- and superscript marks', () => {
-    expect(normalize('μₖF_N').text).toBe('mu kfn');
+    // A subscript letter ends a symbol; a subscript digit doesn't (H₂O), nor a TeX one (Z_eff).
+    expect(normalize('μₖF_N').text).toBe('mu k fn');
+    expect(normalize('Z_eff and μ_k').text).toBe('zeff and mu k');
     expect(normalize('H_2O and v^2').text).toBe('h2o and v2');
   });
 
@@ -53,7 +56,8 @@ describe('parseQuery', () => {
   });
 
   it('leaves out filler words, unless that leaves nothing', () => {
-    expect(parseQuery('the Atwood machine one').words).toEqual(['atwood', 'machine']);
+    expect(parseQuery('the Atwood machine one')).toMatchObject({ words: ['atwood', 'machine'], phrase: 'atwood machine' });
+    expect(parseQuery('the speed of light').phrase).toBe('speed of light');
     expect(parseQuery('the one').words).toEqual(['the', 'one']);
   });
 
@@ -101,9 +105,44 @@ describe('searchQuestions', () => {
     expect(ids('ATWOOD')).toEqual(['phys-02-001', 'phys-02-002']);
   });
 
-  it('needs every word', () => {
-    expect(ids('atwood ramp')).toEqual(['phys-02-002']);
-    expect(ids('atwood xylophone')).toEqual([]);
+  it('lists questions with every word, and only those when the missing word is the rarer one', () => {
+    // "ramp" is rarer than "atwood", so a question with only "atwood" isn't close enough.
+    expect(searchQuestions(index, parseQuery('atwood ramp'))).toMatchObject([{ id: 'phys-02-002', missing: [] }]);
+  });
+
+  it('adds questions with the rarest words when few have them all', () => {
+    // A word no question has (a typo) weighs nothing.
+    expect(searchQuestions(index, parseQuery('atwood xylophone'))).toMatchObject([
+      { id: 'phys-02-001', missing: ['xylophone'] },
+      { id: 'phys-02-002', missing: ['xylophone'] },
+    ]);
+    // "block" is in three prompts and "hang" in one, so "hang" alone is enough, "block" alone isn't.
+    expect(ids('hanging blocks')).toEqual(['phys-02-001']);
+    expect(ids('hang ramp')).toEqual(['phys-02-001', 'phys-02-002']);
+  });
+
+  it('adds questions with a rare word', () => {
+    const idx = [
+      toSearchable({ id: 'x-1', prompt: 'An Atwood machine hangs two blocks.' }),
+      toSearchable({ id: 'x-2', prompt: 'An Atwood setup in an elevator.' }),
+      ...Array.from({ length: 200 }, (_, i) => toSearchable({ id: `y-${i}`, prompt: 'A block on a ramp.' })),
+    ];
+    expect(searchQuestions(idx, parseQuery('atwood machine'))).toMatchObject([
+      { id: 'x-1', missing: [] },
+      { id: 'x-2', missing: ['machine'] },
+    ]);
+    // "block" is in most questions: a question with only it isn't close.
+    expect(searchQuestions(idx, parseQuery('blocks elevator')).map((h) => h.id)).toEqual(['x-2']);
+  });
+
+  it('tries a word without a common ending', () => {
+    expect(ids('ramps')).toEqual(['phys-02-002']);
+    expect(ids('decomposed')).toEqual(['chem-05-002']);
+  });
+
+  it('matches a short word only at the start of a word', () => {
+    const idx = [toSearchable({ id: 'x-1', prompt: 'Friction acts.' }), toSearchable({ id: 'x-2', prompt: 'A box on a ramp.' })];
+    expect(searchQuestions(idx, parseQuery('on')).map((h) => h.id)).toEqual(['x-2']);
   });
 
   it('ranks prompt matches above choice matches, and whole phrases higher', () => {
@@ -120,9 +159,10 @@ describe('searchQuestions', () => {
   it('matches formulas however they are typed', () => {
     // H₂O₂ has "h2o" too, but not as a whole word: it comes after.
     for (const typed of ['H2O', 'h₂o', '\\ce{H2O}', 'H2O.', 'H_2O']) expect(ids(typed)).toEqual(['chem-03-001', 'chem-05-002']);
-    for (const typed of ['F_N', 'FN', 'μ_k F_N']) expect(ids(typed)).toEqual(['phys-02-003']);
+    for (const typed of ['F_N', 'FN', 'μ_k F_N', 'mu_k F_N', '\\mu_k', 'μk']) expect(ids(typed)).toEqual(['phys-02-003']);
     for (const typed of ['ΔH°', 'delta H', '\\Delta H']) expect(ids(typed)).toContain('chem-05-001');
     expect(ids('SO2')).toEqual(['chem-09-sg-12']);
+    expect(ids("Atwood's machine")).toEqual(['phys-02-001']);
   });
 
   it('matches a one-letter word only at the start of a word', () => {
@@ -132,7 +172,7 @@ describe('searchQuestions', () => {
   });
 
   it('finds a question by its id, or the end of it', () => {
-    expect(searchQuestions(index, parseQuery('chem-09-sg-12'))).toEqual([{ id: 'chem-09-sg-12', extras: [], byId: true }]);
+    expect(searchQuestions(index, parseQuery('chem-09-sg-12'))).toEqual([{ id: 'chem-09-sg-12', extras: [], byId: true, missing: [] }]);
     expect(ids('09-sg-12')).toEqual(['chem-09-sg-12']);
     expect(ids('phys-02')).toEqual(['phys-02-001', 'phys-02-002', 'phys-02-003']);
     expect(ids('chem 09 sg 12')).toEqual(['chem-09-sg-12']);
@@ -142,7 +182,7 @@ describe('searchQuestions', () => {
     const idx = [toSearchable({ id: 'chem-05-hess-reverse', prompt: 'Reverse the first reaction.' }), toSearchable({ id: 'chem-05-other', prompt: 'Use Hess’s law.' })];
     // The question that names it in its text comes first.
     expect(searchQuestions(idx, parseQuery('hess')).map((h) => h.id)).toEqual(['chem-05-other', 'chem-05-hess-reverse']);
-    expect(searchQuestions(idx, parseQuery('hess reverse'))[0]).toEqual({ id: 'chem-05-hess-reverse', extras: [], byId: false });
+    expect(searchQuestions(idx, parseQuery('hess reverse'))[0]).toEqual({ id: 'chem-05-hess-reverse', extras: [], byId: false, missing: [] });
   });
 
   it('ignores filler words', () => {
@@ -164,6 +204,12 @@ describe('matchRanges', () => {
     expect(marked('2 mol H₂O', 'h2o')).toBe('2 mol [H₂O]');
     expect(marked('ΔH° = −92 kJ', 'delta')).toBe('[Δ]H° = −92 kJ');
     expect(marked('ΔH° = −92 kJ', 'ΔH')).toBe('[ΔH]° = −92 kJ');
+  });
+
+  it('marks only the phrase where it is whole, and short words only at the start of a word', () => {
+    expect(marked('ΔH and ΔE', 'delta h')).toBe('[ΔH] and ΔE');
+    expect(marked('Friction on a ramp', 'block on')).toBe('Friction [on] a ramp');
+    expect(marked('An inclined plane', 'incline')).toBe('An [incline]d plane');
   });
 
   it('marks a one-letter word only as part of the whole phrase', () => {

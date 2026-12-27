@@ -2,11 +2,13 @@
 // The practice page loads a search index once the student starts typing (practice/search.json,
 // built by build.ts searchEntry): each question's prompt, choices, and FRQ parts as plain text,
 // math written out ("H₂O", "Δx = ∫v dt"). Matching is forgiving: case, accents, subscripts and
-// superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H), TeX typed
-// into the box (\ce{H2O}, Fe^{3+}), and punctuation are all ignored. One-letter words (the "H"
-// in "delta H") only match at the start of a word, and aren't highlighted on their own. Filler
-// words ("the Atwood machine one") are left out, and the words in a question's id count too
-// ("hess" finds apchem-05-hess-reverse-double).
+// superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H, μ_k = "mu_k"),
+// TeX typed into the box (\ce{H2O}, Fe^{3+}), possessives ("Atwood's" = "Atwood"), common word
+// endings ("inclined" finds "incline"), and punctuation are all ignored. Words of one or two
+// letters (the "H" in "delta H") only match at the start of a word. Filler words ("the Atwood
+// machine one") are left out, and the words in a question's id count too ("hess" finds
+// apchem-05-hess-reverse-double). When few questions have every word, those with the rarest of
+// them follow (so "Hess's law" finds the Hess's law questions, though few say "law").
 
 /** A choice or an FRQ part: its label ("a") and text. */
 export interface Labeled {
@@ -38,13 +40,18 @@ const GREEK: Record<string, string> = {
 };
 const KEEP = /[\p{L}\p{N}]/u;
 const MARK = /\p{M}/u;
-/** Dropped without a space: apostrophes ("Atwood's"), and TeX's sub- and superscript marks ("F_N", "v^2"). */
+const APOSTROPHE = /['’ʼ]/;
+/** Dropped without a space: apostrophes ("don't"), and TeX's sub- and superscript marks ("F_N", "v^2"). */
 const DROP = /['’ʼ_^]/;
+/** Subscript letters (ₖ in μₖ, ₛ, ₓ). */
+const SUB_LETTER = /[ₐ-ₜᵢ-ᵪ]/;
 
 /**
  * Lower case, without accents, subscripts and superscripts as plain digits and signs, Greek letters
- * spelled out as words ("ΔH" → "delta h"), apostrophes and `_` `^` dropped ("Atwood's" → "atwoods",
- * "F_N" → "fn"), and other punctuation as single spaces. A "." or "," between digits stays ("9.8").
+ * spelled out as words ("ΔH" → "delta h"), a possessive "'s" dropped ("Atwood's" → "atwood"), other
+ * apostrophes and `_` `^` dropped ("F_N" → "fn", "H_2O" → "h2o"), and other punctuation as single
+ * spaces. A letter after a subscript letter starts a new word ("μₖF_N" → "mu k fn"), but not after a
+ * subscript digit ("H₂O" → "h2o") or a TeX one, which may be a whole word ("Z_eff" → "zeff"). A "." or "," between digits stays ("9.8").
  */
 export function normalize(s: string): Normalized {
   let text = '';
@@ -57,16 +64,26 @@ export function normalize(s: string): Normalized {
   };
   const chars = [...s];
   let at = 0;
+  /** The last character was a subscript letter: a letter now starts a new word. */
+  let afterSub = false;
   for (let k = 0; k < chars.length; k++) {
     const c = chars[k]!;
     const i = at;
     at += c.length;
+    const prevSub = afterSub;
+    afterSub = SUB_LETTER.test(c);
+    if (APOSTROPHE.test(c) && /^s$/i.test(chars[k + 1] ?? '') && !KEEP.test(chars[k + 2] ?? '')) {
+      at += 1;
+      k++;
+      continue;
+    }
     if (DROP.test(c)) continue;
     if ((c === '.' || c === ',') && /\d/.test(chars[k - 1] ?? '') && /\d/.test(chars[k + 1] ?? '')) {
       text += '.';
       from.push(i);
       continue;
     }
+    if (prevSub && /\p{L}/u.test(c)) space(i);
     for (const d of c.normalize('NFKD').toLowerCase()) {
       if (MARK.test(d)) continue;
       const out = GREEK[d] ?? (KEEP.test(d) ? d : null);
@@ -91,6 +108,8 @@ export function normalize(s: string): Normalized {
 
 /** TeX commands that only lay math out: typed into the box, they're dropped ("\ce{H2O}" → "H2O"). */
 const TEX_LAYOUT = /\\(?:ce|pu|text|textrm|mathrm|mathbf|mathit|operatorname|rm|bf|left|right|frac|dfrac|tfrac|sqrt|vec|hat|bar|overline|overrightarrow|displaystyle|cdot|times|quad|qquad|degree|circ)(?![a-z])/gi;
+/** A Greek letter's name before a TeX subscript or superscript ("mu_k"), read like the letter (μ_k → "mu k"). */
+const GREEK_SUB = new RegExp(`(${[...new Set(Object.values(GREEK))].join('|')})(?=[_^])`, 'g');
 
 /** What a student typed, ready to match. */
 export interface Query {
@@ -115,12 +134,23 @@ const FILLER = new Set(['the', 'a', 'an', 'of', 'one', 'ones', 'that', 'which', 
 export function parseQuery(typed: string): Query {
   const raw = typed.trim().toLowerCase();
   // "\Delta" reads as "delta" once the backslash is dropped; the layout commands go, and so do
-  // braces ("Fe^{3+}" → "Fe3+").
-  const { text } = normalize(raw.replace(TEX_LAYOUT, ' ').replace(/\}\s*\{/g, ' ').replace(/[\\$]/g, ' ').replace(/[{}]/g, ''));
-  const typedWords = [...new Set(text.split(' ').filter(Boolean))];
-  const kept = typedWords.filter((w) => !FILLER.has(w));
-  const words = kept.length ? kept : typedWords;
-  const phrase = text.length >= MIN_QUERY ? text : '';
+  // braces ("Fe^{3+}" → "Fe3+"). A typed "x" between numbers is a times sign ("6.02 x 10^23").
+  const tex = raw
+    .replace(TEX_LAYOUT, ' ')
+    .replace(GREEK_SUB, '$1 ')
+    .replace(/(\d)\s*[x*]\s*(?=\d)/g, '$1 ')
+    .replace(/\}\s*\{/g, ' ')
+    .replace(/[\\$]/g, ' ')
+    .replace(/[{}]/g, '');
+  const { text } = normalize(tex);
+  const all = text.split(' ').filter(Boolean);
+  const kept = all.filter((w) => !FILLER.has(w));
+  const words = [...new Set(kept.length ? kept : all)];
+  // The phrase without filler at either end ("the Atwood machine one" → "atwood machine"), but
+  // with it in between ("speed of light").
+  const first = all.findIndex((w) => !FILLER.has(w));
+  const last = all.findLastIndex((w) => !FILLER.has(w));
+  const phrase = text.length >= MIN_QUERY ? (first < 0 ? text : all.slice(first, last + 1).join(' ')) : '';
   return { words: phrase ? words : [], phrase, id: /^[a-z0-9-]*-[a-z0-9-]*$/.test(raw) && /[a-z0-9]/.test(raw) ? raw : null };
 }
 
@@ -147,21 +177,49 @@ export interface SearchHit {
   extras: number[];
   /** Found by its id. */
   byId: boolean;
+  /** The words it doesn't have: none, or (listed after those with every word) the more common ones. */
+  missing: string[];
+}
+
+/** Words this short count only at the start of a word: "on" isn't in "friction". */
+const SHORT = 2;
+/** Endings tried off a word that isn't found: "inclined" → "incline", "planes" → "plane". */
+const ENDINGS = ['ing', 'es', 'ed', 's', 'd'];
+/** Fewer complete matches than this, and questions with only the rarest words follow them. */
+const FEW = 10;
+
+/** A typed word, then shorter forms of it (without a common ending), each at least 4 letters. */
+function forms(word: string): string[] {
+  if (/\d/.test(word)) return [word];
+  return [word, ...ENDINGS.filter((e) => word.endsWith(e) && word.length - e.length >= 4).map((e) => word.slice(0, -e.length))];
 }
 
 const startsWord = (text: string, at: number) => at === 0 || text[at - 1] === ' ';
 const endsWord = (text: string, at: number) => at === text.length || text[at] === ' ';
 
 /**
- * How well a word matches a text: 4 as a whole word ("h2o" in "h2o"), 3 at the start of one (in
- * "h2o2"), 1 inside one, 0 not at all. A one-letter word counts only at the start of a word.
+ * Where a typed word is in normalized text, as [start, length, score]: 4 as a whole word ("h2o" in
+ * "h2o"), 3 at the start of one ("h2o" in "h2o2", or a shorter form like "incline" in "inclined"),
+ * 1 inside one. Short words and shorter forms count only at the start of a word.
  */
+function* occurrences(text: string, word: string): Generator<[number, number, number]> {
+  const all = forms(word);
+  for (let n = 0; n < all.length; n++) {
+    const f = all[n]!;
+    for (let i = text.indexOf(f); i >= 0; i = text.indexOf(f, i + 1)) {
+      const start = startsWord(text, i);
+      if (!start && (f.length <= SHORT || n > 0)) continue;
+      yield [i, f.length, start ? (n === 0 && endsWord(text, i + f.length) ? 4 : 3) : 1];
+    }
+  }
+}
+
+/** How well a word matches a text: its best occurrence's score, or 0. */
 function wordScore(text: string, word: string): number {
   let best = 0;
-  for (let i = text.indexOf(word); i >= 0 && best < 4; i = text.indexOf(word, i + 1)) {
-    const start = startsWord(text, i);
-    if (!start && word.length === 1) continue;
-    best = Math.max(best, start ? (endsWord(text, i + word.length) ? 4 : 3) : 1);
+  for (const [, , score] of occurrences(text, word)) {
+    best = Math.max(best, score);
+    if (best === 4) break;
   }
   return best;
 }
@@ -169,20 +227,27 @@ function wordScore(text: string, word: string): number {
 /**
  * The questions matching `query`, best first: an id match, then questions with the whole phrase,
  * then those with the most words at the start of a word, prompt matches counting double (and the
- * id's words least: they only find a question its text doesn't name). Ties keep
- * the index's order (by chapter, as the questions are listed).
+ * id's words least: they only find a question its text doesn't name). Ties keep the index's order
+ * (by chapter, as the questions are listed). If fewer than FEW questions have every word, those
+ * with some of them follow: with a rare word (in fewer than FEW questions, and under 1 in 20: "atwood"), or at least half
+ * the query's weight, a word weighing more the fewer questions have it. So "Hess's law" lists the
+ * questions on Hess's law, not every question with "law".
  */
 export function searchQuestions(index: Searchable[], query: Query): SearchHit[] {
-  const scored: { hit: SearchHit; score: number; order: number }[] = [];
+  type Scored = { hit: SearchHit; score: number; order: number; found: boolean[] };
+  const complete: Scored[] = [];
+  const partial: Scored[] = [];
+  /** How many questions have each word. */
+  const counts = query.words.map(() => 0);
   index.forEach((q, order) => {
     if (query.id && q.id.includes(query.id)) {
-      scored.push({ hit: { id: q.id, extras: [], byId: true }, score: q.id === query.id ? 1e6 : 1e5, order });
+      complete.push({ hit: { id: q.id, extras: [], byId: true, missing: [] }, score: q.id === query.id ? 1e6 : 1e5, order, found: [] });
       return;
     }
     if (!query.words.length) return;
     let score = 0;
     const extras = new Set<number>();
-    for (const w of query.words) {
+    const found = query.words.map((w, k) => {
       const inPrompt = wordScore(q.prompt, w);
       let best = 0;
       q.extras.forEach((t, i) => {
@@ -191,37 +256,56 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
         best = Math.max(best, s);
       });
       const inId = inPrompt || best ? 0 : wordScore(q.idWords, w);
-      if (!inPrompt && !best && !inId) return;
+      if (!inPrompt && !best && !inId) return false;
+      counts[k]!++;
       score += inPrompt * 2 + best + inId / 4;
-    }
+      return true;
+    });
+    if (!found.includes(true)) return;
     if (query.words.length > 1) {
       if (q.prompt.includes(query.phrase)) score += 20;
       else if (q.extras.some((t) => t.includes(query.phrase))) score += 10;
     }
-    scored.push({ hit: { id: q.id, extras: [...extras].sort((a, b) => a - b), byId: false }, score, order });
+    const missing = query.words.filter((_, k) => !found[k]);
+    (missing.length ? partial : complete).push({ hit: { id: q.id, extras: [...extras].sort((a, b) => a - b), byId: false, missing }, score, order, found });
   });
-  return scored.sort((a, b) => b.score - a.score || a.order - b.order).map((s) => s.hit);
+  const byScore = (a: Scored, b: Scored) => b.score - a.score || a.order - b.order;
+  complete.sort(byScore);
+  // An id match is what was looked for: nothing close to it is worth adding.
+  if (complete.length >= FEW || !partial.length || complete.some((s) => s.hit.byId)) return complete.map((s) => s.hit);
+  // A word nobody has weighs nothing (a typo, or a word no question uses).
+  const weights = counts.map((n) => (n ? Math.log((index.length + 1) / n) : 0));
+  const total = weights.reduce((a, b) => a + b, 0);
+  const weight = (s: Scored) => s.found.reduce((sum, f, k) => sum + (f ? weights[k]! : 0), 0);
+  const rare = (s: Scored) => s.found.some((f, k) => f && counts[k]! < Math.min(FEW, index.length / 20));
+  const close = partial
+    .map((s) => ({ s, w: weight(s) }))
+    .filter(({ s, w }) => rare(s) || (w > 0 && w >= total / 2))
+    .sort((a, b) => b.w - a.w || byScore(a.s, b.s))
+    .map(({ s }) => s.hit);
+  return [...complete.map((s) => s.hit), ...close];
 }
 
 /**
  * Where the query's words are in `text` (any text, not normalized), as [start, end) ranges in it,
- * sorted and merged: what the results list highlights.
+ * sorted and merged: what the results list highlights. Where the whole phrase is, only it is marked
+ * (so "delta H" doesn't also mark the Δ of a ΔE); otherwise each word, but never a lone letter.
  */
 export function matchRanges(text: string, query: Query): [number, number][] {
   if (!query.words.length) return [];
   const { text: norm, from } = normalize(text);
-  const ranges: [number, number][] = [];
-  // The whole phrase too, so "Atwood machine" is one highlight, not two. A one-letter word alone
-  // would light up every "h" in the text.
-  const words = query.words.filter((w) => w.length > 1);
-  for (const w of query.words.length > 1 ? [query.phrase, ...words] : words) {
-    for (let i = norm.indexOf(w); i >= 0; i = norm.indexOf(w, i + 1)) {
-      const last = i + w.length - 1;
-      // The end is just past the last original character used (a "₂" is one character, a "Δ" gives five).
-      const end = from[last]! + ([...text.slice(from[last]!)][0]?.length ?? 1);
-      ranges.push([from[i]!, end]);
-    }
+  const spans: [number, number][] = [];
+  if (query.words.length > 1) {
+    for (let i = norm.indexOf(query.phrase); i >= 0; i = norm.indexOf(query.phrase, i + 1)) spans.push([i, query.phrase.length]);
   }
+  if (!spans.length) {
+    for (const w of query.words) if (w.length > 1) for (const [i, length] of occurrences(norm, w)) spans.push([i, length]);
+  }
+  const ranges = spans.map(([i, length]): [number, number] => {
+    const last = from[i + length - 1]!;
+    // The end is just past the last original character used (a "₂" is one character, a "Δ" gives five).
+    return [from[i]!, last + ([...text.slice(last)][0]?.length ?? 1)];
+  });
   ranges.sort((a, b) => a[0] - b[0]);
   const merged: [number, number][] = [];
   for (const r of ranges) {

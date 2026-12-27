@@ -22,6 +22,8 @@ You can help in a few ways:
 - **Check the chemistry.** Work every number in an example or explanation before you submit it.
 - **Credit people.** Put your name in `authors`. If you're typing up someone else's notes, they're
   the author. Material whose creator you can't name doesn't go on the site.
+- **Follow the class notes.** Each class has a page on what's in scope and how it's taught:
+  [AP Chemistry](docs/classes/apchem.md) and [AP Physics C: Mechanics](docs/classes/apphysc-mech.md).
 
 ## Using the editor (CMS)
 

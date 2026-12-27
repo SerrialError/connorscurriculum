@@ -91,6 +91,7 @@ export async function toPractice(subject: string, q: Question): Promise<Practice
 /** The question's words for search: prompt, choices, and parts as plain text (no explanation). */
 export async function searchEntry(q: Question): Promise<SearchEntry> {
   const prompt = await renderPlainText(q.data.prompt);
-  if (q.data.type === 'mcq') return { id: q.id, prompt, choices: await Promise.all(q.data.choices.map((c) => renderPlainText(c.text))) };
-  return { id: q.id, prompt, parts: await Promise.all(q.data.parts.map((p) => renderPlainText(p.prompt))) };
+  const labeled = (items: { label: string; text: string }[]) => Promise.all(items.map(async (x) => ({ label: x.label, text: await renderPlainText(x.text) })));
+  if (q.data.type === 'mcq') return { id: q.id, prompt, choices: await labeled(q.data.choices.map((c) => ({ label: c.id, text: c.text }))) };
+  return { id: q.id, prompt, parts: await labeled(q.data.parts.map((p) => ({ label: p.label, text: p.prompt }))) };
 }

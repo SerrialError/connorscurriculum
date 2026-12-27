@@ -71,6 +71,10 @@ export function describeScope(f: Filters, tests: PracticeTest[], everything = AL
   return parts.length ? parts.join(' · ') : everything;
 }
 
+/** "Find a question" while its search loads, and when it can't. */
+export const SEARCH_LOADING = 'Loading questions…';
+export const SEARCH_FAILED = 'Could not load the questions to search. Check your connection and try again.';
+
 /** What a set of questions found with "Find a question" is from: 'Search “atwood”'. */
 export const searchScope = (q: string): string => `Search “${q.trim()}”`;
 

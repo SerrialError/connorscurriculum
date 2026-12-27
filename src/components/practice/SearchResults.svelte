@@ -1,16 +1,29 @@
+<script lang="ts" module>
+  import type { SearchEntry, Searchable } from '../../lib/practice/search';
+
+  /**
+   * Kept while the page is open, so coming back from a set (Back, "← Search") lists the matches
+   * at once, in the same place: the index, and what was last started from the list.
+   */
+  let cached: { entries: SearchEntry[]; index: Searchable[] } | null = null;
+  let started: { query: string; target: string; shown: number } | null = null;
+</script>
+
 <script lang="ts">
   // The matches for "Find a question" (QuestionSearch, which loads this component when the box is
-  // first used, so the practice page doesn't carry it). Fetches the search index (search.json),
-  // lists the best matches with their text, math included, and the search's words marked (each
-  // match's text loads with its chapter, QuestionText), and says what it found in `status`.
-  import { highlight } from '../../lib/practice/highlight';
-  import { DIFFICULTY_LABELS, TYPE_LABELS } from '../../lib/practice/labels';
-  import type { QuestionText } from '../../lib/practice/question-text';
-  import { type SearchEntry, type Searchable, MIN_QUERY, parseQuery, searchQuestions, toSearchable } from '../../lib/practice/search';
+  // first used, so the practice page doesn't carry it). Fetches the search index (search.json)
+  // once something is typed, lists the best matches with their text, math included, and the
+  // search's words marked (each match's text loads with its chapter, QuestionText), and says what
+  // it found in `status`. Back from a set started here puts focus back where it was.
+  import { tick } from 'svelte';
   import { emptyFilters } from '../../lib/practice/filters';
+  import { highlight } from '../../lib/practice/highlight';
+  import { DIFFICULTY_LABELS, SEARCH_FAILED, SEARCH_LOADING, TYPE_LABELS } from '../../lib/practice/labels';
+  import type { QuestionText } from '../../lib/practice/question-text';
+  import { MIN_QUERY, parseQuery, searchQuestions, toSearchable } from '../../lib/practice/search';
   import type { QuestionMeta } from '../../lib/practice/types';
   import { setToQuery } from '../../lib/practice/url';
-  import { plural } from '../../lib/text';
+  import { plural, truncate } from '../../lib/text';
   import { getCourse } from './context';
 
   interface Props {
@@ -31,27 +44,26 @@
   const PAGE = 10;
   /** The most "Practice all" starts at once. */
   const MAX_SET = 50;
+  /** "Practice all" as a focus target (the others are question ids). */
+  const ALL = '';
 
-  let entries = $state.raw<SearchEntry[] | null>(null);
-  let index = $state.raw<Searchable[]>([]);
+  let data = $state.raw(cached);
   let failed = $state(false);
   /** Bumped when a chapter's text arrives, so its matches show their rendered text. */
   let loaded = $state(0);
+  let root = $state<HTMLElement | null>(null);
 
   const byId = new Map(all.map((q) => [q.id, q]));
-  const entryById = $derived(new Map((entries ?? []).map((e) => [e.id, e])));
+  const entryById = $derived(new Map((data?.entries ?? []).map((e) => [e.id, e])));
   const parsed = $derived(parseQuery(query));
   const searching = $derived(parsed.words.length > 0 || parsed.id !== null);
-  const hits = $derived(entries && searching ? searchQuestions(index, parsed) : []);
-  /** How many matches show: back to one page whenever the search changes. */
-  let shown = $derived.by(() => {
-    void parsed;
-    return PAGE;
-  });
+  const hits = $derived(data && searching ? searchQuestions(data.index, parsed) : []);
+  /** How many matches show: one page whenever the search changes (or as many as before a set started from them). */
+  let shown = $derived.by(() => (started?.query === parsed.phrase + parsed.id ? started.shown : PAGE));
   const visible = $derived(hits.slice(0, shown));
   const toPractice = $derived(hits.slice(0, MAX_SET).map((h) => h.id));
 
-  /** The search index; after a failed fetch, the next change to the box tries again. */
+  /** The search index, once; after a failed fetch, the next change to the box tries again. */
   let loading: Promise<void> | null = null;
   function load() {
     loading ??= fetch(searchIndex)
@@ -59,9 +71,8 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<SearchEntry[]>;
       })
-      .then((list) => {
-        index = list.map(toSearchable);
-        entries = list;
+      .then((entries) => {
+        data = cached = { entries, index: entries.map(toSearchable) };
         failed = false;
       })
       .catch(() => {
@@ -70,8 +81,7 @@
       });
   }
   $effect(() => {
-    void query;
-    if (!entries) load();
+    if (query.trim() && !data) load();
   });
 
   /** The shown matches' text, once their chapters have loaded. */
@@ -86,33 +96,51 @@
     for (const n of missing) text.load(n).then(() => loaded++, () => {});
   });
 
+  // Back from a set started here: focus what started it, in view.
+  $effect(() => {
+    if (!started || !visible.length || started.query !== parsed.phrase + parsed.id) return;
+    const { target } = started;
+    started = null;
+    void tick().then(() => {
+      const el = root?.parentElement?.querySelector<HTMLElement>(target === ALL ? '.practice-all button' : `a.hit-link[data-id="${CSS.escape(target)}"]`);
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: 'center' });
+    });
+  });
+
+  function practice(ids: string[], target: string) {
+    started = { query: parsed.phrase + parsed.id, target, shown };
+    onfound(ids);
+  }
+
   /** A plain click on a match's link practices it here; a middle click or Ctrl-click opens a new tab. */
   function open(e: MouseEvent, id: string) {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    onfound([id]);
+    practice([id], id);
   }
 
   const link = (id: string) => setToQuery({ filters: emptyFilters(), exam: false, seed: null, ids: [id], q: query.trim() });
 
   /** Rendered text (or the plain text until its chapter loads), with the search's words marked. */
-  const marked = (html: string | undefined, plain: string) => (el: HTMLElement) => {
+  const marked = (html: string | undefined, plain: string, mark = true) => (el: HTMLElement) => {
     if (html === undefined) el.textContent = plain;
     else el.innerHTML = html;
-    highlight(el, parsed);
+    if (mark) highlight(el, parsed);
   };
 
   $effect(() => {
-    status = failed
-      ? 'Could not load the questions to search. Check your connection and try again.'
-      : !searching
-        ? query.trim()
-          ? `Type at least ${MIN_QUERY} letters.`
-          : ''
-        : !entries
-          ? 'Loading questions…'
+    const typed = truncate(query.trim(), 40);
+    status = !searching
+      ? query.trim()
+        ? `Type at least ${MIN_QUERY} letters.`
+        : ''
+      : failed
+        ? SEARCH_FAILED
+        : !data
+          ? SEARCH_LOADING
           : hits.length === 0
-            ? `No questions match “${query.trim()}”. Try fewer or different words.`
+            ? `No questions match “${typed}”. Try fewer or different words.`
             : hits.length > visible.length
               ? `${plural(hits.length, 'question')} match. Showing the best ${visible.length}.`
               : `${plural(hits.length, 'question')} ${hits.length === 1 ? 'matches' : 'match'}.`;
@@ -121,14 +149,14 @@
 
 {#if hits.length > 1}
   <p class="practice-all">
-    <button class="button small" type="button" onclick={() => onfound(toPractice)}>
+    <button class="button small" type="button" onclick={() => practice(toPractice, ALL)}>
       {hits.length <= MAX_SET ? `Practice all ${hits.length}` : `Practice the best ${MAX_SET}`}
     </button>
   </p>
 {/if}
 
 {#if visible.length > 0}
-  <ol id="find-results" class="plain-list hits">
+  <ol id="find-results" class="plain-list hits" bind:this={root}>
     {#each visible as hit (hit.id)}
       {@const meta = byId.get(hit.id)!}
       {@const entry = entryById.get(hit.id)!}
@@ -147,25 +175,32 @@
             {/each}
           </p>
         {/if}
-        <div class="hit-prompt" {@attach marked(full?.promptHtml, entry.prompt)}></div>
+        <!-- Found by its id: the id is what matched, so the text isn't marked. -->
+        <div class="hit-prompt" id={`hit-${hit.id}`} {@attach marked(full?.promptHtml, entry.prompt, !hit.byId)}></div>
         {#each hit.extras.slice(0, 2) as i (i)}
-          {#if full?.type === 'mcq' || entry.choices}
+          {#if entry.choices}
             {@const c = full?.type === 'mcq' ? full.choices[i] : undefined}
             <p class="hit-extra small">
-              <span class="extra-label">Choice {(c?.id ?? 'abcdefgh'[i]!).toUpperCase()}</span>
-              <span {@attach marked(c?.html, entry.choices?.[i] ?? '')}></span>
+              <span class="extra-label">Choice {entry.choices[i]!.label.toUpperCase()}</span>
+              <span {@attach marked(c?.html, entry.choices[i]!.text)}></span>
             </p>
-          {:else}
+          {:else if entry.parts}
             {@const p = full?.type === 'frq' ? full.parts[i] : undefined}
             <div class="hit-extra small">
-              <span class="extra-label">Part {p?.label ?? i + 1}</span>
-              <div {@attach marked(p?.promptHtml, entry.parts?.[i] ?? '')}></div>
+              <span class="extra-label">Part {entry.parts[i]!.label}</span>
+              <div {@attach marked(p?.promptHtml, entry.parts[i]!.text)}></div>
             </div>
           {/if}
         {/each}
         <p class="hit-foot">
-          <a class="hit-link" href={link(hit.id)} onclick={(e) => open(e, hit.id)}>Practice this question <span aria-hidden="true">→</span></a>
-          <span class="hit-id small muted" class:found={hit.byId}>{hit.id}</span>
+          <a class="hit-link" href={link(hit.id)} data-id={hit.id} aria-describedby={`hit-${hit.id}`} onclick={(e) => open(e, hit.id)}>
+            Practice this question <span aria-hidden="true">→</span>
+          </a>
+          {#if hit.byId}
+            <mark class="hit-id small">{hit.id}</mark>
+          {:else}
+            <span class="hit-id small muted">{hit.id}</span>
+          {/if}
         </p>
       </li>
     {/each}
@@ -239,10 +274,6 @@
   }
   .hit-id {
     overflow-wrap: anywhere;
-  }
-  .hit-id.found {
-    color: var(--text);
-    font-weight: 600;
   }
   .more {
     margin-top: 0.5rem;

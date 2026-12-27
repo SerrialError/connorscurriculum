@@ -1,18 +1,25 @@
 // Finding practice questions by their words or id (the "Find a question" box on the setup screen).
-// The practice page loads a search index once the student starts typing (questions/search.json,
+// The practice page loads a search index once the student starts typing (practice/search.json,
 // built by build.ts searchEntry): each question's prompt, choices, and FRQ parts as plain text,
 // math written out ("H₂O", "Δx = ∫v dt"). Matching is forgiving: case, accents, subscripts and
-// superscripts (H₂O = H2O), Greek letters by name (ΔH = "delta H" = \Delta H), TeX typed into
-// the box (\ce{H2O}, \frac{1}{2}), and punctuation are all ignored.
+// superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H), TeX typed
+// into the box (\ce{H2O}, Fe^{3+}), and punctuation are all ignored. One-letter words (the "H"
+// in "delta H") only match at the start of a word, and aren't highlighted on their own.
+
+/** A choice or an FRQ part: its label ("a") and text. */
+export interface Labeled {
+  label: string;
+  text: string;
+}
 
 /** One question in the search index. */
 export interface SearchEntry {
   id: string;
   prompt: string;
   /** Multiple-choice choices, in order. */
-  choices?: string[];
-  /** Free-response part prompts, in order. */
-  parts?: string[];
+  choices?: Labeled[];
+  /** Free-response parts, in order. */
+  parts?: Labeled[];
 }
 
 /** Text normalized for matching, with where each of its characters came from in the original. */
@@ -29,12 +36,13 @@ const GREEK: Record<string, string> = {
 };
 const KEEP = /[\p{L}\p{N}]/u;
 const MARK = /\p{M}/u;
-const APOSTROPHE = /['’ʼ]/;
+/** Dropped without a space: apostrophes ("Atwood's"), and TeX's sub- and superscript marks ("F_N", "v^2"). */
+const DROP = /['’ʼ_^]/;
 
 /**
  * Lower case, without accents, subscripts and superscripts as plain digits and signs, Greek letters
- * spelled out, apostrophes dropped ("Atwood's" → "atwoods"), and other punctuation as single spaces.
- * A "." or "," between digits stays ("9.8").
+ * spelled out as words ("ΔH" → "delta h"), apostrophes and `_` `^` dropped ("Atwood's" → "atwoods",
+ * "F_N" → "fn"), and other punctuation as single spaces. A "." or "," between digits stays ("9.8").
  */
 export function normalize(s: string): Normalized {
   let text = '';
@@ -51,7 +59,7 @@ export function normalize(s: string): Normalized {
     const c = chars[k]!;
     const i = at;
     at += c.length;
-    if (APOSTROPHE.test(c)) continue;
+    if (DROP.test(c)) continue;
     if ((c === '.' || c === ',') && /\d/.test(chars[k - 1] ?? '') && /\d/.test(chars[k + 1] ?? '')) {
       text += '.';
       from.push(i);
@@ -64,10 +72,12 @@ export function normalize(s: string): Normalized {
         space(i);
         continue;
       }
+      if (GREEK[d]) space(i);
       for (const o of out) {
         text += o;
         from.push(i);
       }
+      if (GREEK[d]) space(i);
     }
   }
   if (text.endsWith(' ')) {
@@ -77,7 +87,7 @@ export function normalize(s: string): Normalized {
   return { text, from };
 }
 
-/** TeX commands that only lay math out: typed into the box, they're dropped ("\frac{1}{2}" → "1 2"). */
+/** TeX commands that only lay math out: typed into the box, they're dropped ("\ce{H2O}" → "H2O"). */
 const TEX_LAYOUT = /\\(?:ce|pu|text|textrm|mathrm|mathbf|mathit|operatorname|rm|bf|left|right|frac|dfrac|tfrac|sqrt|vec|hat|bar|overline|overrightarrow|displaystyle|cdot|times|quad|qquad|degree|circ)(?![a-z])/gi;
 
 /** What a student typed, ready to match. */
@@ -86,7 +96,10 @@ export interface Query {
   words: string[];
   /** All the words together, for ranking whole-phrase matches higher. */
   phrase: string;
-  /** The typed text if it could be (part of) a question id: words joined by hyphens, like "apchem-09-sg-12" or "only-vectors". */
+  /**
+   * The typed text if it could be (part of) a question id, with spaces as hyphens: "apchem-09-sg-12",
+   * "09 sg 12", "-sg-". Ids are hyphenated words, so it needs a hyphen (or a space) somewhere.
+   */
   id: string | null;
 }
 
@@ -95,11 +108,13 @@ export const MIN_QUERY = 2;
 
 export function parseQuery(typed: string): Query {
   const raw = typed.trim().toLowerCase();
-  // "\Delta" reads as "delta" once the backslash is dropped; the layout commands go.
-  const { text } = normalize(raw.replace(TEX_LAYOUT, ' ').replace(/[\\${}^_]/g, ' '));
+  // "\Delta" reads as "delta" once the backslash is dropped; the layout commands go, and so do
+  // braces ("Fe^{3+}" → "Fe3+").
+  const { text } = normalize(raw.replace(TEX_LAYOUT, ' ').replace(/\}\s*\{/g, ' ').replace(/[\\$]/g, ' ').replace(/[{}]/g, ''));
   const words = [...new Set(text.split(' ').filter(Boolean))];
   const phrase = text.length >= MIN_QUERY ? text : '';
-  return { words: phrase ? words : [], phrase, id: /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(raw) ? raw : null };
+  const id = raw.replace(/\s+/g, '-');
+  return { words: phrase ? words : [], phrase, id: /^[a-z0-9-]*-[a-z0-9-]*$/.test(id) && /[a-z0-9]/.test(id) ? id : null };
 }
 
 /** A question's text, normalized once when the index loads. */
@@ -113,7 +128,7 @@ export interface Searchable {
 export const toSearchable = (e: SearchEntry): Searchable => ({
   id: e.id,
   prompt: normalize(e.prompt).text,
-  extras: (e.choices ?? e.parts ?? []).map((t) => normalize(t).text),
+  extras: (e.choices ?? e.parts ?? []).map((x) => normalize(x.text).text),
 });
 
 export interface SearchHit {
@@ -125,13 +140,20 @@ export interface SearchHit {
 }
 
 const startsWord = (text: string, at: number) => at === 0 || text[at - 1] === ' ';
+const endsWord = (text: string, at: number) => at === text.length || text[at] === ' ';
 
-/** How well a word matches a text: 3 at the start of a word, 1 inside one, 0 not at all. */
+/**
+ * How well a word matches a text: 4 as a whole word ("h2o" in "h2o"), 3 at the start of one (in
+ * "h2o2"), 1 inside one, 0 not at all. A one-letter word counts only at the start of a word.
+ */
 function wordScore(text: string, word: string): number {
-  let i = text.indexOf(word);
-  if (i < 0) return 0;
-  for (; i >= 0; i = text.indexOf(word, i + 1)) if (startsWord(text, i)) return 3;
-  return 1;
+  let best = 0;
+  for (let i = text.indexOf(word); i >= 0 && best < 4; i = text.indexOf(word, i + 1)) {
+    const start = startsWord(text, i);
+    if (!start && word.length === 1) continue;
+    best = Math.max(best, start ? (endsWord(text, i + word.length) ? 4 : 3) : 1);
+  }
+  return best;
 }
 
 /**
@@ -177,8 +199,10 @@ export function matchRanges(text: string, query: Query): [number, number][] {
   if (!query.words.length) return [];
   const { text: norm, from } = normalize(text);
   const ranges: [number, number][] = [];
-  // The whole phrase too, so "Atwood machine" is one highlight, not two.
-  for (const w of query.words.length > 1 ? [query.phrase, ...query.words] : query.words) {
+  // The whole phrase too, so "Atwood machine" is one highlight, not two. A one-letter word alone
+  // would light up every "h" in the text.
+  const words = query.words.filter((w) => w.length > 1);
+  for (const w of query.words.length > 1 ? [query.phrase, ...words] : words) {
     for (let i = norm.indexOf(w); i >= 0; i = norm.indexOf(w, i + 1)) {
       const last = i + w.length - 1;
       // The end is just past the last original character used (a "₂" is one character, a "Δ" gives five).

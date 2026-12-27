@@ -4,6 +4,7 @@
   // button or a question's link is pressed. The page carries just the box: the matching and the
   // results (SearchResults) load when it's first focused or typed in.
   import type { QuestionText } from '../../lib/practice/question-text';
+  import { SEARCH_FAILED, SEARCH_LOADING } from '../../lib/practice/labels';
   import type { QuestionMeta } from '../../lib/practice/types';
   import type SearchResultsComponent from './SearchResults.svelte';
 
@@ -44,7 +45,7 @@
   });
 
   const shownStatus = $derived(
-    failed && query.trim() ? 'Could not load search. Check your connection and try again.' : !Results && query.trim() ? 'Loading questions…' : status,
+    failed && query.trim() ? SEARCH_FAILED : !Results && query.trim() ? SEARCH_LOADING : status,
   );
 
   /** ↓ and ↑ move between the box and the matches' links; Escape clears the box. */

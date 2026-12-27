@@ -40,7 +40,7 @@ const { reference, figures } = Astro.props;
                       <li set:html={tex(e)} />
                     ))}
                   </ul>
-                  {g.key.length > 0 && <SheetKey entries={g.key} />}
+                  <SheetKey entries={g.key} />
                 </div>
                 {g.figure && <div class="sheet-fig" role="img" aria-label={g.figure.alt} set:html={figures.get(g.figure.file)} />}
               </div>
@@ -54,10 +54,10 @@ const { reference, figures } = Astro.props;
                 <li set:html={tex(e)} />
               ))}
             </ul>
-            {(s.key.length > 0 || s.constants.length > 0) && <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />}
+            <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />
           </div>
         ) : (
-          (s.key.length > 0 || s.constants.length > 0) && <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />
+          <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />
         )}
         {s.tables.length > 0 && (
           <div class="unit-tables">

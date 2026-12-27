@@ -2,6 +2,7 @@
 // render them, for every class that has a reference.json (with or without a periodic table).
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { hasTopics } from '../../lib/features';
 import { loadRegistry } from '../../lib/registry';
 import EquationSheet from './EquationSheet.astro';
 import ReferencePanel from './ReferencePanel.astro';
@@ -15,7 +16,9 @@ beforeAll(async () => {
 
 describe('the equation sheet', () => {
   it('is on every AP class', () => {
-    expect(withReference.map((d) => d.subject.id).sort()).toEqual(['apchem', 'apphysc-mech']);
+    const ap = [...registry.values()].filter(hasTopics);
+    expect(ap.length).toBeGreaterThan(1);
+    for (const d of ap) expect(d.reference, d.subject.id).not.toBeNull();
   });
 
   it.each(withReference.map((d) => [d.subject.id, d] as const))('renders all of %s', async (_, d) => {

@@ -5,7 +5,7 @@
     "label": "Official exam reference information",
     "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf",
     "note": "College Board's current sheet, also printed in the appendix of the course description",
-    "differences": "Same constants, equations, tables, and conventions as the official sheet, laid out for screens: one equation per line, each column of the Mechanics box beside its own symbol key, the circle diagram with the circle formulas, and the tables and conventions from its first page moved to the end."
+    "differences": "Same constants, equations, tables, and conventions as the official sheet, laid out for screens with one equation per line. The tables and conventions from its first page are moved to the end, the circle diagram sits with the circle formulas, and the unit symbols are a two-column table."
   },
   "sections": [
     {

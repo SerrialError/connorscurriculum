@@ -391,3 +391,20 @@
   color: var(--muted);
   line-height: 1.55;
 }
+
+/* Room for both of a box's keyed columns side by side, as on the printed sheet (the Mechanics
+   box on the full page). */
+@container (min-width: 54rem) {
+  .sheet .eq-groups.keyed {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+  .sheet .eq-groups.keyed .eq-group + .eq-group {
+    margin-top: 0;
+    padding: 0 0 0 1.25rem;
+    border-top: 0;
+    border-left: 1px dashed var(--border);
+  }
+  .sheet .eq-groups.keyed .eq-group:first-child {
+    padding-right: 1.25rem;
+  }
+}

@@ -1,6 +1,8 @@
 ---
 // Site search backed by Pagefind's JS API. The index only exists after `npm run build`.
-import { subjectIds, url } from '../lib/content';
+// Practice questions aren't in it: a link under the box takes the words to Practice's "Find a
+// question" (?q=), which searches the questions themselves.
+import { getSubjectData, subjectIds, url } from '../lib/content';
 
 interface Props {
   placeholder: string;
@@ -13,6 +15,7 @@ interface Props {
 const { placeholder, subject, id = 'site-search' } = Astro.props;
 // Results name their class only when they can come from more than one.
 const showSubject = !subject && subjectIds().length > 1;
+const practice = (subject ? [subject] : subjectIds()).map((s) => ({ name: getSubjectData(s).subject.name, href: url(`${s}/practice/`) }));
 ---
 
 <div
@@ -20,10 +23,12 @@ const showSubject = !subject && subjectIds().length > 1;
   data-pagefind-src={url('pagefind/pagefind.js')}
   data-class={subject}
   data-show-subject={showSubject ? '' : undefined}
+  data-practice={JSON.stringify(practice)}
 >
   <label class="visually-hidden" for={id}>Search</label>
   <input id={id} class="search-input" type="search" placeholder={placeholder} autocomplete="off" enterkeyhint="search" />
   <p class="status small muted" aria-live="polite"></p>
+  <p class="practice-find small" hidden></p>
   <ol class="results plain-list"></ol>
   <button class="more link-button small" type="button" hidden>Show all results</button>
 </div>
@@ -45,6 +50,8 @@ const showSubject = !subject && subjectIds().length > 1;
     const status = root.querySelector<HTMLElement>('.status')!;
     const list = root.querySelector<HTMLOListElement>('.results')!;
     const more = root.querySelector<HTMLButtonElement>('.more')!;
+    const practiceFind = root.querySelector<HTMLElement>('.practice-find')!;
+    const practice = JSON.parse(root.dataset.practice!) as { name: string; href: string }[];
     const PAGE = 8;
     let limit = PAGE;
     let pagefind: Pagefind | null = null;
@@ -63,9 +70,27 @@ const showSubject = !subject && subjectIds().length > 1;
       return pagefind;
     }
 
+    /** "Find “atwood” in practice questions": a link per class to Practice's search for the words. */
+    function showPracticeLink(q: string) {
+      practiceFind.hidden = !q;
+      if (!q) return;
+      const link = (p: { name: string; href: string }, text: string) => {
+        const a = document.createElement('a');
+        a.href = `${p.href}?${new URLSearchParams({ q })}`;
+        a.textContent = text;
+        return a;
+      };
+      if (practice.length === 1) practiceFind.replaceChildren(link(practice[0]!, `Find “${q}” in practice questions →`));
+      else {
+        practiceFind.replaceChildren(`Find “${q}” in practice questions: `);
+        practice.forEach((p, i) => practiceFind.append(...(i ? [' · '] : []), link(p, p.name)));
+      }
+    }
+
     async function run() {
       const q = input.value.trim();
       const mine = ++seq;
+      showPracticeLink(q);
       if (!q) {
         list.replaceChildren();
         status.textContent = '';
@@ -150,6 +175,9 @@ const showSubject = !subject && subjectIds().length > 1;
   }
   .more {
     padding: 0.5rem 0;
+  }
+  .practice-find {
+    margin: 0 0 0.4rem;
   }
   .status {
     margin: 0.4rem 0;

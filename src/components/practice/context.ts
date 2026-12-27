@@ -34,6 +34,8 @@ export interface PracticeCourse {
   questions: QuestionMeta[];
   /** Where each chapter's question text is: append "<chapter>.json". */
   questionsBase: string;
+  /** Every question's words, for "Find a question" (lib/practice/search.ts). */
+  searchIndex: string;
   /** Chapters whose text loads in the background once the page is idle: the ones the class is on. */
   prefetchChapters: number[];
   chapters: PracticeChapter[];

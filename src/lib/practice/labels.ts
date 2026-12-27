@@ -71,6 +71,9 @@ export function describeScope(f: Filters, tests: PracticeTest[], everything = AL
   return parts.length ? parts.join(' · ') : everything;
 }
 
+/** What a set of questions found with "Find a question" is from: 'Search “atwood”'. */
+export const searchScope = (q: string): string => `Search “${q.trim()}”`;
+
 /**
  * How a set picks `size` of its `matching` questions: "10 random", "all 8 in order",
  * "10 on your weakest topics". The end of describeSet, and how practice links say it (links.ts).

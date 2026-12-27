@@ -6,16 +6,19 @@
 // `mode` and `n` are written only when they differ from the defaults (shuffled, 10 questions);
 // `n=all` means every matching question. Lists are written sorted, so the same filters always
 // give the same address, whatever order they were picked in.
+// `q` is what's typed in "Find a question" (search.ts), as typed: ?chapter=7&q=atwood+machine.
+// It isn't a filter: the search looks through every question, whatever the filters say.
 //
 // A set: while a set is on screen the address names it, so reloading, bookmarking, or sharing the
 // link reopens the same set:
 //   ?chapter=7&difficulty=3&start=1&seed=k3x9a0          the filters that made it, plus a seed
 //   ?chapter=7&start=1&seed=k3x9a0&ids=q1,q7,q9          exact questions (retrying the missed ones)
 //   ?test=ch6-7-test&exam=1&start=1&seed=k3x9a0          a practice exam in the test's format (exam.ts)
+//   ?q=atwood&start=1&seed=k3x9a0&ids=q4                 questions found by a search (one, or all of them)
 // The seed fixes the shuffle, so the same link gives the same questions (except "weakest first",
 // which depends on the student's own answers). It also names this attempt, so a reload finds the
 // answers saved for it. The setup screen's address is the same minus start/seed/ids: the filters
-// that produced the set, which is where "← Filters" returns.
+// (and search) that produced the set, which is where "← Filters" returns.
 import { DEFAULT_COUNT, DEFAULT_MODE, MAX_COUNT, emptyFilters } from './filters';
 import type { Filters } from './types';
 import { byId } from '../text';
@@ -90,6 +93,8 @@ export interface SetSpec {
   seed: string | null;
   /** The exact questions, in order, or null to pick them from the filters with the seed. */
   ids: string[] | null;
+  /** The search the questions were found with ("Find a question"), which "← Search" returns to. */
+  q?: string;
 }
 
 /** The set a URL names, or null for the setup screen. */
@@ -104,11 +109,12 @@ export function parseSet(search: string): SetSpec | null {
     exam: p.get('exam') === '1' && filters.test !== null,
     seed: isSeed(seed) ? seed : null,
     ids: ids.length ? ids : null,
+    ...(ids.length && searchText(search) ? { q: searchText(search) } : {}),
   };
 }
 
 export function setToQuery(spec: SetSpec): string {
-  const p = new URLSearchParams(filtersToQuery(spec.filters));
+  const p = new URLSearchParams(setupAddress(spec.filters, spec.ids ? (spec.q ?? '') : ''));
   if (spec.exam) p.set('exam', '1');
   p.set('start', '1');
   if (spec.seed) p.set('seed', spec.seed);
@@ -116,5 +122,15 @@ export function setToQuery(spec: SetSpec): string {
   return toSearch(p);
 }
 
-/** The setup screen's address for any practice URL: its filters alone. */
-export const setupQuery = (search: string): string => filtersToQuery(parseFilters(search));
+/** What's typed in "Find a question" (?q=), trimmed: "" for nothing. */
+export const searchText = (search: string): string => new URLSearchParams(search).get('q')?.trim() ?? '';
+
+/** The setup screen's address: its filters, and what's typed in "Find a question". */
+export function setupAddress(f: Filters, q: string): string {
+  const p = new URLSearchParams(filtersToQuery(f));
+  if (q.trim()) p.set('q', q.trim());
+  return toSearch(p);
+}
+
+/** The setup screen's address for any practice URL: its filters and search alone. */
+export const setupQuery = (search: string): string => setupAddress(parseFilters(search), searchText(search));

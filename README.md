@@ -22,6 +22,8 @@ before the exam. AP Physics C: Mechanics follows the CED's seven units, with Ope
   and any corrections are marked as such.
 - **Practice.** Filter by chapter, textbook section, AP topic, difficulty, or class test. Questions
   are marked "AP exam" or "Class only", and "Weakest first" puts the topics you miss most up front.
+  "Find a question" searches every question's words or id, so a question you remember (or one from a
+  "Report a problem" issue) is one click from practicing it.
 - **Practice exams.** Drawn fresh each time to match a class test's format and point values.
 - **AP topics.** Every CED topic, whether the class has covered it, and where the textbook is thin.
 - **Past FRQs.** The released questions (AP Chemistry 2023–2026, AP Physics C: Mechanics 2025–2026),

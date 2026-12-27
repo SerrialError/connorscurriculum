@@ -37,6 +37,7 @@ const course: PracticeCourse = {
   terms: data.terms,
   questions: questions.map((q) => questionMeta(subject, q)),
   questionsBase: url(`${subject}/practice/questions/`),
+  searchIndex: url(`${subject}/practice/search.json`),
   prefetchChapters: data.progress.current.filter((n) => chapterNumbers.has(n)),
   chapters: data.chapters.map((c) => ({
     number: c.number,

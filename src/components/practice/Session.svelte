@@ -22,6 +22,8 @@
     note: string;
     /** Opened from the results screen: the top button goes back there. */
     reviewing: boolean;
+    /** The search that found the set's questions, or "": the top button then says "← Search". */
+    search: string;
     /** "← Filters" */
     onfilters: () => void;
     onresults: () => void;
@@ -31,7 +33,7 @@
     onsubmit: () => void;
   }
 
-  let { attempt, label, note, reviewing, onfilters, onresults, onscore, onsubmit }: Props = $props();
+  let { attempt, label, note, reviewing, search, onfilters, onresults, onscore, onsubmit }: Props = $props();
   const { lessons, hrefs, topicTitles, units, terms } = getCourse();
 
   let heading = $state<HTMLElement | null>(null);
@@ -162,7 +164,7 @@
 {#if attempt.current}
   {@const q = attempt.current}
   <section class="session" aria-label={attempt.exam ? (attempt.exam.noun === 'quiz' ? 'Practice quiz' : 'Practice exam') : 'Practice set'}>
-    <SessionHeader {attempt} {label} {note} {reviewing} {onfilters} onresults={() => (attempt.taking ? requestSubmit() : onresults())} />
+    <SessionHeader {attempt} {label} {note} {reviewing} {search} {onfilters} onresults={() => (attempt.taking ? requestSubmit() : onresults())} />
 
     {#key q.id}
       <article class="card question" aria-labelledby="q-heading">

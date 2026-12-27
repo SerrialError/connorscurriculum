@@ -1,10 +1,11 @@
 <script lang="ts">
-  // Building a set: Quick start, then the filters. Nothing starts until a Quick start button or
-  // "Start practice" is pressed (Enter on a chip only toggles it). Every control just shows
-  // `filters`, and changing one changes only that one.
+  // Building a set: Find a question, Quick start, then the filters. Nothing starts until a search
+  // result, a Quick start button, or "Start practice" is pressed (Enter on a chip only toggles it).
+  // Every control just shows `filters`, and changing one changes only that one.
   import { matchFrqs } from '../../lib/frqs';
   import { countWith, emptyFilters, filterQuestions, filterTopics, isDefaultFilters, toggled } from '../../lib/practice/filters';
   import { AP_LABELS, DIFFICULTY_LABELS, MODE_LABELS, TYPE_LABELS, filterChips } from '../../lib/practice/labels';
+  import type { QuestionText } from '../../lib/practice/question-text';
   import type { Filters, QuestionMeta } from '../../lib/practice/types';
   import { filtersToQuery } from '../../lib/practice/url';
   import { byId } from '../../lib/text';
@@ -13,19 +14,26 @@
   import CountPicker from './CountPicker.svelte';
   import PastFrqs from './PastFrqs.svelte';
   import Presets from './Presets.svelte';
+  import QuestionSearch from './QuestionSearch.svelte';
   import StartBar from './StartBar.svelte';
   import TopicPicker from './TopicPicker.svelte';
 
   interface Props {
     all: QuestionMeta[];
+    /** Question text, for the search results. */
+    text: QuestionText;
     filters: Filters;
+    /** What's typed in "Find a question". */
+    search: string;
     /** Show the "Weakest topics" quick start (there is history with weak topics). */
     weakest: boolean;
     /** Start a set from these filters; `exam`: a practice exam of their class test. */
     onstart: (f: Filters, exam?: boolean) => void;
+    /** Practice questions found with "Find a question". */
+    onfound: (ids: string[]) => void;
   }
 
-  let { all, filters = $bindable(), weakest, onstart }: Props = $props();
+  let { all, text, filters = $bindable(), search = $bindable(), weakest, onstart, onfound }: Props = $props();
   const { tests, chapters, laterChapters, units, presets, chapterTopics, frqs, hrefs, terms } = getCourse();
   /** The teacher's tests; practice quizzes start from Quick start, not as a filter. */
   const classTests = tests.filter((t) => t.kind !== 'quiz');
@@ -98,6 +106,8 @@
     {terms.chapter.short} {c.number} <span class="chip-sub">{c.title}</span>
   </Chip>
 {/snippet}
+
+<QuestionSearch {all} {text} bind:query={search} {onfound} />
 
 {#if hasQuickStart}
   <Presets {all} {weakest} {onstart} />

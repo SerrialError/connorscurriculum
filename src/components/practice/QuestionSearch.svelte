@@ -1,0 +1,106 @@
+<script lang="ts">
+  // "Find a question" on the setup screen: look through every question's words (or its id) and
+  // practice one of the matches, or all of them. Typing only lists matches; nothing starts until a
+  // button or a question's link is pressed. The page carries just the box: the matching and the
+  // results (SearchResults) load when it's first focused or typed in.
+  import type { QuestionText } from '../../lib/practice/question-text';
+  import type { QuestionMeta } from '../../lib/practice/types';
+  import type SearchResultsComponent from './SearchResults.svelte';
+
+  interface Props {
+    all: QuestionMeta[];
+    text: QuestionText;
+    /** What's typed, as typed (kept in the address as ?q=). */
+    query: string;
+    /** Practice these questions (one, or every match), in this order. */
+    onfound: (ids: string[]) => void;
+  }
+
+  let { all, text, query = $bindable(), onfound }: Props = $props();
+
+  let Results = $state<typeof SearchResultsComponent | null>(null);
+  let status = $state('');
+  let failed = $state(false);
+  let input = $state<HTMLInputElement | null>(null);
+  let root = $state<HTMLElement | null>(null);
+  let loading: Promise<void> | null = null;
+
+  function load() {
+    loading ??= import('./SearchResults.svelte').then(
+      (m) => {
+        Results = m.default;
+        failed = false;
+      },
+      () => {
+        failed = true;
+        loading = null;
+      },
+    );
+  }
+
+  // A search in the address (a shared link, or Back from a set) shows its matches straight away.
+  $effect(() => {
+    if (query.trim()) load();
+  });
+
+  const shownStatus = $derived(
+    failed && query.trim() ? 'Could not load search. Check your connection and try again.' : !Results && query.trim() ? 'Loading questions…' : status,
+  );
+
+  /** ↓ and ↑ move between the box and the matches' links; Escape clears the box. */
+  function onKey(e: KeyboardEvent) {
+    if (e.key === 'Escape' && query) {
+      e.preventDefault();
+      query = '';
+      input?.focus();
+      return;
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const stops = [input!, ...(root?.querySelectorAll<HTMLElement>('a.hit-link') ?? [])];
+    const i = stops.indexOf(document.activeElement as HTMLElement);
+    if (i < 0 || stops.length < 2) return;
+    e.preventDefault();
+    stops[Math.max(0, Math.min(stops.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]!.focus();
+  }
+</script>
+
+<section class="find" aria-labelledby="find-label" onkeydown={onKey} bind:this={root}>
+  <label id="find-label" class="section-h" for="find-q">Find a question</label>
+  <input
+    id="find-q"
+    class="search-input"
+    type="search"
+    bind:this={input}
+    bind:value={query}
+    oninput={load}
+    onfocus={load}
+    placeholder="Words from the question, or its id"
+    autocomplete="off"
+    spellcheck="false"
+    enterkeyhint="search"
+    aria-describedby="find-status"
+  />
+  <p id="find-status" class="small muted find-status" class:empty={!shownStatus} aria-live="polite">{shownStatus}</p>
+  {#if Results}
+    <Results {all} {text} {query} bind:status {onfound} />
+  {/if}
+</section>
+
+<style>
+  .find {
+    margin-bottom: 1.25rem;
+  }
+  .find > .section-h {
+    display: block;
+    font-weight: 700;
+  }
+  .search-input {
+    max-width: 40rem;
+  }
+  .find-status {
+    margin: 0.5rem 0 0.6rem;
+  }
+  .find-status.empty {
+    margin: 0;
+  }
+</style>

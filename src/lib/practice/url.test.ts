@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyFilters, isDefaultFilters } from './filters';
-import { filtersToQuery, hasBadSeed, isSeed, parseFilters, parseSet, setToQuery, setupQuery, wantsStart } from './url';
+import { filtersToQuery, hasBadSeed, isSeed, parseFilters, parseSet, searchText, setToQuery, setupAddress, setupQuery, wantsStart } from './url';
 
 describe('URL filters', () => {
   it('round-trips through the query string', () => {
@@ -133,5 +133,37 @@ describe('a practice exam in the URL', () => {
   it('needs a class test, and the setup screen keeps only the filters', () => {
     expect(parseSet('?exam=1&start=1&seed=abc')?.exam).toBe(false);
     expect(setupQuery('?test=ch6-7-test&exam=1&start=1&seed=abc')).toBe('?test=ch6-7-test');
+  });
+});
+
+describe('a search in the URL', () => {
+  it('keeps what was typed on the setup screen, after the filters', () => {
+    expect(setupAddress({ ...emptyFilters(), chapters: [2] }, ' atwood machine ')).toBe('?chapter=2&q=atwood+machine');
+    expect(setupAddress(emptyFilters(), '  ')).toBe('');
+    expect(searchText('?chapter=2&q=atwood+machine')).toBe('atwood machine');
+    expect(searchText('?q=H%E2%82%82O')).toBe('H₂O');
+    expect(searchText('?chapter=2')).toBe('');
+  });
+
+  it('is not a filter', () => {
+    expect(parseFilters('?q=atwood')).toEqual(emptyFilters());
+    expect(filtersToQuery(parseFilters('?chapter=2&q=atwood'))).toBe('?chapter=2');
+  });
+
+  it('names the search a set of found questions came from, and returns to it', () => {
+    const spec = { filters: emptyFilters(), exam: false, seed: 'abc123', ids: ['apchem-09-sg-12'], q: 'lewis SO2' };
+    const query = setToQuery(spec);
+    expect(query).toBe('?q=lewis+SO2&start=1&seed=abc123&ids=apchem-09-sg-12');
+    expect(parseSet(query)).toEqual(spec);
+    expect(setupQuery(query)).toBe('?q=lewis+SO2');
+  });
+
+  it('opens one question from a link with no search or seed', () => {
+    expect(parseSet('?start=1&ids=apchem-09-sg-12')).toEqual({ filters: emptyFilters(), exam: false, seed: null, ids: ['apchem-09-sg-12'] });
+  });
+
+  it('belongs only to sets of found questions', () => {
+    expect(setToQuery({ filters: { ...emptyFilters(), chapters: [2] }, exam: false, seed: 'abc', ids: null, q: 'atwood' })).toBe('?chapter=2&start=1&seed=abc');
+    expect(parseSet('?chapter=2&q=atwood&start=1&seed=abc')).not.toHaveProperty('q');
   });
 });

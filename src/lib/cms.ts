@@ -5,7 +5,7 @@ import { WORKER_URL } from './worker';
 
 export const CMS_REPO = 'SerrialError/connorscurriculum';
 
-// GitHub sign-in goes through the site's Worker (see CLAUDE.md, "Hosting").
+// GitHub sign-in goes through the site's Worker (see docs/hosting.md).
 export const CMS_AUTH_URL = WORKER_URL;
 
 const BODY_HINT = [

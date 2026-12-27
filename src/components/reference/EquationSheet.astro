@@ -2,7 +2,7 @@
 // A class's reference.json: each box of the official sheet in order, with its notes, equation
 // groups, equations, symbol key, constants, and tables. Lays itself out by the space it gets
 // (container queries), so it fits the side panel, a phone, and the full page.
-import { type Reference, filledParts } from '../../lib/registry';
+import type { Reference } from '../../lib/registry';
 import { cell, tex } from '../../lib/reference';
 import SheetKey from './SheetKey.astro';
 
@@ -14,20 +14,12 @@ interface Props {
 
 // Section titles are h3s: they sit under the page's or the panel's h2.
 const { reference, figures } = Astro.props;
-/**
- * A small box, just a list of equations or one table, can share a row with the next small one
- * (reference.css), as Vectors, Calculus, and Identities do on the printed sheet.
- */
-const isSmallBox = (s: Reference['sections'][number]) => {
-  const parts = filledParts(s);
-  return parts.length === 1 && (parts[0] === 'equations' || (parts[0] === 'tables' && s.tables.length === 1));
-};
 ---
 
 <div class="sheet">
   {
     reference.sections.map((s) => (
-      <section class:list={['sheet-section', { 'small-box': isSmallBox(s) }]}>
+      <section class:list={['sheet-section', { 'share-row': s.shareRow }]}>
         {s.title && <h3 class="sheet-h">{s.title}</h3>}
         {s.intro && <p class="sheet-intro">{s.intro}</p>}
         {s.notes.length > 0 && (

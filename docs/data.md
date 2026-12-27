@@ -227,6 +227,9 @@ under the copy next to a link to the original.
 - A section can hold, in display order: `intro` and `notes` (a sentence and bullets), `groups`
   (labelled formulas such as "Circle", or columns that each have their own symbol `key`), `equations`
   with a `key` (and `keyTitle`) and `constants`, then `tables`.
+- `"shareRow": true` marks a narrow box (a short list of equations, one small table). Neighbouring
+  shareRow boxes sit side by side when they fit, as Vectors, Calculus, and Identities do on the
+  physics sheet.
 - `givenOn` finishes "What you're given on …" and "On … you get the official one".
 - Math is TeX, checked when the site builds. Table cells and headers can hold inline math in `$…$`.
   Leave out `columns` for a table with no header row.

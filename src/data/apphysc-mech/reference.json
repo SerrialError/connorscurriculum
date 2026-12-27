@@ -5,7 +5,7 @@
     "label": "Official exam reference information",
     "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf",
     "note": "College Board's current sheet, also printed in the appendix of the course description",
-    "differences": "Laid out for screens, one equation per line. The trigonometry, prefix, and unit tables and the conventions from the sheet's first page come last, the geometry key follows the shapes, the circle and triangle diagrams are redrawn, and the unit symbols are a two-column table."
+    "differences": "Laid out for screens, one equation per line, with the circle and triangle diagrams redrawn. The trigonometry, prefix, and unit tables and the conventions from the sheet's first page come last. The geometry key follows the shapes, and the unit symbols are a two-column table."
   },
   "sections": [
     {
@@ -45,9 +45,9 @@
             "a_c = \\dfrac{v^2}{r} = r\\omega^2",
             "T = \\dfrac{1}{f}",
             "K = \\dfrac{1}{2}mv^2",
-            "W = \\int_a^b \\vec{F}\\cdot d\\vec{r}",
+            "W = \\int\\limits_a^b \\vec{F}\\cdot d\\vec{r}",
             "\\Delta K = \\sum W_i = \\sum F_{\\parallel,i}\\,d_i",
-            "\\Delta U = -\\int_a^b \\vec{F}_{\\text{cf}}(r)\\cdot d\\vec{r}",
+            "\\Delta U = -\\int\\limits_a^b \\vec{F}_{\\text{cf}}(r)\\cdot d\\vec{r}",
             "F_x = -\\dfrac{dU(x)}{dx}",
             "U_s = \\dfrac{1}{2}k(\\Delta x)^2",
             "U_G = -G\\dfrac{m_1m_2}{r}",
@@ -56,7 +56,7 @@
             "P_{\\text{inst}} = \\dfrac{dW}{dt}",
             "\\vec{p} = m\\vec{v}",
             "\\vec{F}_{\\text{net}} = \\dfrac{d\\vec{p}}{dt}",
-            "\\vec{J} = \\int_{t_1}^{t_2}\\vec{F}_{\\text{net}}(t)\\,dt = \\Delta\\vec{p}",
+            "\\vec{J} = \\int\\limits_{t_1}^{t_2}\\vec{F}_{\\text{net}}(t)\\,dt = \\Delta\\vec{p}",
             "\\vec{v}_{\\text{cm}} = \\dfrac{\\sum\\vec{p}_i}{\\sum m_i} = \\dfrac{\\sum m_i\\vec{v}_i}{\\sum m_i}"
           ],
           "key": [
@@ -143,6 +143,7 @@
       "groups": [
         { "label": "Rectangle", "equations": ["A = bh"] },
         { "label": "Triangle", "equations": ["A = \\frac{1}{2}bh"] },
+        { "label": "Rectangular Solid", "equations": ["V = \\ell wh"] },
         {
           "label": "Circle",
           "equations": ["A = \\pi r^2", "C = 2\\pi r", "s = r\\theta"],
@@ -151,7 +152,6 @@
             "alt": "A dashed circle with two radii, one labeled r. The angle θ between them is at the center, and the arc s between their ends is drawn solid."
           }
         },
-        { "label": "Rectangular Solid", "equations": ["V = \\ell wh"] },
         { "label": "Cylinder", "equations": ["V = \\pi r^2\\ell", "S = 2\\pi r\\ell + 2\\pi r^2"] },
         { "label": "Sphere", "equations": ["V = \\frac{4}{3}\\pi r^3", "S = 4\\pi r^2"] },
         {
@@ -179,6 +179,7 @@
     },
     {
       "title": "Vectors",
+      "shareRow": true,
       "equations": [
         "\\vec{A}\\cdot\\vec{B} = AB\\cos\\theta",
         "\\left|\\vec{A}\\times\\vec{B}\\right| = AB\\sin\\theta",
@@ -189,6 +190,7 @@
     },
     {
       "title": "Calculus",
+      "shareRow": true,
       "equations": [
         "\\dfrac{df}{dx} = \\dfrac{df}{du}\\dfrac{du}{dx}",
         "\\dfrac{d}{dx}\\left(x^n\\right) = nx^{n-1}",
@@ -205,6 +207,7 @@
     },
     {
       "title": "Identities",
+      "shareRow": true,
       "equations": [
         "\\log\\left(a\\cdot b^x\\right) = \\log a + x\\log b",
         "\\sin^2\\theta + \\cos^2\\theta = 1",
@@ -214,6 +217,7 @@
     },
     {
       "title": "Values of trigonometric functions for common angles",
+      "shareRow": true,
       "tables": [
         {
           "rowHeaders": true,
@@ -228,6 +232,7 @@
     },
     {
       "title": "Prefixes",
+      "shareRow": true,
       "tables": [
         {
           "columns": ["Factor", "Prefix", "Symbol"],
@@ -247,6 +252,7 @@
     },
     {
       "title": "Unit symbols",
+      "shareRow": true,
       "tables": [
         {
           "rows": [

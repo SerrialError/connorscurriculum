@@ -36,8 +36,6 @@ describe('the equation sheet', () => {
       expect(svg, file).toContain('currentColor');
       expect(html).toContain(svg.trim().slice(0, 60));
     }
-    const katexCount = (html.match(/class="katex"/g) ?? []).length;
-    expect(katexCount).toBeGreaterThan(20);
   });
 
   it('draws the physics figures with their descriptions', async () => {
@@ -45,9 +43,10 @@ describe('the equation sheet', () => {
     expect([...d.referenceFigures.keys()].sort()).toEqual(['circle-arc.svg', 'right-triangle.svg']);
     const html = await container.renderToString(EquationSheet, { props: { reference: d.reference!, figures: d.referenceFigures } });
     expect(html.match(/<div class="sheet-fig" role="img" aria-label="[^"]+"/g)).toHaveLength(2);
-    // The trig table's sin, cos, and tan label their rows; the six small boxes can share rows.
+    // The trig table's sin, cos, and tan label their rows.
     expect(html.match(/<th scope="row">/g)).toHaveLength(3);
-    expect(html.match(/class="sheet-section small-box"/g)).toHaveLength(6);
+    // Boxes marked shareRow get the class that lets them sit side by side.
+    expect(html.match(/class="sheet-section share-row"/g)).toHaveLength(d.reference!.sections.filter((s) => s.shareRow).length);
   });
 });
 

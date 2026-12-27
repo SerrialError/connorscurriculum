@@ -3,9 +3,8 @@
    scoped under its part's class. */
 
 /* EquationSheet */
-/* Boxes stack, except that small ones (a list of equations, or one table) sit side by side when
-   they fit, as Vectors, Calculus, and Identities, and the prefix, unit, and trig tables, do on
-   the printed sheet. */
+/* Boxes stack, except that boxes marked shareRow sit side by side when they fit, each as wide as
+   its content. */
 .sheet {
   container-type: inline-size;
   display: flex;
@@ -18,11 +17,11 @@
   padding: 0.9rem 0 1rem;
   border-top: 1px solid var(--border);
 }
-.sheet .sheet-section.small-box {
+.sheet .sheet-section.share-row {
   flex-basis: auto;
 }
 /* Its content sets its width, not its heading (the trig one is long): the heading wraps instead. */
-.sheet .small-box .sheet-h {
+.sheet .share-row .sheet-h {
   width: min-content;
   min-width: 100%;
 }
@@ -80,10 +79,14 @@
 .sheet dl {
   margin: 0;
 }
+/* A key reads down balanced columns, as on the printed sheets. */
 .sheet .key {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  gap: 0.15rem 0.9rem;
+  columns: 9.5rem 4;
+  column-gap: 0.9rem;
+}
+.sheet .key div {
+  break-inside: avoid;
+  padding-bottom: 0.15rem;
 }
 .sheet .key div,
 .sheet .constants div {
@@ -179,19 +182,17 @@
   font-size: 0.9em;
   color: var(--text-2);
 }
-/* Equation groups: labelled shapes side by side (at most three across, so the seven on the
-   physics sheet fill a 3 × 3 grid), or columns that each have their own key stacked, with a rule
-   between them. */
+/* Equation groups: labelled shapes side by side, at most three across, or columns that each have
+   their own key stacked, with a rule between them. */
 .sheet .eq-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(10.5rem, 30%), 1fr));
-  grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(max(10rem, 30%), 1fr));
   gap: 1rem 1.25rem;
   align-items: start;
 }
-/* With room for two columns, a shape with a diagram takes both, its diagram beside its
-   equations, as on the printed sheet. */
-@container (min-width: 30rem) {
+/* Once there are two columns (2 × 10rem + gap), a shape with a diagram takes both, its diagram
+   beside its equations, as on the printed sheet. */
+@container (min-width: 21.5rem) {
   .sheet .eq-groups:not(.keyed) .eq-group:has(.sheet-fig) {
     grid-column: span 2;
     display: grid;
@@ -205,16 +206,6 @@
   .sheet .eq-group:has(.sheet-fig) > .sheet-fig {
     margin-top: 0;
   }
-}
-/* A key on its own (Geometry's) reads down balanced columns. */
-.sheet .sheet-main:not(.sheet-cols) .key {
-  display: block;
-  columns: 9.5rem 4;
-  column-gap: 0.9rem;
-}
-.sheet .sheet-main:not(.sheet-cols) .key div {
-  break-inside: avoid;
-  padding-bottom: 0.15rem;
 }
 .sheet .eq-groups.keyed {
   grid-template-columns: minmax(0, 1fr);
@@ -246,7 +237,7 @@
     max-width: 48rem;
   }
   .sheet .sheet-cols .key {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
 }
 

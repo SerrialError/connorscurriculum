@@ -246,12 +246,6 @@ const equationGroupSchema = z.object({
   figure: z.object({ file: z.string().regex(/^[a-z0-9-]+\.svg$/), alt: z.string().min(1) }).optional(),
 });
 
-const sectionLists = ['notes', 'groups', 'equations', 'key', 'constants', 'tables'] as const;
-/** The names of the parts a reference section fills in, in the order they show. */
-export const filledParts = (s: { intro?: string } & Record<(typeof sectionLists)[number], unknown[]>) => [
-  ...(s.intro ? ['intro' as const] : []),
-  ...sectionLists.filter((part) => s[part].length > 0),
-];
 
 /**
  * One box of the official sheet. Its parts show in this order: a sentence and bullet notes,
@@ -270,8 +264,10 @@ const referenceSectionSchema = z
     /** Name and value (TeX). */
     constants: z.array(z.tuple([z.string().min(1), z.string().min(1)])).default([]),
     tables: z.array(referenceTableSchema).default([]),
+    /** A narrow box: it sits beside the next shareRow box when both fit, as on the printed sheet. */
+    shareRow: z.boolean().default(false),
   })
-  .refine((s) => filledParts(s).length > 0, {
+  .refine((s) => s.intro || [s.notes, s.groups, s.equations, s.key, s.constants, s.tables].some((part) => part.length > 0), {
     message: 'a section needs equations, groups, a key, constants, notes, or tables',
   });
 

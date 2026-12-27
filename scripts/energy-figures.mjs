@@ -981,7 +981,7 @@ const L5 = join(LESSONS, '03-power');
   const b = [];
   const g = axes({ x: 70, y: 40, w: 380, h: 230, xr: [0, 4.3], yr: [0, 5], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [1, 2, 3, 4], yticks: [1, 2, 3, 4, 5] });
   b.push(...g.out);
-  b.push(g.curve((x) => x ** 3 - 6 * x * x + 9 * x, 0, 4.05, { width: 3 }));
+  b.push(g.curve((x) => x ** 3 - 6 * x * x + 9 * x, 0, 4, { width: 3 }));
   write(QUESTIONS, 'potential-graph.svg', svg(W, H, b));
 }
 
@@ -992,7 +992,7 @@ const L5 = join(LESSONS, '03-power');
   const b = [];
   const g = axes({ x: 60, y: 30, w: 340, h: 230, xr: [-2.2, 2.2], yr: [-3, 3], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [-2, -1, 1, 2], yticks: [-2, 2] });
   b.push(...g.out);
-  b.push(g.curve((x) => x ** 3 - 3 * x, -2.05, 2.05, { width: 3 }));
+  b.push(g.curve((x) => x ** 3 - 3 * x, -2, 2, { width: 3 }));
   write(QUESTIONS, 'potential-cubic.svg', svg(W, H, b));
   const choices = {
     'force-from-u-a': (x) => 3 * x * x - 3,
@@ -1002,10 +1002,17 @@ const L5 = join(LESSONS, '03-power');
   };
   for (const [name, f] of Object.entries(choices)) {
     const c = [];
-    const gc = axes({ x: 45, y: 26, w: 190, h: 170, xr: [-2.2, 2.2], yr: [-4.5, 4.5], xlabel: '*x*', ylabel: '*F*', xticks: [-1, 1], yticks: [-3, 3] });
+    // The F-axis sits at the left edge, so x = 0 gets a dashed line. The x tick labels go below
+    // the plot, clear of the curves that cross the axis at x = ±1.
+    const gc = axes({ x: 50, y: 26, w: 190, h: 170, xr: [-2.2, 2.2], yr: [-4.5, 4.5], xlabel: '*x* (m)', ylabel: '*F* (N)', yticks: [-3, 3] });
     c.push(...gc.out);
+    c.push(line(gc.X(0), 26, gc.X(0), 26 + 170, { stroke: GREY, width: 1.2, dash: '4 3' }));
+    for (const t of [-1, 0, 1]) {
+      if (t !== 0) c.push(line(gc.X(t), gc.Y(0) - 4, gc.X(t), gc.Y(0) + 4, { stroke: INK, width: 1.2 }));
+      c.push(text(gc.X(t), 26 + 170 + 18, t === 0 ? '0' : t < 0 ? '−1' : '1', { size: 13, anchor: 'middle', fill: GREY }));
+    }
     c.push(gc.curve(f, -1.55, 1.55, { width: 3 }));
-    write(QUESTIONS, `${name}.svg`, svg(270, 220, c));
+    write(QUESTIONS, `${name}.svg`, svg(320, 226, c));
   }
 }
 
@@ -1030,10 +1037,10 @@ const L5 = join(LESSONS, '03-power');
   };
   for (const [name, f] of Object.entries(choices)) {
     const c = [];
-    const gc = axes({ x: 40, y: 26, w: 190, h: 150, xr: [0, 1], yr: [0, 1.15], xlabel: '*t*', ylabel: '*K*', grid: false, tickLabels: false });
+    const gc = axes({ x: 40, y: 36, w: 190, h: 150, xr: [0, 1], yr: [0, 1.15], xlabel: '*t*', ylabel: '*K*', grid: false, tickLabels: false });
     c.push(...gc.out);
     c.push(gc.curve(f, 0, 1, { width: 3 }));
-    write(QUESTIONS, `${name}.svg`, svg(260, 200, c));
+    write(QUESTIONS, `${name}.svg`, svg(260, 210, c));
   }
 }
 

@@ -325,9 +325,11 @@ in lesson lists) and links them under `resources`. Unit 1's `notOnAP` note comes
 from the 1.5 boundary statement: Mechanics analyzes motion quantitatively in two dimensions only. Unit
 2's notes come from the boundary statements for 2.2 (no force components on free-body diagrams), 2.6
 (no proof of the shell theorem), 2.8 (springs only in series or only in parallel), and 2.10 (no Kepler's
-first or second law).
+first or second law). Unit 3's note combines the boundary statements for 3.2 and 3.4: only transfers of
+mechanical energy are assessed, though students should know that nonconservative forces dissipate it as
+thermal energy or sound.
 
-**`progress.json`** lists Unit 1 as finished and Unit 2 as `current`. The course is self-studied (`selfStudy` in
+**`progress.json`** lists Unit 1 as finished and Units 2 and 3 as `current`. The course is self-studied (`selfStudy` in
 `subjects.json`), so "current" is what the site's owner is working through. There's no `tests.json`
 (no class tests).
 

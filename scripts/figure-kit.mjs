@@ -51,17 +51,15 @@ export function text(x, y, s, { size = 15, anchor = 'start', fill = INK, weight 
   let m;
   let shift = 0; // current baseline shift, restored after a sub/superscript
   while ((m = re.exec(s))) {
-    const reset = shift ? ` dy="${-shift}"` : '';
+    const prev = shift;
+    const reset = prev ? ` dy="${-prev}"` : '';
     shift = 0;
     if (m[1]) parts.push(`<tspan font-style="italic"${reset}>${esc(m[1])}</tspan>`);
-    else if (m[2]) {
-      shift = size * 0.3;
-      parts.push(`<tspan font-size="${r1(size * 0.72)}" dy="${r1(shift)}">${esc(m[2])}</tspan>`);
-      if (reset) parts.splice(parts.length - 1, 0, `<tspan${reset}></tspan>`);
-    } else if (m[3]) {
-      shift = -size * 0.38;
-      parts.push(`<tspan font-size="${r1(size * 0.72)}" dy="${r1(shift)}">${esc(m[3])}</tspan>`);
-      if (reset) parts.splice(parts.length - 1, 0, `<tspan${reset}></tspan>`);
+    else if (m[2] || m[3]) {
+      // A sub/superscript right after another one moves straight from the old shift to the new
+      // one in a single dy (browsers ignore dy on an empty tspan, so a separate reset is lost).
+      shift = m[2] ? size * 0.3 : -size * 0.38;
+      parts.push(`<tspan font-size="${r1(size * 0.72)}" dy="${r1(shift - prev)}">${esc(m[2] || m[3])}</tspan>`);
     } else parts.push(`<tspan${reset}>${esc(m[4])}</tspan>`);
   }
   const w = weight === 'normal' ? '' : ` font-weight="${weight}"`;

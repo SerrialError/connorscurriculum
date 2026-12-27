@@ -369,9 +369,9 @@ const L2 = join(LESSONS, '03-work');
   b.push(line(g.X(2), g.Y(1), g.X(2), g.Y(0), { stroke: RED, width: 1.6, dash: '6 4' }));
   b.push(g.curve(f, 1, 3.1));
   b.push(text(g.X(2.08), g.Y(1.06), 'constant *mg* would give *mgR*', { size: 13, fill: RED }));
-  b.push(text(g.X(1.5), g.Y(0.3), '*GMm*/2*R*', { size: 14, anchor: 'middle', fill: BLUE, weight: 'bold' }));
-  b.push(text(g.X(1.5), g.Y(0.18), '= ½*mgR*', { size: 14, anchor: 'middle', fill: BLUE }));
-  b.push(text(g.X(2.4), g.Y(0.55), '|*F*| = *GMm*/*r*^{2}', { size: 14, fill: BLUE }));
+  b.push(text(g.X(1.4), g.Y(0.22), '*GMm*/2*R*', { size: 14, anchor: 'middle', fill: BLUE, weight: 'bold' }));
+  b.push(text(g.X(1.4), g.Y(0.1), '= ½*mgR*', { size: 14, anchor: 'middle', fill: BLUE }));
+  b.push(text(g.X(2.4), g.Y(0.55), '|*F*_{g}| = *GMm*/*r*^{2}', { size: 14, fill: BLUE }));
   write(L2, 'gravity-work.svg', svg(W, H, b));
 }
 
@@ -427,7 +427,7 @@ const L2 = join(LESSONS, '03-work');
   b.push(text(Ax + 2 * s, Ay + 18, '4 m', { size: 13, anchor: 'middle', fill: RED }));
   b.push(text(Bx + 10, Ay - 1.5 * s + 5, '3 m', { size: 13, fill: RED }));
   b.push(text(570, 290, '2 kg box, *μ*_{k} = 0.25:', { size: 13, anchor: 'middle', fill: GREY }));
-  b.push(text(570, 310, 'straight: −25 J     dogleg: −35 J', { size: 14, anchor: 'middle', weight: 'bold' }));
+  b.push(text(570, 310, 'straight: −25 J;   dogleg: −35 J', { size: 14, anchor: 'middle', weight: 'bold' }));
   write(L2, 'path-dependence.svg', svg(W, H, b));
 }
 
@@ -473,7 +473,7 @@ const L2 = join(LESSONS, '03-work');
   b.push(...gk.out);
   b.push(gk.curve((x) => 8 * x - x * x, 0, 7));
   b.push(dot(gk.X(4), gk.Y(16), { r: 5, fill: RED }));
-  b.push(text(gk.X(4), gk.Y(16) - 12, 'max 16 J at *x* = 4 m (*v* = 4.0 m/s)', { size: 13, anchor: 'middle', fill: RED }));
+  b.push(text(gk.X(4) + 10, gk.Y(16) - 10, 'max 16 J at *x* = 4 m (*v* = 4.0 m/s)', { size: 13, fill: RED }));
   b.push(text(gk.X(0.3), gk.Y(15.4), '*K* = 8*x* − *x*^{2}', { size: 14, fill: BLUE }));
   b.push(line(gf.X(4), gf.Y(0), gk.X(4), gk.Y(16), { stroke: GREY, width: 1, dash: '3 4' }));
   b.push(text(W / 2, 510, 'The slope of *K*(*x*) is *F*_{net}: zero where *K* peaks.', { size: 13, anchor: 'middle', fill: GREY }));
@@ -683,8 +683,8 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
     } else {
       b.push(`<path d="M${cx - 160},40 L${cx + 160},40 L${cx + 160},282 L${cx - 160},282 Z" fill="none" stroke="${BLUE}" stroke-width="2" stroke-dasharray="7 5"/>`);
       b.push(text(cx + 10, 90, 'Gravity is internal:', { size: 13 }));
-      b.push(text(cx + 10, 108, 'the system has *U*_{g}', { size: 13 }));
-      b.push(text(cx + 10, 126, 'no outside work', { size: 13 }));
+      b.push(text(cx + 10, 108, 'the system has *U*_{g},', { size: 13 }));
+      b.push(text(cx + 10, 126, 'so no outside work', { size: 13 }));
       b.push(text(cx, 308, 'Δ*K* + Δ*U*_{g} = 0', { size: 15, anchor: 'middle', weight: 'bold' }));
     }
   }
@@ -814,7 +814,7 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   b.push(g.curve(K, 0, 6, { stroke: BLUE }));
   b.push(g.curve((t) => K(t) + U(t), 0, 6, { stroke: INK, width: 2.5, dash: '7 4' }));
   b.push(text(g.X(4.2), g.Y(U(4.2)) + 22, '*U*_{g}', { size: 14, fill: GREEN }));
-  b.push(text(g.X(5.9), g.Y(25) - 10, '*K* → 25 J', { size: 13, anchor: 'end', fill: BLUE }));
+  b.push(text(g.X(3.5), g.Y(25) - 10, '*K* → 25 J', { size: 13, anchor: 'middle', fill: BLUE }));
   b.push(text(g.X(2.2), g.Y(K(2.2) + U(2.2)) - 14, '*E*_{mech} = *K* + *U*_{g}', { size: 14 }));
   b.push(text(g.X(2.2), g.Y(K(2.2) + U(2.2)) - 32, 'slope → −*mgv*_{T} = −100 W', { size: 13, fill: GREY }));
   write(L4, 'drag-energy.svg', svg(W, H, b));
@@ -843,17 +843,17 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   write(L4, 'escape-energy.svg', svg(W, H, b));
 }
 
-// Launcher range data: m = 0.050 kg, H = 0.80 m; D = 20.2x.
+// Launcher range data: m = 0.050 kg, H = 0.80 m; least-squares line through the origin, D = 20.1x.
 {
   const W = 560;
   const H = 340;
   const b = [title(W, 'Range vs compression: 0.050 kg ball, launched from 0.80 m')];
   const g = axes({ x: 80, y: 60, w: 380, h: 210, xr: [0, 6], yr: [0, 1.2], xlabel: '*x* (cm)', ylabel: '*D* (m)', xticks: [1, 2, 3, 4, 5, 6], yticks: [0.2, 0.4, 0.6, 0.8, 1, 1.2] });
   b.push(...g.out);
-  b.push(g.curve((x) => 0.202 * x, 0, 5.8, { stroke: GREY, width: 1.8, dash: '6 4' }));
+  b.push(g.curve((x) => 0.201 * x, 0, 5.8, { stroke: GREY, width: 1.8, dash: '6 4' }));
   for (const [x, d] of [[1, 0.21], [2, 0.39], [3, 0.61], [4, 0.79], [5, 1.02]]) b.push(dot(g.X(x), g.Y(d), { r: 5, fill: BLUE }));
-  b.push(text(g.X(1.2), g.Y(0.95), 'best fit: slope = 20.2', { size: 14, fill: GREY }));
-  b.push(text(g.X(1.2), g.Y(0.95) + 20, '(m of range per m of compression)', { size: 12, fill: GREY }));
+  b.push(text(g.X(3.2), g.Y(0.3), 'best fit: slope = 20.1', { size: 14, fill: GREY }));
+  b.push(text(g.X(3.2), g.Y(0.3) + 20, '(m of range per m of compression)', { size: 12, fill: GREY }));
   write(L4, 'launcher-data.svg', svg(W, H, b));
 }
 
@@ -1028,15 +1028,16 @@ const L5 = join(LESSONS, '03-power');
     const c = [];
     // The F-axis sits at the left edge, so x = 0 gets a dashed line. The x tick labels go below
     // the plot, clear of the curves that cross the axis at x = ±1.
-    const gc = axes({ x: 50, y: 26, w: 190, h: 170, xr: [-2.2, 2.2], yr: [-4.5, 4.5], xlabel: '*x* (m)', ylabel: '*F* (N)', yticks: [-3, 3] });
+    const top = 36;
+    const gc = axes({ x: 50, y: top, w: 190, h: 170, xr: [-2.2, 2.2], yr: [-4.5, 4.5], xlabel: '*x* (m)', ylabel: '*F* (N)', yticks: [-3, 3] });
     c.push(...gc.out);
-    c.push(line(gc.X(0), 26, gc.X(0), 26 + 170, { stroke: GREY, width: 1.2, dash: '4 3' }));
+    c.push(line(gc.X(0), top, gc.X(0), top + 170, { stroke: GREY, width: 1.2, dash: '4 3' }));
     for (const t of [-1, 0, 1]) {
       if (t !== 0) c.push(line(gc.X(t), gc.Y(0) - 4, gc.X(t), gc.Y(0) + 4, { stroke: INK, width: 1.2 }));
-      c.push(text(gc.X(t), 26 + 170 + 18, t === 0 ? '0' : t < 0 ? '−1' : '1', { size: 13, anchor: 'middle', fill: GREY }));
+      c.push(text(gc.X(t), top + 170 + 18, t === 0 ? '0' : t < 0 ? '−1' : '1', { size: 13, anchor: 'middle', fill: GREY }));
     }
     c.push(gc.curve(f, -1.55, 1.55, { width: 3 }));
-    write(QUESTIONS, `${name}.svg`, svg(320, 226, c));
+    write(QUESTIONS, `${name}.svg`, svg(320, 236, c));
   }
 }
 

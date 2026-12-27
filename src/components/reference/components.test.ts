@@ -25,13 +25,10 @@ describe('the equation sheet', () => {
   it.each(withReference.map((d) => [d.subject.id, d] as const))('renders all of %s', async (_, d) => {
     const html = await container.renderToString(EquationSheet, { props: { reference: d.reference!, figures: d.referenceFigures } });
     expect(html).not.toContain('katex-error');
-    // Headings and labels as text, whatever Astro escapes.
-    const text = (tag: string) => [...html.matchAll(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`, 'g'))].map((m) => decode(m[1]!));
-    const headings = text('h3');
+    // Every heading, note, and label shows, read as the page's text (tags dropped, entities decoded).
+    const text = decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
     for (const s of d.reference!.sections) {
-      if (s.title) expect(headings).toContain(s.title);
-      for (const n of s.notes) expect(text('li')).toContain(n);
-      for (const g of s.groups) if (g.label) expect(text('p')).toContain(g.label);
+      for (const words of [s.title, s.intro, ...s.notes, ...s.groups.map((g) => g.label)]) if (words) expect(text).toContain(words);
     }
     // Each figure is inlined (so it can follow the theme) and labelled for screen readers.
     for (const [file, svg] of d.referenceFigures) {
@@ -47,9 +44,9 @@ describe('the equation sheet', () => {
     expect([...d.referenceFigures.keys()].sort()).toEqual(['circle-arc.svg', 'right-triangle.svg']);
     const html = await container.renderToString(EquationSheet, { props: { reference: d.reference!, figures: d.referenceFigures } });
     expect(html.match(/<div class="sheet-fig" role="img" aria-label="[^"]+"/g)).toHaveLength(2);
-    // The trig table's sin, cos, and tan label their rows; the three one-table boxes can share a row.
+    // The trig table's sin, cos, and tan label their rows; the six small boxes can share rows.
     expect(html.match(/<th scope="row">/g)).toHaveLength(3);
-    expect(html.match(/class="sheet-section table-box"/g)).toHaveLength(3);
+    expect(html.match(/class="sheet-section small-box"/g)).toHaveLength(6);
   });
 });
 

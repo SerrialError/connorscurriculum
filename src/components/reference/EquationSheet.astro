@@ -2,7 +2,7 @@
 // A class's reference.json: each box of the official sheet in order, with its notes, equation
 // groups, equations, symbol key, constants, and tables. Lays itself out by the space it gets
 // (container queries), so it fits the side panel, a phone, and the full page.
-import type { Reference } from '../../lib/registry';
+import { type Reference, sectionParts } from '../../lib/registry';
 import { cell, tex } from '../../lib/reference';
 import SheetKey from './SheetKey.astro';
 
@@ -14,16 +14,21 @@ interface Props {
 
 // Section titles are h3s: they sit under the page's or the panel's h2.
 const { reference, figures } = Astro.props;
-type Section = Reference['sections'][number];
-/** A box that is one table and nothing else: it can share a row with the next one (reference.css). */
-const isTableBox = (s: Section) =>
-  s.tables.length === 1 && !s.intro && [s.notes, s.groups, s.equations, s.key, s.constants].every((part) => part.length === 0);
+/**
+ * A small box, just a list of equations or one table, can share a row with the next small one
+ * (reference.css), as Vectors, Calculus, and Identities do on the printed sheet.
+ */
+const isSmallBox = (s: Reference['sections'][number]) => {
+  const { equations, tables, ...rest } = sectionParts(s);
+  const onlyOne = (equations.length > 0) !== (tables.length > 0) && tables.length <= 1;
+  return onlyOne && !s.intro && Object.values(rest).every((part) => part.length === 0);
+};
 ---
 
 <div class="sheet">
   {
     reference.sections.map((s) => (
-      <section class:list={['sheet-section', { 'table-box': isTableBox(s) }]}>
+      <section class:list={['sheet-section', { 'small-box': isSmallBox(s) }]}>
         {s.title && <h3 class="sheet-h">{s.title}</h3>}
         {s.intro && <p class="sheet-intro">{s.intro}</p>}
         {s.notes.length > 0 && (
@@ -52,7 +57,7 @@ const isTableBox = (s: Section) =>
           </div>
         )}
         {[s.equations, s.key, s.constants].some((part) => part.length > 0) && (
-          <div class:list={['sheet-main', { 'sheet-cols': s.equations.length > 0 }]}>
+          <div class:list={['sheet-main', { 'sheet-cols': s.equations.length > 0 && s.key.length + s.constants.length > 0 }]}>
             {s.equations.length > 0 && (
               <ul class="equations">
                 {s.equations.map((e) => (

@@ -3,8 +3,9 @@
    scoped under its part's class. */
 
 /* EquationSheet */
-/* Boxes stack, except that boxes holding one table each sit side by side when they fit, as the
-   prefix, unit, and trig tables do on the printed sheet. */
+/* Boxes stack, except that small ones (a list of equations, or one table) sit side by side when
+   they fit, as Vectors, Calculus, and Identities, and the prefix, unit, and trig tables, do on
+   the printed sheet. */
 .sheet {
   container-type: inline-size;
   display: flex;
@@ -17,11 +18,11 @@
   padding: 0.9rem 0 1rem;
   border-top: 1px solid var(--border);
 }
-.sheet .sheet-section.table-box {
+.sheet .sheet-section.small-box {
   flex-basis: auto;
 }
-/* Its table sets its width, not its heading (the trig one is long): the heading wraps instead. */
-.sheet .table-box .sheet-h {
+/* Its content sets its width, not its heading (the trig one is long): the heading wraps instead. */
+.sheet .small-box .sheet-h {
   width: min-content;
   min-width: 100%;
 }
@@ -183,8 +184,13 @@
 .sheet .eq-groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  grid-auto-flow: dense;
   gap: 1rem 1.25rem;
   align-items: start;
+}
+/* A group with a diagram is tall: give it two rows, so the short groups fill in beside it. */
+.sheet .eq-groups:not(.keyed) .eq-group:has(.sheet-fig) {
+  grid-row: span 2;
 }
 .sheet .eq-groups.keyed {
   grid-template-columns: minmax(0, 1fr);
@@ -204,7 +210,7 @@
 .sheet .sheet-fig svg {
   display: block;
   width: 100%;
-  max-width: 9rem;
+  max-width: 11rem;
   height: auto;
 }
 /* Wide enough for equations beside their key, as on the printed sheet. */

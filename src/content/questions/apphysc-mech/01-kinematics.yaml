@@ -386,14 +386,14 @@
   prompt: |
     A ball moving at 8 m/s hits a wall head-on and bounces straight back at 6 m/s. During the contact, which lasts $T = 0.020$ s, its acceleration (positive away from the wall) is $a(t) = Ct(T - t)$, where $C$ is a constant. What is the largest acceleration the ball has during the contact?
   choices:
-    - { id: a, text: "1.4 × 10³ m/s²" }
-    - { id: b, text: "7.0 × 10² m/s²" }
+    - { id: a, text: "1.40 × 10³ m/s²" }
+    - { id: b, text: "7.00 × 10² m/s²" }
     - { id: c, text: "1.05 × 10³ m/s²" }
-    - { id: d, text: "1.0 × 10² m/s²" }
+    - { id: d, text: "1.50 × 10² m/s²" }
   answer: c
   explanation: |
     The velocity changes from $-8$ m/s to $+6$ m/s, so $\Delta v = 14$ m/s $= \int_0^T Ct(T - t)\,dt = C\left(\frac{T^3}{2} - \frac{T^3}{3}\right) = \frac{CT^3}{6}$. That gives $C = 84/T^3$. The acceleration peaks at $t = T/2$, where $a = C\,\frac{T}{2}\cdot\frac{T}{2} = \frac{CT^2}{4} = \frac{21}{T} = 1050$ m/s².
-    (B) is the average acceleration, $14/0.020$; the peak of this curve is 1.5 times the average. (A) doubles the average, which would be right for a triangular pulse, not this parabola. (D) uses $8 - 6 = 2$ m/s for the change in velocity, ignoring the reversal of direction.
+    (B) is the average acceleration, $14/0.020$; the peak of this curve is 1.5 times the average. (A) doubles the average, which would be right for a triangular pulse, not this parabola. (D) uses $8 - 6 = 2$ m/s for the change in velocity, ignoring the reversal of direction; the same steps then give a peak of $1.5(2/0.020) = 150$ m/s².
 
 - id: apphysc-mech-01-not-accelerating
   type: mcq
@@ -573,7 +573,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2", "1.3"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -630,7 +630,7 @@
   answer: d
   explanation: |
     $v = dx/dt = 0.5(4)\cos(4t) = 2\cos(4t)$ m/s, and $a = dv/dt = -2(4)\sin(4t) = -8\sin(4t)$ m/s². The largest magnitude of $\sin$ is 1, so the largest acceleration is 8.0 m/s².
-    (A) is the largest position, and (B) is the largest speed. (C) multiplies by 4 one time too many.
+    (A) is the largest position, and (B) is the largest speed. (C) is $\omega^2 = 4^2$ with the 0.5 m amplitude left out.
 
 
 - id: apphysc-mech-01-limit-of-averages
@@ -640,6 +640,7 @@
   sections: ["1.2"]
   cedTopics: ["1.2"]
   difficulty: 1
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A cart's position is $x(t) = 2t^2 + t$, with $x$ in meters and $t$ in seconds. What is its average velocity from $t = 1$ s to $t = 1\text{ s} + \Delta t$, and what does that approach as $\Delta t \to 0$?
@@ -659,7 +660,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -672,7 +673,7 @@
   answer: d
   explanation: |
     Average velocity: $(9 - 1)/(3 - 1) = 4$ m/s. Instantaneous velocity: $v = 2t$, which equals 4 m/s at $t = 2.0$ s.
-    For constant acceleration the average velocity over an interval always equals the instantaneous velocity at the interval's midpoint. (C) is $\sqrt{5}$ s, when the position (5 m) equals the average of the two positions, which isn't the same thing.
+    For constant acceleration the average velocity over an interval always equals the instantaneous velocity at the interval's midpoint. (A) is the start of the interval, where $v = 2$ m/s. (B) halves the interval's end time, 3 s, instead of taking the midpoint of 1 s and 3 s. (C) is $\sqrt{5}$ s, when the position (5 m) equals the average of the two positions, which isn't the same thing.
 
 
 - id: apphysc-mech-01-condition-not-at-zero
@@ -681,7 +682,7 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -799,6 +800,7 @@
   cedTopics: ["1.3"]
   difficulty: 2
   group: velocity-graph-a
+  calculation: true
   authors: ["Claude"]
   prompt: |
     The graph shows the velocity of a cart moving along a straight track. At about what time is the cart farthest in the $+x$ direction from where it started?
@@ -870,7 +872,7 @@
   chapter: 1
   sections: ["1.3"]
   cedTopics: ["1.3"]
-  difficulty: 3
+  difficulty: 2
   group: position-graph-pqrs
   authors: ["Claude"]
   prompt: |
@@ -1011,6 +1013,7 @@
   sections: ["1.3"]
   cedTopics: ["1.2", "1.3"]
   difficulty: 2
+  group: braking-bt
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1177,6 +1180,7 @@
   sections: ["1.3"]
   cedTopics: ["1.2", "1.3"]
   difficulty: 3
+  group: braking-bt
   authors: ["Claude"]
   prompt: |
     A car's brakes build up gradually, so while braking its acceleration is $a = -bt$, where $b$ is a positive constant and $t$ is the time since braking began. From speed $v_0$ it stops in a distance $d$. How far does it travel before stopping if it brakes the same way from speed $2v_0$?
@@ -1252,7 +1256,7 @@
   answer: a
   explanation: |
     The plane is an inertial frame (constant velocity). Before she lets go, the keys move with the plane at 250 m/s, and they keep that horizontal velocity while they fall, just as the plane does. In the plane's frame they fall straight down.
-    (B) is the common intuition, but nothing slows the keys horizontally inside the cabin.
+    (B) is the common intuition, but nothing slows the keys horizontally inside the cabin. (C) would need something to push the keys forward. (D) is wrong because the keys and the passenger have the same horizontal velocity for the whole fall, however long it lasts.
 
 
 - id: apphysc-mech-01-trains-approaching
@@ -1572,7 +1576,7 @@
   answer: c
   explanation: |
     Both start with zero vertical velocity and have the same vertical acceleration, $g$. B's horizontal motion doesn't affect its vertical motion, so both fall the same height in the same time.
-    The lengths of the paths (A) and the total speeds (B) don't matter for the time to fall.
+    The lengths of the paths (A) and the total speeds (B) don't matter for the time to fall. (D) is wrong because the starting height changes both times equally, so they still match.
 
 
 - id: apphysc-mech-01-top-of-projectile
@@ -1582,6 +1586,7 @@
   sections: ["1.5"]
   cedTopics: ["1.5"]
   difficulty: 2
+  group: rate-of-speed
   authors: ["Claude"]
   prompt: |
     A soccer ball is kicked at an angle above level ground. Air resistance is negligible. At the top of its path, what are the magnitude of its acceleration and the rate at which its **speed** is changing, $d|\vec v|/dt$?
@@ -1761,6 +1766,7 @@
   sections: ["1.5"]
   cedTopics: ["1.5"]
   difficulty: 3
+  group: rate-of-speed
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1867,7 +1873,7 @@
   chapter: 1
   sections: ["1.5"]
   cedTopics: ["1.2", "1.5"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1875,12 +1881,12 @@
   choices:
     - { id: a, text: "4î + 8ĵ m" }
     - { id: b, text: "4î + 12ĵ m" }
-    - { id: c, text: "2î + 4ĵ m" }
-    - { id: d, text: "8î + 24ĵ m" }
+    - { id: c, text: "4î + 24ĵ m" }
+    - { id: d, text: "8î + 48ĵ m" }
   answer: a
   explanation: |
     Integrate each component from rest: $\vec{v} = 2t\,\hat{\imath} + 3t^2\,\hat{\jmath}$. Integrate again from the origin: $\vec{r} = t^2\,\hat{\imath} + t^3\,\hat{\jmath}$. At $t = 2$ s, $\vec{r} = 4\,\hat{\imath} + 8\,\hat{\jmath}$ m.
-    (B) is the velocity at 2 s, in m/s. (C) integrates only once. (D) multiplies the acceleration at 2 s by $t^2$, which only works for constant acceleration.
+    (B) integrates only once: it's the velocity at 2 s, in m/s. (C) uses $\tfrac12 at^2$ with the acceleration at 2 s, $2\,\hat\imath + 12\,\hat\jmath$, as if it had been constant. (D) multiplies that same acceleration by $t^2$ and drops the $\tfrac12$ as well.
 
 
 - id: apphysc-mech-01-package-below-plane
@@ -1933,29 +1939,39 @@
         - "Starts from x(t) = x₀ + ∫₀ᵗ v dt (or dx/dt = v with a constant fixed by x(0) = 1 m)."
         - "x(t) = 1 + (2/3)t³ − 5t² + 8t (m)."
     - label: b
-      points: 1
-      prompt: At what times is the cart momentarily at rest?
+      points: 2
+      prompt: At what times is the cart momentarily at rest? In which direction is it moving between those times?
       scoring:
         - "2t² − 10t + 8 = 2(t − 1)(t − 4) = 0, so t = 1 s and t = 4 s."
+        - "Between 1 s and 4 s, v < 0 (e.g. v(2) = −4 m/s), so it moves in the −x direction."
     - label: c
-      points: 1
-      prompt: Calculate the cart's acceleration at $t = 1$ s, and state whether it is speeding up or slowing down just after $t = 1$ s.
+      points: 2
+      prompt: Calculate the cart's acceleration at $t = 1$ s, and state whether it is speeding up or slowing down just after $t = 1$ s. Justify your answer.
       scoring:
-        - "a = dv/dt = 4t − 10 = −6 m/s² at t = 1 s; just after 1 s, v < 0 and a < 0, so it's speeding up (in the −x direction)."
+        - "a = dv/dt = 4t − 10 = −6 m/s² at t = 1 s."
+        - "Just after 1 s, v < 0 and a < 0 have the same sign, so it's speeding up (in the −x direction)."
     - label: d
       points: 2
       prompt: Calculate the cart's displacement and the total distance it travels from $t = 0$ to $t = 4$ s.
       scoring:
         - "x(0) = 1 m, x(1) = 14/3 ≈ 4.67 m, x(4) = −13/3 ≈ −4.33 m, so Δx = −13/3 − 1 = −16/3 ≈ −5.3 m."
         - "Distance = (4.67 − 1) + (4.67 − (−4.33)) = 3.67 + 9.00 = 12.7 m, splitting at the turnaround at t = 1 s."
+    - label: e
+      points: 2
+      prompt: Between $t = 1$ s and $t = 4$ s, at what time is the cart moving fastest, and what is its speed then?
+      scoring:
+        - "The speed is largest where dv/dt = 0: 4t − 10 = 0, so t = 2.5 s."
+        - "v(2.5) = 12.5 − 25 + 8 = −4.5 m/s, a speed of 4.5 m/s."
   explanation: |
     (a) $x(t) = 1 + \int_0^t (2t'^2 - 10t' + 8)\,dt' = 1 + \tfrac23 t^3 - 5t^2 + 8t$. Check: $dx/dt = 2t^2 - 10t + 8$.
 
-    (b) $v = 2(t^2 - 5t + 4) = 2(t - 1)(t - 4)$, which is zero at 1 s and 4 s.
+    (b) $v = 2(t^2 - 5t + 4) = 2(t - 1)(t - 4)$, which is zero at 1 s and 4 s. Between them one factor is positive and the other negative, so $v < 0$ and the cart moves in the $-x$ direction.
 
     (c) $a = 4t - 10$, so $a(1) = -6$ m/s². Just after 1 s the velocity becomes negative (it's negative between 1 and 4 s), and the acceleration is negative until 2.5 s, so they have the same sign: speeding up.
 
     (d) $x(1) = 1 + \tfrac23 - 5 + 8 = \tfrac{14}{3}$ m and $x(4) = 1 + \tfrac{128}{3} - 80 + 32 = -\tfrac{13}{3}$ m. The displacement is $-\tfrac{13}{3} - 1 = -\tfrac{16}{3} \approx -5.3$ m. The cart moves forward from 1 m to 4.67 m (3.67 m), then back from 4.67 m to −4.33 m (9.00 m), so the distance is 12.7 m.
+
+    (e) Between 1 s and 4 s the velocity is negative, and its magnitude is largest where $v$ has a minimum, $dv/dt = 4t - 10 = 0$ at $t = 2.5$ s. There $v = 2(6.25) - 25 + 8 = -4.5$ m/s, so the speed is 4.5 m/s. (The endpoints, 1 s and 4 s, have $v = 0$.)
 
 
 - id: apphysc-mech-01-frq-rocket-representations
@@ -1999,10 +2015,11 @@
         - "From 0 to 3.0 s: a curve rising from 0 to 36 m/s, bending downward (concave down) and becoming horizontal at 3.0 s, where a = 0."
         - "From 3.0 s: a straight line with slope −10 m/s², reaching 0 at t = 6.6 s."
     - label: d
-      points: 2
+      points: 3
       prompt: Calculate the greatest height the rocket reaches.
       scoring:
-        - "At burnout, y(3) = 108 − 36 = 72 m and v(3) = 36 m/s."
+        - "Height at burnout from part (b): y(3) = 108 − 36 = 72 m."
+        - "Velocity at burnout: v(3) = 72 − 36 = 36 m/s."
         - "It coasts up another (36)²/(2·10) = 64.8 m, for a greatest height of about 137 m."
     - label: e
       points: 2

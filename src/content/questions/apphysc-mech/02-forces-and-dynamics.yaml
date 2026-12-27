@@ -286,7 +286,7 @@
   answer: c
   explanation: |
     The strip at $x$ has height $x^2$ and mass $dm = \sigma x^2\,dx$; the total is $\sigma\int_0^2 x^2\,dx = \tfrac83\sigma$. Then $x_{cm} = \dfrac{\int_0^2 x\cdot x^2\,dx}{8/3} = \dfrac{4}{8/3} = 1.5$ m. Each strip's own center is at half its height, $x^2/2$, so $y_{cm} = \dfrac{\int_0^2 \tfrac12x^2\cdot x^2\,dx}{8/3} = \dfrac{16/5}{8/3} = 1.2$ m.
-    (B) puts $y_{cm}$ at half the tallest strip's height. (A) uses $\tfrac23$ of the width, the result for a triangle, whose strips grow like $x$, not $x^2$. (D) treats the plate as uniform in both directions, like a rectangle.
+    (B) puts $y_{cm}$ at half the tallest strip's height. (A) uses $\tfrac23$ of the width, the result for a triangle, whose strips grow like $x$, not $x^2$. (D) treats the plate as a rectangle 2 m wide with the plate's average height, area/width $= 4/3$ m, and takes that height as $y_{cm}$ instead of half of it.
 
 - id: apphysc-mech-02-cm-acceleration-condition
   type: mcq
@@ -568,6 +568,7 @@
   sections: ["2.2"]
   cedTopics: ["2.2"]
   difficulty: 2
+  group: raised-board
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -795,7 +796,7 @@
   answer: d
   explanation: |
     The car exerts $m_T\,dv_T/dt = (4000)(-50) = -2.0 \times 10^5$ N on the truck. By Newton's third law the truck exerts $+2.0 \times 10^5$ N on the car, so the car's acceleration is $+200$ m/s². Over 0.10 s its velocity changes by $+20$ m/s, from $-15$ to $+5$ m/s.
-    (B) gives the car the same change in velocity as the truck (+5 m/s); equal forces give equal changes only for equal masses. (C) scales the acceleration by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$. (A) assumes the car stops.
+    (B) gives the car a change in velocity as large as the truck's (5 m/s, here added to the car's velocity); equal forces give equal changes only for equal masses. (C) scales the acceleration by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$. (A) assumes the car stops.
 
 - id: apphysc-mech-02-weight-partner
   type: mcq
@@ -1157,7 +1158,7 @@
   answer: b
   explanation: |
     With no horizontal force on it, the ball keeps its velocity (Newton's first law): $x_{\text{ball}} = 20t$. Its position relative to the bus is $x_{\text{ball}} - x_{\text{bus}} = 0.75t^2$, which reaches 3.0 m at $t = 2.0$ s. (The bus's deceleration, $d^2x_{\text{bus}}/dt^2 = -1.5$ m/s², is why the gap closes.)
-    (A) uses $\tfrac12(0.75)t^2$, taking 0.75 m/s² as the bus's deceleration instead of half of it. (C) divides 3.0 m by 20 m/s, the ball's speed relative to the ground. (D) is right that no force pushes the ball; the bus slows down under it.
+    (A) uses $\tfrac12(0.75)t^2$, taking 0.75 m/s² as the bus's deceleration; the deceleration is 1.5 m/s², and 0.75 is half of it. (C) divides 3.0 m by 20 m/s, the ball's speed relative to the ground. (D) is right that no force pushes the ball; the bus slows down under it.
 
 - id: apphysc-mech-02-crate-constant-push
   type: mcq
@@ -1207,7 +1208,7 @@
   chapter: 2
   sections: ["2.4"]
   cedTopics: ["2.4"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1482,7 +1483,7 @@
   answer: a
   explanation: |
     The normal force on A is $(5.0)(10)(0.8) = 40$ N, so static friction can supply up to 20 N. A starts up the slope when the pull up it (B's weight plus the student, $20 + 3t$) beats gravity's component plus maximum static friction, $30 + 20 = 50$ N: at $t = 10$ s. Then kinetic friction, $(0.30)(40) = 12$ N, acts down the slope: $(7.0\text{ kg})\,a = 20 + 3t - 30 - 12 = 3t - 22$. So $v = \dfrac17\int_{10}^{12}(3t - 22)\,dt = \dfrac17\Big[1.5t^2 - 22t\Big]_{10}^{12} = \dfrac{22}{7} = 3.1$ m/s.
-    (B) keeps using $\mu_s$ after A slides. (C) leaves B's 2.0 kg out of the inertia. (D) misses that the pull passes 30 N at $t = 10$ s.
+    (B) keeps using $\mu_s$ after A slides. (C) leaves B's 2.0 kg out of the inertia. (D) misses that at $t = 10$ s the student's 30 N pull plus B's 20 N weight reach the 50 N that static friction and gravity can hold.
 
 - id: apphysc-mech-02-force-graph-speed
   type: mcq
@@ -1539,7 +1540,7 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5", "1.2"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1799,16 +1800,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg box starts from rest on a frictionless floor. A horizontal force $F = 6t$ (newtons, seconds) pushes it. How far does it move in the first 2.0 s?
+    A 4.0 kg box starts from rest on a frictionless floor. A horizontal force $F = 6t$ (newtons, seconds) pushes it. How far does it move in the first 4.0 s?
   choices:
-    - { id: a, text: "4.0 m" }
-    - { id: b, text: "12 m" }
-    - { id: c, text: "8.0 m" }
-    - { id: d, text: "6.0 m" }
+    - { id: a, text: "16 m" }
+    - { id: b, text: "48 m" }
+    - { id: c, text: "32 m" }
+    - { id: d, text: "24 m" }
   answer: a
   explanation: |
-    $a = 3t$, so $v = 1.5t^2$ and $x = 0.5t^3 = 4.0$ m at 2.0 s.
-    (B) uses $\tfrac12at^2$ with the acceleration at 2.0 s, 6 m/s². (C) integrates $1.5t^2$ to $1.5t^3$, missing the factor of $\tfrac13$. (D) uses $\tfrac12vt$ with $v(2) = 6$ m/s, which works only for a constant acceleration.
+    $a = F/m = 1.5t$, so $v = \int_0^t 1.5t'\,dt' = 0.75t^2$ and $x = \int_0^t 0.75t'^2\,dt' = 0.25t^3 = 16$ m at 4.0 s.
+    (B) uses $\tfrac12at^2$ with the acceleration at 4.0 s, 6 m/s². (C) writes $v = at = 1.5t^2$ instead of integrating the acceleration, then integrates that. (D) uses $\tfrac12vt$ with $v(4) = 12$ m/s, which works only for a constant acceleration.
 
 - id: apphysc-mech-02-force-reverses-return-time
   type: mcq
@@ -1881,7 +1882,7 @@
   chapter: 2
   sections: ["2.6"]
   cedTopics: ["2.6"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2334,11 +2335,11 @@
     - { id: a, text: "0.50" }
     - { id: b, text: "0.92" }
     - { id: c, text: "0.13" }
-    - { id: d, text: "0.75" }
+    - { id: d, text: "1.3" }
   answer: a
   explanation: |
     $a = d^2x/dt^2 = 5.0$ m/s². Along the incline, $ma = mg\sin 53° - \mu_kmg\cos 53°$: $5.0 = 8.0 - 6.0\mu_k$, so $\mu_k = 0.50$.
-    (B) takes the coefficient 2.5 as the acceleration, forgetting that $\tfrac{d^2}{dt^2}(2.5t^2) = 5$. (C) swaps sine and cosine. (D) is $\tan 37°$, the coefficient for sliding at constant velocity on a 37° slope.
+    (B) takes the coefficient 2.5 as the acceleration, forgetting that $\tfrac{d^2}{dt^2}(2.5t^2) = 5$. (C) swaps sine and cosine. (D) ignores the acceleration and balances the forces, $\mu_k = \tan 53° = 1.3$, which would mean the block slides at constant velocity.
 
 - id: apphysc-mech-02-pull-angle-friction-value
   type: mcq
@@ -2393,14 +2394,14 @@
   prompt: |
     A 1.0 kg block sits on top of a 3.0 kg block, which rests on a frictionless floor. The coefficient of static friction between the blocks is 0.30. Starting from rest, a horizontal force $F = 2t$ (newtons, seconds) pulls the bottom block. How fast are the blocks moving when the top block starts to slip? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "12 m/s" }
+    - { id: a, text: "6.8 m/s" }
     - { id: b, text: "18 m/s" }
     - { id: c, text: "0.56 m/s" }
     - { id: d, text: "9.0 m/s" }
   answer: d
   explanation: |
     Static friction from the bottom block is the only horizontal force on the top block, so the top block can accelerate at most $\mu_sg = 3.0$ m/s². Until it slips, both move together with $a = 2t/4.0 = 0.5t$, which reaches 3.0 m/s² at $t = 6.0$ s. Then $v = \int_0^6 0.5t\,dt = 9.0$ m/s.
-    (B) drops the $\tfrac12$ from the integral. (C) has the top block slip when $F$ reaches $\mu_sm_{\text{top}}g = 3.0$ N, but the pull has to accelerate both blocks. (A) divides by the bottom block's mass only.
+    (B) drops the $\tfrac12$ from the integral. (C) has the top block slip when $F$ reaches $\mu_sm_{\text{top}}g = 3.0$ N, but the pull has to accelerate both blocks. (A) divides by the bottom block's mass only: $a = 2t/3$ reaches 3.0 m/s² at 4.5 s, when $v = t^2/3 = 6.75$ m/s.
 
 - id: apphysc-mech-02-walking-friction
   type: mcq
@@ -2442,7 +2443,7 @@
   answer: a
   explanation: |
     The normal force equals the push, so kinetic friction is $0.50(10t) = 5t$ upward. Taking down as positive, $a = \dfrac{20 - 5t}{2.0} = 10 - 2.5t$. The block speeds up until friction matches its weight, at $t = 4$ s: $v = 4.0 + \int_0^4 (10 - 2.5t)\,dt = 4.0 + 40 - 20 = 24$ m/s.
-    (B) assumes friction slows it from the start, but friction is small until the push builds up. (C) ignores friction. (D) leaves out the initial 4.0 m/s.
+    (B) assumes friction slows it from the start, but friction is small until the push builds up. (C) is the speed at 4 s with friction ignored, $4.0 + 10(4)$; without friction there would be no greatest speed at all. (D) leaves out the initial 4.0 m/s.
 
 - id: apphysc-mech-02-friction-varies-with-position
   type: mcq
@@ -2514,6 +2515,7 @@
   sections: ["2.7"]
   cedTopics: ["2.7"]
   difficulty: 2
+  group: raised-board
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2582,7 +2584,6 @@
   cedTopics: ["2.8"]
   difficulty: 2
   calculation: true
-  group: spring-graphs-ab
   authors: ["Claude"]
   prompt: |
     The graph shows the force needed to stretch two ideal springs, A and B. The springs are connected end to end (in series), with one end fixed. The free end is pulled slowly, so the total stretch grows at 0.050 m/s. At what rate does the tension increase?
@@ -2721,7 +2722,7 @@
   answer: d
   explanation: |
     The tension at distance $s$ from the bottom holds up the mass below: $T(s) = Mg\,s/L$. That piece stretches by $\dfrac{T\,ds}{kL} = \dfrac{Mg\,s\,ds}{kL^2}$. Adding up the pieces: $\Delta L = \dfrac{Mg}{kL^2}\int_0^L s\,ds = \dfrac{Mg}{2k}$. The top pieces stretch a lot and the bottom ones hardly at all.
-    (B) is the stretch if all the mass hung from the bottom of a massless spring. (C) uses the average tension, $Mg/2$, but also halves the length that carries it. (A) multiplies by 2 instead of dividing.
+    (B) is the stretch if all the mass hung from the bottom of a massless spring. (C) applies the average tension, $Mg/2$, to only the top half of the spring, which has spring constant $2k$. (A) multiplies by 2 instead of dividing.
 
 - id: apphysc-mech-02-spring-end-pulled-slip-time
   type: mcq
@@ -2976,21 +2977,21 @@
   chapter: 2
   sections: ["2.9"]
   cedTopics: ["2.9"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   group: coasting-boat-200
   prompt: |
-    A 200 kg boat moving at 8.0 m/s shuts off its motor. The water exerts a resistive force $-k\vec v$ with $k = 50$ kg/s, and no other horizontal force acts. What is the boat's speed 4.0 s later?
+    A 200 kg boat moving at 8.0 m/s shuts off its motor. The water exerts a resistive force $-k\vec v$ with $k = 50$ kg/s, and no other horizontal force acts. What is the boat's speed after it has traveled 16 m?
   choices:
-    - { id: a, text: "2.9 m/s" }
-    - { id: b, text: "5.1 m/s" }
+    - { id: a, text: "4.9 m/s" }
+    - { id: b, text: "0.15 m/s" }
     - { id: c, text: "4.0 m/s" }
     - { id: d, text: "0 m/s" }
-  answer: a
+  answer: c
   explanation: |
-    Separating variables in $m\,dv/dt = -kv$ gives $v = v_0e^{-kt/m}$. Here $kt/m = (50)(4.0)/200 = 1$, so $v = 8.0\,e^{-1} = 2.9$ m/s.
-    (D) treats the initial deceleration, $kv_0/m = 2$ m/s², as constant, which would stop the boat at exactly 4.0 s. (C) halves the speed. (B) uses $v_0(1 - e^{-kt/m})$, the shape for an object falling from rest.
+    The question is about distance, not time, so write the acceleration as $v\,dv/dx$: $mv\dfrac{dv}{dx} = -kv$, which gives $\dfrac{dv}{dx} = -\dfrac km = -0.25$ s⁻¹. The speed drops by the same amount for every meter: $v = 8.0 - 0.25(16) = 4.0$ m/s.
+    (D) treats the initial deceleration, $kv_0/m = 2$ m/s², as constant, so $v^2 = 64 - 2(2)(16) = 0$. (A) assumes the speed falls exponentially with distance, $8.0\,e^{-16/32}$, the way it does with time. (B) puts the distance in place of the time in $v_0e^{-kt/m}$.
 
 
 - id: apphysc-mech-02-coasting-boat-distance
@@ -2999,21 +3000,21 @@
   chapter: 2
   sections: ["2.9"]
   cedTopics: ["2.9"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   group: coasting-boat-200
   prompt: |
-    A 200 kg boat moving at 8.0 m/s shuts off its motor. The water exerts a resistive force $-k\vec v$ with $k = 50$ kg/s, and no other horizontal force acts. How far does the boat travel after the motor shuts off?
+    A 200 kg boat moving at 8.0 m/s shuts off its motor. The water exerts a resistive force $-k\vec v$ with $k = 50$ kg/s, and no other horizontal force acts. How long after the motor shuts off has the boat traveled 24 m?
   choices:
-    - { id: a, text: "16 m" }
-    - { id: b, text: "Infinitely far, because it never stops" }
-    - { id: c, text: "20 m" }
-    - { id: d, text: "32 m" }
+    - { id: a, text: "1.2 s" }
+    - { id: b, text: "3.0 s" }
+    - { id: c, text: "Never; it stops within 16 m" }
+    - { id: d, text: "5.5 s" }
   answer: d
   explanation: |
-    $x(t) = \int_0^t v_0e^{-kt'/m}\,dt' = \dfrac{mv_0}{k}\left(1 - e^{-kt/m}\right)$. As $t \to \infty$ this approaches $\dfrac{mv_0}{k} = \dfrac{(200)(8.0)}{50} = 32$ m. The boat never quite stops, but its total distance is finite.
-    (A) uses constant deceleration of 2 m/s²: $v_0^2/(2a) = 16$ m. (B) confuses "never stops" with "goes forever". (C) is how far it goes in the first 4.0 s, $32(1 - e^{-1}) = 20$ m.
+    $v = v_0e^{-kt/m}$ with $m/k = 4.0$ s, so $x(t) = \int_0^t 8.0\,e^{-t'/4}\,dt' = 32\left(1 - e^{-t/4}\right)$ m. Setting $x = 24$ m: $e^{-t/4} = 0.25$, so $t = 4\ln 4 = 5.5$ s. The boat never passes 32 m, but 24 m is within reach.
+    (C) treats the initial deceleration, 2 m/s², as constant, which stops the boat at $v_0^2/(2a) = 16$ m. (B) divides 24 m by the initial speed, as if the boat didn't slow down. (A) solves $e^{-t/4} = 0.75$, the fraction covered instead of the fraction left.
 
 
 - id: apphysc-mech-02-time-constant
@@ -3163,7 +3164,7 @@
   answer: c
   explanation: |
     $\dfrac{dv}{dt} = g - \dfrac kmv = -\dfrac km(v - v_T)$. Separating and integrating from $v_0 = 30$ m/s: $\ln\dfrac{v - 20}{30 - 20} = -\dfrac{t}{2.0}$, so $v = 20 + 10e^{-t/2}$. At 2.0 s, $v = 20 + 10e^{-1} = 23.7$ m/s. It slows down toward the terminal speed from above.
-    (B) uses the falling-from-rest solution, $v_T(1 - e^{-t/\tau})$, which has the wrong initial condition. (A) assumes it reaches terminal speed in finite time. (D) gets the sign of the exponential term wrong, as if drag were smaller than gravity.
+    (B) uses the falling-from-rest solution, $v_T(1 - e^{-t/\tau})$, which has the wrong initial condition. (A) assumes it reaches terminal speed in finite time. (D) adds the change, $10(1 - e^{-1}) = 6.3$ m/s, to 30 m/s instead of subtracting it, as if the ball kept speeding up.
 
 - id: apphysc-mech-02-coasting-half-speed
   type: mcq
@@ -3171,7 +3172,7 @@
   chapter: 2
   sections: ["2.9"]
   cedTopics: ["2.9"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3215,6 +3216,7 @@
   sections: ["2.9"]
   cedTopics: ["2.9"]
   difficulty: 2
+  group: magnetic-brake
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3303,6 +3305,7 @@
   sections: ["2.10"]
   cedTopics: ["2.7", "2.10"]
   difficulty: 3
+  group: speeding-curve
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3311,11 +3314,11 @@
     - { id: a, text: "21 m/s" }
     - { id: b, text: "19 m/s" }
     - { id: c, text: "13 m/s" }
-    - { id: d, text: "27 m/s" }
+    - { id: d, text: "30 m/s" }
   answer: b
   explanation: |
     Static friction supplies the whole acceleration: tangential $a_t = dv/dt = 3$ m/s² and centripetal $a_c = v^2/r$. These are perpendicular, and friction can give at most $\mu_sg = 5$ m/s² in total: $\sqrt{3^2 + a_c^2} = 5$, so $a_c = 4$ m/s² and $v = \sqrt{4(90)} = 19$ m/s.
-    (A) is $\sqrt{\mu_sgr}$, which ignores the friction used to speed up. (C) subtracts the tangential part from 5 m/s² instead of combining them as perpendicular vectors. (D) adds them.
+    (A) is $\sqrt{\mu_sgr}$, which ignores the friction used to speed up. (C) adds the two parts as numbers, $a_c + a_t = 5$ m/s², instead of as perpendicular vectors, so $a_c = 2$ m/s². (D) uses $g$ instead of $\mu_sg$ for the friction limit and also ignores the tangential part: $v = \sqrt{gr}$.
 
 - id: apphysc-mech-02-banked-design-speed
   type: mcq
@@ -3346,7 +3349,6 @@
   cedTopics: ["2.7", "2.10"]
   difficulty: 2
   authors: ["Claude"]
-  group: banked-curve-friction
   prompt: |
     A car takes a banked curve **faster** than the speed at which no friction is needed. In which direction does static friction from the road act on the car?
   choices:
@@ -3515,7 +3517,7 @@
   chapter: 2
   sections: ["2.10"]
   cedTopics: ["2.6", "2.10"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3536,7 +3538,7 @@
   chapter: 2
   sections: ["2.10"]
   cedTopics: ["2.6", "2.10"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3645,16 +3647,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A coin sits 0.50 m from the center of a horizontal turntable. Starting from rest at $t = 0$, the turntable turns through an angle $\theta = 3t^2$ (radians, seconds). The coefficient of static friction between the coin and the turntable is 0.50. At what time does the coin start to slide? Use $g = 10$ m/s².
+    A coin sits 0.50 m from the center of a horizontal turntable. Starting from rest at $t = 0$, the turntable speeds up so that the distance the coin has traveled along its circle is $s = 1.5t^2$ (meters, seconds). The coefficient of static friction between the coin and the turntable is 0.50. At what time does the coin start to slide? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "0.33 s" }
     - { id: b, text: "0.53 s" }
-    - { id: c, text: "0.94 s" }
+    - { id: c, text: "1.0 s" }
     - { id: d, text: "0.47 s" }
   answer: d
   explanation: |
-    The coin's speed is $v = r\,\dfrac{d\theta}{dt} = (0.50)(6t) = 3t$ m/s, so its tangential acceleration is $a_t = dv/dt = 3.0$ m/s² and its centripetal acceleration is $a_c = v^2/r = 18t^2$. Static friction supplies both, so it must provide $m\sqrt{a_c^2 + a_t^2}$, and at most it can give $\mu_s mg$, an acceleration of 5.0 m/s². Sliding starts when $\sqrt{a_c^2 + 9} = 5$, so $a_c = 4.0$ m/s²: $18t^2 = 4$ and $t = 0.47$ s.
-    (B) ignores the tangential acceleration ($18t^2 = 5$). (C) takes the angular speed as $\theta/t = 3t$ instead of $d\theta/dt = 6t$. (A) adds the two accelerations as numbers, $a_c + a_t = 5$, instead of as perpendicular vectors.
+    The coin's speed is $v = ds/dt = 3t$ m/s, so its tangential acceleration is $a_t = dv/dt = 3.0$ m/s² and its centripetal acceleration is $a_c = v^2/r = 18t^2$. Static friction supplies both, so it must provide $m\sqrt{a_c^2 + a_t^2}$, and at most it can give $\mu_s mg$, an acceleration of 5.0 m/s². Sliding starts when $\sqrt{a_c^2 + 9} = 5$, so $a_c = 4.0$ m/s²: $18t^2 = 4$ and $t = 0.47$ s.
+    (B) ignores the tangential acceleration ($18t^2 = 5$). (C) takes the speed as $s/t = 1.5t$ instead of $ds/dt$, which halves the tangential acceleration and quarters the centripetal one. (A) adds the two accelerations as numbers, $a_c + a_t = 5$, instead of as perpendicular vectors.
 
 # ---------------------------------------------------------------------------
 # Free response
@@ -3785,6 +3787,7 @@
   sections: ["2.9"]
   cedTopics: ["2.5", "2.9"]
   difficulty: 3
+  group: magnetic-brake
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3805,17 +3808,15 @@
         - "m dv/dt = −kv, separated as dv/v = −(k/m) dt."
         - "Integrates from v₀ at t = 0: ln(v/v₀) = −kt/m, so v = v₀e^(−kt/m)."
     - label: b
-      points: 2
+      points: 1
       prompt: Indicate what quantities the students could graph to get a straight line if their model is correct, and how $k$ is related to the slope of that line.
       scoring:
-        - "Graph ln v (vertical) against t (horizontal)."
-        - "The slope is −k/m, so k = −m × slope."
+        - "Graph ln v (vertical) against t (horizontal); the slope is −k/m, so k = −m × slope."
     - label: c
-      points: 3
+      points: 2
       prompt: Use the data to calculate an experimental value for $k$. Show the values you graph.
       scoring:
-        - "ln v values: 0.69, 0.39, 0.10, −0.21, −0.51."
-        - "A best-fit line has slope about −0.60 s⁻¹ (accept −0.57 to −0.63)."
+        - "ln v values 0.69, 0.39, 0.10, −0.21, −0.51, with a best-fit slope of about −0.60 s⁻¹ (accept −0.57 to −0.63)."
         - "k = (0.50 kg)(0.60 s⁻¹) ≈ 0.30 kg/s (consistent with the slope used)."
     - label: d
       points: 2
@@ -3829,6 +3830,12 @@
       prompt: Using your value of $k$, calculate the total distance the cart travels after $t = 0$.
       scoring:
         - "x = ∫₀^∞ v₀e^(−kt/m) dt = mv₀/k = (0.50)(2.00)/0.30 ≈ 3.3 m (consistent with k from part c)."
+    - label: f
+      points: 2
+      prompt: The students want to check their assumption that friction on the cart is negligible. Describe an experimental procedure they could use, including what they would measure and what result would support the assumption.
+      scoring:
+        - "Removes the aluminum strip (or the magnet), gives the cart a push on the same level track, and records v against t with the motion sensor."
+        - "If friction is negligible, v stays nearly constant (a v–t slope close to zero compared with the braking runs); repeating the run several times reduces uncertainty."
   explanation: |
     (a) $m\dfrac{dv}{dt} = -kv$, so $\displaystyle\int_{v_0}^{v}\frac{dv}{v} = -\frac km\int_0^t dt$, and $v = v_0e^{-kt/m}$.
 
@@ -3840,6 +3847,8 @@
 
     (e) The cart never quite stops, but the total distance is finite: $\displaystyle\int_0^\infty v_0e^{-kt/m}\,dt = \frac{mv_0}{k} = \frac{(0.50)(2.00)}{0.30} = 3.3$ m.
 
+    (f) Without the strip there's no magnetic braking, so any slowing comes from friction. If the cart's velocity barely changes over the same 2 s, while with the strip it drops from 2.00 to 0.60 m/s, friction is negligible by comparison.
+
 - id: apphysc-mech-02-frq-speeding-curve-slip
   type: frq
   subject: apphysc-mech
@@ -3847,6 +3856,7 @@
   sections: ["2.7", "2.10"]
   cedTopics: ["2.7", "2.10"]
   difficulty: 3
+  group: speeding-curve
   authors: ["Claude"]
   prompt: |
     A car of mass $m$ starts from rest on a flat, unbanked circular track of radius $R$. It speeds up so that its speed is $v = a_tt$, where the tangential acceleration $a_t$ is constant. The coefficient of static friction between the tires and the track is $\mu_s$, and $a_t < \mu_sg$. Air resistance is negligible.

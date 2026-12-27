@@ -1,0 +1,178 @@
+---
+title: Power
+subject: apphysc-mech
+chapter: 3
+sections: ["3.5"]
+cedTopics: ["3.5"]
+bookSections: ["7.4"]
+order: 5
+authors: ["Claude"]
+summary: Power as the rate of energy transfer, average and instantaneous; deriving P = F·v; energy as the area under a power–time graph; a constant force versus a constant power from rest, solved with calculus; and the power needed against drag and up a slope.
+resources:
+  - kind: reading
+    title: 7.4 Power
+    url: https://openstax.org/books/university-physics-volume-1/pages/7-4-power
+    by: OpenStax University Physics Volume 1
+    why: Defines average and instantaneous power, derives P = F·v, and works through the power used doing pull-ups and the engine power a car needs to drive uphill.
+---
+
+Work and energy say how much energy is transferred. **Power** says how fast. Two cranes can lift the same
+load to the same height, doing the same work, but the one that does it in half the time delivers twice the
+power.
+
+## 1. Average and instantaneous power
+
+**Power** is the rate at which energy is transferred into or out of a system, or converted from one form to
+another inside it. The unit is the watt: $1\text{ W} = 1\text{ J/s}$. The sheet gives both forms:
+
+$$
+P_{\text{avg}} = \frac{W}{\Delta t} = \frac{\Delta E}{\Delta t} \qquad\qquad P_{\text{inst}} = \frac{dW}{dt}
+$$
+
+Average power is the work done (or energy changed) divided by the time it took. Instantaneous power is the
+slope of a graph of work done against time.
+
+![Graph of the work W done on an object against time t, a curve that rises more and more steeply. A dashed secant line from t = 0 to t = 4 s has slope W/Δt, the average power over that interval. A solid tangent line at t = 3 s has slope dW/dt, the instantaneous power at that moment.](./work-time.svg)
+
+A 60 kg student runs up stairs that rise 4.0 m in 8.0 s. The student's average power output against gravity
+is $\dfrac{mg\,\Delta y}{\Delta t} = \dfrac{(60)(10)(4.0)}{8.0} = 300$ W.
+
+## 2. Power from force and velocity
+
+For a small displacement $d\vec r$, a force does work $dW = \vec F\cdot d\vec r$. Divide by the time $dt$ it
+takes:
+
+$$
+P = \frac{dW}{dt} = \vec F\cdot\frac{d\vec r}{dt} = \vec F\cdot\vec v = Fv\cos\theta
+$$
+
+This isn't on the sheet, but the CED expects you to derive and use it. It gives the power delivered by **one**
+force at one instant. Positive power means the force is adding energy; negative power means it's removing
+energy (friction and drag always have $P < 0$). A force perpendicular to the velocity delivers zero power.
+
+Applied to the net force, $P_{\text{net}} = F_{\text{net}}v = \dfrac{dK}{dt}$, the derivative form of the
+work–energy theorem.
+
+## 3. Energy from a power graph
+
+Since $P = dW/dt$, the work done between two times is the integral of power:
+
+$$
+W = \int_{t_1}^{t_2} P\,dt
+$$
+
+That's the **area under a power–time graph**.
+
+![Graph of the power delivered to a 1000 kg car starting from rest: P rises linearly from 0 to 40 kW over the first 10 s, then stays at 40 kW until 20 s. The triangle from 0 to 10 s has area 200 kJ; the rectangle from 10 to 20 s has area 400 kJ. Total work: 600 kJ.](./power-area.svg)
+
+If all of that work goes into kinetic energy, $\frac{1}{2}(1000)v^2 = 6.0\times10^5$ J at $t = 20$ s, so
+$v = 35$ m/s. The same graph gives the speed at any time: integrate $P$ up to that time for $K(t)$, then
+$v(t) = \sqrt{2K(t)/m}$. That's the CED's suggested activity of finding velocity from a power graph.
+
+## 4. A constant force from rest
+
+A constant net force $F$ on a mass $m$ starting from rest gives $a = F/m$ and $v = Ft/m$. The power it delivers
+grows with time:
+
+$$
+P = Fv = \frac{F^2}{m}t
+$$
+
+Integrating, $W = \displaystyle\int_0^t \frac{F^2}{m}t'\,dt' = \frac{F^2t^2}{2m}$, which matches
+$K = \frac{1}{2}m\left(Ft/m\right)^2$.
+
+![Three graphs against time for a 2.0 kg object pushed from rest by a constant 4.0 N net force. Velocity rises linearly, v = 2t. Power rises linearly, P = 8t, reaching 24 W at t = 3 s. Kinetic energy rises as a parabola, K = 4t², reaching 36 J at t = 3 s, which equals the triangular area under the power graph.](./constant-force-power.svg)
+
+A constant force needs more and more power as the object speeds up. A real engine has a maximum power, so it
+can't keep the force constant forever.
+
+## 5. Constant power from rest
+
+The opposite case: an engine delivers a constant power $P$ to a car of mass $m$ starting from rest, with no
+friction or drag. All of the power goes into kinetic energy:
+
+$$
+\frac{dK}{dt} = P \quad\Rightarrow\quad K = Pt \quad\Rightarrow\quad v(t) = \sqrt{\frac{2Pt}{m}}
+$$
+
+The speed grows as $\sqrt t$, quickly at first and then more slowly. The driving force is $F = P/v$, which
+**decreases** as the car speeds up. Integrating once more gives the distance:
+
+$$
+x(t) = \int_0^t \sqrt{\frac{2P}{m}}\,t'^{1/2}\,dt' = \frac{2}{3}\sqrt{\frac{2P}{m}}\,t^{3/2}
+$$
+
+![Two graphs for a 1000 kg car with a constant 50 kW of power from rest. Left: speed v = 10√t m/s, rising steeply and then flattening, 20 m/s at t = 4 s and 30 m/s at t = 9 s. Right: the driving force F = P/v, falling from very large values toward zero, 2500 N at 20 m/s.](./constant-power.svg)
+
+For $P = 50$ kW and $m = 1000$ kg, $v = \sqrt{100t} = 10\sqrt t$ m/s: 20 m/s at 4 s, 30 m/s at 9 s. At
+20 m/s the driving force is $50{,}000/20 = 2500$ N. (The formula says the force is infinite at $v = 0$; in a
+real car the tires would slip first, so the model only works once the car is moving.)
+
+## 6. Power at constant speed
+
+At constant speed the net force is zero, so the engine's force balances everything resisting the motion, and
+the engine's power is that force times the speed.
+
+**Against drag.** With $F_r = kv$, holding speed $v$ takes $P = kv\cdot v = kv^2$. Doubling the speed takes four
+times the power. (With drag proportional to $v^2$, it's $P \propto v^3$, eight times.)
+
+**Up a slope.** A 1200 kg car climbs a road with $\sin\theta = 0.10$ at a steady 20 m/s, against 500 N of air
+resistance and rolling friction. The engine must supply the component of gravity along the road plus the
+resistance:
+
+$$
+P = \left(mg\sin\theta + f\right)v = \left[(1200)(10)(0.10) + 500\right](20) = 3.4\times10^4\text{ W} = 34\text{ kW}
+$$
+
+![A car on a slope with sin θ = 0.10, moving up at a constant 20 m/s. Force arrows along the road: the drive force from the road, 1700 N up the slope, balances the component of gravity along the slope, mg sin θ = 1200 N, plus 500 N of resistance, both down the slope. P = Fv = (1700 N)(20 m/s) = 34 kW.](./incline-power.svg)
+
+**Lifting.** A motor raising a load at constant speed delivers $P = mgv$, the rate at which the system's
+gravitational potential energy increases.
+
+## 7. A force that changes with time
+
+When the force varies, find $v(t)$ first, then multiply. A 2.0 kg object starts from rest and is pushed by a
+net force $F(t) = 6t$ N.
+
+1. $a = F/m = 3t$, so $v = \displaystyle\int_0^t 3t'\,dt' = 1.5t^2$ m/s.
+2. $P = Fv = (6t)(1.5t^2) = 9t^3$ W.
+3. Work from 0 to 2 s: $W = \displaystyle\int_0^2 9t^3\,dt = \Big[\tfrac{9}{4}t^4\Big]_0^2 = 36$ J.
+
+Check with the work–energy theorem: at $t = 2$ s, $v = 6.0$ m/s and $K = \frac{1}{2}(2.0)(36) = 36$ J. The
+average power over those 2 s is $36/2 = 18$ W, but the instantaneous power at $t = 2$ s is $9(8) = 72$ W:
+for a power that rises steeply, the two are very different.
+
+<Callout type="ap-tip">
+Use $P = W/\Delta t$ for an average and $P = Fv$ for an instant. A common mistake is $P = Fv$ with the
+**average** speed for a force that changes, or with a speed that changes while the force is constant, when
+the question asks for the power at a particular moment.
+</Callout>
+
+<Reveal label="Worked example: a motor lifting a load">
+
+**Question:** A motor lifts a 50 kg crate at a constant 0.40 m/s. (a) What power does the motor deliver?
+(b) The motor's maximum power is 500 W. What is the fastest constant speed at which it can lift the crate?
+(c) How long does it take at that speed to raise the crate 10 m?
+
+**Answer:**
+
+(a) At constant speed the tension equals $mg = 500$ N, so $P = (500)(0.40) = 200$ W.
+
+(b) $v_{\max} = P_{\max}/(mg) = 500/500 = 1.0$ m/s.
+
+(c) $t = 10/1.0 = 10$ s. Check: $W = mg\,\Delta y = 5000$ J, and $5000\text{ J}/10\text{ s} = 500$ W.
+
+</Reveal>
+
+<Reveal label="Worked example: speed from a power that grows">
+
+**Question:** Starting from rest on frictionless ice, a 5.0 kg sled receives power $P(t) = 10t$ W from a
+rope. What is its speed at $t = 4.0$ s, and what force does the rope exert at that moment (assume the rope
+is horizontal)?
+
+**Answer:** $K = \displaystyle\int_0^4 10t\,dt = 5t^2\Big|_0^4 = 80$ J, so $v = \sqrt{2(80)/5.0} = 5.7$ m/s.
+
+$F = P/v = 40/5.66 = 7.1$ N. (The force here is constant: $K = 5t^2$ gives $v = \sqrt{2t^2} = 1.41t$, so
+$a = 1.41$ m/s² and $F = ma = 7.1$ N at every instant.)
+
+</Reveal>

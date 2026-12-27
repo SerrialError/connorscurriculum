@@ -1,0 +1,212 @@
+---
+title: Potential Energy
+subject: apphysc-mech
+chapter: 3
+sections: ["3.3"]
+cedTopics: ["3.3"]
+bookSections: ["8.1", "8.2", "8.4", "13.3"]
+order: 3
+authors: ["Claude"]
+summary: Potential energy of a system from ΔU = −∫F·dr, deriving the spring, near-surface, and general gravitational formulas; force as F = −dU/dx; reading U(x) graphs for equilibrium and stability; and potential energy of three or more objects.
+resources:
+  - kind: reading
+    title: 8.1 Potential Energy of a System
+    url: https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system
+    by: OpenStax University Physics Volume 1
+    why: Defines potential energy difference as the negative of the work done, explains the choice of zero, and works through gravitational potential energy near Earth and spring potential energy.
+  - kind: reading
+    title: 8.2 Conservative and Non-Conservative Forces
+    url: https://openstax.org/books/university-physics-volume-1/pages/8-2-conservative-and-non-conservative-forces
+    by: OpenStax University Physics Volume 1
+    why: Finds a conservative force from its potential energy by differentiating, with a worked example for a quartic potential energy.
+  - kind: reading
+    title: 8.4 Potential Energy Diagrams and Stability
+    url: https://openstax.org/books/university-physics-volume-1/pages/8-4-potential-energy-diagrams-and-stability
+    by: OpenStax University Physics Volume 1
+    why: How to read a potential energy graph for equilibrium points, stability, and turning points, with a worked quartic-and-quadratic example.
+  - kind: reading
+    title: 13.3 Gravitational Potential Energy and Total Energy
+    url: https://openstax.org/books/university-physics-volume-1/pages/13-3-gravitational-potential-energy-and-total-energy
+    by: OpenStax University Physics Volume 1
+    why: Derives U = −GMm/r from the work integral, finds the energy needed to lift a Soyuz capsule to the space station's height, and asks how far off mgΔy would be.
+  - kind: simulation
+    title: Energy Skate Park
+    url: https://phet.colorado.edu/en/simulations/energy-skate-park
+    by: PhET Interactive Simulations
+    why: Build a track and watch the skater's kinetic, potential, and thermal energy as they move. The track's shape is a gravitational potential energy curve, so dips are stable equilibria and peaks are unstable ones.
+---
+
+Work done by a conservative force depends only on where the objects start and end, so it can be stored and
+recovered. **Potential energy** is the bookkeeping for that stored energy. It belongs to a system, not to one
+object, and every formula for it comes from one integral.
+
+## 1. Potential energy belongs to a system
+
+A system has potential energy when the objects in it interact through **conservative** forces: gravity
+between a ball and Earth, or the spring force between a block and a wall it's attached to. The energy depends
+on the objects' **positions relative to each other**, their configuration.
+
+- A single object can't have potential energy. "The ball's potential energy" is shorthand for the potential
+  energy of the ball–Earth system.
+- Friction and air resistance have no potential energy, because their work depends on the path.
+
+Potential energy is a scalar. The change in a system's potential energy is the negative of the work done by
+the conservative force inside it. The sheet gives this as
+
+$$
+\Delta U = -\int_a^b \vec F_{\text{cf}}(r)\cdot d\vec r
+$$
+
+When the conservative force does positive work (a ball falling), the potential energy decreases; when it
+does negative work (a ball rising), the potential energy increases.
+
+## 2. Spring potential energy
+
+For an ideal spring, $F_x = -kx$ with $x$ measured from the natural length. Take $U = 0$ at $x = 0$:
+
+$$
+U_s(x) = -\int_0^x (-kx')\,dx' = \frac{1}{2}kx^2
+$$
+
+That's the sheet's $U_s = \frac{1}{2}k(\Delta x)^2$. It's the same for a stretch or a compression of the
+same size, since $x^2$ ignores the sign.
+
+![Two stacked graphs for a spring with k = 100 N/m. Top: the spring force F = −kx, a straight line with negative slope through the origin. Bottom: the potential energy U = ½kx², a parabola with its minimum of zero at x = 0, reaching 2 J at x = ±0.2 m. At x = 0.2 m the slope of U is +20 J/m and the force is −20 N, toward x = 0.](./spring-potential.svg)
+
+## 3. Gravitational potential energy near a surface
+
+Near a planet's surface the gravitational force on an object is constant, $F_y = -mg$ (with $+y$ up). Then
+
+$$
+\Delta U_g = -\int_{y_1}^{y_2} (-mg)\,dy = mg\,\Delta y
+$$
+
+which is on the sheet. Only the change is defined. Where $U = 0$ goes is your choice, made to keep the
+algebra simple: the floor, the table, the lowest point of the motion.
+
+![A 2 kg ball on a shelf 2 m above a table that is 1 m above the floor. Three columns give its potential energy with three choices of zero: 60 J measured from the floor, 40 J from the table top, and 0 J from the shelf. When the ball falls to the table, ΔU = −40 J in every column.](./choice-of-zero.svg)
+
+## 4. Gravitational potential energy in general
+
+Far from the surface, gravity is $F_r = -GMm/r^2$. The natural place for zero is where the force vanishes,
+at $r = \infty$. Bring the object in from infinity to distance $r$:
+
+$$
+U_G(r) = U(\infty) - \int_\infty^r \left(-\frac{GMm}{r'^2}\right)dr' = 0 + \int_\infty^r \frac{GMm}{r'^2}\,dr' = \left[-\frac{GMm}{r'}\right]_\infty^r = -\frac{GMm}{r}
+$$
+
+That's the sheet's $U_G = -G\dfrac{m_1m_2}{r}$. Three things to notice:
+
+- $U_G$ is **negative** at every finite distance, because the zero is at infinity and gravity pulls the
+  objects together. It takes positive work to separate them.
+- $U_G$ **increases** (toward zero) as $r$ increases.
+- Its slope is $dU/dr = GMm/r^2$, the size of the gravitational force, so the force $-dU/dr$ points toward
+  smaller $r$.
+
+![Graph of U_G = −GMm/r against r, starting at −GMm/R at the planet's surface r = R and rising toward zero as r grows, approaching but never reaching the r-axis. A dashed straight line tangent to the curve at r = R shows the near-surface approximation mgΔy: it matches the curve near R and rises above it farther out.](./gravitational-potential.svg)
+
+### Where mgΔy comes from
+
+Lift an object from the surface, $r = R$, to a height $h$:
+
+$$
+\Delta U = -\frac{GMm}{R + h} + \frac{GMm}{R} = \frac{GMm\,h}{R(R + h)}
+$$
+
+When $h \ll R$, $R + h \approx R$, so $\Delta U \approx \dfrac{GMm}{R^2}h = mgh$, using $g = GM/R^2$. The
+near-surface formula is the straight-line (tangent) approximation of the curve.
+
+For a height of $h = R$, the exact answer is $\frac{GMm}{2R} = \frac{1}{2}mgR$, half of what $mgh$ predicts.
+For $h = 0.01R$ (64 km above Earth), the two differ by only 1%.
+
+## 5. Force from potential energy
+
+Going the other way, differentiate. In one dimension the sheet gives
+
+$$
+F_x = -\frac{dU(x)}{dx}
+$$
+
+**The force points in the direction of decreasing potential energy**, and its size is the steepness of the
+$U(x)$ graph.
+
+Take $U(x) = 2x^3 - 6x$ (joules, meters). Then
+
+$$
+F_x = -\frac{dU}{dx} = -\left(6x^2 - 6\right) = 6 - 6x^2
+$$
+
+At $x = 0$, $F = +6$ N: the graph slopes down to the right, so the force points right. At $x = 2$ m,
+$F = -18$ N: the graph slopes up steeply, so the force is large and points left.
+
+![Two stacked graphs from x = −2 to 2 m. Top: U(x) = 2x³ − 6x, with a local maximum of 4 J at x = −1 m and a local minimum of −4 J at x = 1 m. Bottom: F(x) = 6 − 6x², a downward parabola that is zero at x = ±1 m and +6 N at x = 0. Where U slopes down, F is positive; where U slopes up, F is negative; at the peak and the valley of U, F = 0.](./force-from-potential.svg)
+
+## 6. Equilibrium and stability
+
+An **equilibrium** position is where the net force is zero, so $dU/dx = 0$: a flat spot on the $U(x)$ graph.
+
+- At a **local minimum** of $U$, the equilibrium is **stable**. Nudge the object either way and the force
+  points back toward the minimum.
+- At a **local maximum** of $U$, the equilibrium is **unstable**. Nudge it and the force pushes it farther
+  away.
+
+![A potential energy curve with a valley and a hill, drawn like a track with a ball resting at the bottom of the valley and another balanced on top of the hill. Small arrows show the force on each side: near the valley the arrows point back toward the bottom (stable equilibrium, a local minimum of U); near the hill they point away from the top (unstable equilibrium, a local maximum of U).](./equilibrium-stability.svg)
+
+For $U(x) = 2x^3 - 6x$, setting $dU/dx = 6x^2 - 6 = 0$ gives $x = \pm1$ m. The second derivative, $12x$,
+tells which is which: positive at $x = 1$ m (a minimum, stable) and negative at $x = -1$ m (a maximum,
+unstable). A gravitational analogy helps: for an object on a track, $U = mgy$, so the $U(x)$ graph has the
+same shape as the track, and a marble settles in the dips.
+
+<Callout type="ap-tip">
+To justify stability on an FRQ, describe the force on each side: "for $x$ slightly greater than 1 m, $U$
+increases with $x$, so $F = -dU/dx$ is negative and points back toward $x = 1$ m." A sentence like that
+earns the point; "it's at the bottom" may not.
+</Callout>
+
+## 7. Potential energy of several objects
+
+The potential energy of a system with more than two objects is the **sum over every pair**:
+
+$$
+U_{\text{total}} = U_{12} + U_{13} + U_{23} + \cdots
+$$
+
+Each pair counts once. For three equal 2.0 kg masses at the corners of an equilateral triangle with 1.0 m
+sides:
+
+$$
+U = 3\left(-\frac{G(2.0)(2.0)}{1.0}\right) = -12G = -8.0\times10^{-10}\text{ J}
+$$
+
+![Three 2.0 kg masses at the corners of an equilateral triangle with 1.0 m sides. Each side is labeled with the potential energy of that pair, −4G joules. The total is the sum of the three pairs, −12G = −8.0 × 10⁻¹⁰ J.](./three-masses.svg)
+
+Because $U(\infty) = 0$, this number has a physical meaning: pulling the three masses apart to large
+distances takes $+8.0\times10^{-10}$ J of work, the same as the energy released when they came together.
+
+<Reveal label="Worked example: from a force to its potential energy">
+
+**Question:** A conservative force $F(x) = 12 - 3x^2$ N acts on a particle moving along the $x$-axis. Find
+the potential energy $U(x)$, taking $U(0) = 0$. Then find the equilibrium positions and say whether each is
+stable or unstable.
+
+**Answer:** $U(x) = -\displaystyle\int_0^x \left(12 - 3x'^2\right)dx' = -12x + x^3$.
+
+Equilibrium where $F = 0$: $12 - 3x^2 = 0$, so $x = \pm 2$ m.
+
+$\dfrac{d^2U}{dx^2} = 6x$. At $x = 2$ m it's positive, so $U$ has a minimum there ($U = -24 + 8 = -16$ J):
+**stable**. At $x = -2$ m it's negative, a maximum ($U = 24 - 8 = +16$ J): **unstable**. Check with the
+force: just to the right of $x = 2$ m, $F = 12 - 3x^2 < 0$, pointing back toward 2 m.
+
+</Reveal>
+
+<Reveal label="Worked example: work to lift a satellite">
+
+**Question:** How much does the potential energy of the Earth–satellite system change when a 500 kg satellite
+is raised from Earth's surface to a height of $3R$ above it (to $r = 4R$)? Use $R = 6.4\times10^6$ m and
+$g = 10$ m/s² at the surface.
+
+**Answer:** $\Delta U = -\dfrac{GMm}{4R} + \dfrac{GMm}{R} = \dfrac{3}{4}\dfrac{GMm}{R}$. With $GM = gR^2$,
+$\Delta U = \dfrac{3}{4}mgR = \dfrac{3}{4}(500)(10)(6.4\times10^6) = 2.4\times10^{10}$ J. Using $mgh$ with
+$h = 3R$ would give $9.6\times10^{10}$ J, four times too much.
+
+</Reveal>

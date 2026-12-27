@@ -1,0 +1,265 @@
+---
+title: Work
+subject: apphysc-mech
+chapter: 3
+sections: ["3.2"]
+cedTopics: ["3.2"]
+bookSections: ["7.1", "7.3", "8.2"]
+order: 2
+authors: ["Claude"]
+summary: Work as energy transferred by a force, from the dot product for a constant force to the integral W = ∫F·dr for springs, gravity over large distances, and any F(x); work as area under an F–x graph; conservative and nonconservative forces; and the work–energy theorem derived from Newton's second law.
+resources:
+  - kind: reading
+    title: 7.1 Work
+    url: https://openstax.org/books/university-physics-volume-1/pages/7-1-work
+    by: OpenStax University Physics Volume 1
+    why: Work by constant forces, then forces that vary, with worked examples of a variable force along a curved path and the work done by a spring.
+  - kind: reading
+    title: 7.3 Work-Energy Theorem
+    url: https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem
+    by: OpenStax University Physics Volume 1
+    why: Derives the theorem from Newton's second law, then uses it for a toy car on a loop-the-loop and for the average force that stops a bullet.
+  - kind: reading
+    title: 8.2 Conservative and Non-Conservative Forces
+    url: https://openstax.org/books/university-physics-volume-1/pages/8-2-conservative-and-non-conservative-forces
+    by: OpenStax University Physics Volume 1
+    why: Several equivalent ways to tell whether a force is conservative, including zero work around any closed path, with a worked example that tests two forces.
+---
+
+A force can speed an object up, slow it down, or turn it without changing its speed. **Work** measures how
+much energy a force transfers into or out of a system as the system moves. This lesson builds the idea from
+a constant force up to the integral the AP exam uses for any force.
+
+## 1. Work done by a constant force
+
+Work is energy transferred into or out of a system by a force exerted over a distance. For a constant force
+$\vec F$ whose point of application moves through a displacement $\vec d$, the work is the **dot product**
+
+$$
+W = \vec F \cdot \vec d = Fd\cos\theta
+$$
+
+where $\theta$ is the angle between the force and the displacement. Only the component of the force parallel
+to the displacement, $F_\parallel = F\cos\theta$, does work: $W = F_\parallel d$. The sheet gives the dot
+product ($\vec A\cdot\vec B = AB\cos\theta$) and the general integral below; $W = Fd\cos\theta$ is what the
+integral reduces to when the force is constant.
+
+![Three panels, each with a box moving right through a displacement d. Left: the force points along the displacement, θ = 0, and W = Fd is positive. Middle: the force points straight up, perpendicular to the displacement, θ = 90°, and W = 0. Right: the force points left, against the displacement, θ = 180°, and W = −Fd is negative.](./work-sign.svg)
+
+Work is a **scalar** and can be positive, negative, or zero:
+
+| Angle between $\vec F$ and $\vec d$ | Sign of $W$ | Effect on the system's energy |
+|---|---|---|
+| $0 \le \theta < 90°$ | positive | energy transferred in |
+| $\theta = 90°$ | zero | no transfer |
+| $90° < \theta \le 180°$ | negative | energy transferred out |
+
+A sled pulled 5.0 m across level snow by a rope at 37° above the horizontal with a 40 N tension: the tension
+does $W = (40)(5.0)\cos 37° = (40)(5.0)(0.8) = 160$ J of work. The vertical component of the tension does
+none, because the sled doesn't move vertically.
+
+![A sled pulled to the right by a 40 N rope tension at 37° above the horizontal, moving 5.0 m to the right. The tension is split into a horizontal component of 32 N, which does work, and a vertical component of 24 N, which is perpendicular to the motion and does none. W = (32 N)(5.0 m) = 160 J.](./dot-product.svg)
+
+### In components
+
+The dot product can also be computed from components: $\vec F\cdot\vec d = F_x\,\Delta x + F_y\,\Delta y$.
+A constant force $\vec F = (3\,\hat\imath + 4\,\hat\jmath)$ N acting while an object moves through
+$\vec d = (5\,\hat\imath - 2\,\hat\jmath)$ m does $W = (3)(5) + (4)(-2) = 7$ J of work. The $y$-component of the
+force does negative work here, because the object moves in $-y$.
+
+## 2. Work done by a variable force
+
+When the force changes as the object moves, break the path into tiny displacements $d\vec r$. Over each one
+the force is nearly constant, so the work is $\vec F\cdot d\vec r$. Adding them up is an integral, the
+definition on the equation sheet:
+
+$$
+W = \int_a^b \vec F \cdot d\vec r
+$$
+
+In one dimension, with the force along the $x$-axis, this is $W = \displaystyle\int_{x_1}^{x_2} F_x\,dx$.
+
+![Graph of a force F(x) = 3x² from x = 0 to 2 m, with the area under it split into thin rectangles. Each rectangle has width Δx and height F at that point, so its area is F Δx, the work over that small step. As the rectangles get thinner their total becomes the integral, ∫ from 0 to 2 of 3x² dx = 8 J.](./work-riemann.svg)
+
+For $F(x) = 3x^2$ N from $x = 0$ to $x = 2$ m:
+
+$$
+W = \int_0^2 3x^2\,dx = \Big[x^3\Big]_0^2 = 8\text{ J}
+$$
+
+### Work is the area under an F–x graph
+
+The integral is the **signed area** between the $F_\parallel$–$x$ curve and the $x$-axis. Area above the axis
+is positive work; area below is negative work.
+
+![Graph of F(x) = 6 − 2x from x = 0 to 5 m. The line starts at 6 N and crosses zero at x = 3 m. The triangle above the axis from 0 to 3 m is shaded and labeled +9 J; the triangle below the axis from 3 to 5 m is shaded and labeled −4 J. The total work from 0 to 5 m is 5 J.](./work-area.svg)
+
+For $F(x) = 6 - 2x$ N from 0 to 5 m, the integral is $\Big[6x - x^2\Big]_0^5 = 30 - 25 = 5$ J. The areas give
+the same thing: $+\frac{1}{2}(3)(6) = 9$ J from 0 to 3 m, where the force is positive, and
+$-\frac{1}{2}(2)(4) = -4$ J from 3 to 5 m, where it's negative.
+
+Graph questions often give a force made of straight segments. Then you don't need an equation for $F$: add
+up rectangles and triangles, counting area below the axis as negative.
+
+## 3. Work done by a spring
+
+An ideal spring exerts $F_x = -kx$, where $x$ is the stretch from its natural length (the sheet writes
+$\vec F_s = -k\Delta\vec x$). To stretch it slowly from $x_1$ to $x_2$, you have to pull with $F = +kx$:
+
+$$
+W_{\text{you}} = \int_{x_1}^{x_2} kx\,dx = \frac{1}{2}k\left(x_2^2 - x_1^2\right)
+$$
+
+The spring's own force is opposite yours at every point, so it does $W_{\text{spring}} = -\frac{1}{2}k\left(x_2^2 - x_1^2\right)$.
+
+![Graph of the force needed to stretch a spring, F = kx, a straight line through the origin, for k = 200 N/m. The triangle under the line from 0 to 0.10 m has area 1 J. The trapezoid from 0.10 m to 0.30 m is shaded and has area ½(200)(0.30² − 0.10²) = 8 J.](./spring-work.svg)
+
+With $k = 200$ N/m, stretching from 0.10 m to 0.30 m takes $\frac{1}{2}(200)(0.09 - 0.01) = 8$ J. A common
+mistake is $\frac{1}{2}k(0.20)^2 = 4$ J, which uses the change in stretch instead of the two stretches. The
+force is larger at the end of this stretch than at the start, so the second 0.20 m costs more than the
+first.
+
+## 4. Work done by gravity over large distances
+
+Near Earth's surface, gravity is the constant force $mg$ downward, and it does $W = -mg\,\Delta y$ on an
+object that rises by $\Delta y$. Far from the surface the force falls off as $1/r^2$:
+
+$$
+F_r = -\frac{GMm}{r^2}
+$$
+
+(negative because it points toward the planet, in $-r$). Moving from $r_1$ to $r_2$, gravity does
+
+$$
+W_g = \int_{r_1}^{r_2} -\frac{GMm}{r^2}\,dr = \left[\frac{GMm}{r}\right]_{r_1}^{r_2} = GMm\left(\frac{1}{r_2} - \frac{1}{r_1}\right)
+$$
+
+This is negative when the object moves away ($r_2 > r_1$) and positive when it falls in.
+
+![Graph of the magnitude of gravity's pull, GMm/r², against distance r from the center of a planet of radius R. The curve starts at mg at r = R and falls off. The area under it from R to 2R is shaded and equals GMm/(2R), which is mgR/2. A dashed horizontal line at mg shows that treating gravity as constant would give the larger rectangle mgR.](./gravity-work.svg)
+
+Lifting a 1000 kg satellite from Earth's surface ($R = 6.4\times10^6$ m) to $r = 2R$: gravity does
+$W_g = GMm\left(\frac{1}{2R} - \frac{1}{R}\right) = -\frac{GMm}{2R}$. Since $g = GM/R^2$, $GM = gR^2$, so
+$W_g = -\frac{1}{2}mgR = -\frac{1}{2}(1000)(10)(6.4\times10^6) = -3.2\times10^{10}$ J. Using $mg\,\Delta y$
+with $\Delta y = R$ would give twice that, because gravity is weaker than $mg$ over most of the trip.
+
+## 5. Conservative and nonconservative forces
+
+Gravity's work depends only on where the object starts and ends. Lifting a 10 kg box 1.5 m by the stairs or
+up a long ramp, gravity does $-mg\,\Delta y = -150$ J either way. A force like this is **conservative**:
+
+- the work it does is **path-independent**, depending only on the initial and final positions;
+- the work it does around any **closed path** (back to the start) is zero;
+- only conservative forces have a potential energy (topic 3.3).
+
+Gravity and spring forces are conservative. Friction and air resistance are the common **nonconservative**
+forces: their work depends on the path.
+
+![Two panels. Left, titled conservative: a 10 kg box raised 1.5 m either by a staircase or along a long ramp; gravity does −150 J on both paths. Right, titled nonconservative: a 2 kg box dragged across a floor from A to B, either straight (5 m) or along two sides of a 3-4-5 triangle (7 m), with μk = 0.25; friction does −25 J on the straight path and −35 J on the longer one.](./path-dependence.svg)
+
+Kinetic friction always opposes the sliding, so on a level floor it does $W_f = -\mu_k mg \times (\text{path length})$.
+Dragging a 2 kg box from A to B with $\mu_k = 0.25$, friction does $-(0.25)(2)(10)(5) = -25$ J along the 5 m
+straight line and $-35$ J along the 7 m dogleg. The CED's model is exactly this: the energy dissipated by
+friction is the friction force times the length of the path.
+
+## 6. The work–energy theorem
+
+Newton's second law says how a force changes velocity over **time**. Rewriting it in terms of **position**
+shows how work changes kinetic energy. With the chain rule,
+
+$$
+F_{\text{net}} = m\frac{dv}{dt} = m\frac{dv}{dx}\frac{dx}{dt} = mv\frac{dv}{dx}
+$$
+
+Multiply by $dx$ and integrate from the starting position to the ending one:
+
+$$
+\int_{x_1}^{x_2} F_{\text{net}}\,dx = \int_{v_1}^{v_2} mv\,dv = \frac{1}{2}mv_2^2 - \frac{1}{2}mv_1^2
+$$
+
+The left side is the net work. That's the **work–energy theorem**, which the sheet writes as
+
+$$
+\Delta K = \sum W_i = \sum F_{\parallel,i}\,d_i
+$$
+
+**The net work done on an object equals the change in its kinetic energy.** Add up the work done by every
+force (or find the work done by the net force); the total is $\Delta K$.
+
+![A chain of four boxes showing the derivation: Newton's second law F_net = m dv/dt, then the chain rule gives m v dv/dx, then integrating over x gives ∫F_net dx = ½mv₂² − ½mv₁², so W_net = ΔK.](./work-energy-derivation.svg)
+
+### Using it with a variable force
+
+A 2.0 kg block starts from rest at $x = 0$ on a frictionless floor. A horizontal force $F(x) = 8 - 2x$ N
+pushes it. How fast is it moving at $x = 4$ m?
+
+$$
+W = \int_0^4 (8 - 2x)\,dx = \Big[8x - x^2\Big]_0^4 = 16\text{ J}
+$$
+
+So $\frac{1}{2}(2.0)v^2 = 16$ and $v = 4.0$ m/s. This is also the block's **maximum** speed: the force is
+positive (speeding the block up) until $x = 4$ m, where it's zero, and negative after that.
+
+![Two stacked graphs for the block. Top: force F(x) = 8 − 2x falling from 8 N at x = 0 to zero at x = 4 m and negative after. Bottom: kinetic energy K(x) = 8x − x², rising from 0 to a maximum of 16 J at x = 4 m and then decreasing. The slope of K(x) at each point equals F at that point.](./work-energy-variable.svg)
+
+The graph shows the theorem in its derivative form: $dK/dx = F_{\text{net}}$. Kinetic energy rises where the
+net force is positive, peaks where it's zero, and falls where it's negative.
+
+### Forces that do no work
+
+A force perpendicular to the velocity at every instant does no work, so it can change the direction of
+motion without changing the kinetic energy. The tension on a ball whirled in a horizontal circle, the normal
+force on a car driving over a smooth hill, and the gravitational force on a satellite in a circular orbit all
+do zero work. In uniform circular motion $\Delta K = 0$, which is consistent: the speed doesn't change.
+
+## 7. Work on a system: where the force is applied
+
+The displacement in $W = \int\vec F\cdot d\vec r$ is the displacement of the **point where the force is
+applied**. This matters when the object isn't a single point.
+
+- A skater pushes off a wall. The wall pushes the skater, but the skater's hands don't move while they're on
+  the wall, so the wall's force does **zero** work. The skater's kinetic energy comes from inside the skater
+  (chemical energy in the muscles), not from the wall.
+- When the point of application and the system's center of mass move the same distance, as for a rigid box
+  pushed across a floor, you can model the system as a single object, and the work done on it changes only
+  its kinetic energy.
+
+<Callout type="not-on-ap">
+Mechanical energy that friction removes ends up as thermal energy (and some sound). AP Physics C: Mechanics
+expects you to know this and to calculate the mechanical energy lost, but not to analyze the thermal energy
+itself.
+</Callout>
+
+<Callout type="ap-tip">
+When a problem gives $F(x)$, write the integral with its **limits** before evaluating it. For a graph, say
+which area you're finding and whether it's above or below the axis. Both are usually worth credit on an FRQ.
+</Callout>
+
+<Reveal label="Worked example: a puck pushed by a growing force">
+
+**Question:** A 0.50 kg puck at rest at $x = 0$ on frictionless ice is pushed along the $x$-axis by a force
+$F(x) = 3\sqrt{x}$ N, with $x$ in meters. What is its speed at $x = 4$ m?
+
+**Answer:** Write $\sqrt{x} = x^{1/2}$ and integrate:
+
+$$
+W = \int_0^4 3x^{1/2}\,dx = \Big[2x^{3/2}\Big]_0^4 = 2(8) = 16\text{ J}
+$$
+
+By the work–energy theorem, $\frac{1}{2}(0.50)v^2 = 16$, so $v^2 = 64$ and $v = 8.0$ m/s.
+
+</Reveal>
+
+<Reveal label="Worked example: work from a graph with negative area">
+
+**Question:** The net force on a 4.0 kg cart along a straight track is $+10$ N from $x = 0$ to $x = 2$ m, then
+decreases linearly to $-10$ N at $x = 6$ m. The cart passes $x = 0$ at 3.0 m/s. What is its speed at
+$x = 6$ m?
+
+**Answer:** The area from 0 to 2 m is $(10)(2) = 20$ J. From 2 to 6 m the force falls linearly from $+10$ to
+$-10$ N, crossing zero at $x = 4$ m, so the triangle above the axis ($+10$ J) cancels the triangle below it
+($-10$ J). Net work: 20 J.
+
+$K_0 = \frac{1}{2}(4.0)(3.0)^2 = 18$ J, so $K = 38$ J and $v = \sqrt{2(38)/4.0} = \sqrt{19} = 4.4$ m/s.
+
+</Reveal>

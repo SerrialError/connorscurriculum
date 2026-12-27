@@ -38,7 +38,7 @@
   }
 
   let { all, text, query, status = $bindable(), onfound }: Props = $props();
-  const { searchIndex, topicTitles, units, laterChapters, terms } = getCourse();
+  const { searchIndex, otherClasses, topicTitles, units, laterChapters, terms } = getCourse();
 
   /** Matches shown at first, and added by each "Show more". */
   const PAGE = 10;
@@ -59,7 +59,9 @@
   const searching = $derived(parsed.words.length > 0 || parsed.id !== null);
   /** Which search this is, to tell whether a set was started from these same matches. */
   const searchKey = $derived(`${parsed.words.join(' ')}|${parsed.id ?? ''}`);
-  const hits = $derived(data && searching ? searchQuestions(data.index, parsed) : []);
+  /** The class an id from another class is in ("apchem-05-…" typed in AP Physics): it's found there. */
+  const elsewhere = $derived(otherClasses.find((c) => parsed.id?.startsWith(`${c.id}-`)));
+  const hits = $derived(data && searching && !elsewhere ? searchQuestions(data.index, parsed) : []);
   /** How many matches show: one page whenever the search changes (or as many as before a set started from them). */
   let shown = $derived.by(() => (started?.query === searchKey ? started.shown : PAGE));
   const visible = $derived(hits.slice(0, shown));
@@ -134,13 +136,20 @@
   /** The search ignores the filters, and says so. */
   const everywhere = `in all ${terms.chapter.many.toLowerCase()}`;
 
+  /** The words every match lacks, when none has them all: said once in the status, not on each card. */
+  const lacking = $derived(
+    hits.length > 0 && hits.every((h) => h.missing.length && h.missing.join(' ') === hits[0]!.missing.join(' ')) ? hits[0]!.missing : [],
+  );
+
   /** "3 questions match in all chapters", and how many more have only some of the words. */
-  function found(complete: number, total: number): string {
-    const close = total - complete;
-    const some = `${plural(close, 'question')} ${close === 1 ? 'has' : 'have'} some of the words`;
-    if (!complete) return `No question has every word. ${some}, ${everywhere}.`;
-    const all = `${plural(complete, 'question')} ${complete === 1 ? 'matches' : 'match'} ${everywhere}`;
-    return close ? `${all}, and ${some.replace(/^\d+ questions?/, `${close} more`)}.` : `${all}.`;
+  function found(): string {
+    const complete = hits.filter((h) => !h.missing.length).length;
+    const close = hits.length - complete;
+    const count = (n: number, one: string, many: string) => `${plural(n, 'question')} ${n === 1 ? one : many}`;
+    if (lacking.length) return `${count(close, 'matches', 'match')} all but ${lacking.map((w) => `“${w}”`).join(' and ')}, ${everywhere}.`;
+    if (!complete) return `No question has every word. ${count(close, 'has', 'have')} some of them, ${everywhere}.`;
+    const all = `${count(complete, 'matches', 'match')} ${everywhere}`;
+    return close ? `${all}, and ${close} more ${close === 1 ? 'has' : 'have'} some of the words.` : `${all}.`;
   }
 
   /** Show the next page of matches, and move to the first of them. */
@@ -156,16 +165,22 @@
       ? query.trim()
         ? `Type at least ${MIN_QUERY} letters.`
         : ''
-      : failed
+      : elsewhere
+        ? `That id is from ${elsewhere.name}.`
+        : failed
         ? SEARCH_FAILED
         : !data
           ? SEARCH_LOADING
           : hits.length === 0
             ? `No questions match “${typed}”. Try fewer or different words.`
-            : found(hits.filter((h) => !h.missing.length).length, hits.length) +
+            : found() +
               (hits.length > visible.length ? ` Showing the best ${visible.length}.` : '');
   });
 </script>
+
+{#if elsewhere}
+  <p class="elsewhere"><a href={`${elsewhere.practice}?${new URLSearchParams({ q: query.trim() })}`}>Find it in {elsewhere.name} practice →</a></p>
+{/if}
 
 {#if hits.length > 1}
   <p class="practice-all">
@@ -176,7 +191,7 @@
 {/if}
 
 {#if visible.length > 0}
-  <ol id="find-results" class="plain-list hits" aria-label="Matching questions" bind:this={root}>
+  <ol class="plain-list hits" aria-label="Matching questions" bind:this={root}>
     {#each visible as hit (hit.id)}
       {@const meta = byId.get(hit.id)!}
       {@const entry = entryById.get(hit.id)!}
@@ -185,7 +200,7 @@
         <p class="hit-meta small muted">
           {TYPE_LABELS[meta.type]} · {terms.chapter.short}&nbsp;{meta.chapter} · {DIFFICULTY_LABELS[meta.difficulty]}
           {#if laterChapters.includes(meta.chapter)}· not taught yet{/if}
-          {#if hit.missing.length}· Missing: <s>{hit.missing.join(', ')}</s>{/if}
+          {#if hit.missing.length && !lacking.length}· Missing: <s>{hit.missing.join(', ')}</s>{/if}
         </p>
         {#if units.length > 0}
           <p class="badges hit-topics">
@@ -214,9 +229,9 @@
           {/if}
         {/each}
         <p class="hit-foot">
-          <!-- Named with the start of its question, so a screen reader's list of links tells them apart. -->
+          <!-- Named with its id, so a screen reader's list of links tells them apart. -->
           <a class="hit-link" href={link(hit.id)} data-id={hit.id} onclick={(e) => open(e, hit.id)}>
-            Practice this question<span class="visually-hidden">: {truncate(entry.prompt, 60)}</span> <span aria-hidden="true">→</span>
+            Practice this question<span class="visually-hidden">: {hit.id}</span> <span aria-hidden="true">→</span>
           </a>
           {#if hit.byId}
             <mark class="hit-id small">{hit.id}</mark>
@@ -235,6 +250,10 @@
 {/if}
 
 <style>
+  .elsewhere {
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+  }
   .practice-all {
     margin: 0 0 0.75rem;
   }

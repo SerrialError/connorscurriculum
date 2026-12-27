@@ -140,9 +140,22 @@ describe('searchQuestions', () => {
     expect(ids('decomposed')).toEqual(['chem-05-002']);
   });
 
-  it('matches a short word only at the start of a word', () => {
-    const idx = [toSearchable({ id: 'x-1', prompt: 'Friction acts.' }), toSearchable({ id: 'x-2', prompt: 'A box on a ramp.' })];
-    expect(searchQuestions(idx, parseQuery('on')).map((h) => h.id)).toEqual(['x-2']);
+  it('matches a short word only as a whole word', () => {
+    const idx = [toSearchable({ id: 'x-1', prompt: 'Find the mass.' }), toSearchable({ id: 'x-2', prompt: 'Use F = ma.' })];
+    expect(searchQuestions(idx, parseQuery('F = ma')).map((h) => h.id)).toEqual(['x-2']);
+  });
+
+  it('ranks id matches by their text too', () => {
+    const idx = [toSearchable({ id: 'p-02-atwood-a', prompt: 'Two blocks.' }), toSearchable({ id: 'p-02-atwood-b', prompt: 'An Atwood machine.' })];
+    expect(searchQuestions(idx, parseQuery('02-atwood')).map((h) => h.id)).toEqual(['p-02-atwood-b', 'p-02-atwood-a']);
+  });
+
+  it("doesn't add close matches on a short word alone", () => {
+    const idx = [
+      toSearchable({ id: 'x-1', prompt: 'A ball moves in a circle of radius r.' }),
+      ...Array.from({ length: 200 }, (_, i) => toSearchable({ id: `y-${i}`, prompt: 'A block on a ramp.' })),
+    ];
+    expect(searchQuestions(idx, parseQuery('v^2/r'))).toEqual([]);
   });
 
   it('ranks prompt matches above choice matches, and whole phrases higher', () => {
@@ -208,7 +221,9 @@ describe('matchRanges', () => {
 
   it('marks only the phrase where it is whole, and short words only at the start of a word', () => {
     expect(marked('ΔH and ΔE', 'delta h')).toBe('[ΔH] and ΔE');
-    expect(marked('Friction on a ramp', 'block on')).toBe('Friction [on] a ramp');
+    expect(marked('Friction at a pH of 7', 'block ph')).toBe('Friction at a [pH] of 7');
+    expect(marked('H₂O and H₂O₂', 'h2o')).toBe('[H₂O] and H₂O₂');
+    expect(marked('Only H₂O₂', 'h2o')).toBe('Only [H₂O]₂');
     expect(marked('An inclined plane', 'incline')).toBe('An [incline]d plane');
   });
 

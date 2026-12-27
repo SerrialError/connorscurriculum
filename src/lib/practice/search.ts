@@ -5,7 +5,7 @@
 // superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H, μ_k = "mu_k"),
 // TeX typed into the box (\ce{H2O}, Fe^{3+}), possessives ("Atwood's" = "Atwood"), common word
 // endings ("inclined" finds "incline"), and punctuation are all ignored. Words of one or two
-// letters (the "H" in "delta H") only match at the start of a word. Filler words ("the Atwood
+// letters (the "H" in "delta H") only match as whole words. Filler words ("the Atwood
 // machine one") are left out, and the words in a question's id count too ("hess" finds
 // apchem-05-hess-reverse-double). When few questions have every word, those with the rarest of
 // them follow (so "Hess's law" finds the Hess's law questions, though few say "law").
@@ -129,7 +129,7 @@ export interface Query {
 export const MIN_QUERY = 2;
 
 /** Words that only pad out a description of a question: dropped unless nothing else is typed. */
-const FILLER = new Set(['the', 'a', 'an', 'of', 'one', 'ones', 'that', 'which', 'with', 'about', 'question', 'problem']);
+const FILLER = new Set(['the', 'a', 'an', 'of', 'on', 'in', 'for', 'to', 'one', 'ones', 'that', 'which', 'with', 'about', 'question', 'problem']);
 
 export function parseQuery(typed: string): Query {
   const raw = typed.trim().toLowerCase();
@@ -181,7 +181,7 @@ export interface SearchHit {
   missing: string[];
 }
 
-/** Words this short count only at the start of a word: "on" isn't in "friction". */
+/** Words this short count only as whole words: "ma" isn't in "mass", nor "on" in "friction". */
 const SHORT = 2;
 /** Endings tried off a word that isn't found: "inclined" → "incline", "planes" → "plane". */
 const ENDINGS = ['ing', 'es', 'ed', 's', 'd'];
@@ -200,7 +200,7 @@ const endsWord = (text: string, at: number) => at === text.length || text[at] ==
 /**
  * Where a typed word is in normalized text, as [start, length, score]: 4 as a whole word ("h2o" in
  * "h2o"), 3 at the start of one ("h2o" in "h2o2", or a shorter form like "incline" in "inclined"),
- * 1 inside one. Short words and shorter forms count only at the start of a word.
+ * 1 inside one. Shorter forms count only at the start of a word, and short words only whole.
  */
 function* occurrences(text: string, word: string): Generator<[number, number, number]> {
   const all = forms(word);
@@ -208,7 +208,7 @@ function* occurrences(text: string, word: string): Generator<[number, number, nu
     const f = all[n]!;
     for (let i = text.indexOf(f); i >= 0; i = text.indexOf(f, i + 1)) {
       const start = startsWord(text, i);
-      if (!start && (f.length <= SHORT || n > 0)) continue;
+      if (f.length <= SHORT ? !(start && endsWord(text, i + f.length)) : !start && n > 0) continue;
       yield [i, f.length, start ? (n === 0 && endsWord(text, i + f.length) ? 4 : 3) : 1];
     }
   }
@@ -225,13 +225,14 @@ function wordScore(text: string, word: string): number {
 }
 
 /**
- * The questions matching `query`, best first: an id match, then questions with the whole phrase,
+ * The questions matching `query`, best first: id matches, then questions with the whole phrase,
  * then those with the most words at the start of a word, prompt matches counting double (and the
  * id's words least: they only find a question its text doesn't name). Ties keep the index's order
  * (by chapter, as the questions are listed). If fewer than FEW questions have every word, those
- * with some of them follow: with a rare word (in fewer than FEW questions, and under 1 in 20: "atwood"), or at least half
- * the query's weight, a word weighing more the fewer questions have it. So "Hess's law" lists the
- * questions on Hess's law, not every question with "law".
+ * with some of them follow if they have a word longer than SHORT and either a rare one (in fewer
+ * than FEW questions, and under 1 in 20: "atwood") or at least half the query's weight, a word
+ * weighing more the fewer questions have it. So "Hess's law" lists the questions on Hess's law,
+ * not every question with "law".
  */
 export function searchQuestions(index: Searchable[], query: Query): SearchHit[] {
   type Scored = { hit: SearchHit; score: number; order: number; found: boolean[] };
@@ -240,11 +241,8 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
   /** How many questions have each word. */
   const counts = query.words.map(() => 0);
   index.forEach((q, order) => {
-    if (query.id && q.id.includes(query.id)) {
-      complete.push({ hit: { id: q.id, extras: [], byId: true, missing: [] }, score: q.id === query.id ? 1e6 : 1e5, order, found: [] });
-      return;
-    }
-    if (!query.words.length) return;
+    const byId = !!query.id && q.id.includes(query.id);
+    if (!byId && !query.words.length) return;
     let score = 0;
     const extras = new Set<number>();
     const found = query.words.map((w, k) => {
@@ -261,6 +259,11 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
       score += inPrompt * 2 + best + inId / 4;
       return true;
     });
+    // An id match comes first, its text deciding the order among them.
+    if (byId) {
+      complete.push({ hit: { id: q.id, extras: [], byId, missing: [] }, score: (q.id === query.id ? 1e6 : 1e5) + score, order, found });
+      return;
+    }
     if (!found.includes(true)) return;
     if (query.words.length > 1) {
       if (q.prompt.includes(query.phrase)) score += 20;
@@ -278,9 +281,10 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
   const total = weights.reduce((a, b) => a + b, 0);
   const weight = (s: Scored) => s.found.reduce((sum, f, k) => sum + (f ? weights[k]! : 0), 0);
   const rare = (s: Scored) => s.found.some((f, k) => f && counts[k]! < Math.min(FEW, index.length / 20));
+  const long = (s: Scored) => s.found.some((f, k) => f && query.words[k]!.length > SHORT);
   const close = partial
     .map((s) => ({ s, w: weight(s) }))
-    .filter(({ s, w }) => rare(s) || (w > 0 && w >= total / 2))
+    .filter(({ s, w }) => long(s) && (rare(s) || (w > 0 && w >= total / 2)))
     .sort((a, b) => b.w - a.w || byScore(a.s, b.s))
     .map(({ s }) => s.hit);
   return [...complete.map((s) => s.hit), ...close];
@@ -289,7 +293,8 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
 /**
  * Where the query's words are in `text` (any text, not normalized), as [start, end) ranges in it,
  * sorted and merged: what the results list highlights. Where the whole phrase is, only it is marked
- * (so "delta H" doesn't also mark the Δ of a ΔE); otherwise each word, but never a lone letter.
+ * (so "delta H" doesn't also mark the Δ of a ΔE); otherwise each word, but never a lone letter. A
+ * formula found whole isn't also marked where it starts another ("H2O" marks H₂O, not H₂O₂).
  */
 export function matchRanges(text: string, query: Query): [number, number][] {
   if (!query.words.length) return [];
@@ -299,7 +304,11 @@ export function matchRanges(text: string, query: Query): [number, number][] {
     for (let i = norm.indexOf(query.phrase); i >= 0; i = norm.indexOf(query.phrase, i + 1)) spans.push([i, query.phrase.length]);
   }
   if (!spans.length) {
-    for (const w of query.words) if (w.length > 1) for (const [i, length] of occurrences(norm, w)) spans.push([i, length]);
+    for (const w of query.words.filter((w) => w.length > 1)) {
+      const found = [...occurrences(norm, w)];
+      const whole = /\d/.test(w) && found.some(([, , score]) => score === 4);
+      for (const [i, length, score] of found) if (!whole || score === 4) spans.push([i, length]);
+    }
   }
   const ranges = spans.map(([i, length]): [number, number] => {
     const last = from[i + length - 1]!;

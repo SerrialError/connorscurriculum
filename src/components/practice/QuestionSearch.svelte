@@ -1,8 +1,14 @@
+<script lang="ts" module>
+  /** Times the box has been shown: after the first, it's a return from a set. */
+  let shown = 0;
+</script>
+
 <script lang="ts">
   // "Find a question" on the setup screen: look through every question's words (or its id) and
   // practice one of the matches, or all of them. Typing only lists matches; nothing starts until a
   // button or a question's link is pressed. The page carries just the box: the matching and the
   // results (SearchResults) load when it's first focused or typed in.
+  import { onMount } from 'svelte';
   import type { QuestionText } from '../../lib/practice/question-text';
   import { SEARCH_FAILED, SEARCH_LOADING } from '../../lib/practice/labels';
   import type { QuestionMeta } from '../../lib/practice/types';
@@ -38,6 +44,12 @@
       },
     );
   }
+
+  // Back from a set found by a search: the box has focus, unless the results put it on what started
+  // the set (SearchResults). The first time (the page opening) nothing takes focus.
+  onMount(() => {
+    if (shown++ && query.trim() && document.activeElement === document.body) input?.focus({ preventScroll: true });
+  });
 
   // A search in the address (a shared link, or Back from a set) shows its matches straight away.
   $effect(() => {
@@ -79,7 +91,6 @@
     autocomplete="off"
     spellcheck="false"
     enterkeyhint="search"
-    aria-describedby="find-status"
   />
   <p id="find-status" class="small muted find-status" class:empty={!shownStatus} aria-live="polite">{shownStatus}</p>
   {#if Results}

@@ -36,6 +36,8 @@ export interface PracticeCourse {
   questionsBase: string;
   /** Every question's words, for "Find a question" (lib/practice/search.ts). */
   searchIndex: string;
+  /** The site's other classes, so "Find a question" can send an id from one of them there. */
+  otherClasses: { id: string; name: string; practice: string }[];
   /** Chapters whose text loads in the background once the page is idle: the ones the class is on. */
   prefetchChapters: number[];
   chapters: PracticeChapter[];

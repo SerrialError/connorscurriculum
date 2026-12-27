@@ -76,7 +76,7 @@ const showReference = !!subjectData && hasReference(subjectData) && !path.starts
               <path d="M3 11 12 3l9 8"></path>
               <path d="M5 9.5V21h14V9.5"></path>
             </svg>
-            {subjectData.subject.name}
+            <span class="subject-name">{subjectData.subject.name}</span>
           </a>
         )}
         <span class="spacer"></span>
@@ -284,6 +284,11 @@ const showReference = !!subjectData && hasReference(subjectData) && !path.starts
     .home-icon {
       display: block;
       flex: none;
+    }
+    /* In a flex box, only the name's own box can end in an ellipsis. */
+    .subject-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .search-label,
     .ref-label {

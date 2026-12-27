@@ -246,15 +246,12 @@ const equationGroupSchema = z.object({
   figure: z.object({ file: z.string().regex(/^[a-z0-9-]+\.svg$/), alt: z.string().min(1) }).optional(),
 });
 
-/** A reference section's list-valued parts by name, so code asking what a box holds sees all of them. */
-export const sectionParts = (s: { notes: unknown[]; groups: unknown[]; equations: unknown[]; key: unknown[]; constants: unknown[]; tables: unknown[] }) => ({
-  notes: s.notes,
-  groups: s.groups,
-  equations: s.equations,
-  key: s.key,
-  constants: s.constants,
-  tables: s.tables,
-});
+const sectionLists = ['notes', 'groups', 'equations', 'key', 'constants', 'tables'] as const;
+/** The names of the parts a reference section fills in, in the order they show. */
+export const filledParts = (s: { intro?: string } & Record<(typeof sectionLists)[number], unknown[]>) => [
+  ...(s.intro ? ['intro' as const] : []),
+  ...sectionLists.filter((part) => s[part].length > 0),
+];
 
 /**
  * One box of the official sheet. Its parts show in this order: a sentence and bullet notes,
@@ -274,7 +271,7 @@ const referenceSectionSchema = z
     constants: z.array(z.tuple([z.string().min(1), z.string().min(1)])).default([]),
     tables: z.array(referenceTableSchema).default([]),
   })
-  .refine((s) => s.intro || Object.values(sectionParts(s)).some((part) => part.length > 0), {
+  .refine((s) => filledParts(s).length > 0, {
     message: 'a section needs equations, groups, a key, constants, notes, or tables',
   });
 

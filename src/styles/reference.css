@@ -184,13 +184,8 @@
 .sheet .eq-groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-  grid-auto-flow: dense;
   gap: 1rem 1.25rem;
   align-items: start;
-}
-/* A group with a diagram is tall: give it two rows, so the short groups fill in beside it. */
-.sheet .eq-groups:not(.keyed) .eq-group:has(.sheet-fig) {
-  grid-row: span 2;
 }
 .sheet .eq-groups.keyed {
   grid-template-columns: minmax(0, 1fr);

@@ -148,7 +148,7 @@
           "equations": ["A = \\pi r^2", "C = 2\\pi r", "s = r\\theta"],
           "figure": {
             "file": "circle-arc.svg",
-            "alt": "A dashed circle with two radii r. The angle θ between them is at the center, and the arc s between their ends is drawn solid."
+            "alt": "A dashed circle with two radii, one labeled r. The angle θ between them is at the center, and the arc s between their ends is drawn solid."
           }
         },
         { "label": "Rectangular Solid", "equations": ["V = \\ell wh"] },

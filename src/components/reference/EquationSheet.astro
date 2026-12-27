@@ -2,7 +2,7 @@
 // A class's reference.json: each box of the official sheet in order, with its notes, equation
 // groups, equations, symbol key, constants, and tables. Lays itself out by the space it gets
 // (container queries), so it fits the side panel, a phone, and the full page.
-import { type Reference, sectionParts } from '../../lib/registry';
+import { type Reference, filledParts } from '../../lib/registry';
 import { cell, tex } from '../../lib/reference';
 import SheetKey from './SheetKey.astro';
 
@@ -19,9 +19,8 @@ const { reference, figures } = Astro.props;
  * (reference.css), as Vectors, Calculus, and Identities do on the printed sheet.
  */
 const isSmallBox = (s: Reference['sections'][number]) => {
-  const { equations, tables, ...rest } = sectionParts(s);
-  const onlyOne = (equations.length > 0) !== (tables.length > 0) && tables.length <= 1;
-  return onlyOne && !s.intro && Object.values(rest).every((part) => part.length === 0);
+  const parts = filledParts(s);
+  return parts.length === 1 && (parts[0] === 'equations' || (parts[0] === 'tables' && s.tables.length === 1));
 };
 ---
 

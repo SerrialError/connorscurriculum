@@ -16,6 +16,8 @@ For lessons and questions, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 | `<subject>/tests.json` | Class tests, their handouts, and practice-exam formats |
 | `<subject>/textbook-gaps.json` | AP topics the textbook covers thinly, and what to learn elsewhere |
 | `<subject>/past-frqs.json` | Released AP FRQs (links only), each part tagged by CED topic and skill |
+| `<subject>/reference.json` | The official reference sheet, for the Reference panel and the class's reference page (see [Reference sheet](#reference-sheet)) |
+| `<subject>/periodic-table.json` | Elements 1–118 as on the official periodic table (optional; AP Chemistry has one) |
 
 ## Class progress
 
@@ -197,6 +199,42 @@ tagged with the CED topics it tests:
 
 When a new exam is released (usually in the summer), add it at the top of `exams`.
 
+## Reference sheet
+
+`reference.json` copies the reference sheet students get on tests or the AP exam. With it, the class
+gets a Reference button in the header (and the R shortcut), the side panel, and a `/reference/` page.
+Copy the official sheet exactly: every equation, constant, key, and table on it, and nothing that
+isn't, not even a helpful legend. Say how the site's layout differs in `differences`, which is shown
+under the copy next to a link to the original.
+
+```json
+{
+  "title": "AP Physics C: Mechanics table of information",
+  "givenOn": "the AP exam",
+  "official": { "label": "Official exam reference information", "url": "https://…pdf", "differences": "Laid out for screens: …" },
+  "sections": [
+    { "title": "Constants and conversion factors", "constants": [["Universal gravitational constant", "G = …"]] },
+    { "title": "Mechanics", "groups": [{ "equations": ["v_x = v_{x0} + a_x t"], "key": [["a", "acceleration"]] }] },
+    { "title": "Geometry and trigonometry", "groups": [{ "label": "Circle", "equations": ["A = \\pi r^2"], "figure": { "file": "circle-arc.svg", "alt": "…" } }] },
+    { "title": "Prefixes", "tables": [{ "columns": ["Factor", "Prefix", "Symbol"], "rows": [["$10^{12}$", "tera", "T"]] }] },
+    { "intro": "The following conventions are used in this exam.", "notes": ["…"] }
+  ]
+}
+```
+
+- Each section is one box of the official sheet, in the order the site shows them. Leave out `title`
+  only where the original box has no heading.
+- A section can hold, in display order: `intro` and `notes` (a sentence and bullets), `groups`
+  (labelled formulas such as "Circle", or columns that each have their own symbol `key`), `equations`
+  with a `key` (and `keyTitle`) and `constants`, then `tables`.
+- `givenOn` finishes "What you're given on …" and "On … you get the official one".
+- Math is TeX, checked when the site builds. Table cells and headers can hold inline math in `$…$`.
+  Leave out `columns` for a table with no header row.
+- A group's `figure` is an SVG in `<subject>/reference-figures/`, inlined into the page so it follows
+  light and dark mode: draw it in `currentColor` and mark it `aria-hidden`; `alt` describes it.
+- A `periodic-table.json` adds a periodic-table tab. `periodicTable` then says where its values come
+  from, with its own `differences`.
+
 ## Adding a subject
 
 1. Add an entry to `src/data/subjects.json`.
@@ -288,7 +326,16 @@ first or second law).
 
 **`progress.json`** lists Unit 1 as finished and Unit 2 as `current`. The course is self-studied (`selfStudy` in
 `subjects.json`), so "current" is what the site's owner is working through. There's no `tests.json`
-or `reference.json` yet.
+(no class tests).
+
+**`reference.json`** was copied on 2026-12-27 from College Board's *AP Physics C: Mechanics Exam
+Reference Information* ([PDF](https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf),
+the sheet for the 2027 exam, last revised September 2026), checked against the "Table of Information:
+Equations" in the CED appendix, which matches it. Its boxes are in the site's order, not the sheet's:
+the constants, Mechanics, geometry, vectors, calculus, and identities come first, and the trig, prefix,
+and unit tables and the exam conventions from the sheet's first page come last, so the equations are
+near the top of the narrow panel. The circle and right-triangle diagrams are redrawn as
+`reference-figures/*.svg`. There's no periodic table.
 
 **`past-frqs.json`** links the 2025 and 2026 exams, the two written for the current course framework
 (four questions: Mathematical Routines, Translation Between Representations, Experimental Design and

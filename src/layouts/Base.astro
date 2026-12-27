@@ -6,7 +6,7 @@ import SearchDialog from '../components/SearchDialog.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import ReferencePanel from '../components/reference/ReferencePanel.astro';
 import { getSubjectData, url } from '../lib/content';
-import { hasReference, navKeyFor, searchPlaceholder, subjectNav } from '../lib/features';
+import { hasReference, navKeyFor, referenceName, searchPlaceholder, subjectNav } from '../lib/features';
 import { CONTRIBUTE_URL, SITE_DESCRIPTION, SITE_NAME } from '../site';
 
 interface Props {
@@ -32,7 +32,7 @@ const current = subject && path.startsWith(classRoot) ? navKeyFor(nav, path.slic
 const onHome = subject !== undefined && path === classRoot;
 /** The home pages have their own search box, so the header has no Search button there. */
 const hasSearchBox = onHome || path === url();
-/** The test reference sheet (equations, periodic table), for a class that has one, everywhere but its own page. */
+/** The official reference sheet (equations, and a periodic table if any), for a class that has one, everywhere but its own page. */
 const showReference = !!subjectData && hasReference(subjectData) && !path.startsWith(url(`${subject}/reference/`));
 ---
 
@@ -81,7 +81,7 @@ const showReference = !!subjectData && hasReference(subjectData) && !path.starts
         )}
         <span class="spacer"></span>
         {showReference && (
-          <button class="icon-button ref-open" type="button" data-ref-open aria-controls="ref-panel" aria-expanded="false" aria-keyshortcuts="r" title="Equations and periodic table (press R)">
+          <button class="icon-button ref-open" type="button" data-ref-open aria-controls="ref-panel" aria-expanded="false" aria-keyshortcuts="r" title={`${referenceName(subjectData!)} (press R)`}>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 4h4v6h10V6h4v10H3zM7 10v6M17 10v6M7 19h12"></path>
             </svg>

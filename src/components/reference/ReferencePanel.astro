@@ -1,12 +1,14 @@
 ---
-// The Reference panel: the class's equation sheet and periodic table, opened from the header
-// button (or R). Wide screens dock it on the right and keep the page usable beside it, so a
-// practice question and the sheet are both in view; it stays open across pages until closed.
+// The Reference panel: the class's equation sheet (and periodic table, if it has one), opened
+// from the header button (or R). Wide screens dock it on the right and keep the page usable
+// beside it, so a practice question and the sheet are both in view; it stays open across pages
+// until closed.
 // Phones get a sheet from the bottom over the page.
 // Its content isn't in every page: it's loaded from the reference page the first time it's needed
 // (as soon as the button is pointed at or tapped), and kept for the browser tab.
 import type { SubjectData } from '../../lib/registry';
 import { url } from '../../lib/content';
+import { hasPeriodicTable } from '../../lib/features';
 // The sheet's styles too: a separate file, fetched only when the panel is used.
 import sheetCss from '../../styles/reference.css?url';
 
@@ -22,7 +24,7 @@ interface Props {
 
 const { data, scriptOnly = false } = Astro.props;
 const reference = data.reference!;
-const hasTable = data.elements.length > 0;
+const hasTable = hasPeriodicTable(data);
 const key = `study:${data.subject.id}:reference`;
 const source = url(`${data.subject.id}/reference/`);
 ---

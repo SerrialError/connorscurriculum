@@ -26,8 +26,9 @@ before the exam. AP Physics C: Mechanics follows the CED's seven units, with Ope
 - **AP topics.** Every CED topic, whether the class has covered it, and where the textbook is thin.
 - **Past FRQs.** The released questions (AP Chemistry 2023–2026, AP Physics C: Mechanics 2025–2026),
   each part tagged by AP topic, linked to College Board's PDFs.
-- **Reference panel.** AP Chemistry's equation sheet and periodic table, one click (or <kbd>R</kbd>)
-  away on every class page.
+- **Reference panel.** Each class's official reference sheet (AP Chemistry's equations and periodic
+  table, AP Physics C: Mechanics's table of information), one click (or <kbd>R</kbd>) away on every
+  class page.
 
 ## Contributing
 

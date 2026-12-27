@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <circle cx="64" cy="62" r="46" stroke-dasharray="5 4"/>
+  <path d="M36.96 24.79 A46 46 0 0 0 19.78 49.32" stroke-width="2"/>
+  <path d="M36.96 24.79 L64 62 L19.78 49.32"/>
+  <path d="M58.12 53.91 A10 10 0 0 0 54.39 59.24"/>
+  <g fill="currentColor" stroke="none" font-family="KaTeX_Math, 'Times New Roman', serif" font-style="italic" font-size="12" text-anchor="middle" dominant-baseline="middle">
+    <text x="48.5" y="51.5">θ</text>
+    <text x="56" y="39.5">r</text>
+    <text x="19" y="30">s</text>
+  </g>
+</svg>

@@ -143,6 +143,46 @@
   padding: 0.15rem 0.4rem 0.15rem 0;
   border-bottom: 1px solid var(--border);
 }
+.sheet .sheet-intro {
+  margin: 0 0 0.3rem;
+  font-size: 0.9em;
+}
+.sheet .sheet-notes {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9em;
+  color: var(--text-2);
+}
+/* Equation groups: labelled shapes side by side, or columns that each have their own key
+   stacked, with a rule between them. */
+.sheet .eq-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+.sheet .eq-groups.keyed {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.sheet .eq-groups.keyed .eq-group + .eq-group {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+}
+.sheet .eq-groups + .sheet-key,
+.sheet .eq-groups + .sheet-cols {
+  margin-top: 1rem;
+}
+.sheet .sheet-fig {
+  margin-top: 0.6rem;
+}
+.sheet .sheet-fig svg {
+  display: block;
+  width: 100%;
+  max-width: 9rem;
+  height: auto;
+}
 /* Wide enough for equations beside their key, as on the printed sheet. */
 @container (min-width: 36rem) {
   .sheet .sheet-cols {
@@ -151,7 +191,7 @@
     /* In a very wide panel, keep the key near the equations it explains. */
     max-width: 48rem;
   }
-  .sheet .key {
+  .sheet .sheet-cols .key {
     grid-template-columns: 1fr;
   }
 }

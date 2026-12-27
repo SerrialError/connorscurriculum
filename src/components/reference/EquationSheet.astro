@@ -1,94 +1,102 @@
 ---
-// The equations, constants, and unit tables from a class's reference.json. Lays itself out by the
-// space it gets (container queries), so it fits the side panel, a phone, and the full page.
+// A class's reference.json: each box of the official sheet in order, with its notes, equation
+// groups, equations, symbol key, constants, and tables. Lays itself out by the space it gets
+// (container queries), so it fits the side panel, a phone, and the full page.
 import type { Reference } from '../../lib/registry';
 import { cell, tex } from '../../lib/reference';
+import SheetKey from './SheetKey.astro';
 
 interface Props {
   reference: Reference;
+  /** The sheet's figures, file name -> SVG (SubjectData.referenceFigures). */
+  figures: ReadonlyMap<string, string>;
 }
 
 // Section titles are h3s: they sit under the page's or the panel's h2.
-const { reference } = Astro.props;
+const { reference, figures } = Astro.props;
 ---
 
 <div class="sheet">
   {
     reference.sections.map((s) => (
       <section class="sheet-section">
-        <h3 class="sheet-h">{s.title}</h3>
-        <div class="sheet-cols">
-          <ul class="equations">
-            {s.equations.map((e) => (
-              <li set:html={tex(e)} />
+        {s.title && <h3 class="sheet-h">{s.title}</h3>}
+        {s.intro && <p class="sheet-intro">{s.intro}</p>}
+        {s.notes.length > 0 && (
+          <ul class="sheet-notes">
+            {s.notes.map((n) => (
+              <li>{n}</li>
             ))}
           </ul>
-          {(s.key.length > 0 || s.constants.length > 0) && (
-            <div class="sheet-key">
-              {s.keyTitle && <p class="key-title">{s.keyTitle}</p>}
-              {s.key.length > 0 && (
-                <dl class:list={['key', { named: !!s.keyTitle }]}>
-                  {s.key.map(([sym, meaning]) => (
-                    <div>
-                      <dt set:html={tex(sym)} />
-                      <dd>{meaning}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {s.constants.length > 0 && (
-                <dl class="constants">
-                  {s.constants.map(([name, value]) => (
-                    <div>
-                      <dt>{name}</dt>
-                      <dd set:html={tex(value)} />
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </div>
-          )}
-        </div>
+        )}
+        {s.groups.length > 0 && (
+          <div class:list={['eq-groups', { keyed: s.groups.some((g) => g.key.length > 0) }]}>
+            {s.groups.map((g) => (
+              <div class="eq-group">
+                {g.label && <p class="key-title">{g.label}</p>}
+                <div class:list={[{ 'sheet-cols': g.key.length > 0 }]}>
+                  <ul class="equations">
+                    {g.equations.map((e) => (
+                      <li set:html={tex(e)} />
+                    ))}
+                  </ul>
+                  {g.key.length > 0 && <SheetKey entries={g.key} />}
+                </div>
+                {g.figure && <div class="sheet-fig" role="img" aria-label={g.figure.alt} set:html={figures.get(g.figure.file)} />}
+              </div>
+            ))}
+          </div>
+        )}
+        {s.equations.length > 0 ? (
+          <div class="sheet-cols">
+            <ul class="equations">
+              {s.equations.map((e) => (
+                <li set:html={tex(e)} />
+              ))}
+            </ul>
+            {(s.key.length > 0 || s.constants.length > 0) && <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />}
+          </div>
+        ) : (
+          (s.key.length > 0 || s.constants.length > 0) && <SheetKey entries={s.key} title={s.keyTitle} constants={s.constants} />
+        )}
+        {s.tables.length > 0 && (
+          <div class="unit-tables">
+            {s.tables.map((t) => (
+              <div class="unit-table">
+                {t.title && <p class="key-title">{t.title}</p>}
+                {'math' in t ? (
+                  <ul class="equations compact">
+                    {t.math.map((m) => (
+                      <li set:html={tex(m)} />
+                    ))}
+                  </ul>
+                ) : (
+                  <table>
+                    {t.columns && (
+                      <thead>
+                        <tr>
+                          {t.columns.map((c) => (
+                            <th scope="col" set:html={cell(c)} />
+                          ))}
+                        </tr>
+                      </thead>
+                    )}
+                    <tbody>
+                      {t.rows.map((r) => (
+                        <tr>
+                          {r.map((c) => (
+                            <td set:html={cell(c)} />
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     ))
   }
-  <section class="sheet-section units">
-    <h3 class="sheet-h">Units and prefixes</h3>
-    <div class="unit-tables">
-      {
-        reference.tables.map((t) => (
-          <div class="unit-table">
-            <p class="key-title">{t.title}</p>
-            {'math' in t ? (
-              <ul class="equations compact">
-                {t.math.map((m) => (
-                  <li set:html={tex(m)} />
-                ))}
-              </ul>
-            ) : (
-              <table>
-                <thead>
-                  <tr>
-                    {t.columns.map((c) => (
-                      <th scope="col">{c}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {t.rows.map((r) => (
-                    <tr>
-                      {r.map((c) => (
-                        <td set:html={cell(c)} />
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        ))
-      }
-    </div>
-  </section>
 </div>
-

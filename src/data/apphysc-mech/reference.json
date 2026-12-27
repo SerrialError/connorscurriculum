@@ -1,0 +1,272 @@
+{
+  "title": "AP Physics C: Mechanics table of information",
+  "givenOn": "the AP exam",
+  "official": {
+    "label": "Official exam reference information",
+    "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf",
+    "note": "College Board's current sheet, also printed in the appendix of the course description",
+    "differences": "Same constants, equations, tables, and conventions as the official sheet, laid out for screens: one equation per line, each column of the Mechanics box beside its own symbol key, the circle diagram with the circle formulas, and the tables and conventions from its first page moved to the end."
+  },
+  "sections": [
+    {
+      "title": "Constants and conversion factors",
+      "constants": [
+        [
+          "Universal gravitational constant",
+          "G = {6.67 \\times 10^{-11}\\ \\text{m}^3/(\\text{kg}\\cdot\\text{s}^2)} = {6.67 \\times 10^{-11}\\ \\text{N}\\cdot\\text{m}^2/\\text{kg}^2}"
+        ],
+        [
+          "Magnitude of the acceleration due to gravity at Earth's surface",
+          "g = 9.8\\ \\text{m}/\\text{s}^2"
+        ],
+        [
+          "Magnitude of the gravitational field strength at Earth's surface",
+          "g = 9.8\\ \\text{N}/\\text{kg}"
+        ]
+      ]
+    },
+    {
+      "title": "Mechanics",
+      "groups": [
+        {
+          "equations": [
+            "v_x = v_{x0} + a_x t",
+            "x = x_0 + v_{x0}t + \\frac{1}{2}a_x t^2",
+            "v_x^2 = v_{x0}^2 + 2a_x(x - x_0)",
+            "\\Delta x = \\int v_x(t)\\,dt",
+            "\\Delta v_x = \\int a_x(t)\\,dt",
+            "\\vec{x}_{\\text{cm}} = \\dfrac{\\sum m_i\\vec{x}_i}{\\sum m_i}",
+            "\\vec{r}_{\\text{cm}} = \\dfrac{\\int \\vec{r}\\,dm}{\\int dm}",
+            "\\lambda = \\dfrac{d}{d\\ell}m(\\ell)",
+            "\\vec{a}_{\\text{sys}} = \\dfrac{\\sum\\vec{F}}{m_{\\text{sys}}} = \\dfrac{\\vec{F}_{\\text{net}}}{m_{\\text{sys}}}",
+            "\\left|\\vec{F}_g\\right| = G\\dfrac{m_1m_2}{r^2}",
+            "\\left|\\vec{F}_f\\right| \\le \\left|\\mu\\vec{F}_N\\right|",
+            "\\vec{F}_s = -k\\Delta\\vec{x}",
+            "a_c = \\dfrac{v^2}{r} = r\\omega^2",
+            "T = \\dfrac{1}{f}",
+            "K = \\dfrac{1}{2}mv^2",
+            "W = \\int_a^b \\vec{F}\\cdot d\\vec{r}",
+            "\\Delta K = \\sum W_i = \\sum F_{\\parallel,i}\\,d_i",
+            "\\Delta U = -\\int_a^b \\vec{F}_{\\text{cf}}(r)\\cdot d\\vec{r}",
+            "F_x = -\\dfrac{dU(x)}{dx}",
+            "U_s = \\dfrac{1}{2}k(\\Delta x)^2",
+            "U_G = -G\\dfrac{m_1m_2}{r}",
+            "\\Delta U_g = mg\\Delta y",
+            "P_{\\text{avg}} = \\dfrac{W}{\\Delta t} = \\dfrac{\\Delta E}{\\Delta t}",
+            "P_{\\text{inst}} = \\dfrac{dW}{dt}",
+            "\\vec{p} = m\\vec{v}",
+            "\\vec{F}_{\\text{net}} = \\dfrac{d\\vec{p}}{dt}",
+            "\\vec{J} = \\int_{t_1}^{t_2}\\vec{F}_{\\text{net}}(t)\\,dt = \\Delta\\vec{p}",
+            "\\vec{v}_{\\text{cm}} = \\dfrac{\\sum\\vec{p}_i}{\\sum m_i} = \\dfrac{\\sum m_i\\vec{v}_i}{\\sum m_i}"
+          ],
+          "key": [
+            ["a", "acceleration"],
+            ["d", "distance"],
+            ["E", "energy"],
+            ["f", "frequency"],
+            ["F", "force"],
+            ["J", "impulse"],
+            ["k", "spring constant"],
+            ["K", "kinetic energy"],
+            ["\\ell", "length"],
+            ["m", "mass"],
+            ["M", "mass"],
+            ["p", "momentum"],
+            ["P", "power"],
+            ["r", "radius, distance, or position"],
+            ["t", "time"],
+            ["T", "period"],
+            ["U", "potential energy"],
+            ["v", "velocity or speed"],
+            ["W", "work"],
+            ["x", "position or distance"],
+            ["y", "vertical position"],
+            ["\\lambda", "linear mass density"],
+            ["\\mu", "coefficient of friction"]
+          ]
+        },
+        {
+          "equations": [
+            "\\omega = \\dfrac{d\\theta}{dt}",
+            "\\alpha = \\dfrac{d\\omega}{dt}",
+            "\\omega = \\omega_0 + \\alpha t",
+            "\\theta = \\theta_0 + \\omega_0 t + \\frac{1}{2}\\alpha t^2",
+            "\\omega^2 = \\omega_0^2 + 2\\alpha(\\theta - \\theta_0)",
+            "v = r\\omega",
+            "a_T = r\\alpha",
+            "\\vec{\\tau} = \\vec{r}\\times\\vec{F}",
+            "I_{\\text{tot}} = \\sum I_i = \\sum m_i r_i^2",
+            "I = \\int r^2\\,dm",
+            "I' = I_{\\text{cm}} + Md^2",
+            "\\alpha_{\\text{sys}} = \\dfrac{\\Sigma\\tau}{I_{\\text{sys}}} = \\dfrac{\\tau_{\\text{net}}}{I_{\\text{sys}}}",
+            "K_{\\text{rot}} = \\dfrac{1}{2}I\\omega^2",
+            "W = \\int \\tau\\cdot d\\theta",
+            "\\vec{L} = \\vec{r}\\times\\vec{p} = I\\vec{\\omega}",
+            "\\Delta L = \\int \\tau\\,dt",
+            "\\Delta x_{\\text{cm}} = r\\Delta\\theta",
+            "T = \\dfrac{2\\pi}{\\omega} = \\dfrac{1}{f}",
+            "T_s = 2\\pi\\sqrt{\\dfrac{m}{k}}",
+            "T_p = 2\\pi\\sqrt{\\dfrac{\\ell}{g}}",
+            "T_{\\text{phys}} = 2\\pi\\sqrt{\\dfrac{I}{mgd}}",
+            "x = x_{\\text{max}}\\cos(\\omega t + \\phi)"
+          ],
+          "key": [
+            ["a", "acceleration"],
+            ["d", "distance"],
+            ["f", "frequency"],
+            ["F", "force"],
+            ["I", "rotational inertia"],
+            ["k", "spring constant"],
+            ["K", "kinetic energy"],
+            ["\\ell", "length"],
+            ["L", "angular momentum"],
+            ["m", "mass"],
+            ["M", "mass"],
+            ["p", "momentum"],
+            ["r", "radius, distance, or position"],
+            ["t", "time"],
+            ["T", "period"],
+            ["v", "velocity or speed"],
+            ["W", "work"],
+            ["x", "position or distance"],
+            ["\\alpha", "angular acceleration"],
+            ["\\theta", "angular position"],
+            ["\\tau", "torque"],
+            ["\\phi", "phase angle"],
+            ["\\omega", "angular frequency or angular speed"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Geometry and trigonometry",
+      "groups": [
+        { "label": "Rectangle", "equations": ["A = bh"] },
+        { "label": "Triangle", "equations": ["A = \\frac{1}{2}bh"] },
+        {
+          "label": "Circle",
+          "equations": ["A = \\pi r^2", "C = 2\\pi r", "s = r\\theta"],
+          "figure": {
+            "file": "circle-arc.svg",
+            "alt": "A dashed circle with two radii r. The angle θ between them is at the center, and the arc s between their ends is drawn solid."
+          }
+        },
+        { "label": "Rectangular Solid", "equations": ["V = \\ell wh"] },
+        { "label": "Cylinder", "equations": ["V = \\pi r^2\\ell", "S = 2\\pi r\\ell + 2\\pi r^2"] },
+        { "label": "Sphere", "equations": ["V = \\frac{4}{3}\\pi r^3", "S = 4\\pi r^2"] },
+        {
+          "label": "Right Triangle",
+          "equations": ["a^2 + b^2 = c^2", "\\sin\\theta = \\dfrac{a}{c}", "\\cos\\theta = \\dfrac{b}{c}", "\\tan\\theta = \\dfrac{a}{b}"],
+          "figure": {
+            "file": "right-triangle.svg",
+            "alt": "A right triangle with the 90° angle at the bottom right. The bottom side is b, the vertical side is a, the hypotenuse is c, and θ is the angle at the bottom left, between b and c."
+          }
+        }
+      ],
+      "key": [
+        ["A", "area"],
+        ["b", "base"],
+        ["C", "circumference"],
+        ["h", "height"],
+        ["\\ell", "length"],
+        ["r", "radius"],
+        ["s", "arc length"],
+        ["S", "surface area"],
+        ["V", "volume"],
+        ["w", "width"],
+        ["\\theta", "angle"]
+      ]
+    },
+    {
+      "title": "Vectors",
+      "equations": [
+        "\\vec{A}\\cdot\\vec{B} = AB\\cos\\theta",
+        "\\left|\\vec{A}\\times\\vec{B}\\right| = AB\\sin\\theta",
+        "\\vec{r} = \\left(A\\hat{\\imath} + B\\hat{\\jmath} + C\\hat{k}\\right)",
+        "\\vec{C} = \\vec{A} + \\vec{B}",
+        "\\vec{C} = (A_x + B_x)\\hat{\\imath} + (A_y + B_y)\\hat{\\jmath}"
+      ]
+    },
+    {
+      "title": "Calculus",
+      "equations": [
+        "\\dfrac{df}{dx} = \\dfrac{df}{du}\\dfrac{du}{dx}",
+        "\\dfrac{d}{dx}\\left(x^n\\right) = nx^{n-1}",
+        "\\dfrac{d}{dx}\\left(e^{ax}\\right) = ae^{ax}",
+        "\\dfrac{d}{dx}(\\ln ax) = \\dfrac{1}{x}",
+        "\\dfrac{d}{dx}[\\sin(ax)] = a\\cos(ax)",
+        "\\dfrac{d}{dx}[\\cos(ax)] = -a\\sin(ax)",
+        "\\int x^n\\,dx = \\dfrac{1}{n+1}x^{n+1},\\ n \\ne -1",
+        "\\int e^{ax}\\,dx = \\dfrac{1}{a}e^{ax}",
+        "\\int \\dfrac{dx}{x+a} = \\ln|x+a|",
+        "\\int \\cos(ax)\\,dx = \\dfrac{1}{a}\\sin(ax)",
+        "\\int \\sin(ax)\\,dx = -\\dfrac{1}{a}\\cos(ax)"
+      ]
+    },
+    {
+      "title": "Identities",
+      "equations": [
+        "\\log\\left(a\\cdot b^x\\right) = \\log a + x\\log b",
+        "\\sin^2\\theta + \\cos^2\\theta = 1",
+        "\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta",
+        "\\dfrac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta"
+      ]
+    },
+    {
+      "title": "Values of trigonometric functions for common angles",
+      "tables": [
+        {
+          "columns": ["$\\theta$", "0°", "30°", "37°", "45°", "53°", "60°", "90°"],
+          "rows": [
+            ["$\\sin\\theta$", "0", "$1/2$", "$3/5$", "$\\sqrt{2}/2$", "$4/5$", "$\\sqrt{3}/2$", "1"],
+            ["$\\cos\\theta$", "1", "$\\sqrt{3}/2$", "$4/5$", "$\\sqrt{2}/2$", "$3/5$", "$1/2$", "0"],
+            ["$\\tan\\theta$", "0", "$\\sqrt{3}/3$", "$3/4$", "1", "$4/3$", "$\\sqrt{3}$", "$\\infty$"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Prefixes",
+      "tables": [
+        {
+          "columns": ["Factor", "Prefix", "Symbol"],
+          "rows": [
+            ["$10^{12}$", "tera", "T"],
+            ["$10^{9}$", "giga", "G"],
+            ["$10^{6}$", "mega", "M"],
+            ["$10^{3}$", "kilo", "k"],
+            ["$10^{-2}$", "centi", "c"],
+            ["$10^{-3}$", "milli", "m"],
+            ["$10^{-6}$", "micro", "μ"],
+            ["$10^{-9}$", "nano", "n"],
+            ["$10^{-12}$", "pico", "p"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Unit symbols",
+      "tables": [
+        {
+          "rows": [
+            ["hertz", "Hz"],
+            ["joule", "J"],
+            ["kilogram", "kg"],
+            ["meter", "m"],
+            ["newton", "N"],
+            ["second", "s"],
+            ["watt", "W"]
+          ]
+        }
+      ]
+    },
+    {
+      "intro": "The following conventions are used in this exam.",
+      "notes": [
+        "The frame of reference of any problem is assumed to be inertial unless otherwise stated.",
+        "Air resistance is assumed to be negligible unless otherwise stated.",
+        "Springs and strings are assumed to be ideal unless otherwise stated."
+      ]
+    }
+  ]
+}

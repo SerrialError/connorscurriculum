@@ -1,0 +1,42 @@
+---
+// A symbol key ("E = energy") and constants, beside the equations they explain.
+import { tex } from '../../lib/reference';
+
+interface Props {
+  /** Symbol (TeX) and what it stands for. */
+  entries: [string, string][];
+  title?: string;
+  /** Name and value (TeX). */
+  constants?: [string, string][];
+}
+
+const { entries, title, constants = [] } = Astro.props;
+---
+
+<div class="sheet-key">
+  {title && <p class="key-title">{title}</p>}
+  {
+    entries.length > 0 && (
+      <dl class:list={['key', { named: !!title }]}>
+        {entries.map(([sym, meaning]) => (
+          <div>
+            <dt set:html={tex(sym)} />
+            <dd>{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  {
+    constants.length > 0 && (
+      <dl class="constants">
+        {constants.map(([name, value]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd set:html={tex(value)} />
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</div>

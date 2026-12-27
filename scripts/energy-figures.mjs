@@ -713,6 +713,29 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   write(L4, 'bar-charts.svg', svg(W, H, b));
 }
 
+// Bar charts with friction: 2.0 kg block down a 5.0 m ramp at 37°, μk = 0.25 (friction 4.0 N).
+{
+  const W = 760;
+  const H = 300;
+  const b = [title(W, 'With friction: 2.0 kg block down a rough 5.0 m ramp')];
+  const states = [
+    ['At the top', 0, 60, 0],
+    ['Halfway (2.5 m)', 20, 30, 10],
+    ['At the bottom', 40, 0, 20],
+  ];
+  states.forEach(([head, k, u, th], i) => {
+    const x = 40 + i * 245;
+    b.push(text(x + 92, 52, head, { size: 14, anchor: 'middle', weight: 'bold' }));
+    b.push(barChart(x, 240, [
+      { label: '*K*', value: k, color: BLUE },
+      { label: '*U*_{g}', value: u, color: GREEN },
+      { label: 'Δ*E*_{th}', value: th, color: AMBER },
+    ], { scale: 2.2, width: 44, gap: 18, top: 165 }));
+    b.push(text(x + 92, 280, 'total = 60 J', { size: 13, anchor: 'middle', fill: GREY }));
+  });
+  write(L4, 'friction-bars.svg', svg(W, H, b));
+}
+
 // Block on a vertical spring, released from rest at the unstretched length: m = 0.50 kg, k = 50 N/m.
 {
   const W = 560;
@@ -739,7 +762,7 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   const g = axes({ x: 80, y: 60, w: 440, h: 260, xr: [-2.4, 2.4], yr: [-5, 4], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [-2, -1, 1, 2], yticks: [-4, -2, 2, 4] });
   b.push(...g.out);
   const U = (x) => x ** 4 - 4 * x * x;
-  b.push(g.curve(U, -2.25, 2.25));
+  b.push(g.curve(U, -2.19, 2.19));
   const lo = [Math.sqrt(2 - Math.SQRT2), Math.sqrt(2 + Math.SQRT2)];
   b.push(line(g.X(lo[0]), g.Y(-2), g.X(lo[1]), g.Y(-2), { stroke: RED, width: 2 }));
   b.push(text(g.X(0), g.Y(-2) + 22, '*E* = −2 J', { size: 13, anchor: 'middle', fill: RED }));
@@ -748,7 +771,7 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   b.push(text(g.X(lo[1]) + 6, g.Y(-2) + 18, '1.85', { size: 12, fill: RED }));
   // K gap at x = √2.
   b.push(arrow(g.X(Math.SQRT2), g.Y(-4), g.X(Math.SQRT2), g.Y(-2), { color: BLUE, width: 2, both: true }));
-  b.push(text(g.X(Math.SQRT2) + 8, g.Y(-3) + 5, '*K* = 2 J', { size: 13, fill: BLUE }));
+  b.push(text(g.X(Math.SQRT2), g.Y(-4) + 22, '*K* = 2 J at the bottom', { size: 13, anchor: 'middle', fill: BLUE }));
   const hi = Math.sqrt(2 + Math.sqrt(6));
   b.push(line(g.X(-hi), g.Y(2), g.X(hi), g.Y(2), { stroke: GREEN, width: 2 }));
   for (const x of [-hi, hi]) b.push(dot(g.X(x), g.Y(2), { r: 4.5, fill: GREEN }));
@@ -850,6 +873,7 @@ const L5 = join(LESSONS, '03-power');
   const f = (t) => t * t;
   b.push(g.curve(f, 0, 5));
   b.push(line(g.X(0), g.Y(0), g.X(4), g.Y(16), { stroke: GREY, width: 1.8, dash: '6 4' }));
+  b.push(dot(g.X(4), g.Y(16), { r: 4, fill: GREY }));
   b.push(text(g.X(3.9), g.Y(19), 'secant: *P*_{avg} = *W*/Δ*t*', { size: 13, anchor: 'end', fill: GREY }));
   // Tangent at t = 3: slope 6.
   b.push(line(g.X(1.8), g.Y(9 - 6 * 1.2), g.X(4.4), g.Y(9 + 6 * 1.4), { stroke: RED, width: 2 }));
@@ -900,7 +924,7 @@ const L5 = join(LESSONS, '03-power');
 
 // Constant 50 kW on a 1000 kg car from rest: v = 10√t, F = P/v.
 {
-  const W = 760;
+  const W = 800;
   const H = 320;
   const b = [title(W, 'Constant power from rest: P = 50 kW, m = 1000 kg')];
   const gv = axes({ x: 70, y: 70, w: 260, h: 180, xr: [0, 10], yr: [0, 35], xlabel: '*t* (s)', ylabel: '*v* (m/s)', xticks: [2, 4, 6, 8, 10], yticks: [10, 20, 30] });
@@ -985,14 +1009,14 @@ const L5 = join(LESSONS, '03-power');
   write(QUESTIONS, 'potential-graph.svg', svg(W, H, b));
 }
 
-// U(x) = x³ − 3x from −2 to 2 m, and picture choices for F(x).
+// U(x) = 3x − x³ from −2 to 2 m, and picture choices for F(x).
 {
   const W = 460;
   const H = 300;
   const b = [];
   const g = axes({ x: 60, y: 30, w: 340, h: 230, xr: [-2.2, 2.2], yr: [-3, 3], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [-2, -1, 1, 2], yticks: [-2, 2] });
   b.push(...g.out);
-  b.push(g.curve((x) => x ** 3 - 3 * x, -2, 2, { width: 3 }));
+  b.push(g.curve((x) => 3 * x - x ** 3, -2, 2, { width: 3 }));
   write(QUESTIONS, 'potential-cubic.svg', svg(W, H, b));
   const choices = {
     'force-from-u-a': (x) => 3 * x * x - 3,
@@ -1083,18 +1107,28 @@ const L5 = join(LESSONS, '03-power');
   const b = [];
   const floor = 220;
   b.push(ground(20, 620, floor));
-  // Ramp: a quarter-circle-like curve from (40, 60) down to (230, floor).
-  b.push(path(`M40,${floor} L40,60 Q60,${floor} 230,${floor} Z`, { stroke: INK, width: 2, fill: '#f1f4f2' }));
-  b.push(`<rect x="230" y="${floor - 6}" width="380" height="6" fill="${SHADE}"/>`);
-  b.push(box(48, 36, 26, 22));
-  b.push(dimension(24, 58, 24, floor, '*H*', { side: -1 }));
-  b.push(line(230, floor, 230, floor + 26, { stroke: GREY, width: 1.2, dash: '3 3' }));
-  b.push(text(230, floor + 42, '*x* = 0', { size: 14, anchor: 'middle' }));
-  b.push(text(360, floor - 16, 'rough floor: *μ*_{k} = *bx*', { size: 14, anchor: 'middle', fill: GREY }));
-  b.push(`<rect x="510" y="${floor - 22}" width="26" height="16" fill="none" stroke="${GREY}" stroke-width="1.5" stroke-dasharray="4 3"/>`);
-  b.push(line(523, floor, 523, floor + 26, { stroke: GREY, width: 1.2, dash: '3 3' }));
-  b.push(text(523, floor + 42, '*x* = *d*', { size: 14, anchor: 'middle' }));
-  b.push(text(120, 130, 'frictionless', { size: 13, fill: GREY }));
+  // Ramp: a quadratic Bézier from (60, 50) down to (270, floor), tangent to the floor at the bottom.
+  const P = [[60, 50], [130, floor], [270, floor]];
+  b.push(path(`M60,${floor} L60,50 Q130,${floor} 270,${floor} Z`, { stroke: INK, width: 2, fill: '#f1f4f2' }));
+  b.push(`<rect x="270" y="${floor - 6}" width="340" height="6" fill="${SHADE}"/>`);
+  // The block sits on the curve at t = 0.2, turned to match the slope.
+  const t = 0.2;
+  const bez = (i) => (1 - t) ** 2 * P[0][i] + 2 * (1 - t) * t * P[1][i] + t * t * P[2][i];
+  const dx = 2 * (1 - t) * (P[1][0] - P[0][0]) + 2 * t * (P[2][0] - P[1][0]);
+  const dy = 2 * (1 - t) * (P[1][1] - P[0][1]) + 2 * t * (P[2][1] - P[1][1]);
+  const len = Math.hypot(dx, dy);
+  const [nx, ny] = [dy / len, -dx / len];
+  const [cx, cy] = [bez(0) + nx * 11, bez(1) + ny * 11];
+  b.push(`<rect x="-14" y="-11" width="28" height="22" fill="${FILL}" stroke="${INK}" stroke-width="2" transform="translate(${r1(cx)} ${r1(cy)}) rotate(${r1((Math.atan2(dy, dx) * 180) / Math.PI)})"/>`);
+  b.push(line(30, cy, cx - 16, cy, { stroke: GREY, width: 1.2, dash: '3 3' }));
+  b.push(dimension(36, cy, 36, floor, '*H*', { side: -1, size: 16 }));
+  b.push(text(170, 150, 'frictionless ramp', { size: 15, fill: GREY }));
+  b.push(line(270, floor, 270, floor + 26, { stroke: GREY, width: 1.2, dash: '3 3' }));
+  b.push(text(270, floor + 42, '*x* = 0', { size: 15, anchor: 'middle' }));
+  b.push(text(410, floor - 16, 'rough floor: *μ*_{k} = *bx*', { size: 15, anchor: 'middle', fill: GREY }));
+  b.push(`<rect x="530" y="${floor - 22}" width="26" height="16" fill="none" stroke="${GREY}" stroke-width="1.5" stroke-dasharray="4 3"/>`);
+  b.push(line(543, floor, 543, floor + 26, { stroke: GREY, width: 1.2, dash: '3 3' }));
+  b.push(text(543, floor + 42, '*x* = *d*', { size: 15, anchor: 'middle' }));
   write(QUESTIONS, 'frq-ramp-floor.svg', svg(W, H, b));
 }
 

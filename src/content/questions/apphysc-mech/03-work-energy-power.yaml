@@ -60,7 +60,7 @@
   chapter: 3
   sections: ["3.1"]
   cedTopics: ["3.1"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -68,12 +68,12 @@
   choices:
     - { id: a, text: "t = 3.5 s" }
     - { id: b, text: "t = 4.0 s" }
-    - { id: c, text: "t = 6.0 s" }
+    - { id: c, text: "Never; it keeps moving" }
     - { id: d, text: "t = 2.0 s" }
   answer: d
   explanation: |
     $K = 0$ when $v = 0$. $v = dx/dt = 3t^2 - 12 = 0$ gives $t = 2.0$ s.
-    (A) is when the position is zero ($t^2 = 12$), not the velocity. (B) sets $3t - 12 = 0$, differentiating $t^3$ as $3t$ instead of $3t^2$. (C) multiplies 12 by 3 instead of dividing, giving $t^2 = 36$.
+    (A) is when the position is zero ($t^2 = 12$), not the velocity. (B) sets $3t - 12 = 0$, differentiating $t^3$ as $3t$ instead of $3t^2$. (C) assumes the motion is one-way, but $v$ is $-12$ m/s at $t = 0$ and positive after 2.0 s, so it passes through zero.
 
 - id: apphysc-mech-03-ke-increasing-sign
   type: mcq
@@ -217,10 +217,10 @@
   chapter: 3
   sections: ["3.1"]
   cedTopics: ["3.1", "1.4"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
-  group: cart-frame-ball
+  group: cart-frame-block
   prompt: |
     A flatbed cart moves to the right at a constant 3.0 m/s relative to the ground. A 4.0 kg box on the cart is pushed forward from rest relative to the cart, with velocity relative to the cart $v'(t) = 2t$ (m/s, s). By how much does the box's kinetic energy change from $t = 0$ to $t = 1.0$ s, as measured in the ground's frame?
   choices:
@@ -241,6 +241,7 @@
   cedTopics: ["3.1"]
   difficulty: 2
   calculation: true
+  group: sinusoidal-ke
   authors: ["Claude"]
   prompt: |
     A 0.20 kg object moves with $x(t) = 0.10\sin(5t)$, where $x$ is in meters and $t$ in seconds. What is its maximum kinetic energy?
@@ -262,6 +263,7 @@
   cedTopics: ["3.1", "3.2"]
   difficulty: 2
   calculation: true
+  group: k-of-x
   authors: ["Claude"]
   prompt: |
     A 2.0 kg object moves along the $x$-axis, and its kinetic energy as a function of position is $K(x) = 4x^2 + 2$ (joules, meters). What is the net force on it at $x = 1.5$ m?
@@ -283,6 +285,7 @@
   cedTopics: ["3.1", "3.2"]
   difficulty: 2
   calculation: true
+  group: k-of-x
   authors: ["Claude"]
   prompt: |
     A 0.50 kg cart's kinetic energy depends on its position as $K(x) = 9 - x^2$ (joules, meters) while $0 \le x \le 3$ m. What is the cart's acceleration at $x = 2.0$ m?
@@ -407,19 +410,19 @@
   chapter: 3
   sections: ["3.1"]
   cedTopics: ["3.1"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Consider a graph of the kinetic energy $K$ of a 2.0 kg object against its speed $v$. What is the slope of that graph at $v = 3.0$ m/s, and what quantity does it equal?
+    Consider a graph of the kinetic energy $K$ of a 2.0 kg object against its speed $v$. What is the slope of that graph at $v = 3.0$ m/s?
   choices:
-    - { id: a, text: "9.0 J/(m/s), the kinetic energy at that speed" }
-    - { id: b, text: "3.0 J/(m/s), the chord K/v from the origin" }
-    - { id: c, text: "12 J/(m/s), twice the momentum at that speed" }
-    - { id: d, text: "6.0 J/(m/s), the momentum mv at that speed" }
+    - { id: a, text: "9.0 kg·m/s" }
+    - { id: b, text: "3.0 kg·m/s" }
+    - { id: c, text: "12 kg·m/s" }
+    - { id: d, text: "6.0 kg·m/s" }
   answer: d
   explanation: |
-    $\dfrac{dK}{dv} = \dfrac{d}{dv}\left(\tfrac{1}{2}mv^2\right) = mv = (2.0)(3.0) = 6.0$ kg·m/s, the momentum.
+    $\dfrac{dK}{dv} = \dfrac{d}{dv}\left(\tfrac{1}{2}mv^2\right) = mv = (2.0)(3.0) = 6.0$ kg·m/s (a joule per meter per second is a kg·m/s). The slope of $K$ against $v$ is the momentum.
     (A) is the kinetic energy itself, $\frac{1}{2}(2.0)(3.0)^2$, not its slope. (B) is $K/v = 9.0/3.0$, the slope of a line from the origin to the point; for a parabola through the origin the tangent is twice as steep as that chord. (C) differentiates $\frac{1}{2}mv^2$ as $2mv$, dropping the $\frac{1}{2}$.
 
 - id: apphysc-mech-03-ke-max-from-force-of-time
@@ -427,7 +430,7 @@
   subject: apphysc-mech
   chapter: 3
   sections: ["3.1"]
-  cedTopics: ["3.1", "2.1"]
+  cedTopics: ["3.1", "2.5"]
   difficulty: 3
   calculation: true
   authors: ["Claude"]
@@ -443,7 +446,6 @@
     $v(t) = \dfrac{1}{m}\displaystyle\int_0^t F\,dt' = \frac{6t^2 - t^3}{2}$. The speed (and so $K$) stops growing when $dv/dt = F/m = 0$: $t = 4.0$ s, where $v = (96 - 64)/2 = 16$ m/s and $K = \frac{1}{2}(2.0)(16)^2 = 256$ J. After that the force is negative and the object slows, reaching rest at $t = 6.0$ s.
     (A) is the kinetic energy at the moment of largest force ($v = 8$ m/s), but the object keeps speeding up while the force stays positive. (C) forgets to divide the impulse by the mass, using $v = 32$ m/s. (D) leaves the mass out of $\frac{1}{2}mv^2$.
 
-
 - id: apphysc-mech-03-ke-rate-2d
   type: mcq
   subject: apphysc-mech
@@ -456,23 +458,22 @@
   prompt: |
     A 0.50 kg particle moves in a plane with position $\vec r(t) = \left(3t\,\hat\imath + 2t^2\,\hat\jmath\right)$ m. At what rate is its kinetic energy changing at $t = 1.0$ s?
   choices:
-    - { id: a, text: "10 W" }
-    - { id: b, text: "8.0 W" }
-    - { id: c, text: "6.3 W" }
-    - { id: d, text: "4.0 W" }
+    - { id: a, text: "10 J/s" }
+    - { id: b, text: "8.0 J/s" }
+    - { id: c, text: "6.3 J/s" }
+    - { id: d, text: "4.0 J/s" }
   answer: b
   explanation: |
-    $\vec v = (3\,\hat\imath + 4t\,\hat\jmath)$ m/s and $\vec a = 4\,\hat\jmath$ m/s². Since $K = \frac{1}{2}m\,\vec v\cdot\vec v$, $\dfrac{dK}{dt} = m\,\vec v\cdot\vec a = (0.50)\big[(3)(0) + (4)(4)\big] = 8.0$ W at $t = 1$ s. Only the component of $\vec a$ along $\vec v$ changes the speed.
+    $\vec v = (3\,\hat\imath + 4t\,\hat\jmath)$ m/s and $\vec a = 4\,\hat\jmath$ m/s². Since $K = \frac{1}{2}m\,\vec v\cdot\vec v$, $\dfrac{dK}{dt} = m\,\vec v\cdot\vec a = (0.50)\big[(3)(0) + (4)(4)\big] = 8.0$ J/s at $t = 1$ s. Only the component of $\vec a$ along $\vec v$ changes the speed.
     (A) multiplies the magnitudes, $m|\vec v||\vec a| = (0.50)(5)(4)$, as if the acceleration pointed along the velocity. (C) is the kinetic energy itself, $\frac{1}{2}(0.50)(5)^2$. (D) keeps a $\frac{1}{2}$, differentiating $\frac{1}{2}mv^2$ without the chain-rule 2.
-
 
 - id: apphysc-mech-03-ke-force-from-k-of-t
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.1"]
-  cedTopics: ["3.1", "2.1"]
-  difficulty: 3
+  cedTopics: ["3.1", "2.5"]
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -486,6 +487,49 @@
   explanation: |
     $\frac{1}{2}(2.0)v^2 = 9t^2$ gives $v = 3t$, so $a = dv/dt = 3.0$ m/s² and $F = ma = 6.0$ N, constant. Or use $dK/dt = Fv$: $18t = F(3t)$, so $F = 6.0$ N.
     (A) is $dK/dt$ at 2.0 s, which is the power (36 W), not the force. (C) is $d^2K/dt^2$. (D) is the acceleration, leaving out the mass.
+
+- id: apphysc-mech-03-ke-first-maximum
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.1"]
+  cedTopics: ["3.1"]
+  difficulty: 2
+  calculation: true
+  group: sinusoidal-ke
+  authors: ["Claude"]
+  prompt: |
+    A 1.0 kg cart's velocity is $v(t) = 3\sin(2t)$ (m/s, $t$ in seconds). When does its kinetic energy first reach a maximum after $t = 0$, and what is that maximum?
+  choices:
+    - { id: a, text: "At t = 1.6 s, with K = 4.5 J" }
+    - { id: b, text: "At t = 0.79 s, with K = 9.0 J" }
+    - { id: c, text: "At t = 0.39 s, with K = 2.3 J" }
+    - { id: d, text: "At t = 0.79 s, with K = 4.5 J" }
+  answer: d
+  explanation: |
+    $K = \frac{1}{2}(1.0)(9\sin^2 2t)$, and $dK/dt = mv\,a = (3\sin 2t)(6\cos 2t)$ first vanishes with $v \ne 0$ when $\cos 2t = 0$: $2t = \pi/2$, so $t = \pi/4 = 0.79$ s. Then $|v| = 3$ m/s and $K = 4.5$ J.
+    (A) is $t = \pi/2$, when $v = 0$ and $K$ is a minimum. (B) drops the $\frac{1}{2}$. (C) sets $2t = \pi/4$ instead of $\pi/2$; there $v = 2.1$ m/s and $K = 2.3$ J, not the peak.
+
+- id: apphysc-mech-03-ke-time-from-k-of-x
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.1"]
+  cedTopics: ["3.1", "1.2"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A 0.50 kg particle moves in the $+x$ direction, and its kinetic energy depends on its position as $K(x) = 4e^{x}$ (joules, $x$ in meters). It is at $x = 0$ at $t = 0$. How long does it take to reach $x = 2.0$ m?
+  choices:
+    - { id: a, text: "0.50 s" }
+    - { id: b, text: "0.32 s" }
+    - { id: c, text: "0.18 s" }
+    - { id: d, text: "0.27 s" }
+  answer: b
+  explanation: |
+    $v = \sqrt{2K/m} = \sqrt{16e^{x}} = 4e^{x/2}$. Since $v = dx/dt$, $dt = \dfrac{dx}{4e^{x/2}}$, so $t = \displaystyle\int_0^2 \frac{1}{4}e^{-x/2}\,dx = \frac{1}{2}\left(1 - e^{-1}\right) = 0.32$ s.
+    (A) uses the starting speed, 4.0 m/s, for the whole trip. (C) uses the final speed, $4e = 10.9$ m/s, for the whole trip. (D) uses the average of the starting and final speeds, which works only when the acceleration is constant.
 
 # ---------------------------------------------------------------------------
 # 3.2 Work
@@ -700,16 +744,16 @@
   group: spring-toward-natural-length
   authors: ["Claude"]
   prompt: |
-    A block attached to a spring ($k = 200$ N/m) moves from a stretch of 0.30 m to a stretch of 0.10 m. How much work does the spring do on the block?
+    A block attached to a spring ($k = 400$ N/m) moves from a stretch of 0.25 m to a stretch of 0.05 m. How much work does the spring do on the block?
   choices:
-    - { id: a, text: "−8.0 J" }
-    - { id: b, text: "+4.0 J" }
-    - { id: c, text: "−4.0 J" }
-    - { id: d, text: "+8.0 J" }
+    - { id: a, text: "−12 J" }
+    - { id: b, text: "+8.0 J" }
+    - { id: c, text: "−8.0 J" }
+    - { id: d, text: "+12 J" }
   answer: d
   explanation: |
-    $W_s = \displaystyle\int_{0.30}^{0.10} (-200x)\,dx = -100\left[(0.10)^2 - (0.30)^2\right] = -100(-0.08) = +8.0$ J. The spring pulls toward its natural length, the same direction the block moves, so the work is positive.
-    (A) has the sign backward. (B) and (C) use the change in stretch, $\frac{1}{2}k(0.20)^2$, instead of the difference of the squares.
+    $W_s = \displaystyle\int_{0.25}^{0.05} (-400x)\,dx = -200\left[(0.05)^2 - (0.25)^2\right] = -200(-0.060) = +12$ J. The spring pulls toward its natural length, the same direction the block moves, so the work is positive.
+    (A) has the sign backward. (B) and (C) use the change in stretch, $\frac{1}{2}k(0.20)^2 = 8.0$ J, instead of the difference of the squares.
 
 - id: apphysc-mech-03-work-nonlinear-spring
   type: mcq
@@ -738,7 +782,7 @@
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2", "2.6"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -868,16 +912,16 @@
   authors: ["Claude"]
   group: force-10-minus-5x
   prompt: |
-    A 2.0 kg puck starts from rest at $x = 0$ on frictionless ice. The only horizontal force on it is $F(x) = 10 - 5x$ (newtons, $x$ in meters). What is its maximum speed, and where does it occur?
+    A 2.0 kg puck slides across frictionless ice and passes $x = 0$ moving in the $+x$ direction at 3.0 m/s. The only horizontal force on it is $F(x) = 10 - 5x$ (newtons, $x$ in meters). What is its maximum speed, and where does it occur?
   choices:
-    - { id: a, text: "4.5 m/s at x = 2.0 m" }
-    - { id: b, text: "3.2 m/s at x = 4.0 m" }
-    - { id: c, text: "4.5 m/s at x = 4.0 m" }
-    - { id: d, text: "3.2 m/s at x = 2.0 m" }
-  answer: d
+    - { id: a, text: "3.2 m/s at x = 2.0 m" }
+    - { id: b, text: "4.4 m/s at x = 2.0 m" }
+    - { id: c, text: "6.2 m/s at x = 2.0 m" }
+    - { id: d, text: "5.4 m/s at x = 2.0 m" }
+  answer: b
   explanation: |
-    $dK/dx = F$, so $K$ peaks where $F = 0$: $x = 2.0$ m. The work up to there is $\displaystyle\int_0^2(10 - 5x)\,dx = 20 - 10 = 10$ J, so $\frac{1}{2}(2.0)v^2 = 10$ and $v = 3.2$ m/s.
-    (A) gets the position right but sets $v^2 = 2W$ with $m = 1$, giving $\sqrt{20}$. (B) and (C) put the peak at $x = 4.0$ m, where the work is back to zero and the puck is momentarily at rest.
+    $dK/dx = F$, so $K$ peaks where $F = 0$: $x = 2.0$ m. The work up to there is $\displaystyle\int_0^2(10 - 5x)\,dx = 20 - 10 = 10$ J, so $K = \frac{1}{2}(2.0)(3.0)^2 + 10 = 19$ J and $v = \sqrt{19} = 4.4$ m/s.
+    (A) leaves out the starting kinetic energy. (C) adds speeds instead of energies: $3.0 + \sqrt{10}$. (D) treats the force as constant at its starting value, 10 N, so the work is 20 J.
 
 - id: apphysc-mech-03-work-energy-turnaround
   type: mcq
@@ -963,25 +1007,26 @@
     In a circular orbit, gravity points toward the center and the velocity is tangent to the circle, so $\vec F\cdot d\vec r = 0$ at every point. Zero work means constant kinetic energy, consistent with constant speed.
     (A) and (D) assume any force acting over a distance does work, but only the component along the motion counts. (B) is wrong about the direction: gravity is perpendicular to the velocity, not opposite it.
 
-- id: apphysc-mech-03-work-skater-wall
+- id: apphysc-mech-03-work-floor-on-jumper
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2"]
-  difficulty: 2
+  difficulty: 3
+  calculation: true
   authors: ["Claude"]
   prompt: |
-    A 50 kg skater at rest pushes off a wall and glides away at 2.0 m/s. How much work does the wall do on the skater, and where does the skater's kinetic energy come from?
+    A 60 kg person crouches and jumps straight up. During the push-off, while the feet stay flat on the floor, the floor's normal force on the person is $N(y) = 1500 - 1000y$ (newtons), where $y$ is how far the person's center of mass has risen, from 0 to 0.40 m. Use $g = 10$ m/s². How much work does the floor's normal force do on the person during the push-off?
   choices:
-    - { id: a, text: "100 J; the energy comes from the wall's push" }
-    - { id: b, text: "0; the energy comes from the skater's muscles" }
-    - { id: c, text: "−100 J; the skater gives energy to the wall" }
-    - { id: d, text: "50 J from the wall and 50 J from the muscles" }
+    - { id: a, text: "520 J" }
+    - { id: b, text: "0 J" }
+    - { id: c, text: "280 J" }
+    - { id: d, text: "−520 J" }
   answer: b
   explanation: |
-    Work uses the displacement of the point where the force is applied. The wall pushes on the skater's hands, which stay still while they touch the wall, so the wall does zero work. The 100 J of kinetic energy comes from chemical energy inside the skater.
-    (A) uses the displacement of the skater's center of mass, which isn't where the force acts. (C) confuses the force on the wall with the force on the skater; the wall doesn't move either, so no work is done on it. (D) splits the energy with no basis.
+    Work uses the displacement of the point where the force is applied. The normal force acts on the soles of the feet, which don't move during the push-off, so the floor does zero work. The person's kinetic energy and gravitational potential energy come from chemical energy in the muscles.
+    (A) integrates the normal force over the center of mass's rise, $\int_0^{0.40}(1500 - 1000y)\,dy = 520$ J, but the center of mass isn't where the force acts. (C) is $\int(N - mg)\,dy = 520 - 240$, the person's kinetic energy at takeoff, which comes from the muscles, not the floor. (D) has the sign backward as well as the wrong displacement.
 
 - id: apphysc-mech-03-work-zero-net-area
   type: mcq
@@ -1164,6 +1209,7 @@
   sections: ["3.2"]
   cedTopics: ["3.2"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A force $F = kx^2$ acts on an object as it moves from $x = 0$ to $x = L$. How does the work done in the second half of the motion ($L/2$ to $L$) compare with the work done in the first half (0 to $L/2$)?
@@ -1312,7 +1358,6 @@
   difficulty: 3
   calculation: true
   authors: ["Claude"]
-  group: two-paths
   prompt: |
     A force $\vec F = (1.0\text{ N/m})\,y\,\hat\imath$ acts on a bead that moves from $(0, 0)$ to $(2\text{ m}, 2\text{ m})$. Path A goes along the $x$-axis to $(2, 0)$, then straight up to $(2, 2)$. Path B goes straight up to $(0, 2)$, then across to $(2, 2)$. How much work does the force do along each path?
   choices:
@@ -1324,7 +1369,6 @@
   explanation: |
     $W = \int F_x\,dx$, since $F_y = 0$. On path A the horizontal leg is at $y = 0$, where $F = 0$, and the vertical leg has $dx = 0$: $W_A = 0$. On path B the vertical leg has $dx = 0$, and the horizontal leg is at $y = 2$ m, where $F_x = 2.0$ N: $W_B = \int_0^2 2.0\,dx = 4.0$ J. The work depends on the path, so this force is not conservative and has no potential energy.
     (B) assumes the force is conservative. (C) forgets that the force does work on the horizontal legs. (D) swaps the paths, evaluating the horizontal legs at the wrong height.
-
 
 - id: apphysc-mech-03-work-along-parabola
   type: mcq
@@ -1347,7 +1391,6 @@
     Only $F_x$ is nonzero, so $W = \int F_x\,dx$. On the curve, $y = x^2$, so $F_x = x\cdot x^2 = x^3$ and $W = \displaystyle\int_0^2 x^3\,dx = \frac{x^4}{4}\Big|_0^2 = 4.0$ J.
     (A) follows the straight line $y = 2x$ instead, $\int_0^2 2x^2\,dx$; for this force the path matters. (B) uses the force at the end point, 8.0 N, over the whole 2.0 m. (D) holds $y$ at its final value, 4 m, instead of letting it change along the curve.
 
-
 - id: apphysc-mech-03-work-force-reverses-in-time
   type: mcq
   subject: apphysc-mech
@@ -1362,13 +1405,33 @@
   choices:
     - { id: a, text: "40.5 J" }
     - { id: b, text: "216 J" }
-    - { id: c, text: "0" }
+    - { id: c, text: "0 J" }
     - { id: d, text: "−40.5 J" }
   answer: c
   explanation: |
     $v(t) = \int_0^t (6 - 2t')\,dt' = 6t - t^2$, which is zero again at $t = 6.0$ s. By the work–energy theorem, $W = \Delta K = 0$. (Directly: $W = \int Fv\,dt = \int_0^6 (6 - 2t)(6t - t^2)\,dt = 0$.) The force does $+40.5$ J while it speeds the object up to 9 m/s at $t = 3$ s, then $-40.5$ J while it slows it down, all while the object keeps moving forward.
     (A) stops at $t = 3$ s, when the force reverses. (B) multiplies the starting force, 6 N, by the 36 m displacement, as if the force were constant. (D) counts only the work after the force reverses.
 
+- id: apphysc-mech-03-work-quarter-circle
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.2"]
+  cedTopics: ["3.2"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A force $\vec F = (1.0\text{ N/m})\left(-y\,\hat\imath + x\,\hat\jmath\right)$ acts on a bead that slides counterclockwise along a quarter circle of radius 2.0 m centered at the origin, from $(2\text{ m}, 0)$ to $(0, 2\text{ m})$. How much work does the force do?
+  choices:
+    - { id: a, text: "4.0 J" }
+    - { id: b, text: "6.3 J" }
+    - { id: c, text: "0 J" }
+    - { id: d, text: "13 J" }
+  answer: b
+  explanation: |
+    On the circle, $x = 2\cos\theta$ and $y = 2\sin\theta$, so $d\vec r = (-2\sin\theta\,\hat\imath + 2\cos\theta\,\hat\jmath)\,d\theta$ and $\vec F\cdot d\vec r = (4\sin^2\theta + 4\cos^2\theta)\,d\theta = 4\,d\theta$. Then $W = \displaystyle\int_0^{\pi/2} 4\,d\theta = 2\pi = 6.3$ J. (The force has magnitude 2.0 N and points along the path everywhere, so $W$ is 2.0 N times the arc length, $\pi$ m.)
+    (A) multiplies the force by the 2.0 m radius instead of the arc length. (C) treats the force as perpendicular to the path, like a centripetal force; it is actually tangent to the circle. (D) integrates around the full circle, $4(2\pi)$.
 
 # ---------------------------------------------------------------------------
 # 3.3 Potential energy
@@ -1400,7 +1463,7 @@
   chapter: 3
   sections: ["3.3"]
   cedTopics: ["3.3"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1423,17 +1486,16 @@
   cedTopics: ["3.3"]
   difficulty: 2
   authors: ["Claude"]
-  group: cubic-potential
   prompt: |
-    A particle has potential energy $U(x) = x^3 - 12x$ (joules, meters). Where are its equilibrium positions, and which are stable?
+    A particle has potential energy $U(x) = x^3 - 27x$ (joules, meters). Where are its equilibrium positions, and which are stable?
   choices:
-    - { id: a, text: "x = 2 m is unstable and x = −2 m is stable" }
+    - { id: a, text: "x = 3 m is unstable and x = −3 m is stable" }
     - { id: b, text: "x = 0 is stable, the only equilibrium position" }
-    - { id: c, text: "x = ±3.5 m, where U = 0, are both stable" }
-    - { id: d, text: "x = 2 m is stable and x = −2 m is unstable" }
+    - { id: c, text: "x = ±5.2 m, where U = 0, are both stable" }
+    - { id: d, text: "x = 3 m is stable and x = −3 m is unstable" }
   answer: d
   explanation: |
-    Equilibrium where $dU/dx = 3x^2 - 12 = 0$: $x = \pm 2$ m. The second derivative $6x$ is positive at $x = 2$ m (a minimum of $U$, stable) and negative at $x = -2$ m (a maximum, unstable).
+    Equilibrium where $dU/dx = 3x^2 - 27 = 0$: $x = \pm 3$ m. The second derivative $6x$ is positive at $x = 3$ m (a minimum of $U$, stable) and negative at $x = -3$ m (a maximum, unstable).
     (A) swaps them. (B) and (C) look at where $U$ or $x$ is zero rather than where the slope of $U$ is zero; the force depends on the slope, not the value.
 
 - id: apphysc-mech-03-pe-inverse-square-integral
@@ -1532,7 +1594,7 @@
   chapter: 3
   sections: ["3.3"]
   cedTopics: ["3.3"]
-  difficulty: 2
+  difficulty: 1
   group: quartic-spring
   authors: ["Claude"]
   prompt: |
@@ -1596,11 +1658,10 @@
   cedTopics: ["3.3"]
   difficulty: 2
   authors: ["Claude"]
-  group: cubic-potential
   prompt: |
-    The graph shows the potential energy $U(x) = x^3 - 3x$ of a particle (joules, meters), with a peak at $x = -1$ m and a valley at $x = 1$ m. Which graph shows the force $F(x)$ on the particle?
+    The graph shows the potential energy $U(x) = 3x - x^3$ of a particle (joules, meters), with a valley at $x = -1$ m and a peak at $x = 1$ m. Which graph shows the force $F(x)$ on the particle?
   image: ./images/unit-3/potential-cubic.svg
-  imageAlt: "Graph of U(x) = x³ − 3x from x = −2 to 2 m, with a local maximum of 2 J at x = −1 m and a local minimum of −2 J at x = 1 m."
+  imageAlt: "Graph of U(x) = 3x − x³ from x = −2 to 2 m, with a local minimum of −2 J at x = −1 m and a local maximum of 2 J at x = 1 m."
   choices:
     - id: a
       text: "An upward-opening parabola, zero at x = ±1 m and −3 N at x = 0"
@@ -1609,15 +1670,15 @@
       text: "A downward-opening parabola, zero at x = ±1 m and +3 N at x = 0"
       image: ./images/unit-3/force-from-u-b.svg
     - id: c
-      text: "A cubic curve, the mirror image of U(x) across the x-axis"
+      text: "A cubic curve with the same shape as U(x)"
       image: ./images/unit-3/force-from-u-c.svg
     - id: d
       text: "A straight line through the origin with a negative slope"
       image: ./images/unit-3/force-from-u-d.svg
-  answer: b
+  answer: a
   explanation: |
-    $F = -dU/dx = -(3x^2 - 3) = 3 - 3x^2$: a downward-opening parabola that is zero at the peak and valley of $U$ ($x = \pm1$ m) and $+3$ N at $x = 0$, where $U$ slopes down most steeply between them.
-    (A) is $+dU/dx$, missing the minus sign. (C) is $-U$, not $-dU/dx$. (D) would be the force for a parabolic $U$, like a spring's.
+    $F = -dU/dx = -(3 - 3x^2) = 3x^2 - 3$: an upward-opening parabola that is zero at the valley and peak of $U$ ($x = \pm1$ m) and $-3$ N at $x = 0$, where $U$ slopes up most steeply between them.
+    (B) is $+dU/dx$, missing the minus sign. (C) copies $U$ instead of differentiating it. (D) would be the force for a parabolic $U$, like a spring's.
 
 - id: apphysc-mech-03-pe-gravity-force-direction
   type: mcq
@@ -1817,13 +1878,13 @@
     A particle moving along the positive $x$-axis has potential energy $U(x) = \dfrac{A}{x} + Bx$, where $A$ and $B$ are positive constants. Where is its equilibrium position, and is it stable?
   choices:
     - { id: a, text: "x = √(A/B), and it is unstable" }
-    - { id: b, text: "x = A/B, and it is stable" }
+    - { id: b, text: "x = √(B/A), and it is unstable" }
     - { id: c, text: "x = √(B/A), and it is stable" }
     - { id: d, text: "x = √(A/B), and it is stable" }
   answer: d
   explanation: |
     $\dfrac{dU}{dx} = -\dfrac{A}{x^2} + B = 0$ gives $x = \sqrt{A/B}$. The second derivative $2A/x^3$ is positive, so $U$ has a minimum there: stable.
-    (A) has the right position but calls a minimum unstable. (B) solves $A/x = B$, using $U$'s first term without differentiating. (C) inverts the ratio.
+    (A) has the right position but calls a minimum unstable. (B) inverts the ratio and misreads the stability. (C) inverts the ratio: $B = A/x^2$ gives $x^2 = A/B$.
 
 - id: apphysc-mech-03-pe-double-well-equilibria
   type: mcq
@@ -1898,13 +1959,13 @@
     For an object of mass $m$ and a planet of mass $M$ and radius $R$, $U_G(r) = -GMm/r$. What is the slope $dU_G/dr$ at the planet's surface, where $g$ is the surface gravitational field?
   choices:
     - { id: a, text: "−mg" }
-    - { id: b, text: "mgR" }
+    - { id: b, text: "−2mg/R" }
     - { id: c, text: "mg" }
-    - { id: d, text: "GMm/R" }
+    - { id: d, text: "−GMm/R" }
   answer: c
   explanation: |
     $\dfrac{dU_G}{dr} = \dfrac{GMm}{r^2} = \dfrac{GMm}{R^2} = mg$ at $r = R$. That's why $\Delta U \approx mg\,\Delta y$ near the surface: it's the tangent-line approximation.
-    (A) has the wrong sign; $U_G$ increases with $r$. (B) and (D) are values of energy, not a slope (and (D) is the size of $U_G$ itself at the surface).
+    (A) has the wrong sign; $U_G$ increases with $r$. (B) is the second derivative, $d^2U_G/dr^2 = -2GMm/r^3$, at the surface. (D) is the value of $U_G$ at the surface, not its slope.
 
 - id: apphysc-mech-03-pe-numerical-slope
   type: mcq
@@ -2060,18 +2121,17 @@
   difficulty: 3
   calculation: true
   authors: ["Claude"]
-  group: cubic-potential
   prompt: |
-    A particle moves under the conservative force $F(x) = 3 - 3x^2$ (newtons, $x$ in meters). It sits at its stable equilibrium position. What is the minimum kinetic energy it must be given there to reach its unstable equilibrium position?
+    A particle moves under the conservative force $F(x) = 4 - x^2$ (newtons, $x$ in meters). It sits at its stable equilibrium position. What is the minimum kinetic energy it must be given there to reach its unstable equilibrium position?
   choices:
-    - { id: a, text: "2.0 J" }
-    - { id: b, text: "3.0 J" }
-    - { id: c, text: "8.0 J" }
-    - { id: d, text: "4.0 J" }
+    - { id: a, text: "5.3 J" }
+    - { id: b, text: "4.0 J" }
+    - { id: c, text: "21 J" }
+    - { id: d, text: "11 J" }
   answer: d
   explanation: |
-    $U(x) = -\int F\,dx = x^3 - 3x$ (plus any constant). Equilibria where $F = 0$: $x = \pm1$ m; $x = 1$ m is the minimum ($U = -2$ J) and $x = -1$ m the maximum ($U = +2$ J). The particle needs enough energy to climb from $-2$ J to $+2$ J: 4.0 J.
-    (A) uses the height of the hill above $U = 0$ rather than above the valley. (B) uses the force at $x = 0$, 3 N, as an energy. (C) counts the 4 J climb twice, as if the particle also had to pay for the descent on the far side.
+    $U(x) = -\int F\,dx = \frac{x^3}{3} - 4x$ (plus any constant). Equilibria where $F = 0$: $x = \pm2$ m. $x = 2$ m is the minimum, $U = \frac{8}{3} - 8 = -\frac{16}{3}$ J, and $x = -2$ m the maximum, $U = +\frac{16}{3}$ J. The particle needs enough energy to climb from $-\frac{16}{3}$ J to $+\frac{16}{3}$ J: $\frac{32}{3} = 11$ J.
+    (A) uses the height of the hill above $U = 0$ rather than above the valley. (B) uses the force at $x = 0$, 4 N, as an energy. (C) counts the 11 J climb twice, as if the particle also had to pay for the descent on the far side.
 
 - id: apphysc-mech-03-pe-between-two-planets
   type: mcq
@@ -2087,12 +2147,11 @@
     - { id: a, text: "At x = d/3, and it is unstable" }
     - { id: b, text: "At x = d/3, and it is stable" }
     - { id: c, text: "At x = d/5, and it is unstable" }
-    - { id: d, text: "At x = d/2, and it is unstable" }
+    - { id: d, text: "At x = d/5, and it is stable" }
   answer: a
   explanation: |
     The system's potential energy is $U(x) = -\dfrac{GMm}{x} - \dfrac{4GMm}{d - x}$. Then $\dfrac{dU}{dx} = \dfrac{GMm}{x^2} - \dfrac{4GMm}{(d - x)^2} = 0$ gives $(d - x)^2 = 4x^2$, so $d - x = 2x$ and $x = d/3$. $U$ heads to $-\infty$ near each planet, so this point is a maximum of $U$ along the line: nudged either way, the probe falls toward the nearer planet. It is unstable.
-    (B) finds the right point but misreads the stability; equal and opposite pulls don't make an equilibrium stable. (C) sets $d - x = 4x$, forgetting to take the square root of 4. (D) ignores the difference in masses.
-
+    (B) finds the right point but misreads the stability; equal and opposite pulls don't make an equilibrium stable. (C) sets $d - x = 4x$, forgetting to take the square root of 4. (D) makes both mistakes.
 
 - id: apphysc-mech-03-pe-largest-force-in-well
   type: mcq
@@ -2101,6 +2160,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3"]
   difficulty: 3
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A particle moves along the $x$-axis with potential energy $U(x) = -\dfrac{4}{x^2 + 1}$ (joules, meters). At what positions is the magnitude of the force on it largest?
@@ -2114,6 +2174,25 @@
     $F = -\dfrac{dU}{dx} = -\dfrac{8x}{(x^2 + 1)^2}$. Its size is largest where $\dfrac{d}{dx}\left[\dfrac{x}{(x^2 + 1)^2}\right] = \dfrac{(x^2 + 1) - 4x^2}{(x^2 + 1)^3} = 0$, so $x^2 = \frac{1}{3}$ and $x = \pm0.58$ m, where $|F| = 2.6$ N. These are the steepest points on the sides of the well.
     (A) is where $U$ is lowest, but the slope, and so the force, is zero there. (C) picks where $U$ has risen halfway; the steepest point is closer in. (D) solves $x^2 = 3$, inverting the result.
 
+- id: apphysc-mech-03-pe-zero-acceleration-points
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.3"]
+  cedTopics: ["3.3", "2.5"]
+  difficulty: 1
+  authors: ["Claude"]
+  prompt: |
+    A particle moves along the $x$-axis with potential energy $U(x) = x^3 - 3x^2$ (joules, meters) and no other forces. At which positions is its acceleration zero?
+  choices:
+    - { id: a, text: "x = 0 and x = 3 m, where U = 0" }
+    - { id: b, text: "x = 1 m only, where U changes concavity" }
+    - { id: c, text: "x = 2 m only, the bottom of the valley" }
+    - { id: d, text: "x = 0 and x = 2 m, the hilltop and the valley" }
+  answer: d
+  explanation: |
+    $a = F/m = -\dfrac{1}{m}\dfrac{dU}{dx} = -\dfrac{1}{m}(3x^2 - 6x)$, which is zero at $x = 0$ and $x = 2$ m. Its speed is greatest at $x = 2$ m (the valley) and, if it gets there, smallest at $x = 0$ (the top of the hill), but in both places the acceleration is momentarily zero.
+    (A) uses where $U$ is zero. (B) uses the inflection point, where the force is largest in that region. (C) forgets that the peak is also an equilibrium.
 
 # ---------------------------------------------------------------------------
 # 3.4 Conservation of energy
@@ -2139,27 +2218,6 @@
   explanation: |
     Stored energy: $U = \displaystyle\int_0^{0.10}(200x + 2.0\times10^4x^3)\,dx = 100(0.10)^2 + 5000(0.10)^4 = 1.0 + 0.50 = 1.5$ J. All of it becomes kinetic energy: $\frac{1}{2}(0.10)v^2 = 1.5$, so $v = \sqrt{30} = 5.5$ m/s.
     (A) leaves out the cubic term (1.0 J). (C) solves $v^2 = U/m$, dropping the 2. (D) treats the cubic term as $\beta x^3 \cdot x$ instead of integrating it, giving 3.0 J.
-
-- id: apphysc-mech-03-cons-friction-linear-mu
-  type: mcq
-  subject: apphysc-mech
-  chapter: 3
-  sections: ["3.4"]
-  cedTopics: ["3.4", "3.2"]
-  difficulty: 2
-  calculation: true
-  authors: ["Claude"]
-  prompt: |
-    A 2.0 kg block moving at 4.0 m/s slides onto a level floor whose coefficient of kinetic friction increases with distance, $\mu_k = 0.20x$ ($x$ in meters, measured from where the rough floor begins). Use $g = 10$ m/s². How far does the block slide on the rough floor?
-  choices:
-    - { id: a, text: "4.0 m" }
-    - { id: b, text: "8.0 m" }
-    - { id: c, text: "2.8 m" }
-    - { id: d, text: "2.0 m" }
-  answer: c
-  explanation: |
-    Friction removes $\displaystyle\int_0^d (0.20x)(2.0)(10)\,dx = 2.0d^2$ joules. The block stops when that equals its initial 16 J: $d^2 = 8.0$, so $d = 2.8$ m.
-    (A) treats $\mu_k$ as a constant 0.20. (B) stops at $d^2 = 8.0$ without taking the square root. (D) forgets the $\frac{1}{2}$ from integrating $x$, giving $4.0d^2 = 16$.
 
 - id: apphysc-mech-03-cons-friction-quadratic-mu
   type: mcq
@@ -2189,6 +2247,7 @@
   sections: ["3.4"]
   cedTopics: ["3.4", "2.9"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A boat of mass $m$ coasts with its motor off, slowed only by a resistive force $-kv$, so that $v(t) = v_0e^{-kt/m}$. What fraction of its initial kinetic energy has the water dissipated by the time $t = m/k$?
@@ -2234,16 +2293,16 @@
   group: hanging-spring
   authors: ["Claude"]
   prompt: |
-    A 0.40 kg block is attached to the bottom of an unstretched vertical spring ($k = 80$ N/m) and released from rest. Use $g = 10$ m/s². What is its maximum speed?
+    A 0.40 kg block hangs from a vertical spring ($k = 80$ N/m). It is pulled down until the spring is stretched 0.15 m and released from rest. Use $g = 10$ m/s². What is its maximum speed?
   choices:
-    - { id: a, text: "0.71 m/s" }
-    - { id: b, text: "1.0 m/s" }
-    - { id: c, text: "0.50 m/s" }
-    - { id: d, text: "1.4 m/s" }
+    - { id: a, text: "1.4 m/s" }
+    - { id: b, text: "2.0 m/s" }
+    - { id: c, text: "1.2 m/s" }
+    - { id: d, text: "1.0 m/s" }
   answer: a
   explanation: |
-    Measuring $y$ downward from the release point, gravity has released $mgy$ and the spring has stored $\frac{1}{2}ky^2$, so $K(y) = mgy - \frac{1}{2}ky^2$. Then $dK/dy = mg - ky = 0$ at $y = mg/k = 0.050$ m. There $K = (0.40)(10)(0.050) - \frac{1}{2}(80)(0.050)^2 = 0.20 - 0.10 = 0.10$ J, so $v = \sqrt{2(0.10)/0.40} = 0.71$ m/s.
-    (B) counts the gravitational energy released, 0.20 J, but leaves out the spring energy stored. (C) solves $v^2 = K/m$. (D) uses the gravitational energy released at the lowest point, $y = 0.10$ m, where the block is actually at rest.
+    Let $y$ be the stretch. Rising from $y = 0.15$ m to $y$, the spring releases $\frac{1}{2}k(0.15^2 - y^2)$ and gravity takes back $mg(0.15 - y)$, so $K(y) = 40(0.0225 - y^2) - 4.0(0.15 - y)$. Then $dK/dy = -80y + 4.0 = 0$ at $y = mg/k = 0.050$ m, the equilibrium stretch. There $K = 40(0.0200) - 4.0(0.10) = 0.80 - 0.40 = 0.40$ J, so $v = \sqrt{2(0.40)/0.40} = 1.4$ m/s.
+    (B) leaves out gravity, counting all 0.80 J of spring energy. (C) assumes the block is fastest at the spring's natural length, $y = 0$, where $K = 0.90 - 0.60 = 0.30$ J; it's already slowing there. (D) solves $v^2 = K/m$.
 
 - id: apphysc-mech-03-cons-energy-from-position-function
   type: mcq
@@ -2280,13 +2339,13 @@
     A 1.0 kg block starts from rest at the top of a long 37° incline. The coefficient of kinetic friction grows with the distance $s$ slid along the incline, $\mu_k = 0.10s$ ($s$ in meters). Use $g = 10$ m/s². What is the block's maximum speed, and where does it occur?
   choices:
     - { id: a, text: "9.5 m/s at s = 7.5 m" }
-    - { id: b, text: "6.7 m/s at s = 15 m" }
+    - { id: b, text: "10 m/s at s = 13 m" }
     - { id: c, text: "6.7 m/s at s = 7.5 m" }
-    - { id: d, text: "4.7 m/s at s = 7.5 m" }
+    - { id: d, text: "4.7 m/s at s = 3.75 m" }
   answer: c
   explanation: |
     After sliding $s$, gravity has done $mg\sin37°\,s = 6.0s$ J and friction $-\displaystyle\int_0^s (0.10s')(mg\cos37°)\,ds' = -0.40s^2$ J, so $K(s) = 6.0s - 0.40s^2$. $K$ peaks where $dK/ds = 6.0 - 0.80s = 0$, at $s = 7.5$ m (where friction equals $mg\sin37°$). There $K = 45 - 22.5 = 22.5$ J and $v = \sqrt{45} = 6.7$ m/s.
-    (A) leaves out the friction work. (B) puts the peak where the block stops. (D) solves $v^2 = K/m$.
+    (A) leaves out the friction work. (B) swaps sine and cosine, $K = 8.0s - 0.30s^2$, which peaks at $s = 13$ m with $K = 53$ J. (D) forgets the $\frac{1}{2}$ from integrating $s$, $K = 6.0s - 0.80s^2$, which peaks at $s = 3.75$ m with $K = 11$ J.
 
 - id: apphysc-mech-03-cons-incline-mu-stop
   type: mcq
@@ -2381,7 +2440,6 @@
   cedTopics: ["3.4", "3.3"]
   difficulty: 2
   calculation: true
-  group: parabola-x2-4x
   authors: ["Claude"]
   prompt: |
     A 2.0 kg particle has potential energy $U(x) = x^2 - 4x$ (joules, meters) and total mechanical energy 5.0 J. What is its maximum speed?
@@ -2561,11 +2619,11 @@
     - { id: a, text: "1.4 m/s" }
     - { id: b, text: "4.5 m/s" }
     - { id: c, text: "2.0 m/s" }
-    - { id: d, text: "0, since it's at a turning point" }
+    - { id: d, text: "0; it's at rest where U is smallest" }
   answer: c
   explanation: |
     $\dfrac{dU}{dx} = -\dfrac{8}{x^2} + 2 = 0$ at $x = 2$ m, where $U = 4 + 4 = 8$ J is the minimum. There $K = 10 - 8 = 2$ J and $v = \sqrt{2(2)/1.0} = 2.0$ m/s.
-    (A) solves $v^2 = K/m$. (B) treats all 10 J as kinetic energy. (D): the turning points, where $U = 10$ J, are at $x = 1$ m and 4 m; at $x = 2$ m the particle is moving fastest.
+    (A) solves $v^2 = K/m$. (B) treats all 10 J as kinetic energy. (D) confuses the bottom of the well with a turning point. The turning points, where $U = 10$ J, are at $x = 1$ m and 4 m; at the bottom, $x = 2$ m, the particle is moving fastest.
 
 - id: apphysc-mech-03-cons-drag-energy-lost
   type: mcq
@@ -2594,7 +2652,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "3.3"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2608,26 +2666,6 @@
   explanation: |
     $v = dx/dt = 1.0\cos(10t)$, so the maximum speed is 1.0 m/s and the total energy is $\frac{1}{2}(0.50)(1.0)^2 = 0.25$ J. At $t = \pi/30$ s, $v = \cos(\pi/3) = 0.50$ m/s and $K = \frac{1}{2}(0.50)(0.50)^2 = 0.0625$ J, so $U = 0.25 - 0.0625 = 0.19$ J. (Directly: $k = 0.25\times2/0.10^2 = 50$ N/m and $x = 0.0866$ m.)
     (A) is the kinetic energy at that instant. (C) is the total energy. (D) splits the energy evenly, which happens only at $x = A/\sqrt2$.
-
-- id: apphysc-mech-03-cons-zero-acceleration-points
-  type: mcq
-  subject: apphysc-mech
-  chapter: 3
-  sections: ["3.4"]
-  cedTopics: ["3.4", "3.3"]
-  difficulty: 1
-  authors: ["Claude"]
-  prompt: |
-    A particle moves along the $x$-axis with potential energy $U(x) = x^3 - 3x^2$ (joules, meters) and no other forces. At which positions is its acceleration zero?
-  choices:
-    - { id: a, text: "x = 0 and x = 3 m, where U = 0" }
-    - { id: b, text: "x = 1 m only, where U changes concavity" }
-    - { id: c, text: "x = 2 m only, the bottom of the valley" }
-    - { id: d, text: "x = 0 and x = 2 m, the hilltop and the valley" }
-  answer: d
-  explanation: |
-    $a = F/m = -\dfrac{1}{m}\dfrac{dU}{dx} = -\dfrac{1}{m}(3x^2 - 6x)$, which is zero at $x = 0$ and $x = 2$ m. Its speed is greatest at $x = 2$ m (the valley) and, if it gets there, smallest at $x = 0$ (the top of the hill), but in both places the acceleration is momentarily zero.
-    (A) uses where $U$ is zero. (B) uses the inflection point, where the force is largest in that region. (C) forgets that the peak is also an equilibrium.
 
 - id: apphysc-mech-03-cons-gravity-energy-rate
   type: mcq
@@ -2671,7 +2709,7 @@
     Write Newton's second law with $a = v\,dv/dx$: $mv\dfrac{dv}{dx} = -kv$, so $\dfrac{dv}{dx} = -\dfrac{k}{m}$ and the speed falls linearly with distance, $v = v_0 - \dfrac{k}{m}x$. A quarter of the kinetic energy means half the speed, 3.0 m/s, so $x = \dfrac{m}{k}(6.0 - 3.0) = (4.0)(3.0) = 12$ m. (Equivalently, $dK/dx = -kv$: the drag removes energy fastest at the start.)
     (B) assumes the speed falls exponentially with distance, $x = (m/k)\ln 2$; it falls exponentially with time, but linearly with distance. (C) is the whole stopping distance, $mv_0/k$. (D) assumes the kinetic energy falls linearly with distance, so that three quarters of it is gone after three quarters of the stopping distance.
 
-- id: apphysc-mech-03-cons-released-in-well
+- id: apphysc-mech-03-cons-released-in-exponential-well
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -2679,19 +2717,18 @@
   cedTopics: ["3.4", "3.3"]
   difficulty: 2
   calculation: true
-  group: parabola-x2-4x
   authors: ["Claude"]
   prompt: |
-    A 0.50 kg particle is released from rest at $x = 0$. Its potential energy is $U(x) = x^2 - 4x$ (joules, meters), and no other forces act. What is its maximum speed?
+    A 0.50 kg particle is released from rest at $x = 0$. Its potential energy is $U(x) = -4xe^{-x}$ (joules, meters), and no other forces act. What is its maximum speed, and where does it occur?
   choices:
-    - { id: a, text: "4.0 m/s" }
-    - { id: b, text: "2.8 m/s" }
-    - { id: c, text: "2.0 m/s" }
-    - { id: d, text: "5.7 m/s" }
-  answer: a
+    - { id: a, text: "2.1 m/s at x = 2.0 m" }
+    - { id: b, text: "6.6 m/s at x = 1.0 m" }
+    - { id: c, text: "2.4 m/s at x = 1.0 m" }
+    - { id: d, text: "1.7 m/s at x = 1.0 m" }
+  answer: c
   explanation: |
-    $E = U(0) = 0$. The particle is fastest at the bottom of the well, where $dU/dx = 2x - 4 = 0$: $x = 2$ m, $U = -4.0$ J. There $K = 4.0$ J and $v = \sqrt{2(4.0)/0.50} = 4.0$ m/s.
-    (B) solves $v^2 = K/m$. (C) uses $v^2 = K$. (D) divides by $m$ outside the square root, $v = \sqrt{2K}/m$.
+    $E = U(0) = 0$. The particle is fastest where $U$ is smallest: $\dfrac{dU}{dx} = -4e^{-x} + 4xe^{-x} = 4e^{-x}(x - 1) = 0$ at $x = 1.0$ m, where $U = -4/e = -1.47$ J. There $K = 1.47$ J and $v = \sqrt{2(1.47)/0.50} = 2.4$ m/s.
+    (A) uses $x = 2.0$ m, where $d^2U/dx^2 = 0$ and the force pulling back is strongest, not where the speed peaks. (B) writes $U(1)$ as $-4e$, losing the minus sign in the exponent. (D) solves $v^2 = K/m$.
 
 - id: apphysc-mech-03-cons-graph-release-speed
   type: mcq
@@ -2723,7 +2760,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "6.6"]
-  difficulty: 2
+  difficulty: 1
   authors: ["Claude"]
   prompt: |
     Planet X has twice Earth's mass and half Earth's radius. How does the escape speed from Planet X's surface compare with the escape speed from Earth's?
@@ -2737,7 +2774,7 @@
     Setting $\frac{1}{2}mv^2 - \frac{GMm}{R} = 0$ gives $v_{\text{esc}} = \sqrt{2GM/R}$. With $M$ doubled and $R$ halved, $M/R$ is 4 times as large, so the escape speed is $\sqrt4 = 2$ times as large.
     (A) forgets the square root. (C) accounts for the mass but not the radius. (D) confuses this with the fact that escape speed doesn't depend on the escaping object's mass.
 
-- id: apphysc-mech-03-cons-drop-from-height-3r
+- id: apphysc-mech-03-cons-drop-from-quarter-r
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -2747,16 +2784,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A probe is released from rest at a height $3R$ above the surface of an airless planet of radius $R = 6.4\times10^6$ m, where the surface gravitational field is 10 m/s². How fast is it moving when it reaches the surface?
+    A probe is released from rest at a height $R/4$ above the surface of an airless planet of radius $R = 6.4\times10^6$ m, where the surface gravitational field is 10 m/s². How fast is it moving when it reaches the surface?
   choices:
     - { id: a, text: "1.1 × 10⁴ m/s" }
-    - { id: b, text: "9.8 × 10³ m/s" }
-    - { id: c, text: "9.2 × 10³ m/s" }
-    - { id: d, text: "2.0 × 10⁴ m/s" }
+    - { id: b, text: "5.1 × 10³ m/s" }
+    - { id: c, text: "3.6 × 10³ m/s" }
+    - { id: d, text: "5.7 × 10³ m/s" }
   answer: b
   explanation: |
-    The probe starts at $r = 4R$ from the center. $\frac{1}{2}mv^2 = GMm\left(\frac{1}{R} - \frac{1}{4R}\right) = \frac{3GMm}{4R}$. With $GM = gR^2$ (from $g = GM/R^2$), $v^2 = \frac{3}{2}gR = 9.6\times10^7$ m²/s², so $v = 9.8\times10^3$ m/s.
-    (A) is the escape speed, $\sqrt{2gR}$, the speed of a probe falling from infinitely far away. (C) takes the starting distance from the center as $3R$ instead of $R + 3R$. (D) treats gravity as constant, $v^2 = 2g(3R)$.
+    The probe starts at $r = \frac{5}{4}R$ from the center. $\frac{1}{2}mv^2 = GMm\left(\frac{1}{R} - \frac{4}{5R}\right) = \frac{GMm}{5R}$. With $GM = gR^2$ (from $g = GM/R^2$), $v^2 = \frac{2}{5}gR = 2.56\times10^7$ m²/s², so $v = 5.1\times10^3$ m/s.
+    (A) is the escape speed, $\sqrt{2gR}$, the speed of a probe falling from infinitely far away. (C) drops the $\frac{1}{2}$ from the kinetic energy, $v^2 = \frac{1}{5}gR$. (D) treats gravity as constant, $v^2 = 2g(R/4)$, which overestimates the work because gravity is weaker above the surface.
 
 - id: apphysc-mech-03-cons-loop-minimum-height
   type: mcq
@@ -2764,7 +2801,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "2.10"]
-  difficulty: 3
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
     A small cart starts from rest on a frictionless track and rolls down into a vertical loop of radius $R$. From what minimum height above the bottom of the loop must it start so that it stays on the track at the top of the loop?
@@ -2830,7 +2867,6 @@
     $U(x) = -\displaystyle\int_0^x F\,dx' = \int_0^x 12\sin(3x')\,dx' = 4\big(1 - \cos 3x\big)$, taking $U = 0$ at $x = 0$. At $x = \pi/6$ m, $\cos(\pi/2) = 0$, so $U = 4.0$ J. All of it becomes kinetic energy: $\frac{1}{2}(0.50)v^2 = 4.0$ gives $v = 4.0$ m/s.
     (B) integrates $\sin 3x$ as $-\cos 3x$, losing the $\frac{1}{3}$, so $U = 12$ J. (C) multiplies by 3 instead of dividing, so $U = 36$ J. (D) treats the force as constant at its starting value, 12 N, over the $\pi/6$ m.
 
-
 - id: apphysc-mech-03-cons-dissipation-rate-from-e-of-t
   type: mcq
   subject: apphysc-mech
@@ -2852,8 +2888,7 @@
     $\dfrac{dE}{dt} = -0.10(50)e^{-0.10t} = -5.0e^{-1} = -1.8$ W at $t = 10$ s, so energy is being dissipated at 1.8 W.
     (B) is the energy left at $t = 10$ s, $50e^{-1} = 18$ J, not its rate of change. (C) is the average rate over the first 10 s, $(50 - 18)/10$. (D) is the rate at $t = 0$.
 
-
-- id: apphysc-mech-03-cons-double-well-max-speed
+- id: apphysc-mech-03-cons-flat-point-max-speed
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -2863,17 +2898,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 1.0 kg particle has potential energy $U(x) = 2x^4 - 8x^2$ (joules, meters) and total mechanical energy 10 J, with no other forces acting. What is its maximum speed?
+    A 0.50 kg particle has potential energy $U(x) = 3x^4 - 4x^3$ (joules, meters) and total mechanical energy 3.0 J, with no other forces acting. What is its maximum speed?
   choices:
-    - { id: a, text: "6.0 m/s" }
-    - { id: b, text: "4.5 m/s" }
-    - { id: c, text: "2.0 m/s" }
-    - { id: d, text: "4.2 m/s" }
+    - { id: a, text: "4.0 m/s" }
+    - { id: b, text: "3.5 m/s" }
+    - { id: c, text: "2.8 m/s" }
+    - { id: d, text: "2.0 m/s" }
   answer: a
   explanation: |
-    The speed is greatest where $U$ is smallest. $dU/dx = 8x^3 - 16x = 0$ at $x = 0$ and $x = \pm\sqrt2$ m. $U(0) = 0$ is a local maximum (the hump between two wells), and $U(\pm\sqrt2) = 2(4) - 8(2) = -8.0$ J is the minimum. There $K = 10 - (-8.0) = 18$ J and $v = \sqrt{2(18)/1.0} = 6.0$ m/s.
-    (B) uses $x = 0$, the hump between the wells, where $K = 10$ J. (C) subtracts the well depth instead of adding it, $K = 10 - 8.0$. (D) solves $v^2 = K/m$ with $K = 18$ J.
-
+    The speed is greatest where $U$ is smallest. $dU/dx = 12x^3 - 12x^2 = 12x^2(x - 1)$ is zero at $x = 0$ and $x = 1$ m. At $x = 0$ the slope doesn't change sign (it is negative on both sides), so that is a flat point on the way down, not a minimum. The minimum is $U(1) = 3 - 4 = -1.0$ J, where $K = 3.0 - (-1.0) = 4.0$ J and $v = \sqrt{2(4.0)/0.50} = 4.0$ m/s.
+    (B) uses $x = 0$, where $U = 0$ and $K = 3.0$ J; the force is zero there, but $U$ keeps falling past it. (C) subtracts the well depth instead of adding it, $K = 3.0 - 1.0$. (D) solves $v^2 = K$, leaving out the mass and the 2.
 
 # ---------------------------------------------------------------------------
 # 3.5 Power
@@ -2931,16 +2965,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A motor delivers power $P(t) = 6t^2$ (watts, $t$ in seconds). How much work does it do between $t = 1.0$ s and $t = 2.0$ s?
+    A motor delivers power $P(t) = 12\sqrt t$ (watts, $t$ in seconds). How much work does it do between $t = 1.0$ s and $t = 4.0$ s?
   choices:
-    - { id: a, text: "16 J" }
-    - { id: b, text: "24 J" }
-    - { id: c, text: "15 J" }
-    - { id: d, text: "14 J" }
+    - { id: a, text: "64 J" }
+    - { id: b, text: "72 J" }
+    - { id: c, text: "54 J" }
+    - { id: d, text: "56 J" }
   answer: d
   explanation: |
-    $W = \displaystyle\int_1^2 6t^2\,dt = \Big[2t^3\Big]_1^2 = 16 - 2 = 14$ J.
-    (A) integrates from 0 instead of 1. (B) multiplies the power at 2.0 s by the 1.0 s interval. (C) averages the powers at the two ends, $(6 + 24)/2$, which works only if the power changes linearly.
+    $W = \displaystyle\int_1^4 12t^{1/2}\,dt = \Big[8t^{3/2}\Big]_1^4 = 64 - 8 = 56$ J.
+    (A) integrates from 0 instead of 1. (B) multiplies the power at 4.0 s, 24 W, by the 3.0 s interval. (C) averages the powers at the two ends, $(12 + 24)/2$, which works only if the power changes linearly.
 
 - id: apphysc-mech-03-power-graph-speed-4s
   type: mcq
@@ -3059,7 +3093,7 @@
     $dK/dt = P$ with $P$ constant, so $K = Pt$. Then $t = \dfrac{\frac{1}{2}mv^2}{P} = \dfrac{\frac{1}{2}(1200)(900)}{60{,}000} = 9.0$ s.
     (A) leaves out the $\frac{1}{2}$. (B) divides momentum by power, which doesn't give a time. (C) uses $\frac{1}{2}mv$ for the kinetic energy, forgetting to square the speed.
 
-- id: apphysc-mech-03-power-constant-distance
+- id: apphysc-mech-03-power-constant-time-for-distance
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -3069,16 +3103,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    An 800 kg car starts from rest, and its engine delivers a constant 40 kW to its kinetic energy, so its speed is $v(t) = \sqrt{2Pt/m} = 10\sqrt t$ m/s. Ignore friction and drag. How far does it travel in the first 9.0 s?
+    A 1000 kg car starts from rest, and its engine delivers a constant 32 kW to its kinetic energy, so its speed is $v(t) = \sqrt{2Pt/m} = 8\sqrt t$ m/s. Ignore friction and drag. How long does it take to travel 144 m?
   choices:
-    - { id: a, text: "270 m" }
-    - { id: b, text: "180 m" }
-    - { id: c, text: "135 m" }
-    - { id: d, text: "405 m" }
+    - { id: a, text: "6.9 s" }
+    - { id: b, text: "9.0 s" }
+    - { id: c, text: "11 s" }
+    - { id: d, text: "5.2 s" }
   answer: b
   explanation: |
-    $x = \displaystyle\int_0^9 10t^{1/2}\,dt = \frac{20}{3}t^{3/2}\Big|_0^9 = \frac{20}{3}(27) = 180$ m.
-    (A) multiplies the final speed, 30 m/s, by the time. (C) averages the starting and final speeds as if the acceleration were constant; for constant power the car gains speed fastest at the start, so its average speed is higher. (D) multiplies by $\frac{3}{2}$ instead of dividing by it when integrating $t^{1/2}$.
+    $x(t) = \displaystyle\int_0^t 8t'^{1/2}\,dt' = \frac{16}{3}t^{3/2}$. Setting $\frac{16}{3}t^{3/2} = 144$ gives $t^{3/2} = 27$, so $t = 9.0$ s.
+    (A) uses $x = vt$ with the speed at time $t$, $8t^{3/2} = 144$, as if the car had moved at its final speed the whole way. (C) uses the constant-acceleration result $x = \frac{1}{2}vt$, but the car's acceleration isn't constant. (D) multiplies by $\frac{3}{2}$ instead of dividing when integrating $t^{1/2}$.
 
 - id: apphysc-mech-03-power-constant-acceleration-at-t
   type: mcq
@@ -3120,7 +3154,7 @@
   answer: a
   explanation: |
     At constant speed the engine force equals $kv$, so $P = kv\cdot v = kv^2$. Raising the speed by a factor of 1.5 raises the power by $1.5^2 = 2.25$: $(30)(2.25) = 68$ kW.
-    (B) scales linearly with $v$, as for a constant resistive force. (C) scales as $v^3$, the result for drag proportional to $v^2$. (D) assumes the power doesn't depend on speed.
+    (B) scales linearly with $v$, as for a constant resistive force. (C) multiplies by $1.5^3$, cubing the speed ratio instead of squaring it. (D) assumes the power doesn't depend on speed.
 
 - id: apphysc-mech-03-power-accelerating-uphill
   type: mcq
@@ -3200,11 +3234,11 @@
     - { id: a, text: "+50 W" }
     - { id: b, text: "−50 W" }
     - { id: c, text: "0, since gravity is conservative" }
-    - { id: d, text: "+100 W" }
+    - { id: d, text: "−100 W" }
   answer: a
   explanation: |
     $v = dy/dt = 20 - 10t$, which is $-10$ m/s at 3.0 s (moving down). Gravity is $-5.0$ N, so $P = Fv = (-5.0)(-10) = +50$ W: gravity is speeding the ball up and adding kinetic energy.
-    (B) uses the speed without its direction; on the way down, force and velocity point the same way. (C): a conservative force does zero net work around a closed path, but its power at an instant usually isn't zero. (D) uses the launch speed, $v(0) = 20$ m/s.
+    (B) uses the speed without its direction; on the way down, force and velocity point the same way. (C): a conservative force does zero net work around a closed path, but its power at an instant usually isn't zero. (D) uses the launch velocity, $v(0) = +20$ m/s: $(-5.0)(20)$.
 
 - id: apphysc-mech-03-power-spring-instant
   type: mcq
@@ -3212,7 +3246,7 @@
   chapter: 3
   sections: ["3.5"]
   cedTopics: ["3.5", "2.8"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3258,7 +3292,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A charged flywheel releases energy with power $P(t) = 500e^{-t/4}$ (watts, $t$ in seconds). How much energy does it release in total, as $t \to \infty$?
+    A spinning flywheel releases energy with power $P(t) = 500e^{-t/4}$ (watts, $t$ in seconds). How much energy does it release in total, as $t \to \infty$?
   choices:
     - { id: a, text: "2000 J" }
     - { id: b, text: "125 J" }
@@ -3353,33 +3387,12 @@
     The drag power is $F_rv = 2.0v^2 = 2.0(10 - t)^2$ (removed from the sled). $W = \displaystyle\int_0^5 2.0(10 - t)^2\,dt = 2.0\left[-\frac{(10 - t)^3}{3}\right]_0^5 = \frac{2.0}{3}(1000 - 125) = 583$ J.
     (A) uses the average speed, 7.5 m/s, in $2.0v^2$; but the average of $v^2$ is larger than the square of the average. (B) uses the starting power, 200 W, for all 5 s. (D) uses the final power, 50 W.
 
-- id: apphysc-mech-03-ke-first-maximum
-  type: mcq
-  subject: apphysc-mech
-  chapter: 3
-  sections: ["3.1"]
-  cedTopics: ["3.1"]
-  difficulty: 2
-  calculation: true
-  authors: ["Claude"]
-  prompt: |
-    A 1.0 kg cart's velocity is $v(t) = 3\sin(2t)$ (m/s, $t$ in seconds). When does its kinetic energy first reach a maximum after $t = 0$, and what is that maximum?
-  choices:
-    - { id: a, text: "At t = 1.6 s, with K = 4.5 J" }
-    - { id: b, text: "At t = 0.79 s, with K = 9.0 J" }
-    - { id: c, text: "At t = 0.39 s, with K = 2.3 J" }
-    - { id: d, text: "At t = 0.79 s, with K = 4.5 J" }
-  answer: d
-  explanation: |
-    $K = \frac{1}{2}(1.0)(9\sin^2 2t)$, and $dK/dt = mv\,a = (3\sin 2t)(6\cos 2t)$ first vanishes with $v \ne 0$ when $\cos 2t = 0$: $2t = \pi/2$, so $t = \pi/4 = 0.79$ s. Then $|v| = 3$ m/s and $K = 4.5$ J.
-    (A) is $t = \pi/2$, when $v = 0$ and $K$ is a minimum. (B) drops the $\frac{1}{2}$. (C) sets $2t = \pi/4$ instead of $\pi/2$; there $v = 2.1$ m/s and $K = 2.3$ J, not the peak.
-
 - id: apphysc-mech-03-power-net-force-maximum-time
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.5"]
-  cedTopics: ["3.5", "2.1"]
+  cedTopics: ["3.5", "2.5"]
   difficulty: 3
   calculation: true
   authors: ["Claude"]
@@ -3395,28 +3408,26 @@
     $v(t) = \dfrac{1}{m}\displaystyle\int_0^t (8 - 2t')\,dt' = 4t - \frac{t^2}{2}$, so $P = Fv = (8 - 2t)\left(4t - \frac{t^2}{2}\right) = t^3 - 12t^2 + 32t$. Setting $dP/dt = 3t^2 - 24t + 32 = 0$ gives $t = \dfrac{24 \pm \sqrt{192}}{6}$: 1.7 s or 6.3 s. The second is outside the interval, and $d^2P/dt^2 = 6t - 24 < 0$ at 1.7 s, so the power peaks there, at about 25 W.
     (A) is when the power is zero, since the force is zero then; the speed peaks when the force stops adding energy. (C) has the largest force but zero speed, so zero power. (D): from 4 s to 6 s the force is negative, so the power is negative, taking energy away.
 
-
-- id: apphysc-mech-03-power-crane-accelerating
+- id: apphysc-mech-03-power-from-v-of-x
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.5"]
-  cedTopics: ["3.5", "2.1"]
-  difficulty: 2
+  cedTopics: ["3.5", "3.1"]
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A crane lifts a 200 kg load straight up. The load's height is $y(t) = t^3/3$ (meters, $t$ in seconds) for $0 \le t \le 3$ s. Use $g = 10$ m/s². What power does the cable deliver to the load at $t = 2.0$ s?
+    A 3.0 kg object moves along the $x$-axis, and its speed depends on its position as $v(x) = 2e^{x/2}$ (m/s, $x$ in meters). What power does the net force deliver to it at $x = 2.0$ m?
   choices:
-    - { id: a, text: "11 kW" }
-    - { id: b, text: "3.5 kW" }
-    - { id: c, text: "8.0 kW" }
-    - { id: d, text: "3.2 kW" }
+    - { id: a, text: "240 W" }
+    - { id: b, text: "44 W" }
+    - { id: c, text: "480 W" }
+    - { id: d, text: "120 W" }
   answer: a
   explanation: |
-    $v = dy/dt = t^2 = 4.0$ m/s and $a = dv/dt = 2t = 4.0$ m/s² at $t = 2$ s. The tension is $T = m(g + a) = (200)(14) = 2800$ N, so $P = Tv = (2800)(4.0) = 11{,}200$ W, about 11 kW.
-    (B) is the average power over the first 2.0 s: the cable has done $\frac{1}{2}(200)(4.0)^2 + (200)(10)\left(\frac{8}{3}\right) = 6900$ J by then, and $6900\text{ J}/2.0\text{ s} = 3.5$ kW. (C) uses $T = mg$, leaving out the acceleration. (D) uses $T = ma$, leaving out gravity.
-
+    The net force is $F = \dfrac{dK}{dx} = \dfrac{d}{dx}\left[\tfrac{1}{2}(3.0)(4e^{x})\right] = 6e^{x} = 44$ N at $x = 2$ m (or $F = ma = mv\,dv/dx$). The speed there is $2e = 5.4$ m/s, so $P = Fv = 6e^2\cdot 2e = 12e^3 = 240$ W.
+    (B) is $dK/dx$, the net force, not the power; power is $dK/dt = (dK/dx)(dx/dt)$. (C) differentiates $2e^{x/2}$ as $2e^{x/2}$, dropping the $\frac{1}{2}$ from the chain rule, which doubles the force. (D) puts a $\frac{1}{2}$ into the power, $P = \frac{1}{2}Fv$.
 
 # ---------------------------------------------------------------------------
 # Free response, one of each AP Physics C: Mechanics type: Mathematical Routines (10 points),
@@ -3462,7 +3473,7 @@
         - "P = Fv = (−2.5 N)(−0.99 m/s) = +2.5 W (positive: the spring is adding kinetic energy)."
     - label: e
       points: 2
-      prompt: A student claims that if the spring were replaced by an ideal spring with $F = -Ax$, released from the same $x = D$, the block would pass $x = 0$ with a **greater** speed, because "the extra $Bx^3$ term makes the spring fight the motion harder." Is the student correct? Justify your answer in a clear, coherent, paragraph-length response that refers to the work done by each spring.
+      prompt: A student claims that if the spring were replaced by an ideal spring with $F = -Ax$, released from the same $x = D$, the block would pass $x = 0$ with a **greater** speed, because "the extra $Bx^3$ term makes the spring fight the motion harder." Is the student correct? Justify your answer by referring to the work done by each spring.
       scoring:
         - "States that the student is incorrect, and explains that from x = D to 0 the force points along the block's motion, so the larger force does more positive work (the area under the F–x graph is larger by ¼BD⁴)."
         - "Connects the extra work to greater kinetic energy at x = 0 through the work–energy theorem or conservation of energy, with no friction or other outside work."
@@ -3547,14 +3558,15 @@
     Students want to find out how well a rubber-band launcher turns the energy stored in a stretched band into the kinetic energy of a 0.25 kg cart on a level track with negligible friction. Rubber bands do not obey Hooke's law. The students have a force sensor, a meterstick, and a motion detector.
   parts:
     - label: a
-      points: 3
-      prompt: Describe an experimental procedure the students could use to determine how the cart's launch speed depends on how far the band is stretched before release. Include enough detail that another student could repeat it.
+      points: 4
+      prompt: Describe an experimental procedure the students could use to collect data for several different stretches of the band, and describe how they could analyze the data to find the fraction of the stored energy that becomes the cart's kinetic energy. Include enough detail that another student could repeat the experiment.
       scoring:
-        - "Pulls the cart back to several different stretches of the band, measured with the meterstick, and releases it from rest each time."
-        - "Measures the cart's speed just after it leaves the band with the motion detector."
-        - "Keeps the cart, band, and track the same and repeats each stretch several times, averaging the speeds."
+        - "Uses the force sensor and meterstick to measure the force on the band at many stretches up to each launch stretch, and finds the stored energy as the area under the force–stretch graph."
+        - "Pulls the cart back to each of several stretches, releases it from rest, and measures its speed just after it leaves the band with the motion detector (repeating trials and averaging)."
+        - "Keeps the cart, band, and track the same for every trial."
+        - "Analysis: graphs ½mv² (or v²) against the stored energy and uses the slope of the best-fit line to find the fraction (or compares ½mv² with the stored energy for each stretch)."
     - label: b
-      points: 3
+      points: 2
       prompt: |
         Another group uses a different band. For each stretch, they measure the force on the band at many points as they pull it back, find the stored energy $E$ as the area under their force–stretch curve, and then measure the launch speed $v$:
 
@@ -3564,8 +3576,7 @@
 
         Indicate quantities that could be graphed to give a straight line whose slope could be used to find the fraction of the stored energy that becomes the cart's kinetic energy. Plot those quantities on a graph with labeled axes and units, and draw a best-fit line.
       scoring:
-        - "Chooses v² against E (or ½mv² against E), and calculates the v² values: 1.32, 2.50, 3.88, 5.06, 6.40 m²/s²."
-        - "Plots all five points correctly on labeled, linear, evenly scaled axes with units."
+        - "Chooses v² against E (or ½mv² against E), calculates the v² values (1.32, 2.50, 3.88, 5.06, 6.40 m²/s²), and plots all five points correctly on labeled, linear, evenly scaled axes with units."
         - "Draws a single straight best-fit line through the data (not connect-the-dots)."
     - label: c
       points: 2
@@ -3580,7 +3591,7 @@
         - "E = ∫₀^0.20 (40x − 75x²) dx = [20x² − 25x³] = 0.80 − 0.20 = 0.60 J."
         - "½(0.25)v² = (0.80)(0.60 J) gives v ≈ 2.0 m/s (consistent with the fraction from part (c))."
   explanation: |
-    (a) Fix the launcher at one end of the track with the motion detector at the other. Pull the cart back so the band stretches 0.05 m, measured with the meterstick, and release it from rest. Record the speed from the motion detector just after the cart leaves the band. Repeat three times and average. Do the same for stretches of 0.10, 0.15, 0.20, and 0.25 m, using the same cart and band.
+    (a) First, hook the force sensor to the band and pull it back in steps of 0.01 m up to 0.25 m, measuring each stretch with the meterstick and recording the force. The stored energy at any stretch $s$ is the area under the force–stretch graph from 0 to $s$, $\int_0^s F\,dx$. Next, fix the launcher at one end of the track with the motion detector at the other. Pull the cart back so the band stretches 0.05 m and release it from rest, recording the speed just after the cart leaves the band. Repeat three times and average, then do the same for 0.10, 0.15, 0.20, and 0.25 m with the same cart and band. To analyze, graph $\frac{1}{2}mv^2$ against the stored energy for each stretch; the slope of the best-fit line is the fraction of the stored energy that becomes kinetic energy.
 
     (b) Since $\frac{1}{2}mv^2 = fE$, where $f$ is the fraction converted, $v^2 = \dfrac{2f}{m}E$: a graph of $v^2$ against $E$ is a straight line through the origin with slope $2f/m$. The $v^2$ values are 1.32, 2.50, 3.88, 5.06, and 6.40 m²/s².
 
@@ -3592,42 +3603,42 @@
   type: frq
   subject: apphysc-mech
   chapter: 3
-  sections: ["3.3", "3.4"]
-  cedTopics: ["2.6", "3.3", "3.4", "6.6"]
+  sections: ["3.2", "3.3", "3.4"]
+  cedTopics: ["2.6", "3.2", "3.3", "3.4"]
   difficulty: 3
   authors: ["Claude"]
   prompt: |
-    A probe is launched straight up from the surface of an airless planet of mass $M$ and radius $R$, with speed $v_0$. The launch speed is less than the escape speed, so the probe rises to a maximum height $h$ above the surface and falls back. The gravitational field at the surface is $g = GM/R^2$.
+    A probe is launched straight up from the surface of an airless planet of mass $M$ and radius $R$, with speed $v_0$. The launch speed is well below the escape speed, so the probe rises to a maximum height $h_1$ above the surface and falls back. A second, identical probe is launched the same way with speed $2v_0$, still below the escape speed, and rises to a maximum height $h_2$.
   parts:
     - label: a
       points: 3
-      prompt: A student predicts that $h = \dfrac{v_0^2}{2g}$, the result from kinematics with constant acceleration. Without deriving an equation, explain whether the actual maximum height is greater than, less than, or equal to the student's prediction.
+      prompt: A student says that $h_2 = 4h_1$, because the height reached is proportional to the launch speed squared. Without deriving an equation, explain whether $h_2$ is greater than, less than, or equal to $4h_1$.
       scoring:
-        - "States that the actual height is greater than v₀²/2g."
-        - "Explains that the gravitational force on the probe decreases as it moves away from the planet (as 1/r²)."
-        - "Connects this to energy: gravity does less negative work per meter than mg, so the probe must rise farther before its kinetic energy is used up."
+        - "States that h₂ is greater than 4h₁."
+        - "Explains that the gravitational force on the probe decreases with distance from the planet (as 1/r²), so it is weaker over the second probe's higher path."
+        - "Connects this to energy: the second probe has 4 times the kinetic energy, and each meter of its climb (higher up, on average) takes less energy than each meter of the first probe's, so it climbs more than 4 times as far."
     - label: b
       points: 3
-      prompt: Derive an expression for $h$ in terms of $v_0$, $M$, $R$, and physical constants as appropriate.
+      prompt: Starting from Newton's law of gravitation, derive an expression for the maximum height $h$ reached by a probe launched with speed $v$, in terms of $v$, $M$, $R$, and physical constants as appropriate.
       scoring:
-        - "Writes conservation of energy with U = −GMm/r at both points: ½mv₀² − GMm/R = −GMm/(R + h)."
-        - "Solves correctly for R + h or h."
-        - "h = R²v₀²/(2GM − Rv₀²) or an equivalent form."
+        - "Writes the work done by gravity as an integral of F = −GMm/r² over r from R to R + h."
+        - "Evaluates it, W = GMm[1/(R + h) − 1/R], and sets it equal to the change in kinetic energy, −½mv²."
+        - "h = R²v²/(2GM − Rv²) or an equivalent form."
     - label: c
       points: 2
-      prompt: Show that your expression from part (b) is consistent with your reasoning in part (a). Also describe what your expression predicts as $v_0$ approaches the escape speed $\sqrt{2GM/R}$.
+      prompt: Use your expression from part (b) to show that it is consistent with your answer to part (a).
       scoring:
-        - "Rewrites h as (v₀²/2g)/(1 − Rv₀²/2GM) (or argues equivalently), so h > v₀²/2g, approaching v₀²/2g when v₀ is small."
-        - "As v₀ approaches √(2GM/R), the denominator goes to zero and h grows without bound: the probe escapes."
+        - "Writes h₂/h₁ = 4(2GM − Rv₀²)/(2GM − 4Rv₀²) (or equivalent) from the expression in (b)."
+        - "Shows the ratio is greater than 4 because the denominator is smaller than the factor in the numerator, consistent with (a); it approaches 4 when Rv₀² is much less than 2GM."
   explanation: |
-    (a) Greater. The student's formula assumes the gravitational force stays $mg$ the whole way up. In fact it falls off as $1/r^2$, so each meter of rise takes less kinetic energy than $mg$ joules. The probe has to climb farther than $v_0^2/2g$ to use up its kinetic energy.
+    (a) Greater than $4h_1$. The second probe starts with 4 times the kinetic energy. If gravity stayed the same strength everywhere, that would carry it exactly 4 times as high. But the gravitational force falls off as $1/r^2$, and the second probe spends its climb farther from the planet, where the force is weaker. Each meter costs it less kinetic energy, so it rises more than 4 times as far.
 
-    (b) Energy is conserved, with $U_G = -GMm/r$:
+    (b) Gravity's work as the probe rises from $r = R$ to $r = R + h$ is
 
     $$
-    \frac{1}{2}mv_0^2 - \frac{GMm}{R} = -\frac{GMm}{R + h} \quad\Rightarrow\quad \frac{1}{R + h} = \frac{1}{R} - \frac{v_0^2}{2GM} = \frac{2GM - Rv_0^2}{2GMR}
+    W = \int_R^{R + h}\left(-\frac{GMm}{r^2}\right)dr = GMm\left(\frac{1}{R + h} - \frac{1}{R}\right)
     $$
 
-    so $R + h = \dfrac{2GMR}{2GM - Rv_0^2}$ and $h = \dfrac{R^2v_0^2}{2GM - Rv_0^2}$.
+    By the work–energy theorem this equals $\Delta K = -\frac{1}{2}mv^2$. So $\dfrac{1}{R + h} = \dfrac{1}{R} - \dfrac{v^2}{2GM} = \dfrac{2GM - Rv^2}{2GMR}$, giving $R + h = \dfrac{2GMR}{2GM - Rv^2}$ and $h = \dfrac{R^2v^2}{2GM - Rv^2}$.
 
-    (c) Divide the top and bottom by $2GM$ and use $GM = gR^2$: $h = \dfrac{v_0^2/(2g)}{1 - Rv_0^2/(2GM)}$. The denominator is less than 1 (and positive, since $v_0$ is below escape speed), so $h > v_0^2/(2g)$, as argued in (a). For small $v_0$ the denominator is nearly 1 and $h \approx v_0^2/(2g)$, matching kinematics. As $v_0 \to \sqrt{2GM/R}$, the denominator goes to zero and $h \to \infty$: at escape speed the probe never comes back.
+    (c) $h_1 = \dfrac{R^2v_0^2}{2GM - Rv_0^2}$ and $h_2 = \dfrac{4R^2v_0^2}{2GM - 4Rv_0^2}$, so $\dfrac{h_2}{h_1} = 4\cdot\dfrac{2GM - Rv_0^2}{2GM - 4Rv_0^2}$. The denominator is smaller than the numerator, so the fraction is greater than 1 and $h_2 > 4h_1$, as argued in (a). When $Rv_0^2$ is much smaller than $2GM$ (low launch speeds), the fraction is close to 1 and $h_2 \approx 4h_1$, which is the constant-gravity result.

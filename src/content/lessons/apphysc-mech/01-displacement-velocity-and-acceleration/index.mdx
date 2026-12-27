@@ -188,6 +188,36 @@ constant. In the example above $a = 6t$ changes, so plugging into those equation
 answer. When acceleration depends on time, integrate.
 </Callout>
 
+### When the acceleration depends on position or velocity
+
+Sometimes the acceleration is given as a function of where the object is, $a(x)$, or how fast it's going,
+$a(v)$, instead of as a function of time. Then $\int a\,dt$ doesn't work directly, because you don't know $x$ or
+$v$ as functions of $t$ yet. The chain rule rewrites the acceleration in terms of position:
+
+$$
+a = \frac{dv}{dt} = \frac{dv}{dx}\,\frac{dx}{dt} = v\,\frac{dv}{dx}
+$$
+
+Now separate the variables, $v\,dv = a(x)\,dx$, and integrate each side between matching limits. This links
+speed to position without ever finding $t$. For $a(v)$, either separate $dv/a(v) = dt$ (to get $v(t)$) or
+$v\,dv/a(v) = dx$ (to get $v(x)$), depending on what the question asks about.
+
+<Reveal label="Worked example: an acceleration that grows with distance">
+
+**Question:** A bead starts from rest at $x = 0$ on a straight wire, and its acceleration is $a = 3x^2$ (m/s²,
+$x$ in meters). How fast is it moving at $x = 2$ m?
+
+**Answer:** Write $a = v\,dv/dx$ and separate:
+
+$$
+\int_0^v v'\,dv' = \int_0^2 3x^2\,dx \qquad\Longrightarrow\qquad \tfrac12 v^2 = 8
+$$
+
+so $v = 4$ m/s. Using $v^2 = 2a\Delta x$ with any single value of $a$ would be wrong, since $a$ changes from 0
+to 12 m/s² along the way.
+
+</Reveal>
+
 ## 6. Summary
 
 | From | To | Do this | Graphically |

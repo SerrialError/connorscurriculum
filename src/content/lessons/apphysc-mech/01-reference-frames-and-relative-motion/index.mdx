@@ -95,6 +95,34 @@ Aiming upstream, it crosses at $\sqrt{7}$ m/s: $t = 60/\sqrt{7} = 22.7$ s.
 
 </Reveal>
 
+### When the current isn't the same everywhere
+
+A real river flows slowest near its banks. If the current depends on the distance $y$ from the starting bank,
+$u(y)$, the boat's ground velocity changes as it crosses, so "speed times time" no longer gives the drift.
+Aiming straight across at speed $v$ relative to the water, the boat still crosses at $dy/dt = v$, and it drifts
+at $dx/dt = u(y)$. Dividing, the path's slope is
+
+$$
+\frac{dx}{dy} = \frac{u(y)}{v} \qquad\Longrightarrow\qquad x_{\text{drift}} = \frac1v\int_0^D u(y)\,dy
+$$
+
+<Reveal label="Worked example: a current that peaks in the middle">
+
+**Question:** A river 40 m wide has a current $u(y) = (2\text{ m/s})\sin(\pi y/40\text{ m})$: zero at both
+banks and 2 m/s in the middle. A swimmer heads straight across at 1.0 m/s relative to the water. How far
+downstream does she land?
+
+**Answer:**
+
+$$
+x = \frac{1}{1.0}\int_0^{40} 2\sin\!\left(\frac{\pi y}{40}\right)dy = 2\cdot\frac{40}{\pi}\Big[-\cos\!\left(\frac{\pi y}{40}\right)\Big]_0^{40} = \frac{160}{\pi} = 51\text{ m}
+$$
+
+That's $2/\pi \approx 64\%$ of what a uniform 2 m/s current would do (80 m), because the current is weaker
+than its peak almost everywhere.
+
+</Reveal>
+
 <Callout type="ap-tip">
 Draw the vector triangle every time, and label each arrow with its two subscripts. Most mistakes come from adding
 $\vec{v}_{\text{water, ground}}$ when the problem needed $\vec{v}_{\text{ground, water}}$, or from putting the

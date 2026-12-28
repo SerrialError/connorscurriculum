@@ -59,6 +59,7 @@ describe('parseQuery', () => {
     expect(parseQuery('the Atwood machine one')).toMatchObject({ words: ['atwood', 'machine'], phrase: 'atwood machine' });
     expect(parseQuery('the speed of light').phrase).toBe('speed of light');
     expect(parseQuery('the one')).toMatchObject({ words: [], phrase: 'the one' });
+    expect(parseQuery('Na+ and Cl-').words).toEqual(['na+', 'cl-']);
   });
 
   it('drops TeX layout commands and reads Greek commands by name', () => {

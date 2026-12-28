@@ -172,6 +172,9 @@
       phase = landed.entry.phase;
     } else {
       showSetup(!spec || !fits ? null : spec.ids ? { kind: 'gone', filtered: activeFilterCount(spec.filters) > 0 } : { kind: 'empty' });
+      // A link to one question that's gone (from a "Report a problem" issue, say): look for its id,
+      // which finds it if it was renamed.
+      if (fits && spec?.ids?.length === 1 && !search) search = spec.ids[0]!;
     }
   }
 
@@ -250,8 +253,12 @@
     const spec = { filters: f, exam, seed: newSeed(), ids, ...(q ? { q } : {}) };
     const questions = await withText(questionsForSet(all, spec, tests, history));
     if (!questions?.length) return;
-    // A search leaves the filters as they are.
-    if (phase === 'setup' && !q) filters = f;
+    // A search leaves the filters as they are; a set from the filters ends the search, so coming
+    // back shows the filters, not the old matches.
+    if (phase === 'setup' && !q) {
+      filters = f;
+      search = '';
+    }
     notice = '';
     loadSet(spec, questions, label);
     navigate(startSet(phase, entry(), setupAddress(filters, search), set));

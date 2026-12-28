@@ -285,7 +285,9 @@ its address also has a `seed`, so the same link opens the same questions.
 comma-separated list); each search result links this way, with its `q` added so "← Search" returns
 to the results. The search looks at prompts, choices, FRQ parts, and the words in each id and AP
 topic, not explanations, and it ignores the filters. `q` stays in a set's address only with `ids`;
-a set picked from filters (`start=1` without `ids`) drops it.
+a set picked from filters (`start=1` without `ids`) drops it and clears the box. A link to one
+question that's no longer on the site opens the setup screen searching for its id, which finds the
+question if it was renamed.
 
 `/<subject>/lessons/?kind=notes&q=bohr` opens the Lessons page filtered to one kind (`lesson`,
 `notes`, or `review`) and the typed words.

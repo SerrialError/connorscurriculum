@@ -71,7 +71,13 @@
       .sort((a, b) => b.length - a.length)[0];
     return otherClasses.find((c) => c.id === from);
   });
-  const hits = $derived(data && searching && !elsewhere ? searchQuestions(data.index, parsed) : []);
+  /** "Unit 2" or "Ch. 5" typed: a whole chapter is picked in the filters, so the status says so. */
+  const chapterHint = $derived.by(() => {
+    const names = [terms.chapter.one, terms.chapter.short].map((w) => w.replace(/\.$/, '')).join('|');
+    const n = new RegExp(`^(?:${names})\\.?\\s*(\\d+)$`, 'i').exec(query.trim())?.[1];
+    return n ? `To practice all of ${terms.chapter.one} ${n}, pick it in the filters below.` : '';
+  });
+  const hits = $derived(data && searching && !elsewhere && !chapterHint ? searchQuestions(data.index, parsed) : []);
   /** An id of this class that no question has (from an old report, say); not just a hyphenated word like "free-body". */
   const missingId = $derived(!!parsed.id?.startsWith(`${subject}-`) && !hits.some((h) => h.byId));
   /** How many matches show: one page whenever the search changes (or as many as before a set started from them). */
@@ -192,13 +198,6 @@
     void tick().then(() => root?.querySelectorAll<HTMLElement>('a.hit-link')[first]?.focus());
   }
 
-  /** "Unit 2" or "Ch. 5" typed: a whole chapter is picked in the filters, so the status says so. */
-  const chapterHint = $derived.by(() => {
-    const names = [terms.chapter.one, terms.chapter.short].map((w) => w.replace(/\.$/, '')).join('|');
-    const n = new RegExp(`^(?:${names})\\.?\\s*(\\d+)$`, 'i').exec(query.trim())?.[1];
-    return n ? `To practice all of ${terms.chapter.one} ${n}, pick it in the filters below.` : '';
-  });
-
   /** What the status line under the box says. */
   function describe(): string {
     if (!query.trim()) return '';
@@ -212,15 +211,15 @@
     if (failed) return SEARCH_FAILED;
     if (!data) return SEARCH_LOADING;
     const noId = missingId ? `No question's id has “${parsed.id}”.` : '';
+    if (chapterHint) return chapterHint;
     if (!hits.length) {
       if (noId) return noId;
-      if (chapterHint) return chapterHint;
       return parsed.words.length === 1 && parsed.words[0]!.length <= SHORT
         ? `No question has the word ${quoteSearch(query)}. Keep typing, or try another word.`
         : `No questions match ${quoteSearch(query)}. Try fewer or different words.`;
     }
     const more = hits.length > visible.length ? ` Showing the best ${visible.length}.` : '';
-    return [chapterHint, noId, found() + more].filter(Boolean).join(' ');
+    return [noId, found() + more].filter(Boolean).join(' ');
   }
 
   $effect(() => {
@@ -261,8 +260,8 @@
             {/each}
           </p>
         {/if}
-        <!-- Found by its id: the id is what matched, so the text isn't marked. Otherwise the id's words are marked too. -->
-        <div class="hit-prompt" data-scroll-x="Question" {@attach markedPrompt(full?.promptHtml, entry.prompt, !hit.byId)}></div>
+        <!-- Found by its whole id: the id is what matched, so the text isn't marked. Otherwise the id's words are marked too. -->
+        <div class="hit-prompt" data-scroll-x="Question" {@attach markedPrompt(full?.promptHtml, entry.prompt, !(hit.byId && parsed.wholeId))}></div>
         {#each hit.extras.slice(0, 2) as i (i)}
           {#if entry.choices}
             {@const c = full?.type === 'mcq' ? full.choices[i] : undefined}

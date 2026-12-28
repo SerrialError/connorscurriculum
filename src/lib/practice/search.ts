@@ -5,9 +5,8 @@
 // superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H, μ_k = "mu_k"),
 // TeX typed into the box (\ce{H2O}, Fe^{3+}), charges (Cl⁻ = "Cl-", SO₄²⁻ = "SO4 2-"), possessives
 // ("Atwood's" = "Atwood"), common word endings ("inclined" finds "incline"), and punctuation are
-// all ignored. Words of one or two
-// letters (the "H" in "delta H") only match as whole words. Filler words ("the Atwood
-// machine one") are left out, and the words in a question's id and AP topics count too ("hess"
+// all ignored. Words of one or two letters (the "H" in "delta H") only match as whole words.
+// Filler words ("the Atwood machine one") are left out, and the words in a question's id and AP topics count too ("hess"
 // finds apchem-05-hess-reverse-double, "2.5" the questions on topic 2.5 after those with 2.5 in
 // their text). When few questions have every word, those with the rarest of them follow.
 
@@ -165,7 +164,10 @@ const WHOLE_ID = /^[a-z]+(?:-[a-z]+)*-\d{2}-([a-z0-9-]+)$/;
  * ("the" is in nearly every question). "37 degrees" is "37°" in a question, and a ° is dropped like
  * other punctuation.
  */
-const FILLER = new Set(['the', 'a', 'an', 'of', 'on', 'in', 'for', 'to', 'one', 'ones', 'that', 'which', 'with', 'about', 'question', 'problem', 'degree', 'degrees', 'deg']);
+const FILLER = new Set([
+  ...['the', 'a', 'an', 'and', 'or', 'of', 'on', 'in', 'for', 'to', 'with', 'about', 'is', 'are', 'that', 'which', 'what', 'how'],
+  ...['one', 'ones', 'question', 'problem', 'degree', 'degrees', 'deg'],
+]);
 
 export function parseQuery(typed: string): Query {
   const raw = typed.trim().toLowerCase();

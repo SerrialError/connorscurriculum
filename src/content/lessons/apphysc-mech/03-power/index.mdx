@@ -154,17 +154,19 @@ moment.
 
 <Reveal label="Worked example: a motor lifting a load">
 
-**Question:** A motor lifts a 50 kg crate at a constant 0.40 m/s. (a) What power does the motor deliver?
-(b) The motor's maximum power is 500 W. What is the fastest constant speed at which it can lift the crate?
-(c) How long does it take at that speed to raise the crate 10 m?
+**Question:** A motor lifts a 100 kg crate from rest, and the crate's upward velocity is $v(t) = 0.50t$ (m/s,
+$t$ in seconds) for the first 4.0 s. Use $g = 10$ m/s². (a) Find the motor's power as a function of time.
+(b) How much energy does the motor deliver in those 4.0 s? (c) Check the answer with the crate's energy.
 
 **Answer:**
 
-(a) At constant speed the tension equals $mg = 500$ N, so $P = (500)(0.40) = 200$ W.
+(a) $a = dv/dt = 0.50$ m/s², so the cable's tension is $T = m(g + a) = 100(10.5) = 1050$ N. The tension
+points along the velocity, so $P = Tv = 1050(0.50t) = 525t$ W. The power grows because the speed does.
 
-(b) $v_{\max} = P_{\max}/(mg) = 500/500 = 1.0$ m/s.
+(b) $W = \displaystyle\int_0^{4.0} 525t\,dt = 262.5(4.0)^2 = 4200$ J.
 
-(c) $t = 10/1.0 = 10$ s. Check: $W = mg\,\Delta y = 5000$ J, and $5000\text{ J}/10\text{ s} = 500$ W.
+(c) The crate rises $\Delta y = \displaystyle\int_0^{4.0} 0.50t\,dt = 4.0$ m, so $\Delta U_g = (100)(10)(4.0) = 4000$ J.
+At 4.0 s it moves at 2.0 m/s, so $\Delta K = \frac{1}{2}(100)(2.0)^2 = 200$ J. The total, 4200 J, matches.
 
 </Reveal>
 

@@ -147,9 +147,9 @@ const L1 = join(LESSONS, '03-translational-kinetic-energy');
   // Left: path. x = 12t, y = 16t − 5t²; range 38.4 m, max height 12.8 m.
   const sx = 7;
   const sy = 10;
-  const ox = 40;
+  const ox = 55;
   const oy = 270;
-  b.push(ground(20, 340, oy));
+  b.push(ground(30, 355, oy));
   const pts = [];
   for (let i = 0; i <= 64; i++) {
     const t = (3.2 * i) / 64;
@@ -171,7 +171,7 @@ const L1 = join(LESSONS, '03-translational-kinetic-energy');
     b.push(`<rect x="${r1(bx)}" y="${r1(by - bh)}" width="22" height="${r1(bh)}" fill="${BLUE}" fill-opacity="0.85"/>`);
     b.push(text(bx + 11, by - bh - 6, `${k} J`, { size: 13, anchor: 'middle', fill: BLUE }));
   }
-  b.push(text(180, oy + 26, 'Bars: kinetic energy at each point', { size: 13, anchor: 'middle', fill: GREY }));
+  b.push(text(195, oy + 26, 'Bars: kinetic energy at each point', { size: 13, anchor: 'middle', fill: GREY }));
   b.push(divider(375, 50, 320));
   const g = axes({ x: 440, y: 70, w: 270, h: 200, xr: [0, 3.2], yr: [0, 110], xlabel: '*t* (s)', ylabel: '*K* (J)', xticks: [0.8, 1.6, 2.4, 3.2], yticks: [20, 36, 60, 80, 100] });
   b.push(...g.out);
@@ -285,7 +285,7 @@ const L2 = join(LESSONS, '03-work');
   b.push(text(ax + L * c + 6, ay - L * s - 6, '*T* = 40 N', { size: 15, fill: RED }));
   b.push(arrow(ax, ay, ax + L * c, ay, { color: BLUE, width: 2.5, dash: '6 4' }));
   b.push(text(ax + (L * c) / 2, ay + 38, '32 N (does work)', { size: 13, anchor: 'middle', fill: BLUE }));
-  b.push(arrow(ax + L * c, ay, ax + L * c, ay - L * s, { color: GREY, width: 2.5, dash: '6 4' }));
+  b.push(arrow(ax + L * c, ay, ax + L * c, ay - L * s + 9, { color: GREY, width: 2.5, dash: '6 4' }));
   b.push(text(ax + L * c + 8, ay - (L * s) / 2 + 5, '24 N (does none)', { size: 13, fill: GREY }));
   b.push(angleArc(ax, ay, 40, 0, 37));
   b.push(text(ax + 46, ay - 10, '37°', { size: 13, fill: GREY }));
@@ -321,7 +321,7 @@ const L2 = join(LESSONS, '03-work');
   const W = 560;
   const H = 330;
   const b = [title(W, 'Signed area: F(x) = 6 − 2x')];
-  const g = axes({ x: 80, y: 60, w: 380, h: 220, xr: [0, 5.5], yr: [-5, 7], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [1, 2, 3, 4, 5], yticks: [-4, -2, 2, 4, 6] });
+  const g = axes({ x: 80, y: 60, w: 380, h: 220, xr: [0, 5.5], yr: [-5, 7], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [1, 2, 3, 4, 5], yticks: [-4, -2, 2, 4, 6], labelsAbove: [4, 5] });
   b.push(...g.out);
   const f = (x) => 6 - 2 * x;
   b.push(g.area(f, 0, 3, BLUE));
@@ -462,7 +462,7 @@ const L2 = join(LESSONS, '03-work');
   const W = 560;
   const H = 520;
   const b = [title(W, 'A 2.0 kg block pushed by F(x) = 8 − 2x from rest')];
-  const gf = axes({ x: 90, y: 60, w: 380, h: 170, xr: [0, 7], yr: [-7, 9], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [1, 2, 3, 4, 5, 6, 7], yticks: [-6, -3, 3, 6] });
+  const gf = axes({ x: 90, y: 60, w: 380, h: 170, xr: [0, 7], yr: [-7, 9], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [1, 2, 3, 4, 5, 6, 7], yticks: [-6, -3, 3, 6], labelsAbove: [5, 6, 7] });
   b.push(...gf.out);
   b.push(gf.area((x) => 8 - 2 * x, 0, 4, BLUE));
   b.push(gf.area((x) => 8 - 2 * x, 4, 7, RED));
@@ -588,7 +588,7 @@ const L3 = join(LESSONS, '03-potential-energy');
   b.push(dot(gu.X(-1), gu.Y(4), { r: 4.5, fill: RED }));
   b.push(dot(gu.X(1), gu.Y(-4), { r: 4.5, fill: GREEN }));
   b.push(text(gu.X(-1), gu.Y(4) - 12, 'max (unstable)', { size: 13, anchor: 'middle', fill: RED }));
-  b.push(text(gu.X(1), gu.Y(-4) + 22, 'min (stable)', { size: 13, anchor: 'middle', fill: GREEN }));
+  b.push(text(gu.X(1) + 8, gu.Y(-4) + 22, 'min (stable)', { size: 13, fill: GREEN }));
   const gf = axes({ x: 90, y: 300, w: 380, h: 170, xr: [-2, 2], yr: [-19, 8], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [-1, 1, 2], yticks: [-18, -12, -6, 6] });
   b.push(...gf.out);
   b.push(gf.curve((x) => 6 - 6 * x * x, -2, 2));
@@ -653,7 +653,7 @@ const L3 = join(LESSONS, '03-potential-energy');
   b.push(text((A[0] + B[0]) / 2, 300, '1.0 m:  *U* = −4*G*', { size: 14, anchor: 'middle', fill: BLUE }));
   b.push(text((B[0] + C[0]) / 2 + 18, (B[1] + C[1]) / 2, '−4*G*', { size: 14, fill: BLUE }));
   b.push(text((A[0] + C[0]) / 2 - 18, (A[1] + C[1]) / 2, '−4*G*', { size: 14, anchor: 'end', fill: BLUE }));
-  b.push(text(W / 2, 324, '*U*_{total} = 3(−4*G*) = −12*G* = −8.0 × 10^{−10} J  (masses in kg)', { size: 13, anchor: 'middle' }));
+  b.push(text(W / 2, 324, '*U*_{total} = 3(−4*G*) = −12*G* (*G* in SI units) = −8.0 × 10^{−10} J', { size: 13, anchor: 'middle' }));
   write(L3, 'three-masses.svg', svg(W, H, b));
 }
 
@@ -856,8 +856,8 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   b.push(...g.out);
   b.push(g.curve((x) => 0.201 * x, 0, 5.8, { stroke: GREY, width: 1.8, dash: '6 4' }));
   for (const [x, d] of [[1, 0.21], [2, 0.39], [3, 0.61], [4, 0.79], [5, 1.02]]) b.push(dot(g.X(x), g.Y(d), { r: 5, fill: BLUE }));
-  b.push(text(g.X(3.2), g.Y(0.3), 'best fit: slope = 20.1', { size: 14, fill: GREY }));
-  b.push(text(g.X(3.2), g.Y(0.3) + 20, '(m of range per m of compression)', { size: 12, fill: GREY }));
+  b.push(text(g.X(3.2), g.Y(0.3), 'best fit: slope = 0.201 m/cm', { size: 14, fill: GREY }));
+  b.push(text(g.X(3.2), g.Y(0.3) + 20, '= 20.1 m of range per m of compression', { size: 12, fill: GREY }));
   write(L4, 'launcher-data.svg', svg(W, H, b));
 }
 
@@ -905,7 +905,7 @@ const L5 = join(LESSONS, '03-power');
 
 // Constant 4.0 N on 2.0 kg from rest: v = 2t, P = 8t, K = 4t².
 {
-  const W = 780;
+  const W = 800;
   const H = 300;
   const b = [title(W, 'Constant 4.0 N net force on 2.0 kg, from rest')];
   const panels = [

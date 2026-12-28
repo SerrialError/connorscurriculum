@@ -53,9 +53,9 @@ layer is garbled: render the pages with `pdftoppm` and read them. Don't tell stu
 on it, and derive anything a lesson uses that isn't on it.
 
 - Not on the sheet, so lessons teach them: v = dx/dt, a = dv/dt, g = GM/r², series/parallel spring rules,
-  terminal speed, Kepler's third law, P = F·v, the work–energy theorem in the form ΔK = ∫F dx with
-  v dv/dx, conservation of mechanical energy, and escape speed. v = 2πr/T isn't printed, but it's one
-  step from the sheet's v = rω and T = 2π/ω.
+  terminal speed, Kepler's third law, P = F·v, the derivation of the work–energy theorem from Newton's
+  second law (via v dv/dx), conservation of mechanical energy, and escape speed. v = 2πr/T isn't printed,
+  but it's one step from the sheet's v = rω and T = 2π/ω.
 - On the sheet (easy to forget): the three constant-acceleration equations, Δx = ∫v dt, Δv = ∫a dt,
   derivative and integral rules including
   ∫dx/(x + a), vector identities, a trig table with 37° and 53°, a_sys = ΣF/m, Newton's gravitation,

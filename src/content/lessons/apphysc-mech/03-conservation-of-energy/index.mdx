@@ -200,8 +200,7 @@ It doesn't depend on the object's mass. For Earth, with $GM = gR^2$, $v_{\text{e
 ![Graph of the potential energy U = −GMm/r against r from the planet's surface R outward. A horizontal line at E = 0 never meets the curve, so an object with that energy escapes. A lower line at E = −GMm/(2R) meets the curve at r = 2R, the turning point for an object launched at √(gR). The vertical gap between each line and the curve is the kinetic energy.](./escape-energy.svg)
 
 Launched at $v_0 = \sqrt{gR}$, slower than escape speed, the object reaches
-$\frac{1}{2}gR - gR = -\dfrac{gR^2}{r_{\max}}$, so $r_{\max} = 2R$: a height of one planet radius. The
-near-surface formula $h = v_0^2/(2g)$ would say $R/2$, too low, because gravity weakens as the object rises.
+$\frac{1}{2}gR - gR = -\dfrac{gR^2}{r_{\max}}$, so $r_{\max} = 2R$: a height of one planet radius.
 
 <Callout type="note">
 The CED lists escape velocity under topic 6.6 (orbiting satellites), with orbits. The derivation is pure
@@ -227,22 +226,29 @@ launch, averages out the scatter in the landing spots.
 
 <Callout type="ap-tip">
 Start every energy solution by naming the system and the two moments you're comparing, then write
-$K_i + U_i + W_{\text{ext}} = K_f + U_f$ with each term filled in (or crossed out with a reason). Writing the
-starting equation first shows which terms you kept and why.
+$K_i + U_i + W_{\text{ext}} = K_f + U_f + \Delta E_{\text{th}}$ with each term filled in (or crossed out with a
+reason). $\Delta E_{\text{th}}$ is the energy friction turns into thermal energy when the surface is inside the
+system; if it's outside, count friction's work in $W_{\text{ext}}$ instead. Writing the starting equation first
+shows which terms you kept and why.
 </Callout>
 
-<Reveal label="Worked example: a spring launches a block up a rough ramp">
+<Reveal label="Worked example: a stiffening spring launches a block up a rough ramp">
 
-**Question:** A spring with $k = 400$ N/m is compressed 0.20 m and launches a 0.50 kg block from rest along a
-level frictionless floor. The block then slides up a ramp inclined at 37° with $\mu_k = 0.50$. How far along
-the ramp does it slide before stopping?
+**Question:** A spring that stiffens as it is compressed pushes with $F = kx + bx^3$, where $x$ is the
+compression, $k = 400$ N/m and $b = 1.0\times10^4$ N/m³. It is compressed 0.20 m and launches a 0.50 kg block from
+rest along a level frictionless floor. The block then slides up a ramp inclined at 37° with $\mu_k = 0.50$. How far
+along the ramp does it slide before stopping?
 
-**Answer:** The spring gives the block $\frac{1}{2}(400)(0.20)^2 = 8.0$ J. On the ramp, after a distance
-$s$, the block has risen $s\sin 37° = 0.6s$ and friction has removed $\mu_k mg\cos 37°\,s = (0.50)(0.50)(10)(0.8)s = 2.0s$ joules:
+**Answer:** The spring isn't ideal, so $\frac{1}{2}kx^2$ isn't the whole story. Its work on the block is
+$\displaystyle\int_0^{0.20}\left(400x + 10^4x^3\right)dx = 200(0.20)^2 + 2500(0.20)^4 = 8.0 + 4.0 = 12$ J. On the
+ramp, after a distance $s$, the block has risen $s\sin 37° = 0.6s$ and friction has removed
+$\mu_k mg\cos 37°\,s = (0.50)(0.50)(10)(0.8)s = 2.0s$ joules:
 
 $$
-8.0 = mg(0.6s) + 2.0s = 3.0s + 2.0s \quad\Rightarrow\quad s = 1.6\text{ m}
+12 = mg(0.6s) + 2.0s = 3.0s + 2.0s \quad\Rightarrow\quad s = 2.4\text{ m}
 $$
+
+Treating it as an ideal spring would give only 8.0 J and $s = 1.6$ m.
 
 </Reveal>
 

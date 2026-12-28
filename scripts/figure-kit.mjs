@@ -218,8 +218,9 @@ export const divider = (x, y1, y2) => line(x, y1, x, y2, { stroke: GRID, width: 
 /**
  * A set of axes in the box (x, y, w, h) for data ranges [x0, x1] × [y0, y1]. Returns the drawing
  * functions bound to its scale. The horizontal axis is drawn at value 0 when 0 is in range.
+ * `labelsAbove` lists x ticks whose labels go above the axis, for example where a shaded area lies below it.
  */
-export function axes({ x, y, w, h, xr, yr, xlabel, ylabel, xticks = [], yticks = [], grid = true, tickLabels = true }) {
+export function axes({ x, y, w, h, xr, yr, xlabel, ylabel, xticks = [], yticks = [], grid = true, tickLabels = true, labelsAbove = [] }) {
   const [x0, x1] = xr;
   const [y0, y1] = yr;
   const X = (v) => x + ((v - x0) / (x1 - x0)) * w;
@@ -237,7 +238,7 @@ export function axes({ x, y, w, h, xr, yr, xlabel, ylabel, xticks = [], yticks =
     for (const t of xticks) {
       if (t === 0) continue;
       out.push(line(X(t), zeroY - 4, X(t), zeroY + 4, { stroke: INK, width: 1.2 }));
-      out.push(text(X(t), zeroY + 18, fmt(t), { size: 13, anchor: 'middle', fill: GREY }));
+      out.push(text(X(t), labelsAbove.includes(t) ? zeroY - 9 : zeroY + 18, fmt(t), { size: 13, anchor: 'middle', fill: GREY }));
     }
     for (const t of yticks) {
       out.push(line(x - 4, Y(t), x + 4, Y(t), { stroke: INK, width: 1.2 }));

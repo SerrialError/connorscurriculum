@@ -991,14 +991,15 @@ const L5 = join(LESSONS, '03-power');
 // Practice-question figures
 // ---------------------------------------------------------------------------------------------
 
-// Net force against position: 0 → 8 N over 0–2 m, 8 N to 4 m, down to −4 N at 6 m, −4 N to 8 m.
+// Net force against position: F = 6√x − 3x from 0 to 6 m (peak 3 N at 1 m, zero at 4 m).
 {
   const W = 560;
   const H = 320;
   const b = [];
-  const g = axes({ x: 70, y: 40, w: 400, h: 230, xr: [0, 8.5], yr: [-6, 10], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [1, 2, 3, 4, 5, 6, 7, 8], yticks: [-4, -2, 2, 4, 6, 8] });
+  const g = axes({ x: 70, y: 40, w: 400, h: 230, xr: [0, 6.5], yr: [-4, 4], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [1, 2, 3, 4, 5, 6], yticks: [-4, -3, -2, -1, 1, 2, 3, 4] });
   b.push(...g.out);
-  b.push(g.poly([[0, 0], [2, 8], [4, 8], [6, -4], [8, -4]], { width: 3 }));
+  b.push(g.curve((x) => 6 * Math.sqrt(x) - 3 * x, 0, 6, { width: 3 }));
+  b.push(text(g.X(2.2), g.Y(3.4), '*F* = 6√*x* − 3*x*', { size: 15, fill: BLUE }));
   write(QUESTIONS, 'force-graph.svg', svg(W, H, b));
 }
 
@@ -1045,14 +1046,15 @@ const L5 = join(LESSONS, '03-power');
   }
 }
 
-// Power delivered to an 800 kg car: 0 → 20 kW over 0–4 s, 20 kW to 10 s, down to 0 at 12 s.
+// Power delivered to an 800 kg car: P = 12t − t² kW from 0 to 12 s (peak 36 kW at 6 s).
 {
   const W = 560;
   const H = 320;
   const b = [];
-  const g = axes({ x: 70, y: 40, w: 400, h: 230, xr: [0, 13], yr: [0, 25], xlabel: '*t* (s)', ylabel: '*P* (kW)', xticks: [2, 4, 6, 8, 10, 12], yticks: [5, 10, 15, 20, 25] });
+  const g = axes({ x: 70, y: 40, w: 400, h: 230, xr: [0, 13], yr: [0, 40], xlabel: '*t* (s)', ylabel: '*P* (kW)', xticks: [2, 4, 6, 8, 10, 12], yticks: [10, 20, 30, 40] });
   b.push(...g.out);
-  b.push(g.poly([[0, 0], [4, 20], [10, 20], [12, 0]], { width: 3 }));
+  b.push(g.curve((t) => 12 * t - t * t, 0, 12, { width: 3 }));
+  b.push(text(g.X(8.6), g.Y(33), '*P* = 12*t* − *t*^{2}', { size: 15, fill: BLUE }));
   write(QUESTIONS, 'power-graph.svg', svg(W, H, b));
 }
 
@@ -1073,14 +1075,16 @@ const L5 = join(LESSONS, '03-power');
   }
 }
 
-// μk against position for a rough strip: rises from 0 to 0.40 over 0–2 m, zero elsewhere.
+// μk against position for a rough strip: μk = 0.10x² from 0 to 2 m (0.40 at the end), zero elsewhere.
 {
   const W = 520;
   const H = 300;
   const b = [];
   const g = axes({ x: 70, y: 40, w: 380, h: 210, xr: [-1, 3.5], yr: [0, 0.5], xlabel: '*x* (m)', ylabel: '*μ*_{k}', xticks: [-1, 1, 2, 3], yticks: [0.1, 0.2, 0.3, 0.4, 0.5] });
   b.push(...g.out);
-  b.push(g.poly([[-1, 0], [0, 0], [2, 0.4]], { width: 3 }));
+  b.push(g.poly([[-1, 0], [0, 0]], { width: 3 }));
+  b.push(g.curve((x) => 0.1 * x * x, 0, 2, { width: 3 }));
+  b.push(text(g.X(0.15), g.Y(0.3), '*μ*_{k} = 0.10*x*^{2}', { size: 15, fill: BLUE }));
   b.push(line(g.X(2), g.Y(0.4), g.X(2), g.Y(0), { stroke: BLUE, width: 1.6, dash: '4 3' }));
   b.push(g.poly([[2, 0], [3.5, 0]], { width: 3 }));
   b.push(text(g.X(0), g.Y(0) + 18, '0', { size: 13, anchor: 'middle', fill: GREY }));

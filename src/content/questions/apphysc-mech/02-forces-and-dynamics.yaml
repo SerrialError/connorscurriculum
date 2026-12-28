@@ -210,7 +210,7 @@
   chapter: 2
   sections: ["2.1"]
   cedTopics: ["2.1"]
-  difficulty: 3
+  difficulty: 2
   group: semicircle-cm
   authors: ["Claude"]
   prompt: |
@@ -694,6 +694,7 @@
   cedTopics: ["2.2", "2.5"]
   difficulty: 2
   calculation: true
+  group: accel-zero-top-speed
   authors: ["Claude"]
   prompt: |
     A crane lifts a 500 kg load from rest. For $0 \le t \le 10$ s the load's height is $y = 0.5t^2 - \dfrac{t^3}{30}$ (meters, seconds). At what time does the cable's tension equal the load's weight, and how is the load moving then?
@@ -955,16 +956,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A rope 4.0 m long hangs at rest from a ceiling. It is thicker at the bottom: its linear mass density is $\lambda = 1.0 - 0.060y^2$ (kg/m), where $y$ is the height above the bottom end in meters. What is the tension at a point 1.0 m above the bottom end? Use $g = 10$ m/s².
+    A rope 4.0 m long hangs at rest from a ceiling. It is thicker at the bottom: its linear mass density is $\lambda = 1.0 - 0.060y^2$ (kg/m), where $y$ is the height above the bottom end in meters. What is the tension at a point 2.0 m above the bottom end? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "6.8 N" }
-    - { id: b, text: "17.4 N" }
-    - { id: c, text: "9.8 N" }
-    - { id: d, text: "10 N" }
+    - { id: a, text: "13.6 N" }
+    - { id: b, text: "8.8 N" }
+    - { id: c, text: "18.4 N" }
+    - { id: d, text: "20 N" }
   answer: c
   explanation: |
-    The tension at a point holds up the rope below it. That piece has mass $\int_0^1 (1.0 - 0.060y^2)\,dy = 1.0 - 0.020 = 0.98$ kg, so $T = (0.98)(10) = 9.8$ N.
-    (A) takes a quarter of the whole rope's weight (the rope is $\int_0^4 \lambda\,dy = 2.72$ kg), which would be right for a uniform rope. (B) uses the rope above the point, 1.74 kg. (D) treats the whole bottom meter as having the bottom's density, 1.0 kg/m.
+    The tension at a point holds up the rope below it. That piece has mass $\int_0^2 (1.0 - 0.060y^2)\,dy = 2.0 - 0.16 = 1.84$ kg, so $T = (1.84)(10) = 18.4$ N.
+    (A) takes half of the whole rope's weight (the rope is $\int_0^4 \lambda\,dy = 2.72$ kg), which would be right for a uniform rope. (B) uses the rope above the point, 0.88 kg. (D) treats the whole bottom 2 m as having the bottom's density, 1.0 kg/m.
 
 - id: apphysc-mech-02-block-on-heavy-rope
   type: mcq
@@ -1312,6 +1313,7 @@
   cedTopics: ["2.4", "2.5"]
   difficulty: 2
   calculation: true
+  group: accel-zero-top-speed
   authors: ["Claude"]
   prompt: |
     A 60 kg passenger stands on a scale in an elevator. Starting from rest at $t = 0$, the elevator's height is $y = 0.4t^2 - \dfrac{t^3}{45}$ (meters, seconds). At what time does the scale first read exactly the passenger's weight, 600 N, and what is the elevator doing then? Use $g = 10$ m/s².
@@ -1566,18 +1568,18 @@
   group: incline-pulley
   authors: ["Claude"]
   prompt: |
-    In the figure, block A (5.0 kg) is on an incline at 37°, tied by a light string over an ideal pulley to block B, which hangs freely. The coefficient of kinetic friction between A and the incline is 0.25. A slides **up** the incline with position $s = 2t + 0.5t^2$ along the slope (meters, seconds). What is the mass of block B? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
+    In the figure, block A (5.0 kg) is on an incline at 37°, tied by a light string over an ideal pulley to block B, which hangs freely. The coefficient of kinetic friction between A and the incline is 0.25. A student pulls straight down on B with a force $F = 9.0t$ (newtons, seconds), and A slides **up** the incline with position $s = 2t + \tfrac16t^3$ along the slope (meters, seconds). What is the mass of block B? Use $g = 10$ m/s². (sin 37° = 0.6, cos 37° = 0.8)
   image: ./images/unit-2/incline-pulley.svg
   imageAlt: "Block A on an incline that rises to the right at 37°. A string runs from A up the slope, parallel to the incline, over a pulley at the top, and down to block B, which hangs beside the vertical side of the incline."
   choices:
-    - { id: a, text: "4.0 kg" }
-    - { id: b, text: "5.0 kg" }
-    - { id: c, text: "4.5 kg" }
-    - { id: d, text: "3.0 kg" }
-  answer: b
+    - { id: a, text: "3.0 kg" }
+    - { id: b, text: "2.0 kg" }
+    - { id: c, text: "6.3 kg" }
+    - { id: d, text: "4.0 kg" }
+  answer: d
   explanation: |
-    $a = d^2s/dt^2 = 1.0$ m/s². For A moving up, gravity's component (30 N) and kinetic friction ($0.25 \times 40 = 10$ N) both point down the slope: $T - 40 = (5.0)(1.0)$, so $T = 45$ N. For B moving down: $m_Bg - T = m_B(1.0)$, so $m_B = 45/9.0 = 5.0$ kg.
-    (A) is the answer for constant velocity, ignoring the acceleration. (C) sets $m_Bg = T$, forgetting that B accelerates too. (D) ignores both friction and the acceleration.
+    $a = d^2s/dt^2 = t$ (in m/s²). For A moving up, gravity's component (30 N) and kinetic friction ($0.25 \times 40 = 10$ N) both point down the slope: $T - 40 = 5.0t$. For B moving down: $m_Bg + F - T = m_Bt$, so $10m_B + 9.0t - (40 + 5.0t) = m_Bt$, or $m_B(10 - t) = 40 - 4.0t = 4.0(10 - t)$. So $m_B = 4.0$ kg, the same at every instant. (At $t = 0$, where $a = 0$, this is just $10m_B = 40$.)
+    (A) leaves out friction, so $T = 30 + 5.0t$. (B) points friction up the slope, so $T = 20 + 5.0t$. (C) uses the speed at $t = 0$, $ds/dt = 2$ m/s, as if it were the acceleration.
 
 - id: apphysc-mech-02-elevator-slowing-cable
   type: mcq
@@ -1690,7 +1692,7 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1732,7 +1734,7 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2031,7 +2033,7 @@
   chapter: 2
   sections: ["2.6"]
   cedTopics: ["2.6", "1.2"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2222,7 +2224,7 @@
   chapter: 2
   sections: ["2.7"]
   cedTopics: ["2.5", "2.7"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   group: push-ramp
   authors: ["Claude"]
@@ -2311,16 +2313,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A block is released from rest at the top of a long ramp at 37°, and it starts to slide. The ramp gets rougher farther down: $\mu_k = 0.25 + 0.05x$, where $x$ is the distance down the ramp in meters. What is the block's greatest speed, and where does it have it? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
+    A block is released from rest at the top of a long ramp at 37°, and it starts to slide. The ramp gets rougher farther down: $\mu_k = 0.25 + 0.020x^2$, where $x$ is the distance down the ramp in meters. What is the block's greatest speed, and where does it have it? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
   choices:
-    - { id: a, text: "6.3 m/s, 20 m down the ramp" }
-    - { id: b, text: "8.9 m/s, 10 m down the ramp" }
-    - { id: c, text: "4.5 m/s, 10 m down the ramp" }
-    - { id: d, text: "6.3 m/s, 10 m down the ramp" }
+    - { id: a, text: "5.2 m/s, 8.7 m down the ramp" }
+    - { id: b, text: "6.3 m/s, 5.0 m down the ramp" }
+    - { id: c, text: "3.7 m/s, 5.0 m down the ramp" }
+    - { id: d, text: "5.2 m/s, 5.0 m down the ramp" }
   answer: d
   explanation: |
-    Along the ramp, $a = g\sin 37° - \mu_kg\cos 37° = 6 - 8(0.25 + 0.05x) = 4 - 0.4x$, which is zero at $x = 10$ m, so that's the fastest point. The acceleration depends on position, so use $a = v\,\dfrac{dv}{dx}$: $\int_0^v v\,dv = \int_0^{10}(4 - 0.4x)\,dx$, giving $\tfrac12v^2 = 40 - 20 = 20$ and $v = 6.3$ m/s. (It stops at $x = 20$ m.)
-    (B) keeps the starting acceleration, 4 m/s², over the first 10 m. (C) drops the $\tfrac12$ in $\tfrac12v^2$. (A) has the right speed at the wrong place: at 20 m the block has stopped.
+    Along the ramp, $a = g\sin 37° - \mu_kg\cos 37° = 6 - 8(0.25 + 0.020x^2) = 4 - 0.16x^2$, which is zero at $x = 5.0$ m, so that's the fastest point. The acceleration depends on position, so use $a = v\,\dfrac{dv}{dx}$: $\int_0^v v\,dv = \int_0^{5}(4 - 0.16x^2)\,dx$, giving $\tfrac12v^2 = 20 - 6.7 = 13.3$ and $v = 5.2$ m/s. (It stops where $4x - 0.053x^3 = 0$, at $x = 8.7$ m.)
+    (B) keeps the starting acceleration, 4 m/s², over the first 5.0 m. (C) drops the $\tfrac12$ in $\tfrac12v^2$. (A) has the right speed at the wrong place: at 8.7 m the block has stopped.
 
 - id: apphysc-mech-02-slide-down-53
   type: mcq
@@ -2328,20 +2330,20 @@
   chapter: 2
   sections: ["2.7"]
   cedTopics: ["2.7"]
-  difficulty: 1
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A video shows a block sliding down a rough incline at 53° from rest, with position $x = 2.5t^2$ along the incline (meters, seconds). What is the coefficient of kinetic friction? Use $g = 10$ m/s² (sin 53° = 0.8, cos 53° = 0.6).
+    A video shows a block sliding down a rough incline at 53° from rest. Air drag on it isn't negligible, and its speed along the incline is $v = 10\left(1 - e^{-t/2}\right)$ (m/s, $t$ in seconds). What is the coefficient of kinetic friction? Use $g = 10$ m/s² (sin 53° = 0.8, cos 53° = 0.6).
   choices:
     - { id: a, text: "0.50" }
-    - { id: b, text: "0.92" }
+    - { id: b, text: "1.3" }
     - { id: c, text: "0.13" }
-    - { id: d, text: "1.3" }
+    - { id: d, text: "0.81" }
   answer: a
   explanation: |
-    $a = d^2x/dt^2 = 5.0$ m/s². Along the incline, $ma = mg\sin 53° - \mu_kmg\cos 53°$: $5.0 = 8.0 - 6.0\mu_k$, so $\mu_k = 0.50$.
-    (B) takes the coefficient 2.5 as the acceleration, forgetting that $\tfrac{d^2}{dt^2}(2.5t^2) = 5$. (C) swaps sine and cosine. (D) ignores the acceleration and balances the forces, $\mu_k = \tan 53° = 1.3$, which would mean the block slides at constant velocity.
+    At release the block isn't moving yet, so there's no drag, and the acceleration is $\dfrac{dv}{dt}\Big|_{t=0} = 5e^{0} = 5.0$ m/s². Along the incline, $ma = mg\sin 53° - \mu_kmg\cos 53°$: $5.0 = 8.0 - 6.0\mu_k$, so $\mu_k = 0.50$. (Later the drag also slows it; the speed levels off at 10 m/s.)
+    (B) assumes friction alone holds the block at its terminal speed, $8.0 = 6.0\mu_k$, but drag does part of that. (C) swaps sine and cosine. (D) uses the average acceleration over the first 2 s, $v(2)/2 = 3.2$ m/s², but drag has already reduced it by then.
 
 - id: apphysc-mech-02-pull-angle-friction-value
   type: mcq
@@ -2457,16 +2459,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A puck slides onto a rough strip at 4.0 m/s at $x = 0$. The strip gets rougher with distance: $\mu_k = 0.050x$, with $x$ in meters. How far does the puck go before it stops? Use $g = 10$ m/s².
+    A puck slides onto a rough strip at 4.0 m/s at $x = 0$. The strip gets rougher with distance: $\mu_k = 0.0375x^2$, with $x$ in meters. How far does the puck go before it stops? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "4.0 m" }
-    - { id: b, text: "8.0 m" }
-    - { id: c, text: "5.7 m" }
-    - { id: d, text: "32 m" }
+    - { id: a, text: "2.8 m" }
+    - { id: b, text: "5.0 m" }
+    - { id: c, text: "4.0 m" }
+    - { id: d, text: "64 m" }
   answer: c
   explanation: |
-    $a = -\mu_kg = -0.5x$, a function of position, so use $a = v\,\dfrac{dv}{dx}$: $\int_4^0 v\,dv = -\int_0^d 0.5x\,dx$, which gives $8 = 0.25d^2$ and $d = \sqrt{32} = 5.7$ m.
-    (B) drops the $\tfrac12$ on the velocity side, $v^2 = 0.25d^2$. (A) drops it on the position side, integrating $0.5x$ to $0.5x^2$. (D) forgets the square root.
+    $a = -\mu_kg = -0.375x^2$, a function of position, so use $a = v\,\dfrac{dv}{dx}$: $\int_4^0 v\,dv = -\int_0^d 0.375x^2\,dx$, which gives $8 = 0.125d^3$, so $d^3 = 64$ and $d = 4.0$ m.
+    (B) drops the $\tfrac12$ on the velocity side, $16 = 0.125d^3$. (A) drops the $\tfrac13$ on the position side, $8 = 0.375d^3$. (D) forgets the cube root.
 
 - id: apphysc-mech-02-sled-time-to-stop
   type: mcq
@@ -2919,7 +2921,7 @@
   chapter: 2
   sections: ["2.9"]
   cedTopics: ["2.9"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3054,18 +3056,18 @@
   cedTopics: ["2.9"]
   difficulty: 2
   authors: ["Claude"]
-  group: drag-falling-derivation
+  group: drag-thrown-up
   prompt: |
-    For an object falling from rest with a resistive force, Newton's second law gives $m\dfrac{dv}{dt} = mg - kv$. Separating the variables and integrating from $v = 0$ at $t = 0$ gives which result?
+    A ball is thrown straight up at speed $v_0$, and air exerts a resistive force $-k\vec v$ on it. Taking up as positive, while the ball rises Newton's second law gives $m\dfrac{dv}{dt} = -mg - kv$. Separating the variables and integrating from $v = v_0$ at $t = 0$ gives which result?
   choices:
-    - { id: a, text: "ln(mg − kv) = −kt/m" }
-    - { id: b, text: "ln(1 − kv/mg) = −kt/m" }
-    - { id: c, text: "ln(1 − kv/mg) = −kt" }
-    - { id: d, text: "v = gt − (kg/2m)t²" }
+    - { id: a, text: "ln(mg + kv) = −kt/m" }
+    - { id: b, text: "ln[(mg + kv)/(mg + kv₀)] = −kt/m" }
+    - { id: c, text: "ln[(mg + kv)/(mg + kv₀)] = −kt" }
+    - { id: d, text: "ln[(mg − kv)/(mg − kv₀)] = −kt/m" }
   answer: b
   explanation: |
-    Separating gives $\dfrac{dv}{g - (k/m)v} = dt$. With $\int\dfrac{dx}{x + a} = \ln(x + a)$ and the substitution $u = g - (k/m)v$, the left side integrates to $-\dfrac mk\ln\big(g - \tfrac kmv\big)$. Over $0 \to v$ and $0 \to t$: $-\dfrac mk\ln\dfrac{g - kv/m}{g} = t$, so $\ln\left(1 - \dfrac{kv}{mg}\right) = -\dfrac{k}{m}t$.
-    (A) leaves out the lower limit $v = 0$, which supplies the $\ln(mg)$ term. (C) loses the factor $m/k$ from the substitution. (D) treats $v$ on the right side as if it were $gt$, which is only true at the very start.
+    Separating gives $\dfrac{dv}{g + (k/m)v} = -dt$. With $\int\dfrac{dx}{x + a} = \ln(x + a)$, the left side integrates to $\dfrac mk\ln\big(g + \tfrac kmv\big)$. Over $v_0 \to v$ and $0 \to t$: $\dfrac mk\ln\dfrac{mg + kv}{mg + kv_0} = -t$, so $\ln\dfrac{mg + kv}{mg + kv_0} = -\dfrac{k}{m}t$.
+    (A) leaves out the lower limit $v = v_0$. (C) loses the factor $m/k$ from the integral. (D) is the result for $m\,dv/dt = -mg + kv$, with the drag pointing up; while the ball rises, drag points down, with gravity.
 
 
 - id: apphysc-mech-02-drag-up-down-time
@@ -3097,6 +3099,7 @@
   cedTopics: ["2.9"]
   difficulty: 3
   calculation: true
+  group: drag-thrown-up
   authors: ["Claude"]
   prompt: |
     A 0.30 kg ball is thrown straight up at 30 m/s. Air exerts a resistive force $-k\vec v$ with $k = 0.10$ kg/s. How long does it take to reach its highest point? Use $g = 10$ m/s².
@@ -3141,16 +3144,16 @@
   authors: ["Claude"]
   group: drag-falling-derivation
   prompt: |
-    An object of mass $m$ falls from rest with a resistive force $-k\vec v$. Its velocity is $v(t) = \dfrac{mg}{k}\left(1 - e^{-kt/m}\right)$. What is its acceleration as a function of time?
+    An object of mass $m$ falls from rest with a resistive force $-k\vec v$. Its velocity is $v(t) = \dfrac{mg}{k}\left(1 - e^{-kt/m}\right)$. Just after release, at what rate is its acceleration changing?
   choices:
-    - { id: a, text: "a(t) = g(1 − e^(−kt/m))" }
-    - { id: b, text: "a(t) = g, constant the whole time" }
-    - { id: c, text: "a(t) = (mg/k) e^(−kt/m)" }
-    - { id: d, text: "a(t) = g e^(−kt/m)" }
-  answer: d
+    - { id: a, text: "0, since the acceleration is g at release" }
+    - { id: b, text: "−k/m" }
+    - { id: c, text: "−gk/m" }
+    - { id: d, text: "+gk/m" }
+  answer: c
   explanation: |
-    $a = \dfrac{dv}{dt} = \dfrac{mg}{k}\cdot\dfrac{k}{m}e^{-kt/m} = g\,e^{-kt/m}$. It starts at $g$ and decays toward zero as the object approaches terminal speed.
-    (A) grows instead of decaying. (B) ignores drag. (C) forgets the factor $k/m$ from the chain rule; its units are m/s, not m/s².
+    $a = \dfrac{dv}{dt} = g\,e^{-kt/m}$, and differentiating again, $\dfrac{da}{dt} = -\dfrac{gk}{m}e^{-kt/m}$, which is $-gk/m$ at $t = 0$. The acceleration starts at $g$ and immediately starts to drop as drag builds up.
+    (A) confuses the value of the acceleration at release with its rate of change. (B) leaves out the factor $g$; its units are s⁻¹, not m/s³. (D) gets the sign wrong: drag grows, so the acceleration shrinks.
 
 
 - id: apphysc-mech-02-faster-than-terminal
@@ -3161,6 +3164,7 @@
   cedTopics: ["2.9"]
   difficulty: 3
   calculation: true
+  group: drag-thrown-down
   authors: ["Claude"]
   prompt: |
     A ball is thrown straight **down** from a balloon at 30 m/s. Air exerts a resistive force $-k\vec v$ on it; its terminal speed is 20 m/s and $m/k = 2.0$ s. What is its speed 2.0 s later?
@@ -3291,7 +3295,7 @@
   chapter: 2
   sections: ["2.10"]
   cedTopics: ["2.10", "1.5"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3682,17 +3686,17 @@
   cedTopics: ["2.2", "2.5", "2.9"]
   difficulty: 3
   calculation: true
+  group: drag-thrown-down
   authors: ["Claude"]
-  group: drag-falling-derivation
   prompt: |
-    A small ball of mass $m$ is released from rest at $t = 0$ high above the ground. Air exerts a resistive force $\vec F_r = -k\vec v$ on it, where $k$ is a positive constant. Take downward as positive.
+    A small ball of mass $m$ is thrown straight down from a high balloon at $t = 0$ with speed $v_0$. Air exerts a resistive force $\vec F_r = -k\vec v$ on it, where $k$ is a positive constant, and $v_0$ is greater than $mg/k$. Take downward as positive.
   parts:
     - label: a
       points: 2
       prompt: Draw a free-body diagram of the ball at a time when it is moving downward. Draw each force as a separate arrow starting on a dot, and label each force.
       scoring:
         - "A downward arrow for the gravitational force (F_g or mg) and an upward arrow for the resistive force (F_r or kv), with no other forces."
-        - "Both arrows start on the dot and are labeled; no components or extra forces such as ma."
+        - "Both arrows start on the dot and are labeled; no components or extra forces such as ma. (Just after the throw the upward arrow is longer, since kv₀ > mg.)"
     - label: b
       points: 1
       prompt: Write a differential equation that relates the ball's velocity $v$ to time $t$.
@@ -3700,39 +3704,34 @@
         - "m dv/dt = mg − kv (or an equivalent form)."
     - label: c
       points: 3
-      prompt: Derive an expression for the ball's velocity $v(t)$ in terms of $m$, $k$, $g$, and $t$.
+      prompt: Derive an expression for the ball's velocity $v(t)$ in terms of $m$, $k$, $g$, $v_0$, and $t$.
       scoring:
-        - "Separates the variables, e.g. dv/(g − kv/m) = dt or dv/(v − mg/k) = −(k/m) dt."
-        - "Integrates with limits that match the initial conditions: v from 0 to v, t from 0 to t."
-        - "v(t) = (mg/k)(1 − e^(−kt/m))."
+        - "Separates the variables, e.g. dv/(v − mg/k) = −(k/m) dt."
+        - "Integrates with limits that match the initial conditions: v from v₀ to v, t from 0 to t."
+        - "v(t) = mg/k + (v₀ − mg/k) e^(−kt/m)."
     - label: d
       points: 1
-      prompt: Derive an expression for the ball's terminal speed $v_T$.
+      prompt: Derive an expression for the speed $v_T$ that the ball approaches, and state whether the ball speeds up or slows down on the way.
       scoring:
-        - "Sets the net force to zero (mg = kv_T), or takes t → ∞ in part (c): v_T = mg/k."
+        - "v_T = mg/k (net force zero, or t → ∞ in part (c)); the ball slows down toward it, because at first the drag kv₀ is larger than the weight."
     - label: e
       points: 2
-      prompt: Sketch the ball's velocity as a function of time from $t = 0$ until long after it reaches terminal speed. Label the terminal speed on the vertical axis and give the slope of the graph at $t = 0$.
+      prompt: Sketch the ball's velocity as a function of time from $t = 0$ until long after it reaches $v_T$. Label $v_0$ and $v_T$ on the vertical axis and give the slope of the graph at $t = 0$.
       scoring:
-        - "A curve starting at the origin, increasing and concave down, approaching a horizontal asymptote labeled mg/k (or v_T) without crossing it."
-        - "The initial slope is labeled g (the tangent at t = 0 has slope g)."
+        - "A curve starting at v₀, decreasing and concave up, approaching a horizontal asymptote labeled mg/k (or v_T) from above without crossing it."
+        - "The initial slope is labeled g − kv₀/m, which is negative."
     - label: f
       points: 1
-      prompt: For $m = 0.20$ kg and $k = 0.10$ kg/s, calculate the time it takes the ball to reach 90% of its terminal speed. Use $g = 10$ m/s².
+      prompt: For $m = 0.20$ kg, $k = 0.10$ kg/s, and $v_0 = 40$ m/s, calculate the time it takes the ball to slow to 25 m/s. Use $g = 10$ m/s².
       scoring:
-        - "0.90 = 1 − e^(−t/2.0 s), so t = (2.0 s) ln 10 = 4.6 s."
+        - "v_T = 20 m/s and m/k = 2.0 s, so 25 = 20 + 20e^(−t/2.0 s), giving t = (2.0 s) ln 4 = 2.8 s."
   explanation: |
-    (a) Only two things act on the ball: Earth (gravity, down) and the air (drag, up, opposite the velocity).
-
+    (a) Only two things act on the ball: Earth (gravity, down) and the air (drag, up, opposite the velocity). Right after the throw the drag is larger than the weight.
     (b) With down as positive, $\sum F = mg - kv = m\,\dfrac{dv}{dt}$.
-
-    (c) Rewrite as $\dfrac{dv}{v - mg/k} = -\dfrac{k}{m}\,dt$ and integrate from $(0, 0)$ to $(t, v)$: $\ln\left(\dfrac{mg/k - v}{mg/k}\right) = -\dfrac{k}{m}t$. Solving, $v(t) = \dfrac{mg}{k}\left(1 - e^{-kt/m}\right)$.
-
-    (d) At terminal speed the acceleration is zero: $mg = kv_T$, so $v_T = mg/k$. The same result comes from letting $t \to \infty$ in (c).
-
-    (e) At $t = 0$ there's no drag, so $dv/dt = g$. The slope then decreases as drag grows, and $v$ approaches $mg/k$.
-
-    (f) $m/k = 2.0$ s and $v_T = 20$ m/s. Setting $1 - e^{-t/2.0} = 0.90$ gives $e^{-t/2.0} = 0.10$, so $t = 2.0\ln 10 = 4.6$ s.
+    (c) Rewrite as $\dfrac{dv}{v - mg/k} = -\dfrac{k}{m}\,dt$ and integrate from $(0, v_0)$ to $(t, v)$: $\ln\left(\dfrac{v - mg/k}{v_0 - mg/k}\right) = -\dfrac{k}{m}t$. Solving, $v(t) = \dfrac{mg}{k} + \left(v_0 - \dfrac{mg}{k}\right)e^{-kt/m}$.
+    (d) The exponential term dies away, so $v \to v_T = mg/k$. Since $v_0 > mg/k$, the net force starts out upward, and the ball slows down toward $v_T$ instead of speeding up to it.
+    (e) At $t = 0$, $\dfrac{dv}{dt} = g - \dfrac{k}{m}v_0 < 0$. The slope gets less negative as the speed drops toward $mg/k$, so the curve flattens out from above.
+    (f) $m/k = 2.0$ s and $v_T = 20$ m/s. Setting $20 + 20e^{-t/2.0} = 25$ gives $e^{-t/2.0} = 0.25$, so $t = 2.0\ln 4 = 2.8$ s.
 
 
 - id: apphysc-mech-02-frq-ramped-push-friction

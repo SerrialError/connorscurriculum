@@ -61,7 +61,7 @@
     failed && query.trim() ? SEARCH_FAILED : !Results && query.trim() ? SEARCH_LOADING : status,
   );
 
-  /** ↓ and ↑ move between the box, "Practice all", the matches' links, and "Show more"; Escape clears the box. */
+  /** ↓ and ↑ move between the box, a link to another class, "Practice all", the matches' links, and "Show more"; Escape clears the box. */
   function onKey(e: KeyboardEvent) {
     if (e.key === 'Escape' && query) {
       e.preventDefault();
@@ -70,7 +70,7 @@
       return;
     }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const stops = [input!, ...(root?.querySelectorAll<HTMLElement>('.practice-all button, a.hit-link, button.more') ?? [])];
+    const stops = [input!, ...(root?.querySelectorAll<HTMLElement>('.elsewhere a, .practice-all button, a.hit-link, button.more') ?? [])];
     const i = stops.indexOf(document.activeElement as HTMLElement);
     if (i < 0 || stops.length < 2) return;
     e.preventDefault();

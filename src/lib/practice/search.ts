@@ -6,9 +6,9 @@
 // TeX typed into the box (\ce{H2O}, Fe^{3+}), possessives ("Atwood's" = "Atwood"), common word
 // endings ("inclined" finds "incline"), and punctuation are all ignored. Words of one or two
 // letters (the "H" in "delta H") only match as whole words. Filler words ("the Atwood
-// machine one") are left out, and the words in a question's id count too ("hess" finds
-// apchem-05-hess-reverse-double). When few questions have every word, those with the rarest of
-// them follow (so "Hess's law" finds the Hess's law questions, though few say "law").
+// machine one") are left out, and the words in a question's id and AP topics count too ("hess"
+// finds apchem-05-hess-reverse-double, "2.5" the questions on topic 2.5). When few questions have
+// every word, those with the rarest of them follow.
 
 /** A choice or an FRQ part: its label ("a") and text. */
 export interface Labeled {
@@ -173,15 +173,16 @@ export interface Searchable {
   prompt: string;
   /** Choices or FRQ parts. */
   extras: string[];
-  /** The id's words ("apchem 05 hess reverse double"). */
-  idWords: string;
+  /** The words of its id and AP topics ("apchem 05 hess reverse double 6.9 hess law"). */
+  tags: string;
 }
 
-export const toSearchable = (e: SearchEntry): Searchable => ({
+/** `topics`: the question's AP topics, as the results show them ("6.9 Hess's Law"). */
+export const toSearchable = (e: SearchEntry, topics: string[] = []): Searchable => ({
   id: e.id,
   prompt: normalize(e.prompt).text,
   extras: (e.choices ?? e.parts ?? []).map((x) => normalize(x.text).text),
-  idWords: normalize(e.id).text,
+  tags: normalize([e.id, ...topics].join(' ')).text,
 });
 
 export interface SearchHit {
@@ -242,7 +243,7 @@ function wordScore(text: string, word: string): number {
 /**
  * The questions matching `query`, best first: id matches, then questions with the whole phrase,
  * then those with the most words at the start of a word, prompt matches counting double (and the
- * id's words least: they only find a question its text doesn't name). Ties keep the index's order
+ * id's and topics' words least: they only find a question its text doesn't name). Ties keep the index's order
  * (by chapter, as the questions are listed). If fewer than FEW questions have every word, those
  * with some of them follow if they have a word longer than SHORT and either a rare one (in fewer
  * than FEW questions, and under 1 in 20: "atwood") or at least half the query's weight, a word
@@ -269,10 +270,10 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
         if (s && !inPrompt) extras.add(i);
         best = Math.max(best, s);
       });
-      const inId = inPrompt || best ? 0 : wordScore(q.idWords, w);
-      if (!inPrompt && !best && !inId) return false;
+      const inTags = inPrompt || best ? 0 : wordScore(q.tags, w);
+      if (!inPrompt && !best && !inTags) return false;
       counts[k]!++;
-      score += inPrompt * 2 + best + inId / 4;
+      score += inPrompt * 2 + best + inTags / 4;
       return true;
     });
     // An id match comes first, its text deciding the order among them.

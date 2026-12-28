@@ -109,7 +109,7 @@ const entries: SearchEntry[] = [
   { id: 'phys-02-003', prompt: 'The friction force is μₖF_N.', choices: L('up', 'down', 'left', 'right') },
   { id: 'chem-09-sg-12', prompt: 'Draw the Lewis structure of SO₂.' },
 ];
-const index = entries.map(toSearchable);
+const index = entries.map((e) => toSearchable(e));
 const ids = (typed: string) => searchQuestions(index, parseQuery(typed)).map((h) => h.id);
 
 describe('searchQuestions', () => {
@@ -229,6 +229,16 @@ describe('searchQuestions', () => {
     // The question that names it in its text comes first.
     expect(searchQuestions(idx, parseQuery('hess')).map((h) => h.id)).toEqual(['chem-05-other', 'chem-05-hess-reverse']);
     expect(searchQuestions(idx, parseQuery('hess reverse'))[0]).toEqual({ id: 'chem-05-hess-reverse', extras: [], byId: false, missing: [] });
+  });
+
+  it('finds a question by its AP topics, after those that name the words', () => {
+    const idx = [
+      toSearchable({ id: 'x-1', prompt: 'Add the two reactions.' }, ["6.9 Hess's Law"]),
+      toSearchable({ id: 'x-2', prompt: "Use Hess's law." }, ['6.8 Enthalpy of Reaction']),
+      toSearchable({ id: 'x-3', prompt: 'Find the mass.' }, ['1.1 Moles and Molar Mass']),
+    ];
+    expect(searchQuestions(idx, parseQuery("Hess's law")).map((h) => h.id)).toEqual(['x-2', 'x-1']);
+    expect(searchQuestions(idx, parseQuery('6.9')).map((h) => h.id)).toEqual(['x-1']);
   });
 
   it('ignores filler words', () => {

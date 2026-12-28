@@ -40,6 +40,8 @@
   let { all, text, query, status = $bindable(), onfound }: Props = $props();
   const { subject, searchIndex, otherClasses, topicTitles, units, laterChapters, terms } = getCourse();
 
+  /** Where a long prompt starts to fade, as a share of its height (12.5rem of 15rem in .hit-prompt). */
+  const FADE_FROM = 12.5 / 15;
   /** Matches shown at first, and added by each "Show more". */
   const PAGE = 10;
   /** The most "Practice all" starts at once. */
@@ -83,7 +85,8 @@
         return res.json() as Promise<SearchEntry[]>;
       })
       .then((entries) => {
-        data = cached = { entries, index: entries.map(toSearchable) };
+        const topics = (id: string) => byId.get(id)?.cedTopics.map((t) => `${t} ${topicTitles.get(t) ?? ''}`) ?? [];
+        data = cached = { entries, index: entries.map((e) => toSearchable(e, topics(e.id))) };
         failed = false;
       })
       .catch(() => {
@@ -101,17 +104,24 @@
     return new Map(visible.map((h) => [h.id, text.get(h.id)]));
   });
 
-  // Load the chapters of shown matches without their text (they show plain text until then).
+  // Load the chapters of shown matches without their text (they show plain text until then), once
+  // typing pauses: each keystroke can change which chapters the shown matches are from.
   $effect(() => {
     const missing = new Set(visible.filter((h) => !fullText.get(h.id)).map((h) => byId.get(h.id)!.chapter));
-    for (const n of missing) text.load(n).then(() => loaded++, () => {});
+    if (!missing.size) return;
+    const wait = setTimeout(() => {
+      for (const n of missing) text.load(n).then(() => loaded++, () => {});
+    }, 300);
+    return () => clearTimeout(wait);
   });
 
-  // Back from a set started here: focus what started it, in view.
+  // Back from a set started here (by Back, Forward, or "← Search"): this list is new, so focus what
+  // started the set, in view. Only once, not again while typing.
+  let restored = false;
   $effect(() => {
-    if (!started || !visible.length || started.query !== searchKey) return;
+    if (restored || !started || !visible.length || started.query !== searchKey) return;
+    restored = true;
     const { target } = started;
-    started = null;
     void tick().then(() => {
       const el = root?.parentElement?.querySelector<HTMLElement>(target === ALL ? '.practice-all button' : `a.hit-link[data-id="${CSS.escape(target)}"]`);
       el?.focus({ preventScroll: true });
@@ -133,11 +143,19 @@
 
   const link = (id: string) => setToQuery({ filters: emptyFilters(), exam: false, seed: null, ids: [id], q: query.trim() });
 
-  /** Rendered text (or the plain text until its chapter loads), with the search's words marked. */
+  /**
+   * Rendered text (or the plain text until its chapter loads), with the search's words marked. A
+   * long prompt fades out (see .hit-prompt); if its first match is in or past the fade, it shows whole.
+   */
   const marked = (html: string | undefined, plain: string, mark = true) => (el: HTMLElement) => {
     if (html === undefined) el.textContent = plain;
     else el.innerHTML = html;
-    if (mark) highlight(el, parsed);
+    if (!mark) return;
+    highlight(el, parsed);
+    el.classList.remove('whole');
+    const first = el.querySelector('mark');
+    const top = el.getBoundingClientRect().top;
+    el.classList.toggle('whole', !!first && el.scrollHeight > el.clientHeight && first.getBoundingClientRect().bottom - top > el.clientHeight * FADE_FROM);
   };
 
   /** The search ignores the filters, and says so. */
@@ -184,7 +202,8 @@
           ? SEARCH_LOADING
           : hits.length === 0
             ? `No questions match ${quoteSearch(query)}. Try fewer or different words.`
-            : found() +
+            : (parsed.id && !hits.some((h) => h.byId) ? `No question's id has “${parsed.id}”. ` : '') +
+              found() +
               (hits.length > visible.length ? ` Showing the best ${visible.length}.` : '');
   });
 </script>
@@ -216,7 +235,7 @@
         {#if units.length > 0}
           <p class="badges hit-topics">
             {#each meta.cedTopics as t (t)}
-              <span class="badge topic">AP exam · {t} {topicTitles.get(t)}</span>
+              <span class="badge topic" {@attach marked(undefined, `AP exam · ${t} ${topicTitles.get(t)}`)}></span>
             {:else}
               <span class="badge not-ap">Class only</span>
             {/each}
@@ -290,6 +309,10 @@
   .hit-prompt {
     max-height: 15rem;
     mask-image: linear-gradient(to bottom, #000 12.5rem, transparent 15rem);
+  }
+  .hit-prompt:global(.whole) {
+    max-height: none;
+    mask-image: none;
   }
   .hit-prompt :global(p) {
     margin: 0 0 0.4rem;

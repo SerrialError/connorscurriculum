@@ -558,29 +558,6 @@
     $m\dfrac{dv}{dt} = -kv$ separates to $\dfrac{dv}{v} = -\dfrac{k}{m}dt$, so $v = v_0e^{-kt/m}$ and $K = K_0e^{-2kt/m}$. One ninth of $K_0$ means $e^{-2kt/m} = \frac{1}{9}$: $t = \dfrac{m\ln9}{2k} = \dfrac{(3.0)(2.20)}{1.2} = 5.5$ s. The answer doesn't depend on the starting speed.
     (A) is when the speed falls to a ninth, $(m/k)\ln 9$; kinetic energy falls twice as fast in the exponent because it goes as $v^2$. (C) sets $e^{-2kt/m} = \frac{1}{3}$, putting the speed ratio into the energy's exponent: $(m/2k)\ln 3 = (2.5)(1.10)$. (D) is $m\cdot 9/(2k)$, using 9 in place of $\ln 9$.
 
-- id: apphysc-mech-03-ke-drag-distance
-  type: mcq
-  subject: apphysc-mech
-  chapter: 3
-  sections: ["3.1"]
-  cedTopics: ["3.1", "2.9"]
-  difficulty: 3
-  calculation: true
-  group: linear-drag-distance
-  authors: ["Claude"]
-  prompt: |
-    A 3.0 kg puck passes a marker at 8.0 m/s on level ice. The only horizontal force on it is a drag force $\vec F = -k\vec v$ with $k = 0.60$ kg/s. How far past the marker is it when its kinetic energy has fallen to one quarter of its value at the marker?
-  choices:
-    - { id: a, text: "40 m" }
-    - { id: b, text: "30 m" }
-    - { id: c, text: "20 m" }
-    - { id: d, text: "3.5 m" }
-  answer: c
-  explanation: |
-    Write the acceleration in terms of position with $a = v\,\dfrac{dv}{dx}$: $mv\dfrac{dv}{dx} = -kv$, so $\dfrac{dv}{dx} = -\dfrac{k}{m} = -0.20$ s⁻¹ and $v = 8.0 - 0.20x$. The speed falls linearly with distance. One quarter of the kinetic energy means half the speed, 4.0 m/s, which happens at $x = 20$ m.
-    (A) is where the puck stops, $mv_0/k$. (B) assumes $K$ falls linearly with distance, losing three quarters of it by three quarters of the stopping distance; that would need a constant force, but the drag weakens as the puck slows. (D) uses an exponential in $x$, $v = v_0e^{-kx/m}$, and solves $v = v_0/2$: $(m/k)\ln 2 = 3.5$ m.
-
-
 # ---------------------------------------------------------------------------
 # 3.2 Work
 # ---------------------------------------------------------------------------
@@ -618,16 +595,16 @@
   group: linear-drag-distance
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg puck slides across level ice at 6.0 m/s. The only horizontal force on it is a drag force $\vec F = -k\vec v$ with $k = 0.50$ kg/s. How much work does the drag force do on the puck over the next 8.0 m?
+    A 4.0 kg puck slides across level ice at 5.0 m/s. The only horizontal force on it is a drag force $\vec F = -k\vec v$ with $k = 0.80$ kg/s. How much work does the drag force do on the puck over the next 10 m?
   choices:
-    - { id: a, text: "−20 J" }
-    - { id: b, text: "−24 J" }
-    - { id: c, text: "−40 J" }
-    - { id: d, text: "−4.0 J" }
+    - { id: a, text: "−32 J" }
+    - { id: b, text: "−40 J" }
+    - { id: c, text: "−64 J" }
+    - { id: d, text: "−8.0 J" }
   answer: a
   explanation: |
-    The drag depends on speed, so first find $v(x)$. With $a = v\,dv/dx$: $mv\dfrac{dv}{dx} = -kv$, so $\dfrac{dv}{dx} = -\dfrac{k}{m} = -0.25$ s⁻¹ and $v = 6.0 - 0.25x$. At 8.0 m the speed is 4.0 m/s. By the work–energy theorem, $W = \frac{1}{2}(2.0)(4.0^2 - 6.0^2) = -20$ J. (Directly: $W = -\int_0^8 k(6.0 - 0.25x)\,dx = -0.50(48 - 8) = -20$ J.)
-    (B) treats the drag as constant at its starting value, $kv_0 = 3.0$ N, over 8.0 m. (C) drops the $\frac{1}{2}$ from the kinetic energy. (D) uses $\frac{1}{2}m(\Delta v)^2$, the square of the change in speed, instead of the change in $\frac{1}{2}mv^2$.
+    The drag depends on speed, so first find $v(x)$. With $a = v\,dv/dx$: $mv\dfrac{dv}{dx} = -kv$, so $\dfrac{dv}{dx} = -\dfrac{k}{m} = -0.20$ s⁻¹ and $v = 5.0 - 0.20x$. At 10 m the speed is 3.0 m/s. By the work–energy theorem, $W = \frac{1}{2}(4.0)(3.0^2 - 5.0^2) = -32$ J. (Directly: $W = -\int_0^{10} k(5.0 - 0.20x)\,dx = -0.80(50 - 10) = -32$ J.)
+    (B) treats the drag as constant at its starting value, $kv_0 = 4.0$ N, over 10 m. (C) drops the $\frac{1}{2}$ from the kinetic energy. (D) uses $\frac{1}{2}m(\Delta v)^2$, the square of the change in speed, instead of the change in $\frac{1}{2}mv^2$.
 
 - id: apphysc-mech-03-work-energy-travel-time
   type: mcq
@@ -649,27 +626,6 @@
   explanation: |
     First find $v(x)$ from the work–energy theorem: $\frac{1}{2}(2.0)v^2 - \frac{1}{2}(2.0)(2.0)^2 = \displaystyle\int_1^x 8x'\,dx' = 4x^2 - 4$, so $v^2 = 4x^2$ and $v = 2x$. Then $dt = dx/v$: $t = \displaystyle\int_1^4 \frac{dx}{2x} = \tfrac{1}{2}\ln 4 = 0.69$ s.
     (A) divides 3.0 m by the average of the end speeds, $(2 + 8)/2 = 5$ m/s; that average only works for constant acceleration. (B) uses the acceleration at $x = 4.0$ m, 16 m/s², for the whole trip. (D) uses the starting acceleration, 4.0 m/s², for the whole trip and solves $3 = 2t + 2t^2$.
-
-- id: apphysc-mech-03-work-chain-off-table
-  type: mcq
-  subject: apphysc-mech
-  chapter: 3
-  sections: ["3.2"]
-  cedTopics: ["3.2"]
-  difficulty: 3
-  calculation: true
-  authors: ["Claude"]
-  prompt: |
-    A uniform 1.0 kg chain, 2.0 m long, lies on a frictionless table with 0.50 m of it hanging over a smooth edge. It is released from rest. Use $g = 10$ m/s². How fast is the chain moving when its last link leaves the table?
-  choices:
-    - { id: a, text: "4.3 m/s" }
-    - { id: b, text: "2.7 m/s" }
-    - { id: c, text: "5.5 m/s" }
-    - { id: d, text: "6.1 m/s" }
-  answer: a
-  explanation: |
-    When a length $x$ hangs, gravity pulls on that part only, with force $(M/L)gx = 5x$ N. As the chain moves another $dx$, that force does work $5x\,dx$, so $W = \displaystyle\int_{0.5}^{2.0} 5x\,dx = 2.5(4.0 - 0.25) = 9.4$ J. The whole 1.0 kg chain moves together, so $\frac{1}{2}(1.0)v^2 = 9.4$ and $v = 4.3$ m/s.
-    (B) keeps the hanging weight at its starting value, 2.5 N, for the whole 1.5 m (3.75 J). (C) uses the full weight, 10 N, for the whole 1.5 m (15 J). (D) drops the $\frac{1}{2}$ from integrating $x$ (18.75 J).
 
 - id: apphysc-mech-03-work-polynomial
   type: mcq
@@ -878,6 +834,7 @@
   cedTopics: ["3.2", "2.8"]
   difficulty: 2
   calculation: true
+  group: nonlinear-spring
   authors: ["Claude"]
   prompt: |
     A stiff rubber cord exerts a restoring force $F(x) = -kx - bx^3$, where $x$ is the stretch, $k = 100$ N/m, and $b = 4000$ N/m³. How much work does it take to stretch the cord slowly from $x = 0$ to $x = 0.10$ m?
@@ -2025,11 +1982,11 @@
     - { id: a, text: "+4.0 N" }
     - { id: b, text: "−0.80 N" }
     - { id: c, text: "−4.0 N" }
-    - { id: d, text: "−2.0 N" }
+    - { id: d, text: "−2.1 N" }
   answer: c
   explanation: |
     $F \approx -\dfrac{\Delta U}{\Delta x} = -\dfrac{4.41 - 3.61}{0.20} = -4.0$ N. $U$ increases with $x$, so the force points toward $-x$.
-    (A) forgets the minus sign. (B) is $-\Delta U$, without dividing by $\Delta x$. (D) divides by 0.40 m instead of the 0.20 m between the two points.
+    (A) forgets the minus sign. (B) is $-\Delta U$, without dividing by $\Delta x$. (D) divides $U$ by $x$ at the upper point, $4.41/2.10$, instead of dividing a change in $U$ by a change in $x$.
 
 - id: apphysc-mech-03-pe-inside-planet
   type: mcq
@@ -2093,7 +2050,7 @@
     $F = -\dfrac{dU}{dx} = -\dfrac{10}{x} = -5.0$ N at $x = 2$ m.
     (B) forgets the minus sign. (C) is $-U(2) = -10\ln 2$, the value of $U$ rather than its slope. (D) treats $\ln x$ as if it were $1/x$: $-\frac{d}{dx}(10/x) = +10/x^2 = +2.5$ N.
 
-- id: apphysc-mech-03-pe-linear-slope
+- id: apphysc-mech-03-pe-quadratic-slope
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -2125,7 +2082,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle moving along the $x$-axis has potential energy $U(x) = x^2e^{-x}$ (joules, meters) for $x \ge 0$. Which describes its equilibrium positions?
+    A particle moving along the $x$-axis has potential energy $U(x) = x^2e^{-x}$ (joules, meters). Which describes its equilibrium positions?
   choices:
     - { id: a, text: "x = 0 is stable and x = 2 m is unstable" }
     - { id: b, text: "x = 0 is unstable and x = 2 m is stable" }
@@ -2144,6 +2101,7 @@
   cedTopics: ["3.3", "2.8"]
   difficulty: 2
   calculation: true
+  group: spring-energy-rate
   authors: ["Claude"]
   prompt: |
     A block on a horizontal spring ($k = 100$ N/m) is at $x = +0.10$ m (stretched) and moving toward $-x$ at 2.0 m/s. At what rate is the spring's potential energy changing at that instant?
@@ -2240,6 +2198,47 @@
     $a = F/m = -\dfrac{1}{m}\dfrac{dU}{dx} = -\dfrac{1}{m}(3x^2 - 6x)$, which is zero at $x = 0$ and $x = 2$ m. Its speed is greatest at $x = 2$ m (the valley) and, if it gets there, smallest at $x = 0$ (the top of the hill), but in both places the acceleration is momentarily zero.
     (A) uses where $U$ is zero. (B) uses the inflection point, where the force is largest in that region. (C) forgets that the peak is also an equilibrium.
 
+- id: apphysc-mech-03-pe-rod-point-mass
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.3"]
+  cedTopics: ["3.3", "2.6"]
+  difficulty: 3
+  authors: ["Claude"]
+  prompt: |
+    A thin uniform rod of mass $M$ and length $L$ lies along the $x$-axis from $x = L$ to $x = 2L$. A particle of mass $m$ sits at the origin. Taking $U = 0$ when the two are infinitely far apart, what is the gravitational potential energy of the rod–particle system?
+  choices:
+    - { id: a, text: "−(GMm/L) ln 2" }
+    - { id: b, text: "−2GMm/(3L)" }
+    - { id: c, text: "−GMm/(2L)" }
+    - { id: d, text: "−GMm/L" }
+  answer: a
+  explanation: |
+    Split the rod into pieces. A piece of length $dx$ at position $x$ has mass $\lambda\,dx$ with $\lambda = M/L$, and it adds $dU = -\dfrac{Gm\lambda\,dx}{x}$. Then $U = -\dfrac{GMm}{L}\displaystyle\int_L^{2L}\frac{dx}{x} = -\dfrac{GMm}{L}\ln 2 \approx -0.69\,\dfrac{GMm}{L}$.
+    (B) treats the rod as a point mass at its center, $1.5L$ away; the near half pulls harder than the far half, so the true value is a little larger in size. (C) puts all of the rod at its far end, $2L$. (D) puts all of it at its near end, $L$.
+
+- id: apphysc-mech-03-pe-rational-escape
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.3"]
+  cedTopics: ["3.3", "3.4"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle moving along the $x$-axis has potential energy $U(x) = \dfrac{4x}{1 + x^2}$ (joules, meters). It sits at rest at its stable equilibrium position. Where is that, and what is the least kinetic energy it must be given to travel off to large positive $x$?
+  choices:
+    - { id: a, text: "x = −1 m; 2.0 J" }
+    - { id: b, text: "x = +1 m; 4.0 J" }
+    - { id: c, text: "x = −1 m; 4.0 J" }
+    - { id: d, text: "x = +1 m; 2.0 J" }
+  answer: c
+  explanation: |
+    With the quotient rule, $\dfrac{dU}{dx} = \dfrac{4(1 + x^2) - 4x(2x)}{(1 + x^2)^2} = \dfrac{4(1 - x^2)}{(1 + x^2)^2}$, which is zero at $x = \pm1$ m. The slope is negative for $x < -1$, positive between $-1$ and $1$, and negative for $x > 1$, so $x = -1$ m is a minimum (stable, $U = -2.0$ J) and $x = +1$ m is a maximum (unstable, $U = +2.0$ J). To reach large positive $x$ the particle must get over the peak at $x = 1$ m, so it needs just over $2.0 - (-2.0) = 4.0$ J. Past the peak, $U$ falls toward 0 and it keeps going.
+    (A) gives it only enough to reach $U = 0$, the value far away. That would carry it off toward $-x$, where $U$ rises steadily to 0, but not over the 2.0 J peak on the $+x$ side. (B) and (D) take the maximum at $x = +1$ m as the stable point; a small push there moves the particle downhill, away from it.
+
 # ---------------------------------------------------------------------------
 # 3.4 Conservation of energy
 # ---------------------------------------------------------------------------
@@ -2250,20 +2249,21 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.3", "3.4"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
+  group: nonlinear-spring
   authors: ["Claude"]
   prompt: |
-    A launcher's spring exerts $F(x) = -kx - \beta x^3$, where $x$ is the compression, $k = 200$ N/m, and $\beta = 2.0\times10^4$ N/m³. It is compressed 0.10 m and launches a 0.10 kg puck across frictionless, level ice. What is the puck's launch speed?
+    A launcher's spring exerts $F(x) = -kx - \beta x^3$, where $x$ is the compression, $k = 200$ N/m, and $\beta = 2.0\times10^4$ N/m³. It launches a 0.10 kg puck across frictionless, level ice. How far must the spring be compressed to launch the puck at 5.5 m/s?
   choices:
-    - { id: a, text: "4.5 m/s" }
-    - { id: b, text: "5.5 m/s" }
-    - { id: c, text: "3.9 m/s" }
-    - { id: d, text: "7.7 m/s" }
+    - { id: a, text: "0.12 m" }
+    - { id: b, text: "0.10 m" }
+    - { id: c, text: "0.081 m" }
+    - { id: d, text: "0.13 m" }
   answer: b
   explanation: |
-    Stored energy: $U = \displaystyle\int_0^{0.10}(200x + 2.0\times10^4x^3)\,dx = 100(0.10)^2 + 5000(0.10)^4 = 1.0 + 0.50 = 1.5$ J. All of it becomes kinetic energy: $\frac{1}{2}(0.10)v^2 = 1.5$, so $v = \sqrt{30} = 5.5$ m/s.
-    (A) leaves out the cubic term (1.0 J). (C) solves $v^2 = U/m$, dropping the 2. (D) treats the cubic term as $\beta x^3 \cdot x$ instead of integrating it, giving 3.0 J.
+    The puck needs $K = \frac{1}{2}(0.10)(5.5)^2 = 1.51$ J. Compressed by $x$, the spring stores $U = \displaystyle\int_0^x(200x' + 2.0\times10^4x'^3)\,dx' = 100x^2 + 5000x^4$. Setting $100x^2 + 5000x^4 = 1.51$ gives a quadratic in $u = x^2$: $5000u^2 + 100u - 1.51 = 0$, so $u = \dfrac{-100 + \sqrt{100^2 + 4(5000)(1.51)}}{2(5000)} = 0.0101$ m² and $x = 0.10$ m.
+    (A) leaves out the cubic term, $100x^2 = 1.51$. (C) treats the cubic term's energy as $\beta x^3\cdot x$ instead of $\beta x^4/4$, solving $100x^2 + 2.0\times10^4x^4 = 1.51$. (D) uses $mv^2$ for the kinetic energy (3.03 J).
 
 - id: apphysc-mech-03-cons-friction-quadratic-mu
   type: mcq
@@ -2425,6 +2425,7 @@
   cedTopics: ["3.4", "3.2"]
   difficulty: 2
   calculation: true
+  group: varying-push-lift
   authors: ["Claude"]
   prompt: |
     A rope lifts a 2.0 kg box straight up from rest on the ground. The rope's tension depends on height as $T(y) = 30 - 5y$ (newtons, $y$ in meters). Use $g = 10$ m/s². What is the box's speed at $y = 2.0$ m?
@@ -2465,7 +2466,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "3.3", "6.6"]
-  difficulty: 3
+  difficulty: 2
   group: inverse-cube-force
   authors: ["Claude"]
   prompt: |
@@ -2509,6 +2510,7 @@
   cedTopics: ["3.4", "3.2"]
   difficulty: 2
   calculation: true
+  group: varying-push-lift
   authors: ["Claude"]
   prompt: |
     A 1.0 kg block starts from rest at the bottom of a frictionless 37° incline. A force directed up the incline pushes it, with magnitude $F(s) = 20 - 4s$ (newtons, $s$ in meters along the incline). Use $g = 10$ m/s². What is the block's speed after it has moved 2.0 m up the incline?
@@ -2570,7 +2572,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "3.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2593,7 +2595,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "2.9"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2724,6 +2726,7 @@
   cedTopics: ["3.4", "3.3"]
   difficulty: 2
   calculation: true
+  group: ke-rate-gravity
   authors: ["Claude"]
   prompt: |
     A 2.0 kg rock is dropped from a cliff, and its height above the ground is $y(t) = 45 - 5t^2$ (meters, seconds). Use $g = 10$ m/s². At what rate is the gravitational potential energy of the rock–Earth system changing at $t = 1.5$ s?
@@ -2745,7 +2748,7 @@
   cedTopics: ["3.4", "2.9"]
   difficulty: 3
   calculation: true
-  group: exp-decay-ke
+  group: linear-drag-distance
   authors: ["Claude"]
   prompt: |
     A 2.0 kg puck slides across level ice at 6.0 m/s. The only horizontal force on it is a drag force $\vec F = -k\vec v$ with $k = 0.50$ kg/s. How far does it slide while its kinetic energy falls to one quarter of its starting value?
@@ -3129,7 +3132,7 @@
   chapter: 3
   sections: ["3.5"]
   cedTopics: ["3.5"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   group: constant-power-car
   authors: ["Claude"]
@@ -3304,6 +3307,7 @@
   cedTopics: ["3.5", "2.8"]
   difficulty: 2
   calculation: true
+  group: spring-energy-rate
   authors: ["Claude"]
   prompt: |
     A block on a horizontal spring ($k = 50$ N/m) moves with $x(t) = 0.10\cos(10t)$ (meters, seconds). What power does the spring deliver to the block at $t = \pi/40$ s?
@@ -3430,7 +3434,7 @@
   chapter: 3
   sections: ["3.5"]
   cedTopics: ["3.5", "2.9"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3458,7 +3462,7 @@
     A 2.0 kg object starts from rest at $t = 0$. The net force on it is $F(t) = 8 - 2t$ (newtons, $t$ in seconds), along its line of motion. At what time between $t = 0$ and $t = 6.0$ s is the power delivered by the net force greatest?
   choices:
     - { id: a, text: "t = 4.0 s, when the speed is greatest" }
-    - { id: b, text: "t = 1.7 s" }
+    - { id: b, text: "t = 1.7 s, when dP/dt = 0" }
     - { id: c, text: "t = 0, when the force is greatest" }
     - { id: d, text: "t = 6.0 s, at the end of the interval" }
   answer: b
@@ -3476,7 +3480,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 3.0 kg object moves along the $x$-axis, and its speed depends on its position as $v(x) = 2e^{x/2}$ (m/s, $x$ in meters). What power does the net force deliver to it at $x = 2.0$ m?
+    A 3.0 kg object moves in the $+x$ direction, and its speed depends on its position as $v(x) = 2e^{x/2}$ (m/s, $x$ in meters). What power does the net force deliver to it at $x = 2.0$ m?
   choices:
     - { id: a, text: "240 W" }
     - { id: b, text: "44 W" }

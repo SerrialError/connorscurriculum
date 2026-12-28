@@ -285,7 +285,7 @@ const L2 = join(LESSONS, '03-work');
   b.push(text(ax + L * c + 6, ay - L * s - 6, '*T* = 40 N', { size: 15, fill: RED }));
   b.push(arrow(ax, ay, ax + L * c, ay, { color: BLUE, width: 2.5, dash: '6 4' }));
   b.push(text(ax + (L * c) / 2, ay + 38, '32 N (does work)', { size: 13, anchor: 'middle', fill: BLUE }));
-  b.push(arrow(ax + L * c, ay, ax + L * c, ay - L * s + 9, { color: GREY, width: 2.5, dash: '6 4' }));
+  b.push(arrow(ax + L * c, ay, ax + L * c, ay - L * s + 15, { color: GREY, width: 2.5, dash: '6 4' }));
   b.push(text(ax + L * c + 8, ay - (L * s) / 2 + 5, '24 N (does none)', { size: 13, fill: GREY }));
   b.push(angleArc(ax, ay, 40, 0, 37));
   b.push(text(ax + 46, ay - 10, '37°', { size: 13, fill: GREY }));

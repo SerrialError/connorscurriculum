@@ -3,8 +3,9 @@
 // built by build.ts searchEntry): each question's prompt, choices, and FRQ parts as plain text,
 // math written out ("H₂O", "Δx = ∫v dt"). Matching is forgiving: case, accents, subscripts and
 // superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H, μ_k = "mu_k"),
-// TeX typed into the box (\ce{H2O}, Fe^{3+}), charges (Cl⁻ = "Cl-", SO₄²⁻ = "SO4 2-"), possessives ("Atwood's" = "Atwood"), common word
-// endings ("inclined" finds "incline"), and punctuation are all ignored. Words of one or two
+// TeX typed into the box (\ce{H2O}, Fe^{3+}), charges (Cl⁻ = "Cl-", SO₄²⁻ = "SO4 2-"), possessives
+// ("Atwood's" = "Atwood"), common word endings ("inclined" finds "incline"), and punctuation are
+// all ignored. Words of one or two
 // letters (the "H" in "delta H") only match as whole words. Filler words ("the Atwood
 // machine one") are left out, and the words in a question's id and AP topics count too ("hess"
 // finds apchem-05-hess-reverse-double, "2.5" the questions on topic 2.5 after those with 2.5 in
@@ -49,11 +50,12 @@ const SUB_LETTER = /[ₐ-ₜᵢ-ᵪ]/;
 const CHARGE: Record<string, string> = { '+': '+', '⁺': '+', '-': '-', '−': '-', '⁻': '-' };
 
 /**
- * Lower case, without accents, subscripts and superscripts as plain digits, a charge ending a formula as "+" or "-" ("Cl⁻" → "cl-"), Greek letters
- * spelled out as words ("ΔH" → "delta h"), a possessive "'s" dropped ("Atwood's" → "atwood"), other
- * apostrophes and `_` `^` dropped ("F_N" → "fn", "H_2O" → "h2o"), and other punctuation as single
- * spaces. A letter after a subscript letter starts a new word ("μₖF_N" → "mu k fn"), but not after a
- * subscript digit ("H₂O" → "h2o") or a TeX one, which may be a whole word ("Z_eff" → "zeff"). A "." or "," between digits stays ("9.8").
+ * Lower case, without accents, subscripts and superscripts as plain digits, a charge ending a
+ * formula as "+" or "-" ("Cl⁻" → "cl-"), Greek letters spelled out as words ("ΔH" → "delta h"), a
+ * possessive "'s" dropped ("Atwood's" → "atwood"), other apostrophes and `_` `^` dropped ("F_N" →
+ * "fn", "H_2O" → "h2o"), and other punctuation as single spaces. A letter after a subscript letter
+ * starts a new word ("μₖF_N" → "mu k fn"), but not after a subscript digit ("H₂O" → "h2o") or a TeX
+ * one, which may be a whole word ("Z_eff" → "zeff"). A "." or "," between digits stays ("9.8").
  */
 export function normalize(s: string): Normalized {
   let text = '';
@@ -135,6 +137,20 @@ export interface Query {
 
 /** The shortest query that searches: one character matches nearly everything. */
 export const MIN_QUERY = 2;
+/**
+ * Words this short count only as whole words: "ma" isn't in "mass", nor "on" in "friction" (and
+ * "delta g" isn't in "delta gas").
+ */
+export const SHORT = 2;
+/** Endings tried off a word that isn't found: "inclined" → "incline", "planes" → "plane". */
+const ENDINGS = ['ing', 'es', 'ed', 's', 'd'];
+/** Fewer complete matches than this, and questions with only the rarest words follow them. */
+const FEW = 10;
+/**
+ * A whole id: class, two-digit chapter, then its name ("apchem-05-hess-reverse-triple"). Its words
+ * are only the name's, since the class and chapter are in every question of that chapter.
+ */
+const WHOLE_ID = /^[a-z]+(?:-[a-z]+)*-\d{2}-([a-z0-9-]+)$/;
 
 /**
  * Words that only pad out a description of a question: dropped unless nothing else is typed. "37
@@ -144,6 +160,9 @@ const FILLER = new Set(['the', 'a', 'an', 'of', 'on', 'in', 'for', 'to', 'one', 
 
 export function parseQuery(typed: string): Query {
   const raw = typed.trim().toLowerCase();
+  // An id pasted with quotes, backticks, or a full stop after it is still an id.
+  const idText = raw.replace(/^[^a-z0-9-]+|[^a-z0-9-]+$/g, '');
+  const id = /^-?[a-z0-9]+(?:-[a-z0-9]+)+-?$/.test(idText) ? idText : null;
   // "\Delta" reads as "delta" once the backslash is dropped; the layout commands go, and so do
   // braces ("Fe^{3+}" → "Fe3+"). A typed "x" between numbers is a times sign ("6.02 x 10^23").
   const tex = raw
@@ -153,7 +172,7 @@ export function parseQuery(typed: string): Query {
     .replace(/\}\s*\{/g, ' ')
     .replace(/[\\$]/g, ' ')
     .replace(/[{}]/g, '');
-  const { text } = normalize(tex);
+  const { text } = normalize((id && WHOLE_ID.exec(id)?.[1]) ?? tex);
   const all = text.split(' ').filter(Boolean);
   const useAll = all.every((w) => FILLER.has(w));
   // A lone letter, or a short one after a Greek letter, is matched together with the word before
@@ -174,9 +193,7 @@ export function parseQuery(typed: string): Query {
   const first = all.findIndex((w) => !FILLER.has(w));
   const last = all.findLastIndex((w) => !FILLER.has(w));
   const phrase = text.length >= MIN_QUERY ? (first < 0 ? text : all.slice(first, last + 1).join(' ')) : '';
-  // An id pasted with quotes, backticks, or a full stop after it is still an id.
-  const id = raw.replace(/^[^a-z0-9-]+|[^a-z0-9-]+$/g, '');
-  return { words: phrase ? [...new Set(words)] : [], phrase, id: /^-?[a-z0-9]+(?:-[a-z0-9]+)+-?$/.test(id) ? id : null };
+  return { words: phrase ? [...new Set(words)] : [], phrase, id };
 }
 
 /** A question's text, normalized once when the index loads. */
@@ -207,12 +224,6 @@ export interface SearchHit {
   missing: string[];
 }
 
-/** Words this short count only as whole words: "ma" isn't in "mass", nor "on" in "friction" (and "delta g" isn't in "delta gas"). */
-const SHORT = 2;
-/** Endings tried off a word that isn't found: "inclined" → "incline", "planes" → "plane". */
-const ENDINGS = ['ing', 'es', 'ed', 's', 'd'];
-/** Fewer complete matches than this, and questions with only the rarest words follow them. */
-const FEW = 10;
 
 /** A typed word, then shorter forms of it (without a common ending), each at least 4 letters. */
 function forms(word: string): string[] {

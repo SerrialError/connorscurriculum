@@ -20,7 +20,7 @@
   import { highlight } from '../../lib/practice/highlight';
   import { DIFFICULTY_LABELS, SEARCH_FAILED, SEARCH_LOADING, TYPE_LABELS, quoteSearch } from '../../lib/practice/labels';
   import type { QuestionText } from '../../lib/practice/question-text';
-  import { MIN_QUERY, parseQuery, searchQuestions, toSearchable } from '../../lib/practice/search';
+  import { MIN_QUERY, SHORT, parseQuery, searchQuestions, toSearchable } from '../../lib/practice/search';
   import type { QuestionMeta } from '../../lib/practice/types';
   import { setToQuery } from '../../lib/practice/url';
   import { plural, truncate } from '../../lib/text';
@@ -202,8 +202,12 @@
         ? SEARCH_FAILED
         : !data
           ? SEARCH_LOADING
+          : missingId && !hits.length
+            ? `No question's id has “${parsed.id}”.`
           : hits.length === 0
-            ? `No questions match ${quoteSearch(query)}. Try fewer or different words.`
+            ? parsed.words.length === 1 && parsed.words[0]!.length <= SHORT
+              ? `No question has the word ${quoteSearch(query)}. Keep typing, or try another word.`
+              : `No questions match ${quoteSearch(query)}. Try fewer or different words.`
             : (missingId ? `No question's id has “${parsed.id}”. ` : '') +
               found() +
               (hits.length > visible.length ? ` Showing the best ${visible.length}.` : '');
@@ -334,6 +338,7 @@
   }
   .hit :global(mark) {
     background: var(--warn-soft);
+    box-shadow: inset 0 -2px var(--warn);
     color: inherit;
     padding: 0 0.1em;
     border-radius: 2px;

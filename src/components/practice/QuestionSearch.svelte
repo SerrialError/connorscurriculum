@@ -86,6 +86,7 @@
     oninput={load}
     onfocus={load}
     placeholder="Words from the question, or its id"
+    aria-describedby="find-status"
     autocomplete="off"
     spellcheck="false"
     enterkeyhint="search"

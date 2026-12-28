@@ -107,6 +107,9 @@ describe('parseQuery', () => {
     // Ions, not ids.
     for (const ion of ['Cl-', 'e-', 'NO3-', '-sg-']) expect(parseQuery(ion).id).toBeNull();
     expect(parseQuery('atwood').id).toBeNull();
+    // A whole id's words are its name's: every question in its class and chapter has the rest.
+    expect(parseQuery('apchem-05-hess-reverse-triple').words).toEqual(['hess', 'reverse', 'triple']);
+    expect(parseQuery('apphysc-mech-02-atwood').words).toEqual(['atwood']);
     expect(parseQuery('ΔH = 5').id).toBeNull();
   });
 });
@@ -247,7 +250,7 @@ describe('searchQuestions', () => {
     expect(ids('phys-02')).toEqual(['phys-02-001', 'phys-02-002', 'phys-02-003']);
     expect(ids('chem 09 sg 12')).toEqual(['chem-09-sg-12']);
     // Only from the start of one of the id's words.
-    expect(ids('em-09-sg-12')).toEqual([]);
+    expect(searchQuestions(index, parseQuery('em-09-sg-12')).some((h) => h.byId)).toBe(false);
   });
 
   it('finds a question by the words in its id', () => {

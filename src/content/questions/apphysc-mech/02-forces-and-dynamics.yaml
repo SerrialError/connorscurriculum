@@ -194,16 +194,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    An 80 kg adult and a 20 kg child stand 10 m apart at rest on frictionless ice, holding the ends of a light rope. Starting at $t = 0$, the adult pulls the rope in hand over hand so that its tension is $T = 4t$ (newtons, seconds). When and where do they meet?
+    A 60 kg adult and a 30 kg child stand 9.0 m apart at rest on frictionless ice, holding the ends of a light rope. Starting at $t = 0$, the adult pulls the rope in hand over hand so that its tension is $T = 5t$ (newtons, seconds). When and where do they meet?
   choices:
-    - { id: a, text: "At 6.2 s, 2.0 m from the adult's start" }
-    - { id: b, text: "At 6.2 s, 5.0 m from the adult's start" }
-    - { id: c, text: "At 6.7 s, at the adult's starting point" }
-    - { id: d, text: "At 8.9 s, 2.0 m from the adult's start" }
+    - { id: a, text: "At 6.0 s, 3.0 m from the adult's start" }
+    - { id: b, text: "At 6.0 s, 4.5 m from the adult's start" }
+    - { id: c, text: "At 6.9 s, at the adult's starting point" }
+    - { id: d, text: "At 8.5 s, 3.0 m from the adult's start" }
   answer: a
   explanation: |
-    The rope pulls each person toward the other with $4t$, so they approach with relative acceleration $4t\left(\tfrac1{20} + \tfrac1{80}\right) = 0.25t$. Integrating twice from rest, the gap closes by $\tfrac{0.25}{6}t^3 = t^3/24$. Setting that to 10 m gives $t^3 = 240$, $t = 6.2$ s. The rope's forces are internal, so the center of mass stays put, $\dfrac{20(10)}{100} = 2.0$ m from the adult: that's where they meet.
-    (B) puts the meeting point halfway, ignoring the masses. (C) holds the adult in place, so only the child moves ($t^3 = 300$). (D) uses a constant 4 N tension.
+    The rope pulls each person toward the other with $5t$, so they approach with relative acceleration $5t\left(\tfrac1{30} + \tfrac1{60}\right) = 0.25t$. Integrating twice from rest, the gap closes by $\tfrac{0.25}{6}t^3 = t^3/24$. Setting that to 9.0 m gives $t^3 = 216$, $t = 6.0$ s. The rope's forces are internal, so the center of mass stays put, $\dfrac{30(9.0)}{90} = 3.0$ m from the adult: that's where they meet.
+    (B) puts the meeting point halfway, ignoring the masses. (C) holds the adult in place, so only the child moves ($t^3 = 324$). (D) uses a constant 5 N tension.
 
 - id: apphysc-mech-02-cm-empty-space
   type: mcq
@@ -338,7 +338,7 @@
   chapter: 2
   sections: ["2.1"]
   cedTopics: ["2.1"]
-  difficulty: 3
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
     A rod lies along the $x$-axis from $x = 0$ to $x = L$. Its linear mass density decreases toward the right end as $\lambda = \lambda_0\left(1 - \dfrac{x}{L}\right)^2$. Where is its center of mass?
@@ -1869,6 +1869,7 @@
   cedTopics: ["2.6"]
   difficulty: 2
   calculation: true
+  group: g-derivative
   authors: ["Claude"]
   prompt: |
     Two asteroids drift apart along the line joining their centers, so their separation is $r(t) = 2.0 \times 10^4\text{ m} + (5.0\text{ m/s})\,t$. At $t = 0$ the gravitational force between them is $2.0 \times 10^{-2}$ N. At what rate is that force changing at $t = 0$?
@@ -3075,7 +3076,7 @@
   answer: b
   explanation: |
     Separating gives $\dfrac{dv}{g + (k/m)v} = -dt$. With $\int\dfrac{dx}{x + a} = \ln(x + a)$, the left side integrates to $\dfrac mk\ln\big(g + \tfrac kmv\big)$. Over $v_0 \to v$ and $0 \to t$: $\dfrac mk\ln\dfrac{mg + kv}{mg + kv_0} = -t$, so $\ln\dfrac{mg + kv}{mg + kv_0} = -\dfrac{k}{m}t$.
-    (A) leaves out the lower limit $v = v_0$. (C) loses the factor $m/k$ from the integral. (D) is the result for $m\,dv/dt = -mg + kv$, with the drag pointing up; while the ball rises, drag points down, with gravity.
+    (A) leaves out the lower limit $v = v_0$. (C) loses the factor $m/k$ from the integral. (D) is the result for $m\,dv/dt = mg - kv$, the falling equation with down as positive; while the ball rises with up positive, gravity and drag both point in the negative direction.
 
 
 - id: apphysc-mech-02-drag-up-down-time
@@ -3704,7 +3705,7 @@
       prompt: Draw a free-body diagram of the ball at a time when it is moving downward. Draw each force as a separate arrow starting on a dot, and label each force.
       scoring:
         - "A downward arrow for the gravitational force (F_g or mg) and an upward arrow for the resistive force (F_r or kv), with no other forces."
-        - "Both arrows start on the dot and are labeled; no components or extra forces such as ma. (Just after the throw the upward arrow is longer, since kv₀ > mg.)"
+        - "Both arrows start on the dot and are labeled; no components or extra forces such as ma. (The upward arrow is longer, since v stays above mg/k, so kv > mg the whole time.)"
     - label: b
       points: 1
       prompt: Write a differential equation that relates the ball's velocity $v$ to time $t$.
@@ -3734,7 +3735,7 @@
       scoring:
         - "v_T = 20 m/s and m/k = 2.0 s, so 25 = 20 + 20e^(−t/2.0 s), giving t = (2.0 s) ln 4 = 2.8 s."
   explanation: |
-    (a) Only two things act on the ball: Earth (gravity, down) and the air (drag, up, opposite the velocity). Right after the throw the drag is larger than the weight.
+    (a) Only two things act on the ball: Earth (gravity, down) and the air (drag, up, opposite the velocity). The drag is larger than the weight the whole time, since the speed stays above $mg/k$.
     (b) With down as positive, $\sum F = mg - kv = m\,\dfrac{dv}{dt}$.
     (c) Rewrite as $\dfrac{dv}{v - mg/k} = -\dfrac{k}{m}\,dt$ and integrate from $(0, v_0)$ to $(t, v)$: $\ln\left(\dfrac{v - mg/k}{v_0 - mg/k}\right) = -\dfrac{k}{m}t$. Solving, $v(t) = \dfrac{mg}{k} + \left(v_0 - \dfrac{mg}{k}\right)e^{-kt/m}$.
     (d) The exponential term dies away, so $v \to v_T = mg/k$. Since $v_0 > mg/k$, the net force starts out upward, and the ball slows down toward $v_T$ instead of speeding up to it.

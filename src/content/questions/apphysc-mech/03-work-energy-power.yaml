@@ -484,14 +484,14 @@
   prompt: |
     A 1.0 kg cart's position is $x(t) = -1.5\cos(2t)$ (m, $t$ in seconds). When does its kinetic energy first reach a maximum after $t = 0$, and what is that maximum?
   choices:
-    - { id: a, text: "At t = 1.6 s, with K = 9.0 J" }
+    - { id: a, text: "At t = 1.6 s, with K = 4.5 J" }
     - { id: b, text: "At t = 0.79 s, with K = 9.0 J" }
     - { id: c, text: "At t = 0.39 s, with K = 2.3 J" }
     - { id: d, text: "At t = 0.79 s, with K = 4.5 J" }
   answer: d
   explanation: |
     $v = dx/dt = 3\sin 2t$ and $a = 6\cos 2t$, so $K = \frac{1}{2}(1.0)(9\sin^2 2t)$, and $dK/dt = mv\,a = (3\sin 2t)(6\cos 2t)$ first vanishes with $v \ne 0$ when $\cos 2t = 0$: $2t = \pi/2$, so $t = \pi/4 = 0.79$ s. Then $|v| = 3$ m/s and $K = 4.5$ J.
-    (A) sets $t = \pi/2$ instead of $2t = \pi/2$ and drops the $\frac{1}{2}$; at 1.6 s, $v = 0$ and $K$ is actually a minimum. (B) drops the $\frac{1}{2}$. (C) sets $2t = \pi/4$ instead of $\pi/2$; there $v = 2.1$ m/s and $K = 2.3$ J, not the peak.
+    (A) has the right maximum but sets $t = \pi/2$ instead of $2t = \pi/2$; at 1.6 s, $v = 0$ and $K$ is actually a minimum. (B) drops the $\frac{1}{2}$. (C) sets $2t = \pi/4$ instead of $\pi/2$; there $v = 2.1$ m/s and $K = 2.3$ J, not the peak.
 
 - id: apphysc-mech-03-ke-time-from-k-of-x
   type: mcq
@@ -522,6 +522,7 @@
   cedTopics: ["3.1", "3.5", "1.4"]
   difficulty: 2
   calculation: true
+  group: rate-from-v-of-t
   authors: ["Claude"]
   prompt: |
     A 3.0 kg cart on a straight track has velocity $v(t) = 3t^2$ (m/s, $t$ in seconds) relative to the ground. A train moves alongside at a constant 4.0 m/s in the same direction. At $t = 1.0$ s, at what rate is the cart's kinetic energy changing as measured by a passenger on the train?
@@ -1829,7 +1830,7 @@
   chapter: 3
   sections: ["3.3"]
   cedTopics: ["3.3"]
-  difficulty: 3
+  difficulty: 2
   authors: ["Claude"]
   group: molecule-potential
   prompt: |
@@ -2294,15 +2295,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle moves along the $x$-axis with potential energy $U(x) = x^3 - 3x^2$ (joules, meters) and no other forces. At which positions is its acceleration zero?
+    A particle moves along the $x$-axis with potential energy $U(x) = x^3 - 6x^2$ (joules, meters) and no other forces. At which positions is its acceleration zero?
   choices:
-    - { id: a, text: "x = 0 and x = 3 m, where U = 0" }
-    - { id: b, text: "x = 1 m only, where U changes concavity" }
-    - { id: c, text: "x = 2 m only, the bottom of the valley" }
-    - { id: d, text: "x = 0 and x = 2 m, the hilltop and the valley" }
+    - { id: a, text: "x = 0 and x = 6 m, where U = 0" }
+    - { id: b, text: "x = 2 m only, where U changes concavity" }
+    - { id: c, text: "x = 4 m only, the bottom of the valley" }
+    - { id: d, text: "x = 0 and x = 4 m, the hilltop and the valley" }
   answer: d
   explanation: |
-    $a = F/m = -\dfrac{1}{m}\dfrac{dU}{dx} = -\dfrac{1}{m}(3x^2 - 6x)$, which is zero at $x = 0$ and $x = 2$ m. Its speed is greatest at $x = 2$ m (the valley) and, if it gets there, smallest at $x = 0$ (the top of the hill), but in both places the acceleration is momentarily zero.
+    $a = F/m = -\dfrac{1}{m}\dfrac{dU}{dx} = -\dfrac{1}{m}(3x^2 - 12x) = -\dfrac{3x(x - 4)}{m}$, which is zero at $x = 0$ and $x = 4$ m. Its speed is greatest at $x = 4$ m (the valley) and, if it gets there, smallest at $x = 0$ (the top of the hill), but in both places the acceleration is momentarily zero.
     (A) uses where $U$ is zero. (B) uses the inflection point, where the force is largest in that region. (C) forgets that the peak is also an equilibrium.
 
 - id: apphysc-mech-03-pe-nonuniform-rope
@@ -2357,7 +2358,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.3", "3.4"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   group: nonlinear-spring
   authors: ["Claude"]
@@ -2924,6 +2925,7 @@
   sections: ["3.4"]
   cedTopics: ["3.4", "6.6"]
   difficulty: 1
+  group: gravity-work-radius
   authors: ["Claude"]
   prompt: |
     Planet X has twice Earth's mass and half Earth's radius. How does the escape speed from Planet X's surface compare with the escape speed from Earth's?

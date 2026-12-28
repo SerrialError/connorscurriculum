@@ -17,8 +17,8 @@ linear in time integrated from rest for a speed (that's the triangle under the $
 impulse), a linear density (a trapezoid), uniform circular motion with $\omega$ given, a linear rate ($F = kx$
 with $dx/dt$ constant), plugging into a given solution, and a small change estimated with a derivative. Use
 quadratic and higher forces, cubics, exponentials, sinusoids, $a(x)$ and $a(v)$, speeds that change around a
-circle, and curved graphs with their equation given. Units 1 and 2 follow this rule: 89 of 96 (93%) and 150
-of 173 (87%). The rest are free-body diagrams, third-law pairs, the shell theorem, the equivalence principle,
+circle, and curved graphs with their equation given. Units 1, 2 and 3 follow this rule: 89 of 96 (93%), 150
+of 173 (87%) and 154 of 165 (93%, every topic at least 87%). The rest are free-body diagrams, third-law pairs, the shell theorem, the equivalence principle,
 conical pendulums and circular orbits, and the like. Aim for at least 85–90% in each
 new unit, and keep plenty of honest `difficulty: 3` questions (multi-step calculus, not long algebra).
 

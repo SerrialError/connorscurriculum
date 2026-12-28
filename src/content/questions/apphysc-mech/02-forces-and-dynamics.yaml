@@ -21,16 +21,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Three carts move along the $x$-axis: a 1 kg cart at $x_1 = 2t^2$, a 2 kg cart at $x_2 = 3 + t$, and a 3 kg cart at $x_3 = 5 - t^2$ (meters, seconds). What is the acceleration of the system's center of mass?
+    Three carts move along the $x$-axis: a 1 kg cart at $x_1 = t^3$, a 2 kg cart at $x_2 = 3 + t$, and a 3 kg cart at $x_3 = 5 - t^2$ (meters, seconds). What is the acceleration of the system's center of mass at $t = 2$ s?
   choices:
-    - { id: a, text: "+0.67 m/s²" }
-    - { id: b, text: "−2.0 m/s²" }
+    - { id: a, text: "+3.3 m/s²" }
+    - { id: b, text: "+6.0 m/s²" }
     - { id: c, text: "0, since forces between the carts cancel" }
-    - { id: d, text: "−0.33 m/s²" }
+    - { id: d, text: "+1.0 m/s²" }
   answer: d
   explanation: |
-    $x_{cm} = \dfrac{1(2t^2) + 2(3 + t) + 3(5 - t^2)}{6} = \dfrac{21 + 2t - t^2}{6}$. Differentiating twice, $a_{cm} = -2/6 = -0.33$ m/s². (So the net external force on the system is $(6\text{ kg})(-0.33) = -2$ N.)
-    (A) averages the three accelerations (4, 0, and −2 m/s²) without weighting them by mass. (B) forgets to divide by the total mass. (C) assumes no external force acts, but the center of mass is accelerating, so one does.
+    $x_{cm} = \dfrac{1(t^3) + 2(3 + t) + 3(5 - t^2)}{6} = \dfrac{t^3 - 3t^2 + 2t + 21}{6}$. Differentiating twice, $a_{cm} = \dfrac{6t - 6}{6} = t - 1$, which is $+1.0$ m/s² at 2 s. (So the net external force on the system is $(6\text{ kg})(1.0) = 6$ N then.)
+    (A) averages the three accelerations at 2 s (12, 0, and −2 m/s²) without weighting them by mass. (B) forgets to divide by the total mass. (C) assumes no external force acts, but the center of mass is accelerating, so one does.
 
 - id: apphysc-mech-02-cm-velocity-from-positions
   type: mcq
@@ -42,16 +42,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg cart has position $x_1 = 3t^2$ and a 3.0 kg cart has position $x_2 = 10 - 2t$ (meters, seconds). What is the velocity of their center of mass at $t = 2$ s?
+    A 2.0 kg cart has position $x_1 = t^3$ and a 3.0 kg cart has position $x_2 = 10 - 2t$ (meters, seconds). What is the velocity of their center of mass at $t = 2$ s?
   choices:
-    - { id: a, text: "1.2 m/s" }
+    - { id: a, text: "0.40 m/s" }
     - { id: b, text: "5.0 m/s" }
     - { id: c, text: "18 m/s" }
     - { id: d, text: "3.6 m/s" }
   answer: d
   explanation: |
-    $v_{cm} = \dfrac{m_1v_1 + m_2v_2}{m_1 + m_2}$ with $v_1 = dx_1/dt = 6t = 12$ m/s and $v_2 = -2$ m/s: $v_{cm} = \dfrac{2(12) + 3(-2)}{5} = 3.6$ m/s.
-    (B) averages the two velocities without weighting by mass. (C) forgets to divide by the total mass. (A) is the center of mass's average velocity from 0 to 2 s, $(8.4 - 6.0)/2$, not its velocity at 2 s.
+    $v_{cm} = \dfrac{m_1v_1 + m_2v_2}{m_1 + m_2}$ with $v_1 = dx_1/dt = 3t^2 = 12$ m/s and $v_2 = -2$ m/s: $v_{cm} = \dfrac{2(12) + 3(-2)}{5} = 3.6$ m/s.
+    (B) averages the two velocities without weighting by mass. (C) forgets to divide by the total mass. (A) is the center of mass's average velocity from 0 to 2 s, $(6.8 - 6.0)/2$, not its velocity at 2 s.
 
 - id: apphysc-mech-02-cm-triangle
   type: mcq
@@ -151,16 +151,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Astronaut A (60 kg) and astronaut B (90 kg) float at rest together in deep space, with their center of mass at $x = 0$. They push off each other. During the push, A's position is $x_A = -0.6t^2$ (meters, seconds). What is B's speed at $t = 0.50$ s?
+    Astronaut A (60 kg) and astronaut B (90 kg) float at rest together in deep space, with their center of mass at $x = 0$. They push off each other. During the push, A's position is $x_A = -0.8t^3$ (meters, seconds). What is B's speed at $t = 0.50$ s?
   choices:
     - { id: a, text: "0.90 m/s" }
     - { id: b, text: "0.60 m/s" }
     - { id: c, text: "0.40 m/s" }
-    - { id: d, text: "0.20 m/s" }
+    - { id: d, text: "0.13 m/s" }
   answer: c
   explanation: |
-    The pushes are internal, so with no external force the center of mass stays at $x = 0$: $60x_A + 90x_B = 0$, which gives $x_B = 0.4t^2$. Then $v_B = dx_B/dt = 0.8t = 0.40$ m/s at 0.50 s (and $v_A = -0.60$ m/s).
-    (B) gives both astronauts the same speed. (A) inverts the mass ratio, giving the heavier astronaut the larger speed. (D) is B's average velocity over the push, $x_B/t$, not its velocity at 0.50 s.
+    The pushes are internal, so with no external force the center of mass stays at $x = 0$: $60x_A + 90x_B = 0$, which gives $x_B = -\tfrac23x_A = \tfrac{1.6}{3}t^3$. Then $v_B = dx_B/dt = 1.6t^2 = 0.40$ m/s at 0.50 s (and $v_A = -2.4t^2 = -0.60$ m/s).
+    (B) gives both astronauts the same speed. (A) inverts the mass ratio, giving the heavier astronaut the larger speed. (D) is B's average velocity over the push so far, $x_B/t$, not its velocity at 0.50 s.
 
 - id: apphysc-mech-02-system-external
   type: mcq
@@ -319,16 +319,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 60 kg person stands at one end of a 140 kg boat floating at rest on still water (ignore the water's resistance). Starting at $t = 0$, she walks along the boat so that her position **relative to the boat** is $x_{\text{rel}} = 2t^2$ (meters, seconds). What is the boat's velocity relative to the water at $t = 1.0$ s?
+    A 60 kg person stands at one end of a 140 kg boat floating at rest on still water (ignore the water's resistance). Starting at $t = 0$, she walks along the boat so that her position **relative to the boat** is $x_{\text{rel}} = t^3$ (meters, seconds). What is the boat's velocity relative to the water at $t = 1.0$ s?
   choices:
-    - { id: a, text: "4.0 m/s, opposite her walking" }
-    - { id: b, text: "1.7 m/s, opposite her walking" }
-    - { id: c, text: "0.60 m/s, opposite her walking" }
-    - { id: d, text: "1.2 m/s, opposite her walking" }
+    - { id: a, text: "3.0 m/s, opposite her walking" }
+    - { id: b, text: "1.3 m/s, opposite her walking" }
+    - { id: c, text: "0.30 m/s, opposite her walking" }
+    - { id: d, text: "0.90 m/s, opposite her walking" }
   answer: d
   explanation: |
-    No external horizontal force acts, so the center of mass stays put. Her position relative to the water is $x_b + x_{\text{rel}}$, so $60(x_b + x_{\text{rel}}) + 140x_b = 0$, giving $x_b = -0.3x_{\text{rel}} = -0.6t^2$. Then $v_b = -1.2t = -1.2$ m/s at 1.0 s.
-    (A) is her velocity relative to the boat. (B) treats that 4.0 m/s as her velocity relative to the water: $60(4.0)/140$. (C) uses her position relative to the boat at 1.0 s, 2 m, in place of a velocity.
+    No external horizontal force acts, so the center of mass stays put. Her position relative to the water is $x_b + x_{\text{rel}}$, so $60(x_b + x_{\text{rel}}) + 140x_b = 0$, giving $x_b = -0.3x_{\text{rel}} = -0.3t^3$. Then $v_b = dx_b/dt = -0.9t^2 = -0.90$ m/s at 1.0 s.
+    (A) is her velocity relative to the boat, $3t^2$. (B) treats that 3.0 m/s as her velocity relative to the water: $60(3.0)/140$. (C) uses her position relative to the boat at 1.0 s, 1 m, in place of a velocity.
 
 - id: apphysc-mech-02-cm-decreasing-density
   type: mcq
@@ -785,7 +785,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 4000 kg truck collides head-on with a 1000 kg car. Take the truck's direction of motion as $+x$. During the 0.10 s collision, the truck's velocity is $v_T = 20 - 50t$ (m/s, $t$ in seconds). The car was moving at $-15$ m/s just before. What is the car's velocity at the end of the collision?
+    A 4000 kg truck collides head-on with a 1000 kg car. Take the truck's direction of motion as $+x$. During the 0.10 s collision, the truck's velocity is $v_T = 20 - 500t^2$ (m/s, $t$ in seconds). The car was moving at $-15$ m/s just before. What is the car's velocity at the end of the collision?
   choices:
     - { id: a, text: "0 m/s" }
     - { id: b, text: "−10 m/s" }
@@ -793,8 +793,8 @@
     - { id: d, text: "+5 m/s" }
   answer: d
   explanation: |
-    The car exerts $m_T\,dv_T/dt = (4000)(-50) = -2.0 \times 10^5$ N on the truck. By Newton's third law the truck exerts $+2.0 \times 10^5$ N on the car, so the car's acceleration is $+200$ m/s². Over 0.10 s its velocity changes by $+20$ m/s, from $-15$ to $+5$ m/s.
-    (B) gives the car a change in velocity as large as the truck's (5 m/s, here added to the car's velocity); equal forces give equal changes only for equal masses. (C) scales the acceleration by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$. (A) assumes the car stops.
+    The car exerts $m_T\,dv_T/dt = (4000)(-1000t) = -4.0 \times 10^6\,t$ N on the truck. By Newton's third law the truck exerts $+4.0 \times 10^6\,t$ N on the car at every instant, so the car's acceleration is $+4000t$ m/s². Integrating over the collision, its velocity changes by $\int_0^{0.10} 4000t\,dt = 2000(0.10)^2 = +20$ m/s, from $-15$ to $+5$ m/s.
+    (B) gives the car a change in velocity as large as the truck's, $500(0.10)^2 = 5$ m/s; equal forces give equal changes only for equal masses. (C) scales the truck's change by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$. (A) assumes the car stops.
 
 - id: apphysc-mech-02-weight-partner
   type: mcq
@@ -1085,7 +1085,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 200 N sign hangs from two cables, each making 30° with the horizontal, one on each side. Workers lower it so its height is $y = 6 - 0.25t^2$ (meters, seconds). What is the tension in each cable while it is being lowered? Use $g = 10$ m/s² (sin 30° = 0.5).
+    A 200 N sign hangs from two cables, each making 30° with the horizontal, one on each side. Workers lower it so its height is $y = 6 - \tfrac{1}{12}t^3$ (meters, seconds). What is the tension in each cable at $t = 1.0$ s? Use $g = 10$ m/s² (sin 30° = 0.5, cos 30° = 0.87).
   choices:
     - { id: a, text: "200 N" }
     - { id: b, text: "210 N" }
@@ -1093,8 +1093,8 @@
     - { id: d, text: "190 N" }
   answer: d
   explanation: |
-    $a = d^2y/dt^2 = -0.5$ m/s², so the sign isn't in equilibrium. The horizontal components cancel by symmetry. Vertically, $2T\sin 30° - mg = ma$: $T = (20)(10 - 0.5) = 190$ N.
-    (A) assumes equilibrium, which would need a constant velocity. (B) gets the sign of the acceleration wrong. (C) uses $\cos 30°$ for the vertical component.
+    $a = d^2y/dt^2 = -\tfrac12t = -0.5$ m/s² at 1.0 s, so the sign isn't in equilibrium. The horizontal components cancel by symmetry. Vertically, $2T\sin 30° - mg = ma$: $T = (20)(10 - 0.5) = 190$ N.
+    (A) assumes equilibrium, which would need a constant velocity. (B) gets the sign of the acceleration wrong. (C) uses $\cos 30°$ for the vertical component, $T = 190/(2 \times 0.87)$.
 
 - id: apphysc-mech-02-lamp-in-accelerating-car
   type: mcq
@@ -1147,7 +1147,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A ball rests on the smooth (frictionless) floor of a bus moving at 20 m/s, 3.0 m behind the bus's front wall. At $t = 0$ the bus starts braking, and its position becomes $x_{\text{bus}} = 20t - 0.75t^2$ (meters, seconds). When does the ball reach the front wall?
+    A ball rests on the smooth (frictionless) floor of a bus moving at 20 m/s, 3.0 m behind the bus's front wall. At $t = 0$ the bus starts braking harder and harder, and its position becomes $x_{\text{bus}} = 20t - 0.375t^3$ (meters, seconds). When does the ball reach the front wall?
   choices:
     - { id: a, text: "2.8 s" }
     - { id: b, text: "2.0 s" }
@@ -1155,8 +1155,8 @@
     - { id: d, text: "Never, since nothing pushes the ball forward" }
   answer: b
   explanation: |
-    With no horizontal force on it, the ball keeps its velocity (Newton's first law): $x_{\text{ball}} = 20t$. Its position relative to the bus is $x_{\text{ball}} - x_{\text{bus}} = 0.75t^2$, which reaches 3.0 m at $t = 2.0$ s. (The bus's deceleration, $d^2x_{\text{bus}}/dt^2 = -1.5$ m/s², is why the gap closes.)
-    (A) uses $\tfrac12(0.75)t^2$, taking 0.75 m/s² as the bus's deceleration; the deceleration is 1.5 m/s², and 0.75 is half of it. (C) divides 3.0 m by 20 m/s, the ball's speed relative to the ground. (D) is right that no force pushes the ball; the bus slows down under it.
+    With no horizontal force on it, the ball keeps its velocity (Newton's first law): $x_{\text{ball}} = 20t$. Its position relative to the bus is $x_{\text{ball}} - x_{\text{bus}} = 0.375t^3$, which reaches 3.0 m when $t^3 = 8$, at $t = 2.0$ s. (The bus's deceleration, $d^2x_{\text{bus}}/dt^2 = -2.25t$, is why the gap closes.)
+    (A) solves $0.375t^2 = 3.0$, the constant-deceleration form, which doesn't match this bus's motion. (C) divides 3.0 m by 20 m/s, the ball's speed relative to the ground. (D) is right that no force pushes the ball; the bus slows down under it.
 
 - id: apphysc-mech-02-crate-constant-push
   type: mcq
@@ -1272,16 +1272,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg puck slides on a horizontal table with position $\vec r(t) = (3t)\,\hat\imath + (0.5t^2)\,\hat\jmath$ (meters, seconds). What is the net force on it?
+    A 2.0 kg puck slides on a horizontal table with position $\vec r(t) = (2t)\,\hat\imath + \left(\tfrac13t^3\right)\hat\jmath$ (meters, seconds). What is the net force on it at $t = 1.5$ s?
   choices:
-    - { id: a, text: "2.0 N in the +y direction only" }
-    - { id: b, text: "6.0 N in +x and 2.0 N in +y" }
-    - { id: c, text: "1.0 N in the +y direction only" }
-    - { id: d, text: "Zero, since it moves at a steady 3 m/s in x" }
+    - { id: a, text: "6.0 N in the +y direction only" }
+    - { id: b, text: "4.0 N in +x and 6.0 N in +y" }
+    - { id: c, text: "3.0 N in the +y direction only" }
+    - { id: d, text: "Zero, since it moves at a steady 2 m/s in x" }
   answer: a
   explanation: |
-    $\vec a = d^2\vec r/dt^2 = 0\,\hat\imath + 1.0\,\hat\jmath$ m/s², so $\vec F_{\text{net}} = m\vec a = 2.0\,\hat\jmath$ N. The forces are balanced along $x$ (constant $v_x$) and unbalanced along $y$, so only $v_y$ changes.
-    (B) multiplies the mass by $v_x$, which isn't a force. (C) is the acceleration, 1.0 m/s², without multiplying by the mass. (D) looks only at the $x$ motion.
+    $\vec a = d^2\vec r/dt^2 = 0\,\hat\imath + (2t)\,\hat\jmath$, which is $3.0\,\hat\jmath$ m/s² at 1.5 s, so $\vec F_{\text{net}} = m\vec a = 6.0\,\hat\jmath$ N. The forces are balanced along $x$ (constant $v_x$) and unbalanced along $y$, so only $v_y$ changes.
+    (B) multiplies the mass by $v_x$, which isn't a force. (C) is the acceleration, 3.0 m/s², without multiplying by the mass. (D) looks only at the $x$ motion.
 
 - id: apphysc-mech-02-constant-speed-varying-friction
   type: mcq
@@ -1289,20 +1289,20 @@
   chapter: 2
   sections: ["2.4"]
   cedTopics: ["2.4", "2.7"]
-  difficulty: 1
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 10 kg sled is pulled horizontally at a constant 2.0 m/s across a surface that gets rougher with distance: $\mu_k = 0.20 + 0.10x$, with $x$ in meters from where it started at $t = 0$. At what rate must the pulling force increase? Use $g = 10$ m/s².
+    A 10 kg sled is pulled horizontally at a constant 2.0 m/s across a surface that gets rougher with distance: $\mu_k = 0.20 + 0.050x^2$, with $x$ in meters from where it started. At what rate must the pulling force be increasing when the sled is at $x = 4.0$ m? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "20 N/s" }
-    - { id: b, text: "10 N/s" }
+    - { id: a, text: "80 N/s" }
+    - { id: b, text: "40 N/s" }
     - { id: c, text: "0 N/s" }
-    - { id: d, text: "0.20 N/s" }
+    - { id: d, text: "0.80 N/s" }
   answer: a
   explanation: |
-    Constant velocity means zero net force, so the pull equals the friction: $F = \mu_kmg = (0.20 + 0.10x)(100)$. With $x = 2.0t$, $F = 20 + 20t$, so $dF/dt = 20$ N/s. (By the chain rule, $\dfrac{dF}{dt} = \dfrac{dF}{dx}\dfrac{dx}{dt} = (10\text{ N/m})(2.0\text{ m/s})$.)
-    (B) leaves out $dx/dt$. (C) assumes constant velocity needs a constant force, but the friction it has to balance keeps growing. (D) leaves out the normal force, $mg$.
+    Constant velocity means zero net force, so the pull equals the friction: $F = \mu_kmg = (0.20 + 0.050x^2)(100) = 20 + 5.0x^2$ N. By the chain rule, $\dfrac{dF}{dt} = \dfrac{dF}{dx}\dfrac{dx}{dt} = (10x)(2.0)$, which is $(40\text{ N/m})(2.0\text{ m/s}) = 80$ N/s at $x = 4.0$ m.
+    (B) is $dF/dx$, leaving out $dx/dt$. (C) assumes constant velocity needs a constant force, but the friction it has to balance keeps growing. (D) leaves out the normal force, $mg$.
 
 - id: apphysc-mech-02-scale-reads-weight
   type: mcq
@@ -1419,21 +1419,21 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5", "2.9"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   group: atwood-2-3
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg block and a 3.0 kg block hang from the ends of a light string over an ideal pulley. The 3.0 kg block hangs in a tank of oil, which exerts a resistive force $-k\vec v$ on it; ignore buoyancy. Long after the blocks are released, what is the tension in the string? Use $g = 10$ m/s².
+    A 2.0 kg block and a 3.0 kg block hang from the ends of a light string over an ideal pulley. The 3.0 kg block hangs in a tank of oil, which exerts a resistive force $-k\vec v$ on it with $k = 2.0$ kg/s; ignore buoyancy. The blocks are released from rest at $t = 0$. What is the tension in the string at $t = 5.0$ s? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "24 N" }
-    - { id: b, text: "20 N" }
-    - { id: c, text: "30 N" }
-    - { id: d, text: "25 N" }
+    - { id: b, text: "20.5 N" }
+    - { id: c, text: "29 N" }
+    - { id: d, text: "20 N" }
   answer: b
   explanation: |
-    The velocity approaches its terminal value exponentially, so long after release the acceleration, $dv/dt$, is essentially zero. For the 2.0 kg block that means $T - (2.0)(10) = 0$: $T = 20$ N. (The oil then supplies the other 10 N on the 3.0 kg block.)
-    (A) is the tension in an Atwood machine with no oil, $2m_1m_2g/(m_1 + m_2)$, which holds only at the moment of release. (C) is the 3.0 kg block's weight. (D) averages the two weights.
+    Along the string, $(5.0)\dfrac{dv}{dt} = (3.0 - 2.0)(10) - 2.0v$. Separating and integrating from rest gives $v = 5.0\left(1 - e^{-0.40t}\right)$, so $a = \dfrac{dv}{dt} = 2.0e^{-0.40t}$, which is $2.0e^{-2} = 0.27$ m/s² at 5.0 s. The 2.0 kg block rises with that acceleration: $T - (2.0)(10) = (2.0)(0.27)$, so $T = 20.5$ N.
+    (A) is the tension at release, when $a = 2.0$ m/s²; the drag grows and the acceleration dies away. (D) assumes the blocks have already reached terminal speed, but $e^{-2}$ isn't zero. (C) writes Newton's second law for the 3.0 kg block without the oil's force, $T = 3.0(10 - 0.27)$.
 
 - id: apphysc-mech-02-incline-pulley-direction
   type: mcq
@@ -1491,45 +1491,46 @@
   cedTopics: ["2.5"]
   difficulty: 2
   calculation: true
-  authors: ["Claude"]
   group: force-time-graph
+  authors: ["Claude"]
   prompt: |
-    The graph shows the net force on a 2.0 kg object that starts from rest. The force always points in the same direction. What is the object's speed at $t = 6$ s?
+    The graph shows the net force on a 2.0 kg object that starts from rest: $F = 6t - t^2$ (newtons, seconds) for $0 \le t \le 6$ s, and zero after that. What is the object's speed at $t = 6$ s?
   image: ./images/unit-2/force-time-graph.svg
-  imageAlt: "Net force versus time from 0 to 7 s. The force rises in a straight line from 0 at t = 0 to 8 N at t = 2 s, stays at 8 N until t = 4 s, falls in a straight line to 0 at t = 6 s, and stays at 0 until t = 7 s."
+  imageAlt: "Net force versus time from 0 to 7 s. From 0 to 6 s the force follows F = 6t − t², a hump that starts at 0, peaks at 9 N at t = 3 s, and returns to 0 at t = 6 s. From 6 s to 7 s the force is 0."
   choices:
-    - { id: a, text: "32 m/s" }
-    - { id: b, text: "16 m/s" }
-    - { id: c, text: "12 m/s" }
-    - { id: d, text: "4 m/s" }
+    - { id: a, text: "36 m/s" }
+    - { id: b, text: "18 m/s" }
+    - { id: c, text: "13.5 m/s" }
+    - { id: d, text: "4.5 m/s" }
   answer: b
   explanation: |
-    The area under the net-force graph divided by the mass is the change in velocity. The area from 0 to 6 s is a trapezoid: $\tfrac12(8)(2) + (8)(2) + \tfrac12(8)(2) = 8 + 16 + 8 = 32$ N·s. So $\Delta v = 32/2.0 = 16$ m/s.
-    (A) forgets to divide by the mass. (C) stops the area at 4 s. (D) is the largest acceleration, $8/2.0$ m/s², not a speed.
+    $m\,\dfrac{dv}{dt} = F$, so $\Delta v = \dfrac1m\int_0^6 (6t - t^2)\,dt = \dfrac{1}{2.0}\Big[3t^2 - \tfrac13t^3\Big]_0^6 = \dfrac{108 - 72}{2.0} = 18$ m/s.
+    (A) forgets to divide by the mass. (C) treats the area under the curve as a triangle, $\tfrac12(6)(9) = 27$ N·s; the parabola bulges above it. (D) is the largest acceleration, $9/2.0$ m/s², not a speed.
 
 
-- id: apphysc-mech-02-force-graph-max-speed
+- id: apphysc-mech-02-force-graph-distance
   type: mcq
   subject: apphysc-mech
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5"]
   difficulty: 2
-  authors: ["Claude"]
+  calculation: true
   group: force-time-graph
+  authors: ["Claude"]
   prompt: |
-    The graph shows the net force on an object that starts from rest. The force always points in the same direction. At what time does the object first reach its greatest speed?
+    The graph shows the net force on a 2.0 kg object that starts from rest at $x = 0$: $F = 6t - t^2$ (newtons, seconds) for $0 \le t \le 6$ s, and zero after that. How far has the object moved at $t = 7$ s?
   image: ./images/unit-2/force-time-graph.svg
-  imageAlt: "Net force versus time from 0 to 7 s. The force rises in a straight line from 0 at t = 0 to 8 N at t = 2 s, stays at 8 N until t = 4 s, falls in a straight line to 0 at t = 6 s, and stays at 0 until t = 7 s."
+  imageAlt: "Net force versus time from 0 to 7 s. From 0 to 6 s the force follows F = 6t − t², a hump that starts at 0, peaks at 9 N at t = 3 s, and returns to 0 at t = 6 s. From 6 s to 7 s the force is 0."
   choices:
-    - { id: a, text: "t = 2 s, when the force first reaches its maximum" }
-    - { id: b, text: "t = 3 s, halfway through the constant force" }
-    - { id: c, text: "t = 4 s, when the force starts to decrease" }
-    - { id: d, text: "t = 6 s, when the force drops to zero" }
-  answer: d
+    - { id: a, text: "63 m" }
+    - { id: b, text: "126 m" }
+    - { id: c, text: "72 m" }
+    - { id: d, text: "144 m" }
+  answer: c
   explanation: |
-    As long as the net force points forward, the object keeps speeding up, even while the force is decreasing. It stops speeding up only when the force reaches zero at 6 s, and then it keeps that speed.
-    (A), (B), and (C) confuse the largest force (largest acceleration) with the largest speed.
+    For $0 \le t \le 6$ s, $a = 3t - \tfrac12t^2$, so $v = \tfrac32t^2 - \tfrac16t^3$ and $x = \tfrac12t^3 - \tfrac1{24}t^4$. At 6 s, $v = 54 - 36 = 18$ m/s and $x = 108 - 54 = 54$ m. After that the net force is zero, so it coasts at 18 m/s for 1 s: $x(7) = 54 + 18 = 72$ m.
+    (A) uses the average of the starting and final speeds, 9 m/s, for 7 s, which works only for a constant acceleration. (B) uses the final speed, 18 m/s, for the whole 7 s. (D) forgets to divide by the mass, which doubles every speed and distance.
 
 
 - id: apphysc-mech-02-force-polynomial
@@ -1855,7 +1856,7 @@
 # 2.6 Gravitational force
 # ---------------------------------------------------------------------------
 
-- id: apphysc-mech-02-gravity-double-distance
+- id: apphysc-mech-02-gravity-force-rate
   type: mcq
   subject: apphysc-mech
   chapter: 2
@@ -1865,16 +1866,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Two spheres attract each other with a gravitational force $F$ when their centers are a distance $r$ apart. Using $dF/dr$, by about what percent does the force change if the distance increases by 1%?
+    Two asteroids drift apart along the line joining their centers, so their separation is $r(t) = 2.0 \times 10^4\text{ m} + (5.0\text{ m/s})\,t$. At $t = 0$ the gravitational force between them is $2.0 \times 10^{-2}$ N. At what rate is that force changing at $t = 0$?
   choices:
-    - { id: a, text: "It decreases by about 1%" }
-    - { id: b, text: "It decreases by about 2%" }
-    - { id: c, text: "It decreases by about 4%" }
-    - { id: d, text: "It decreases by about 0.5%" }
+    - { id: a, text: "−5.0 × 10⁻⁶ N/s" }
+    - { id: b, text: "−1.0 × 10⁻⁵ N/s" }
+    - { id: c, text: "−2.0 × 10⁻⁶ N/s" }
+    - { id: d, text: "+1.0 × 10⁻⁵ N/s" }
   answer: b
   explanation: |
-    $F = Gm_1m_2r^{-2}$, so $\dfrac{dF}{dr} = -2Gm_1m_2r^{-3} = -\dfrac{2F}{r}$. For a small change, $\dfrac{\Delta F}{F} \approx -2\dfrac{\Delta r}{r} = -2(1\%) = -2\%$. (Exactly, $1/1.01^2 = 0.980$.)
-    (A) treats the force as proportional to $1/r$. (C) squares the 2. (D) uses $\tfrac12$ instead of 2, as for a square root.
+    $F = Gm_1m_2r^{-2}$, so $\dfrac{dF}{dr} = -2Gm_1m_2r^{-3} = -\dfrac{2F}{r}$. By the chain rule, $\dfrac{dF}{dt} = \dfrac{dF}{dr}\dfrac{dr}{dt} = -\dfrac{2(2.0 \times 10^{-2})}{2.0 \times 10^4}(5.0) = -1.0 \times 10^{-5}$ N/s.
+    (A) treats the force as proportional to $1/r$, so $dF/dr = -F/r$. (C) is $dF/dr$ in N/m, leaving out $dr/dt$. (D) gets the sign wrong: the force weakens as the asteroids separate.
 
 - id: apphysc-mech-02-g-three-radii
   type: mcq
@@ -2545,15 +2546,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Springs with constants 300 N/m and 600 N/m are connected end to end (in series). One end is fixed, and the free end is pulled slowly so that it moves at a steady 0.050 m/s. At what rate does the force on the free end increase?
+    Springs with constants 300 N/m and 600 N/m are connected end to end (in series). One end is fixed, and the free end is pulled slowly so that the total stretch is $x = 0.025t^2$ (meters, seconds). At what rate is the force on the free end increasing at $t = 2.0$ s?
   choices:
-    - { id: a, text: "15 N/s" }
-    - { id: b, text: "45 N/s" }
-    - { id: c, text: "22.5 N/s" }
-    - { id: d, text: "10 N/s" }
+    - { id: a, text: "30 N/s" }
+    - { id: b, text: "90 N/s" }
+    - { id: c, text: "45 N/s" }
+    - { id: d, text: "20 N/s" }
   answer: d
   explanation: |
-    In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{300} + \dfrac1{600} = \dfrac1{200}$, so $k_{\text{eq}} = 200$ N/m and $F = k_{\text{eq}}x$. With the total stretch growing at $dx/dt = 0.050$ m/s, $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 10$ N/s.
+    In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{300} + \dfrac1{600} = \dfrac1{200}$, so $k_{\text{eq}} = 200$ N/m and $F = k_{\text{eq}}x$. Then $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 200(0.050t)$, which is 20 N/s at 2.0 s.
     (B) uses the parallel combination, 900 N/m. (C) averages the two constants. (A) uses the 300 N/m spring alone; the series pair is softer than either spring.
 
 - id: apphysc-mech-02-parallel-300-600
@@ -2566,7 +2567,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A bucket hangs from a bar supported by two springs side by side (in parallel), with constants 300 N/m and 600 N/m. Water pours into the bucket at a steady 0.36 kg/s, slowly enough that the bucket stays in equilibrium. How fast does the bucket move down? Use $g = 10$ m/s².
+    A bucket hangs from a bar supported by two springs side by side (in parallel), with constants 300 N/m and 600 N/m. Water pours in faster and faster: the mass of water in the bucket is $0.060t^2$ (kilograms, seconds). The bucket fills slowly enough that it stays in equilibrium. How fast is the bucket moving down at $t = 3.0$ s? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "12 mm/s" }
     - { id: b, text: "18 mm/s" }
@@ -2574,7 +2575,7 @@
     - { id: d, text: "8.0 mm/s" }
   answer: c
   explanation: |
-    In parallel, $k_{\text{eq}} = 300 + 600 = 900$ N/m. In equilibrium $k_{\text{eq}}x = mg$, so $\dfrac{dx}{dt} = \dfrac{g}{k_{\text{eq}}}\dfrac{dm}{dt} = \dfrac{(10)(0.36)}{900} = 0.0040$ m/s.
+    In parallel, $k_{\text{eq}} = 300 + 600 = 900$ N/m. In equilibrium $k_{\text{eq}}x = mg$, so $\dfrac{dx}{dt} = \dfrac{g}{k_{\text{eq}}}\dfrac{dm}{dt}$. Here $\dfrac{dm}{dt} = 0.12t = 0.36$ kg/s at 3.0 s, so $\dfrac{dx}{dt} = \dfrac{(10)(0.36)}{900} = 0.0040$ m/s.
     (B) uses the series combination, 200 N/m. (A) uses the 300 N/m spring alone. (D) uses the average, 450 N/m.
 
 - id: apphysc-mech-02-graph-ab-series
@@ -2587,7 +2588,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    The graph shows the force needed to stretch two ideal springs, A and B. The springs are connected end to end (in series), with one end fixed. The free end is pulled slowly, so the total stretch grows at 0.050 m/s. At what rate does the tension increase?
+    The graph shows the force needed to stretch two ideal springs, A and B. The springs are connected end to end (in series), with one end fixed. The free end is pulled so that the total stretch is $x = 0.050t^2$ (meters, seconds). At what rate is the tension increasing at $t = 0.50$ s?
   image: ./images/unit-2/spring-graphs-ab.svg
   imageAlt: "Force versus stretch for springs A and B, both straight lines through the origin. Line A reaches 20 N at a stretch of 0.5 m. Line B reaches 5 N at 0.5 m."
   choices:
@@ -2597,7 +2598,7 @@
     - { id: d, text: "0.50 N/s" }
   answer: c
   explanation: |
-    Each spring constant is the slope of its line, $k = dF/dx$: $k_A = 20/0.5 = 40$ N/m and $k_B = 5/0.5 = 10$ N/m. In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{40} + \dfrac1{10}$, so $k_{\text{eq}} = 8$ N/m, and $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 8(0.050) = 0.40$ N/s.
+    Each spring constant is the slope of its line, $k = dF/dx$: $k_A = 20/0.5 = 40$ N/m and $k_B = 5/0.5 = 10$ N/m. In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{40} + \dfrac1{10}$, so $k_{\text{eq}} = 8$ N/m. The stretch grows at $dx/dt = 0.10t = 0.050$ m/s at 0.50 s, so $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 8(0.050) = 0.40$ N/s.
     (A) uses the parallel combination, 50 N/m. (B) averages the constants. (D) uses spring B alone; in series the pair is softer than the softer spring.
 
 - id: apphysc-mech-02-nonideal-spring-stiffness
@@ -2731,20 +2732,20 @@
   chapter: 2
   sections: ["2.8"]
   cedTopics: ["2.7", "2.8"]
-  difficulty: 1
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 4.0 kg block rests on a rough floor ($\mu_s = 0.50$), attached to a horizontal spring ($k = 200$ N/m) at its relaxed length. Starting at $t = 0$, the spring's free end is pulled away from the block at a steady 0.10 m/s. When does the block start to slide? Use $g = 10$ m/s².
+    A 4.0 kg block rests on a rough floor ($\mu_s = 0.50$), attached to a horizontal spring ($k = 200$ N/m) at its relaxed length. Starting at $t = 0$, the spring's free end is pulled away from the block with a velocity that grows, $v = 0.20t$ (m/s, $t$ in seconds). When does the block start to slide? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "1.0 s" }
-    - { id: b, text: "0.10 s" }
-    - { id: c, text: "2.0 s" }
-    - { id: d, text: "Never, since the spring stretches instead" }
+    - { id: b, text: "0.32 s" }
+    - { id: c, text: "1.4 s" }
+    - { id: d, text: "0.71 s" }
   answer: a
   explanation: |
-    While the block is still, the stretch is $x = 0.10t$, so the spring force is $kx = 20t$ N, growing at $k\,dx/dt = 20$ N/s. It reaches the maximum static friction, $\mu_smg = 20$ N, at $t = 1.0$ s.
-    (B) leaves $g$ out of the friction, using $\mu_sm = 2$. (C) waits for the spring force to reach the block's weight, 40 N, instead of $\mu_s$ times it. (D) forgets that the spring force keeps growing as the stretch does.
+    While the block is still, the stretch is how far the free end has moved, $x = \int_0^t 0.20t'\,dt' = 0.10t^2$, so the spring force is $kx = 20t^2$ N. It reaches the maximum static friction, $\mu_smg = 20$ N, at $t = 1.0$ s.
+    (B) leaves $g$ out of the friction, using $\mu_sm = 2$. (C) waits for the spring force to reach the block's weight, 40 N, instead of $\mu_s$ times it. (D) takes the stretch as $vt = 0.20t^2$, which treats the final velocity as if it had lasted the whole time.
 
 - id: apphysc-mech-02-hand-moves-spring-block
   type: mcq
@@ -2756,15 +2757,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg block on a frictionless table is attached to a horizontal spring ($k = 50$ N/m) that is relaxed when the block is at $x = 0$. A hand pulls the block so that $x = 0.10t^2$ (meters, seconds). What force does the hand exert at $t = 2.0$ s?
+    A 2.0 kg block on a frictionless table is attached to a horizontal spring ($k = 50$ N/m) that is relaxed when the block is at $x = 0$. A hand pulls the block so that $x = 0.050t^3$ (meters, seconds). What force does the hand exert at $t = 2.0$ s?
   choices:
-    - { id: a, text: "20.4 N" }
+    - { id: a, text: "21.2 N" }
     - { id: b, text: "20 N" }
-    - { id: c, text: "0.40 N" }
-    - { id: d, text: "19.6 N" }
+    - { id: c, text: "1.2 N" }
+    - { id: d, text: "18.8 N" }
   answer: a
   explanation: |
-    At 2.0 s, $x = 0.40$ m, so the spring pulls back with $kx = 20$ N, and $a = d^2x/dt^2 = 0.20$ m/s². Newton's second law: $F_{\text{hand}} - 20 = (2.0)(0.20)$, so $F_{\text{hand}} = 20.4$ N.
+    At 2.0 s, $x = 0.40$ m, so the spring pulls back with $kx = 20$ N, and $a = d^2x/dt^2 = 0.30t = 0.60$ m/s². Newton's second law: $F_{\text{hand}} - 20 = (2.0)(0.60)$, so $F_{\text{hand}} = 21.2$ N.
     (B) ignores the block's acceleration. (C) ignores the spring. (D) subtracts $ma$ instead of adding it.
 
 - id: apphysc-mech-02-series-bucket-filling
@@ -2777,7 +2778,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A bucket hangs from two light springs connected end to end (in series). The upper spring, $k_1 = 300$ N/m, is attached to the ceiling, and the lower spring, $k_2 = 600$ N/m, holds the bucket. Sand pours into the bucket at a steady 0.30 kg/s, slowly enough that the bucket's acceleration and the sand's impact are negligible. How fast are the bucket and the point where the springs join moving downward? Use $g = 10$ m/s².
+    A bucket hangs from two light springs connected end to end (in series). The upper spring, $k_1 = 300$ N/m, is attached to the ceiling, and the lower spring, $k_2 = 600$ N/m, holds the bucket. Sand pours in faster and faster: the mass of sand in the bucket is $0.050t^2$ (kilograms, seconds), and it fills slowly enough that the bucket's acceleration and the sand's impact are negligible. At $t = 3.0$ s, how fast are the bucket and the point where the springs join moving downward? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "Bucket 1.5 cm/s; junction 0.50 cm/s" }
     - { id: b, text: "Bucket 0.33 cm/s; junction 1.0 cm/s" }
@@ -2785,7 +2786,7 @@
     - { id: d, text: "Bucket 1.5 cm/s; junction 0.75 cm/s" }
   answer: c
   explanation: |
-    Light springs in series carry the same force, here the weight $mg$ of the bucket and sand. The upper spring stretches $x_1 = mg/k_1$, and the junction moves down by that much, so it moves at $\dfrac{dx_1}{dt} = \dfrac{g}{k_1}\dfrac{dm}{dt} = \dfrac{(10)(0.30)}{300} = 0.010$ m/s. The bucket moves down by both stretches, $mg\left(\dfrac1{k_1} + \dfrac1{k_2}\right) = \dfrac{mg}{200\text{ N/m}}$, so it moves at $\dfrac{(10)(0.30)}{200} = 0.015$ m/s.
+    The sand arrives at $\dfrac{dm}{dt} = 0.10t = 0.30$ kg/s at 3.0 s. Light springs in series carry the same force, here the weight $mg$ of the bucket and sand. The upper spring stretches $x_1 = mg/k_1$, and the junction moves down by that much, so it moves at $\dfrac{dx_1}{dt} = \dfrac{g}{k_1}\dfrac{dm}{dt} = \dfrac{(10)(0.30)}{300} = 0.010$ m/s. The bucket moves down by both stretches, $mg\left(\dfrac1{k_1} + \dfrac1{k_2}\right) = \dfrac{mg}{200\text{ N/m}}$, so it moves at $\dfrac{(10)(0.30)}{200} = 0.015$ m/s.
     (A) uses the lower spring's constant for the junction. (B) adds the spring constants as if the springs were in parallel ($k = 900$ N/m) for the bucket. (D) puts the junction halfway down, which is only true for identical springs.
 
 - id: apphysc-mech-02-spring-on-cart
@@ -2892,21 +2893,22 @@
   sections: ["2.9"]
   cedTopics: ["2.9"]
   difficulty: 2
+  calculation: true
   group: drag-velocity-graph
   authors: ["Claude"]
   prompt: |
-    The graph shows the velocity of an object dropped from rest with a resistive force $-k\vec v$; its terminal speed is 20 m/s. The tangent line to the curve at P ($t = 0$) is extended until it reaches the dashed line at 20 m/s. At what time does it get there? Use $g = 10$ m/s².
+    The graph shows the velocity of an object dropped from rest with a resistive force $-k\vec v$: $v = 20\left(1 - e^{-t/2}\right)$ (m/s, $t$ in seconds), with a terminal speed of 20 m/s. The tangent line to the curve at Q ($t = 2.0$ s) is extended until it reaches the dashed line at 20 m/s. At what time does it get there?
   image: ./images/unit-2/drag-velocity-graph.svg
   imageAlt: "Velocity versus time from 0 to 10 s. The velocity starts at 0 at point P (t = 0), rises steeply at first, passes point Q at t = 2 s, and levels off toward a dashed horizontal line at 20 m/s, nearly reaching it at point R (t = 8 s)."
   choices:
-    - { id: a, text: "2.0 s" }
+    - { id: a, text: "2.7 s" }
     - { id: b, text: "8.0 s" }
     - { id: c, text: "Never, since the curve never reaches 20 m/s" }
-    - { id: d, text: "1.4 s" }
-  answer: a
+    - { id: d, text: "4.0 s" }
+  answer: d
   explanation: |
-    At release $v = 0$, so there's no drag yet and the slope of the graph is $dv/dt = g = 10$ m/s². A line from the origin with that slope reaches 20 m/s at $t = 20/10 = 2.0$ s. That time is the time constant, $\tau = m/k = v_T/g$.
-    (B) is point R, where the curve itself is close to 20 m/s. (C) confuses the tangent line, which keeps its slope, with the curve, which bends over. (D) is when the speed reaches half its terminal value, $\tau\ln 2$.
+    At Q, $v(2) = 20(1 - e^{-1}) = 12.6$ m/s and the slope is $\dfrac{dv}{dt} = 10e^{-t/2} = 10e^{-1} = 3.7$ m/s². The tangent line has to climb $20 - 12.6 = 7.4$ m/s, which takes $7.4/3.7 = 2.0$ s, so it reaches 20 m/s at $t = 4.0$ s. (From any point, the tangent reaches $v_T$ one time constant, $m/k = 2.0$ s, later, because the slope is always $(v_T - v)/\tau$.)
+    (A) uses the slope at P, $g = 10$ m/s², instead of the slope at Q. (B) is point R, where the curve itself is close to 20 m/s. (C) confuses the tangent line, which keeps its slope, with the curve, which bends over.
 
 - id: apphysc-mech-02-double-mass-terminal
   type: mcq
@@ -3025,18 +3027,19 @@
   sections: ["2.9"]
   cedTopics: ["2.9"]
   difficulty: 2
-  authors: ["Claude"]
   group: drag-falling-derivation
+  authors: ["Claude"]
   prompt: |
     An object of mass $m$ falls from rest with a resistive force $-k\vec v$, so that $v(t) = v_T\left(1 - e^{-kt/m}\right)$. What is true at the time $t = m/k$?
   choices:
-    - { id: a, text: "The object has reached its terminal speed exactly." }
-    - { id: b, text: "The object's speed is half its terminal speed." }
-    - { id: c, text: "The object's speed is about 63% of its terminal speed." }
-    - { id: d, text: "The net force on the object has just become zero." }
+    - { id: a, text: "Its acceleration is zero, since it has reached terminal speed" }
+    - { id: b, text: "Its acceleration is g/2, and its speed is half its terminal speed" }
+    - { id: c, text: "Its acceleration is about 0.37g, and its speed about 0.63v_T" }
+    - { id: d, text: "Its acceleration is about 0.63g, and its speed about 0.63v_T" }
   answer: c
   explanation: |
-    At $t = m/k$, $v = v_T(1 - e^{-1}) = 0.63\,v_T$. The terminal speed is approached but never reached in finite time, so (A) and (D) are wrong. Half the terminal speed (B) comes earlier, at $t = (m/k)\ln 2 \approx 0.69\,m/k$.
+    At $t = m/k$, $v = v_T(1 - e^{-1}) = 0.63\,v_T$. Differentiating, $a = \dfrac{dv}{dt} = v_T\dfrac{k}{m}e^{-kt/m} = g\,e^{-kt/m}$ (since $v_T = mg/k$), which is $g\,e^{-1} = 0.37g$ then. The two fractions add to 1 because $a/g = 1 - v/v_T$.
+    (A) is wrong because the terminal speed is approached but never reached in finite time. (B) is the halfway point, which comes earlier, at $t = (m/k)\ln 2$. (D) gives the acceleration the same fraction as the speed instead of differentiating $v(t)$.
 
 
 - id: apphysc-mech-02-separate-variables
@@ -3267,16 +3270,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A car starts from rest on a circular track of radius 64 m. The distance it has traveled along the track is $s = 4t^2$ (meters, seconds). What is its centripetal acceleration at $t = 2.0$ s?
+    A car starts from rest on a circular track of radius 36 m. The distance it has traveled along the track is $s = t^3$ (meters, seconds). What is its centripetal acceleration at $t = 2.0$ s?
   choices:
-    - { id: a, text: "8.9 m/s²" }
-    - { id: b, text: "8.0 m/s²" }
-    - { id: c, text: "1.0 m/s²" }
+    - { id: a, text: "0.33 m/s²" }
+    - { id: b, text: "12 m/s²" }
+    - { id: c, text: "0.44 m/s²" }
     - { id: d, text: "4.0 m/s²" }
   answer: d
   explanation: |
-    The speed is $v = ds/dt = 8t = 16$ m/s at 2.0 s, so $a_c = v^2/r = 256/64 = 4.0$ m/s².
-    (B) is the tangential acceleration, $d^2s/dt^2 = 8$ m/s², the rate the speed changes. (C) uses the average speed, $s/t = 8$ m/s. (A) is the magnitude of the total acceleration, $\sqrt{4^2 + 8^2}$.
+    The speed is $v = ds/dt = 3t^2 = 12$ m/s at 2.0 s, so $a_c = v^2/r = 144/36 = 4.0$ m/s².
+    (A) forgets to square the speed, $v/r$. (B) is the tangential acceleration, $d^2s/dt^2 = 6t = 12$ m/s², the rate the speed changes. (C) uses the average speed, $s/t = 4$ m/s.
 
 - id: apphysc-mech-02-stone-two-revs
   type: mcq
@@ -3310,16 +3313,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A car starts from rest on a flat, unbanked circular track of radius 90 m and speeds up with $v = 3t$ (m/s, $t$ in seconds). The coefficient of static friction between the tires and the road is 0.50. At what speed do the tires start to slip? Use $g = 10$ m/s².
+    A car starts from rest on a flat, unbanked circular track of radius 81 m and speeds up with $v = 0.125t^2$ (m/s, $t$ in seconds). The coefficient of static friction between the tires and the road is 0.50. At what speed do the tires start to slip? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "21 m/s" }
-    - { id: b, text: "19 m/s" }
-    - { id: c, text: "13 m/s" }
-    - { id: d, text: "30 m/s" }
+    - { id: a, text: "20 m/s" }
+    - { id: b, text: "18 m/s" }
+    - { id: c, text: "14 m/s" }
+    - { id: d, text: "28 m/s" }
   answer: b
   explanation: |
-    Static friction supplies the whole acceleration: tangential $a_t = dv/dt = 3$ m/s² and centripetal $a_c = v^2/r$. These are perpendicular, and friction can give at most $\mu_sg = 5$ m/s² in total: $\sqrt{3^2 + a_c^2} = 5$, so $a_c = 4$ m/s² and $v = \sqrt{4(90)} = 19$ m/s.
-    (A) is $\sqrt{\mu_sgr}$, which ignores the friction used to speed up. (C) adds the two parts as numbers, $a_c + a_t = 5$ m/s², instead of as perpendicular vectors, so $a_c = 2$ m/s². (D) uses $g$ instead of $\mu_sg$ for the friction limit and also ignores the tangential part: $v = \sqrt{gr}$.
+    Static friction supplies the whole acceleration: tangential $a_t = dv/dt = 0.25t$ and centripetal $a_c = v^2/r = (0.125t^2)^2/81$. These are perpendicular, and friction can give at most $\mu_sg = 5$ m/s² in total. Both parts grow with time, so the tires slip the first time $\sqrt{a_t^2 + a_c^2} = 5$. At $t = 12$ s, $a_t = 3$ m/s², $v = 18$ m/s, and $a_c = 324/81 = 4$ m/s², so the total is exactly 5 m/s²: the tires slip at 18 m/s.
+    (A) is $\sqrt{\mu_sgr}$, which ignores the friction used to speed up. (C) adds the two parts as numbers, $a_t + a_c = 5$ m/s², instead of as perpendicular vectors, which happens at about 10.5 s. (D) uses $g$ instead of $\mu_sg$ for the friction limit and also ignores the tangential part: $v = \sqrt{gr}$.
 
 - id: apphysc-mech-02-banked-design-speed
   type: mcq
@@ -3331,15 +3334,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 1000 kg car starts from rest on a curve of radius 120 m banked at 37°, the bank angle for which a car at 30 m/s needs no friction to stay on the curve. The distance the car has traveled along the curve is $s = 1.5t^2$ (meters, seconds). At $t = 10$ s, what friction force does the road exert on the tires? Use $g = 10$ m/s².
+    A 1000 kg car starts from rest on a curve of radius 120 m banked at 37°, the bank angle for which a car at 30 m/s needs no friction to stay on the curve. The distance the car has traveled along the curve is $s = 0.10t^3$ (meters, seconds). At $t = 10$ s, what friction force does the road exert on the tires? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "None, since the bank supplies all the force" }
-    - { id: b, text: "3000 N, forward along the road" }
-    - { id: c, text: "3000 N, down the slope of the bank" }
+    - { id: b, text: "6000 N, forward along the road" }
+    - { id: c, text: "6000 N, down the slope of the bank" }
     - { id: d, text: "7500 N, up the slope of the bank" }
   answer: b
   explanation: |
-    At 10 s, $v = ds/dt = 3t = 30$ m/s, the design speed ($v^2 = gr\tan 37° = 900$), so the normal force alone provides the centripetal force and no friction is needed across the road. But the car is still speeding up: $a_t = d^2s/dt^2 = 3$ m/s², which takes a forward friction force $ma_t = 3000$ N along the road.
+    At 10 s, $v = ds/dt = 0.30t^2 = 30$ m/s, the design speed ($v^2 = gr\tan 37° = 900$), so the normal force alone provides the centripetal force and no friction is needed across the road. But the car is still speeding up: $a_t = d^2s/dt^2 = 0.60t = 6.0$ m/s², which takes a forward friction force $ma_t = 6000$ N along the road.
     (A) forgets the tangential acceleration. (C) is the direction friction points across the road when the car goes faster than the design speed. (D) is $mg\tan 37°$, which is a horizontal force, not a friction force.
 
 - id: apphysc-mech-02-banked-too-fast
@@ -3373,7 +3376,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 60 kg rider in a roller coaster car goes over the top of a vertical loop of radius 6.4 m, upside down on the inside of the track. Near the top, the distance the car has traveled along the track is $s = 12t - 0.5t^2$ (meters, seconds), with $t = 0$ at the top. What normal force does the seat exert on the rider at the top? Use $g = 10$ m/s².
+    A 60 kg rider in a roller coaster car goes over the top of a vertical loop of radius 6.4 m, upside down on the inside of the track. The distance the car has traveled along the track is $s = 16t - \tfrac13t^3$ (meters, seconds), and it reaches the top at $t = 2.0$ s. What normal force does the seat exert on the rider at the top? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "1950 N" }
     - { id: b, text: "750 N" }
@@ -3381,7 +3384,7 @@
     - { id: d, text: "600 N" }
   answer: b
   explanation: |
-    The speed is $v = ds/dt = 12 - t$, which is 12 m/s at the top. (The car is also slowing, $d^2s/dt^2 = -1$ m/s², but that acceleration is along the track and doesn't enter the radial equation.) At the top, the seat's push and gravity both point down, toward the center: $F_N + mg = \dfrac{mv^2}{r}$, so $F_N = 60\left(\dfrac{144}{6.4} - 10\right) = 60(22.5 - 10) = 750$ N.
+    The speed is $v = ds/dt = 16 - t^2$, which is 12 m/s at the top. (The car is also slowing, $d^2s/dt^2 = -2t = -4$ m/s², but that acceleration is along the track and doesn't enter the radial equation.) At the top, the seat's push and gravity both point down, toward the center: $F_N + mg = \dfrac{mv^2}{r}$, so $F_N = 60\left(\dfrac{144}{6.4} - 10\right) = 60(22.5 - 10) = 750$ N.
     (A) adds the weight instead of subtracting it, which is the equation for the bottom of the loop. (C) leaves out gravity. (D) assumes the seat just holds up the rider's weight.
 
 
@@ -3460,15 +3463,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A car on a circular track of radius 50 m has traveled a distance $s = 10t + t^2$ (meters, seconds) along the track. What is the magnitude of its total acceleration at $t = 5.0$ s?
+    A car on a circular track of radius 50 m has traveled a distance $s = 5t + 0.2t^3$ (meters, seconds) along the track. What is the magnitude of its total acceleration at $t = 5.0$ s?
   choices:
-    - { id: a, text: "10 m/s²" }
-    - { id: b, text: "8.2 m/s²" }
+    - { id: a, text: "14 m/s²" }
+    - { id: b, text: "10 m/s²" }
     - { id: c, text: "8.0 m/s²" }
-    - { id: d, text: "2.0 m/s²" }
+    - { id: d, text: "6.0 m/s²" }
   answer: b
   explanation: |
-    $v = ds/dt = 10 + 2t = 20$ m/s and $a_t = dv/dt = 2.0$ m/s². The centripetal part is $v^2/r = 400/50 = 8.0$ m/s². The two are perpendicular: $a = \sqrt{8.0^2 + 2.0^2} = 8.2$ m/s².
+    $v = ds/dt = 5 + 0.6t^2 = 20$ m/s and $a_t = dv/dt = 1.2t = 6.0$ m/s² at 5.0 s. The centripetal part is $v^2/r = 400/50 = 8.0$ m/s². The two are perpendicular: $a = \sqrt{8.0^2 + 6.0^2} = 10$ m/s².
     (A) adds them as if they were parallel. (C) is the centripetal part only and (D) the tangential part only.
 
 - id: apphysc-mech-02-string-released
@@ -3492,26 +3495,26 @@
     $\vec v = (-6.0\sin 3t)\,\hat\imath + (6.0\cos 3t)\,\hat\jmath$. At $3t = \pi/2$ that's $-6.0\,\hat\imath$ m/s: tangent to the circle, pointing $-x$. With no horizontal force afterward, the puck keeps that velocity.
     (B) gets the sign of the derivative of $\cos$ wrong. (C) imagines an outward force flinging it off. (D) uses the acceleration's direction and size, $|\vec a| = 18$ m/s², but the acceleration ends when the string breaks.
 
-- id: apphysc-mech-02-orbit-two-radii
+- id: apphysc-mech-02-orbit-decay-speed-rate
   type: mcq
   subject: apphysc-mech
   chapter: 2
   sections: ["2.10"]
   cedTopics: ["2.6", "2.10"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
-    For a satellite in a circular orbit, gravity provides the centripetal force: $\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$. Using $dv/dr$, about how does the orbital speed change if the orbit's radius increases by 1%?
+    A satellite is in a circular orbit of radius $6.8 \times 10^6$ m at a speed of $7.6 \times 10^3$ m/s. Thin air slowly drags it lower, so its orbital radius shrinks at 0.050 m/s while the orbit stays nearly circular. Gravity provides the centripetal force, $\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$. At what rate is its orbital speed changing?
   choices:
-    - { id: a, text: "It decreases by about 0.5%" }
-    - { id: b, text: "It decreases by about 1%" }
-    - { id: c, text: "It decreases by about 2%" }
-    - { id: d, text: "It increases by about 0.5%" }
+    - { id: a, text: "+2.8 × 10⁻⁵ m/s² (speeding up)" }
+    - { id: b, text: "−2.8 × 10⁻⁵ m/s² (slowing down)" }
+    - { id: c, text: "+5.6 × 10⁻⁵ m/s² (speeding up)" }
+    - { id: d, text: "+1.1 × 10⁻⁴ m/s² (speeding up)" }
   answer: a
   explanation: |
-    $v = \sqrt{GM}\,r^{-1/2}$, so $\dfrac{dv}{dr} = -\tfrac12\sqrt{GM}\,r^{-3/2} = -\dfrac{v}{2r}$. For a small change, $\dfrac{\Delta v}{v} \approx -\dfrac12\dfrac{\Delta r}{r} = -0.5\%$.
-    (B) treats $v$ as proportional to $1/r$, and (C) to $1/r^2$, the way the force scales. (D) gets the sign wrong: higher orbits are slower.
+    $v = \sqrt{GM}\,r^{-1/2}$, so $\dfrac{dv}{dr} = -\tfrac12\sqrt{GM}\,r^{-3/2} = -\dfrac{v}{2r}$. By the chain rule, $\dfrac{dv}{dt} = -\dfrac{v}{2r}\dfrac{dr}{dt} = -\dfrac{7.6 \times 10^3}{2(6.8 \times 10^6)}(-0.050) = +2.8 \times 10^{-5}$ m/s². Drag lowers the orbit, and a lower circular orbit is faster.
+    (B) loses the sign of $dr/dt$: the radius is decreasing. (C) treats $v$ as proportional to $1/r$, and (D) as proportional to $1/r^2$, the way the force scales.
 
 - id: apphysc-mech-02-kepler-nine-times
   type: mcq
@@ -3565,15 +3568,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A car brakes on a circular curve of radius 100 m. The distance it has traveled along the curve is $s = 20t - t^2$ (meters, seconds). At $t = 5.0$ s, what is its acceleration?
+    A car brakes harder and harder on a circular curve of radius 32 m. The distance it has traveled along the curve is $s = 16t - \tfrac16t^3$ (meters, seconds). At $t = 4.0$ s, what is its acceleration?
   choices:
-    - { id: a, text: "2.2 m/s², 63° from the inward direction, toward the rear" }
-    - { id: b, text: "2.2 m/s², 27° from the inward direction, toward the rear" }
-    - { id: c, text: "1.0 m/s², pointing straight toward the curve's center" }
-    - { id: d, text: "2.0 m/s², pointing straight back along the direction of motion" }
+    - { id: a, text: "4.5 m/s², 63° from the inward direction, toward the rear" }
+    - { id: b, text: "4.5 m/s², 27° from the inward direction, toward the rear" }
+    - { id: c, text: "2.0 m/s², pointing straight toward the curve's center" }
+    - { id: d, text: "4.0 m/s², pointing straight back along the direction of motion" }
   answer: a
   explanation: |
-    $v = 20 - 2t = 10$ m/s and $a_t = dv/dt = -2.0$ m/s² (backward). The centripetal part is $v^2/r = 1.0$ m/s² inward. The total is $\sqrt{1.0^2 + 2.0^2} = 2.2$ m/s², tipped $\tan^{-1}(2.0/1.0) = 63°$ from the inward direction toward the rear.
+    $v = ds/dt = 16 - \tfrac12t^2 = 8.0$ m/s and $a_t = dv/dt = -t = -4.0$ m/s² (backward) at 4.0 s. The centripetal part is $v^2/r = 64/32 = 2.0$ m/s² inward. The total is $\sqrt{2.0^2 + 4.0^2} = 4.5$ m/s², tipped $\tan^{-1}(4.0/2.0) = 63°$ from the inward direction toward the rear.
     (B) swaps the two parts when finding the angle. (C) leaves out the braking. (D) leaves out the turning.
 
 - id: apphysc-mech-02-rotor-ride
@@ -3586,16 +3589,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    In an amusement-park rotor, riders stand against the inside wall of a vertical cylinder of radius 2.5 m. Starting from rest, the wall moves so that a point on it has traveled $s = t^2$ (meters, seconds). The coefficient of static friction between riders and wall is 0.40. Ignoring the friction needed to speed riders up, at what time can the floor drop away without riders sliding down? Use $g = 10$ m/s².
+    In an amusement-park rotor, riders stand against the inside wall of a vertical cylinder of radius 2.5 m. Starting from rest, the wall moves so that a point on it has traveled $s = \tfrac16t^3$ (meters, seconds). The coefficient of static friction between riders and wall is 0.40. Ignoring the friction needed to speed riders up, at what time can the floor drop away without riders sliding down? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "4.0 s" }
-    - { id: b, text: "1.6 s" }
-    - { id: c, text: "7.9 s" }
+    - { id: b, text: "2.5 s" }
+    - { id: c, text: "6.9 s" }
     - { id: d, text: "Never, since friction can't exceed a rider's weight" }
   answer: a
   explanation: |
-    The wall's normal force provides the centripetal force, $F_N = mv^2/r$, and friction must hold up the rider: $mg \le \mu_sF_N$. So $v^2 \ge gr/\mu_s = 62.5$ m²/s² and $v \ge 7.9$ m/s. The wall's speed is $v = ds/dt = 2t$, which reaches 7.9 m/s at $t = 4.0$ s.
-    (B) puts $\mu_s$ on the wrong side, using $v^2 = \mu_sgr$. (C) uses $v = t$, differentiating $t^2$ incorrectly. (D) forgets that friction depends on the normal force, which grows with the speed.
+    The wall's normal force provides the centripetal force, $F_N = mv^2/r$, and friction must hold up the rider: $mg \le \mu_sF_N$. So $v^2 \ge gr/\mu_s = 62.5$ m²/s² and $v \ge 7.9$ m/s. The wall's speed is $v = ds/dt = \tfrac12t^2$, which reaches 7.9 m/s when $t^2 = 15.8$ s², at $t = 4.0$ s.
+    (B) puts $\mu_s$ on the wrong side, using $v^2 = \mu_sgr = 10$ m²/s². (C) uses the average speed, $s/t = \tfrac16t^2$, instead of $ds/dt$. (D) forgets that friction depends on the normal force, which grows with the speed.
 
 - id: apphysc-mech-02-arc-length-total-accel-time
   type: mcq
@@ -3607,16 +3610,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A cyclist starts from rest on a circular track of radius 50 m. The distance traveled along the track is $s = 2t^2$ (meters, seconds). At what time is the centripetal acceleration equal to the tangential acceleration?
+    A cyclist starts from rest on a circular track of radius 32 m. The distance traveled along the track is $s = \tfrac13t^3$ (meters, seconds). At what time is the centripetal acceleration equal to the tangential acceleration?
   choices:
-    - { id: a, text: "3.5 s" }
-    - { id: b, text: "7.1 s" }
-    - { id: c, text: "2.5 s" }
+    - { id: a, text: "4.0 s" }
+    - { id: b, text: "8.3 s" }
+    - { id: c, text: "5.7 s" }
     - { id: d, text: "Never; the tangential part is always larger" }
   answer: a
   explanation: |
-    $v = ds/dt = 4t$ and $a_t = dv/dt = 4$ m/s², which is constant. $a_c = v^2/r = 16t^2/50$ grows with time and equals 4 m/s² when $t^2 = 12.5$: $t = 3.5$ s.
-    (B) uses $v = 2t$, which is the average speed $s/t$, not $ds/dt$. (C) takes the tangential acceleration as 2 m/s², the coefficient of $t^2$, instead of $d^2s/dt^2$. (D) forgets that $a_c$ grows as the speed does.
+    $v = ds/dt = t^2$ and $a_t = dv/dt = 2t$. $a_c = v^2/r = t^4/32$, which grows faster. They are equal when $t^4/32 = 2t$, so $t^3 = 64$ and $t = 4.0$ s.
+    (B) uses the average speed, $s/t = \tfrac13t^2$, in $v^2/r$ instead of $ds/dt$. (C) sets $a_c$ equal to the speed, $t^2$, instead of to $d^2s/dt^2$. (D) forgets that $a_c$ grows as the square of the speed.
 
 - id: apphysc-mech-02-total-accel-angle
   type: mcq
@@ -3649,16 +3652,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A coin sits 0.50 m from the center of a horizontal turntable. Starting from rest at $t = 0$, the turntable speeds up so that the distance the coin has traveled along its circle is $s = 1.5t^2$ (meters, seconds). The coefficient of static friction between the coin and the turntable is 0.50. At what time does the coin start to slide? Use $g = 10$ m/s².
+    A box sits on a merry-go-round, 2.25 m from its center. Starting from rest at $t = 0$, the merry-go-round speeds up so that the distance the box has traveled along its circle is $s = 0.25t^3$ (meters, seconds). The coefficient of static friction between the box and the floor is 0.50. At what time does the box start to slide? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "0.33 s" }
-    - { id: b, text: "0.53 s" }
-    - { id: c, text: "1.0 s" }
-    - { id: d, text: "0.47 s" }
+    - { id: b, text: "2.1 s" }
+    - { id: c, text: "1.8 s" }
+    - { id: d, text: "2.0 s" }
   answer: d
   explanation: |
-    The coin's speed is $v = ds/dt = 3t$ m/s, so its tangential acceleration is $a_t = dv/dt = 3.0$ m/s² and its centripetal acceleration is $a_c = v^2/r = 18t^2$. Static friction supplies both, so it must provide $m\sqrt{a_c^2 + a_t^2}$, and at most it can give $\mu_s mg$, an acceleration of 5.0 m/s². Sliding starts when $\sqrt{a_c^2 + 9} = 5$, so $a_c = 4.0$ m/s²: $18t^2 = 4$ and $t = 0.47$ s.
-    (B) ignores the tangential acceleration ($18t^2 = 5$). (C) takes the speed as $s/t = 1.5t$ instead of $ds/dt$, which halves the tangential acceleration and quarters the centripetal one. (A) adds the two accelerations as numbers, $a_c + a_t = 5$, instead of as perpendicular vectors.
+    The box's speed is $v = ds/dt = 0.75t^2$, so its tangential acceleration is $a_t = dv/dt = 1.5t$ and its centripetal acceleration is $a_c = v^2/r = 0.5625t^4/2.25 = 0.25t^4$. Static friction supplies both, so it must provide $m\sqrt{a_t^2 + a_c^2}$, and at most it can give $\mu_s mg$, an acceleration of 5.0 m/s². Both parts grow with time. At $t = 2.0$ s, $a_t = 3.0$ m/s² and $a_c = 4.0$ m/s², so the total is exactly 5.0 m/s²: the box starts to slide then.
+    (B) ignores the tangential acceleration, solving $0.25t^4 = 5$. (C) adds the two accelerations as numbers, $1.5t + 0.25t^4 = 5$, instead of as perpendicular vectors. (A) leaves $g$ out of the friction limit, using $\mu_s = 0.50$ m/s² as the largest acceleration.
 
 # ---------------------------------------------------------------------------
 # Free response
@@ -3861,40 +3864,37 @@
   group: speeding-curve
   authors: ["Claude"]
   prompt: |
-    A car of mass $m$ starts from rest on a flat, unbanked circular track of radius $R$. It speeds up so that its speed is $v = a_tt$, where the tangential acceleration $a_t$ is constant. The coefficient of static friction between the tires and the track is $\mu_s$, and $a_t < \mu_sg$. Air resistance is negligible.
+    A car of mass $m$ starts from rest at $t = 0$ on a flat, unbanked circular track of radius $R$. It speeds up so that its speed is $v = \beta t^2$, where $\beta$ is a positive constant. The coefficient of static friction between the tires and the track is $\mu_s$. Air resistance is negligible.
   parts:
     - label: a
       points: 2
       prompt: |
-        A second, identical car speeds up much more gently on the same track. Indicate which car is moving faster at the moment its tires start to slip. Justify your answer using qualitative reasoning, without referring to equations.
+        A second, identical car speeds up the same way but with a smaller value of $\beta$. Indicate which car is moving faster at the moment its tires start to slip. Justify your answer using qualitative reasoning, without referring to equations.
       scoring:
-        - "The gently accelerating car is moving faster when it slips."
-        - "Static friction is the only horizontal force, and it must both speed the car up and turn it; the car with the larger tangential acceleration uses more of the available friction for speeding up, leaving less for turning, so it reaches the friction limit at a lower speed."
+        - "The car with the smaller β is moving faster when it slips."
+        - "Static friction is the only horizontal force, and it must both speed the car up and turn it; at any given speed the car with the larger β is speeding up faster, so it uses more of the available friction for speeding up, leaves less for turning, and reaches the friction limit at a lower speed."
     - label: b
       points: 3
       prompt: |
-        Derive an expression for the car's speed $v_s$ at the moment its tires start to slip, in terms of $a_t$, $R$, $\mu_s$, and $g$. Begin your derivation with Newton's second law.
+        Derive an equation that the car's speed $v_s$ at the moment its tires start to slip must satisfy, in terms of $\beta$, $R$, $\mu_s$, and $g$. Begin your derivation with Newton's second law.
       scoring:
-        - "The acceleration has perpendicular components a_t = dv/dt (tangential) and a_c = v²/R (centripetal)."
+        - "The tangential acceleration is a_t = dv/dt = 2βt, which is 2√(βv) at speed v (since t = √(v/β)); the centripetal acceleration is v²/R, perpendicular to it."
         - "Static friction provides the net force: m√(a_t² + (v²/R)²) ≤ μ_smg."
-        - "Slipping begins when v⁴/R² = μ_s²g² − a_t², so v_s = [R²(μ_s²g² − a_t²)]^(1/4)."
+        - "Slipping begins when 4βv_s + v_s⁴/R² = μ_s²g²."
     - label: c
       points: 1
-      prompt: Explain how your expression from part (b) is consistent with your answer to part (a).
+      prompt: Explain how your equation from part (b) is consistent with your answer to part (a).
       scoring:
-        - "v_s decreases as a_t increases, so the gently accelerating car (a_t near 0, with v_s near √(μ_sgR)) slips at the higher speed; v_s reaches 0 if a_t = μ_sg."
+        - "The left side grows with β at any fixed speed, so a larger β reaches μ_s²g² at a smaller v_s; the car with the smaller β slips at the higher speed, approaching √(μ_sgR) as β approaches 0."
     - label: d
       points: 2
       prompt: |
-        Describe how the direction of the friction force on the car changes from $t = 0$ until just before the tires slip. Justify your answer.
+        Describe how the direction of the friction force on the car changes from just after $t = 0$ until just before the tires slip. Justify your answer.
       scoring:
-        - "At t = 0 the car is at rest (a_c = 0), so friction points straight forward, along the direction of motion."
-        - "As v grows, a_c = v²/R grows while a_t stays constant, so the friction force (parallel to the acceleration) turns toward the center of the circle; its angle from the forward direction is tan⁻¹(v²/(Ra_t))."
+        - "Just after t = 0, a_t = 2βt is much larger than a_c = β²t⁴/R (a_t grows in proportion to t, a_c to t⁴), so friction points almost straight forward, along the direction of motion."
+        - "As t grows, a_c grows faster than a_t, so the friction force (parallel to the acceleration) turns toward the center of the circle; its angle from the forward direction is tan⁻¹(a_c/a_t) = tan⁻¹(βt³/(2R))."
   explanation: |
-    (a) Friction from the road is the only horizontal force. Its maximum, $\mu_smg$, is shared between the tangential job (speeding up) and the centripetal job (turning). The harder the car accelerates, the less is left for turning, so it slips at a lower speed.
-
-    (b) Newton's second law: $\vec F_f = m\vec a$, where $\vec a$ has a tangential component $a_t = dv/dt$ and a centripetal component $v^2/R$, at right angles. So $|\vec F_f| = m\sqrt{a_t^2 + v^4/R^2}$. The tires slip when this reaches $\mu_smg$: $\dfrac{v_s^4}{R^2} = \mu_s^2g^2 - a_t^2$, so $v_s = \left[R^2\left(\mu_s^2g^2 - a_t^2\right)\right]^{1/4}$.
-
-    (c) For $a_t \to 0$, $v_s \to \sqrt{\mu_sgR}$, the familiar maximum speed on a flat curve. Any $a_t > 0$ makes $v_s$ smaller, which matches (a).
-
-    (d) The friction force points along the acceleration. At first the acceleration is purely tangential, so friction points forward. The centripetal part grows as $v^2/R$ while the tangential part stays fixed, so the force swings toward the center, at an angle $\tan^{-1}\!\big(v^2/(Ra_t)\big)$ from the forward direction.
+    (a) Friction from the road is the only horizontal force. Its maximum, $\mu_smg$, is shared between the tangential job (speeding up) and the centripetal job (turning). At any given speed, the car with the larger $\beta$ is speeding up harder, so it has less left for turning and slips at a lower speed.
+    (b) Newton's second law: $\vec F_f = m\vec a$, where $\vec a$ has a tangential component $a_t = dv/dt = 2\beta t$ and a centripetal component $v^2/R$, at right angles. Writing $t = \sqrt{v/\beta}$, $a_t = 2\sqrt{\beta v}$, so $|\vec F_f| = m\sqrt{4\beta v + v^4/R^2}$. The tires slip when this reaches $\mu_smg$: $4\beta v_s + \dfrac{v_s^4}{R^2} = \mu_s^2g^2$. (For example, with $\beta = 0.125$ m/s³, $R = 81$ m, and $\mu_sg = 5$ m/s², $v_s = 18$ m/s: $9 + 16 = 25$.)
+    (c) At a fixed $v$, the left side grows with $\beta$, so a larger $\beta$ satisfies the equation at a smaller $v_s$. As $\beta \to 0$, $v_s \to \sqrt{\mu_sgR}$, the familiar maximum speed on a flat curve. This matches (a).
+    (d) The friction force points along the acceleration, at an angle $\tan^{-1}(a_c/a_t)$ from the forward direction. With $a_t = 2\beta t$ and $a_c = \beta^2t^4/R$, that ratio is $\beta t^3/(2R)$, which starts near zero and keeps growing. So friction starts out pointing almost straight forward and swings toward the center of the circle as the car speeds up.

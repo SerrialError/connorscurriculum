@@ -712,14 +712,15 @@ const L5 = join(LESSONS, '01-motion-in-two-dimensions');
 // Practice-question graphs
 // ---------------------------------------------------------------------------------------------
 
-// v–t graph: 0 → 8 m/s over 0–4 s, constant 8 m/s for 4–6 s, then down to −4 m/s at 10 s.
+// v–t graph: v = 6t − t² (m/s) for 0 ≤ t ≤ 8 s. Peak 9 m/s at 3 s, zero at 6 s, −16 m/s at 8 s.
 {
   const W = 520;
-  const H = 320;
+  const H = 340;
   const b = [];
-  const g = axes({ x: 70, y: 30, w: 380, h: 250, xr: [0, 10.6], yr: [-6, 10], xlabel: '*t* (s)', ylabel: '*v* (m/s)', xticks: range(0, 10), yticks: [-4, 0, 4, 8] });
+  const g = axes({ x: 70, y: 30, w: 380, h: 270, xr: [0, 8.6], yr: [-18, 12], xlabel: '*t* (s)', ylabel: '*v* (m/s)', xticks: range(0, 8), yticks: [-16, -8, 0, 8] });
   b.push(...g.out);
-  b.push(g.poly([[0, 0], [4, 8], [6, 8], [10, -4]], { stroke: BLUE, width: 3 }));
+  b.push(g.curve((t) => 6 * t - t * t, 0, 8, { stroke: BLUE, width: 3 }));
+  b.push(text(g.X(4.6), g.Y(9.5), '*v* = 6*t* − *t*²', { size: 14, fill: BLUE }));
   write(QUESTIONS, 'velocity-graph-a.svg', svg(W, H, b));
 }
 
@@ -745,18 +746,15 @@ const L5 = join(LESSONS, '01-motion-in-two-dimensions');
   write(QUESTIONS, 'position-graph-pqrs.svg', svg(W, H, b));
 }
 
-// a–t graph: 3 m/s² for 0–2 s, 0 for 2–4 s, −2 m/s² for 4–7 s.
+// a–t graph: a = t² − 8t + 12 (m/s²) for 0 ≤ t ≤ 6 s. Zero at 2 s and 6 s, minimum −4 m/s² at 4 s.
 {
   const W = 520;
   const H = 300;
   const b = [];
-  const g = axes({ x: 70, y: 30, w: 380, h: 230, xr: [0, 7.6], yr: [-3, 4], xlabel: '*t* (s)', ylabel: '*a* (m/s²)', xticks: range(0, 7), yticks: [-2, 0, 2, 3] });
+  const g = axes({ x: 70, y: 30, w: 380, h: 230, xr: [0, 6.6], yr: [-6, 14], xlabel: '*t* (s)', ylabel: '*a* (m/s²)', xticks: range(0, 6), yticks: [-4, 0, 4, 8, 12] });
   b.push(...g.out);
-  b.push(g.poly([[0, 3], [2, 3]], { stroke: RED, width: 3 }));
-  b.push(g.poly([[2, 0], [4, 0]], { stroke: RED, width: 3 }));
-  b.push(g.poly([[4, -2], [7, -2]], { stroke: RED, width: 3 }));
-  b.push(line(g.X(2), g.Y(3), g.X(2), g.Y(0), { stroke: RED, width: 1.2, dash: '3 3' }));
-  b.push(line(g.X(4), g.Y(0), g.X(4), g.Y(-2), { stroke: RED, width: 1.2, dash: '3 3' }));
+  b.push(g.curve((t) => t * t - 8 * t + 12, 0, 6, { stroke: RED, width: 3 }));
+  b.push(text(g.X(2.4), g.Y(9), '*a* = *t*² − 8*t* + 12', { size: 14, fill: RED }));
   write(QUESTIONS, 'acceleration-graph-a.svg', svg(W, H, b));
 }
 

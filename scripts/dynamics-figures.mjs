@@ -1366,14 +1366,16 @@ const L10 = join(LESSONS, '02-circular-motion');
 // Practice-question figures
 // ---------------------------------------------------------------------------------------------
 
-// Net force on a 2 kg object from rest: 0 → 8 N over 0–2 s, 8 N for 2–4 s, 8 → 0 N over 4–6 s.
+// Net force on a 2 kg object from rest: F = 6t − t² (N) for 0 ≤ t ≤ 6 s (peak 9 N at 3 s), then 0 to 7 s.
 {
   const W = 560;
   const H = 300;
   const b = [];
   const g = axes({ x: 70, y: 40, w: 420, h: 200, xr: [0, 7], yr: [0, 10], xlabel: '*t* (s)', ylabel: '*F*_{net} (N)', xticks: [1, 2, 3, 4, 5, 6, 7], yticks: [2, 4, 6, 8, 10] });
   b.push(...g.out);
-  b.push(g.poly([[0, 0], [2, 8], [4, 8], [6, 0], [7, 0]]));
+  b.push(g.curve((t) => 6 * t - t * t, 0, 6));
+  b.push(g.poly([[6, 0], [7, 0]]));
+  b.push(text(g.X(4.3), g.Y(8.6), '*F* = 6*t* − *t*²', { size: 14, fill: BLUE }));
   write(QUESTIONS, 'force-time-graph.svg', svg(W, H, b));
 }
 

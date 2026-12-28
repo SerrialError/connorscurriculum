@@ -63,16 +63,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A dog runs across a field with velocity $\vec v(t) = (2t)\,\hat\imath + (3)\,\hat\jmath$, in m/s with $t$ in seconds. What is the magnitude of its displacement from $t = 0$ to $t = 2$ s?
+    A dog runs across a field with velocity $\vec v(t) = (3t)\,\hat\imath + (3t^2)\,\hat\jmath$, in m/s with $t$ in seconds. What is the magnitude of its displacement from $t = 0$ to $t = 2$ s?
   choices:
-    - { id: a, text: "10 m" }
-    - { id: b, text: "5.0 m" }
-    - { id: c, text: "6.3 m" }
-    - { id: d, text: "7.2 m" }
+    - { id: a, text: "27 m" }
+    - { id: b, text: "13 m" }
+    - { id: c, text: "14 m" }
+    - { id: d, text: "10 m" }
   answer: d
   explanation: |
-    Integrate each component: $\Delta\vec r = \int_0^2 \vec v\,dt = \left[t^2\right]_0^2\hat\imath + \left[3t\right]_0^2\hat\jmath = 4\,\hat\imath + 6\,\hat\jmath$ m. Its magnitude is $\sqrt{4^2 + 6^2} = \sqrt{52} = 7.2$ m.
-    (A) multiplies the velocity at 2 s, $4\,\hat\imath + 3\,\hat\jmath$, by 2 s, which treats the velocity as constant. (B) is the speed at 2 s, not a displacement. (C) integrates $2t$ to $t$ instead of $t^2$, giving $2\,\hat\imath + 6\,\hat\jmath$.
+    Integrate each component: $\Delta\vec r = \int_0^2 \vec v\,dt = \left[\tfrac32t^2\right]_0^2\hat\imath + \left[t^3\right]_0^2\hat\jmath = 6\,\hat\imath + 8\,\hat\jmath$ m. Its magnitude is $\sqrt{6^2 + 8^2} = 10$ m.
+    (A) multiplies the velocity at 2 s, $6\,\hat\imath + 12\,\hat\jmath$ m/s, by 2 s, which treats the velocity as constant. (B) is the speed at 2 s, $\sqrt{36 + 144}$, not a displacement. (C) integrates $3t$ to $3t^2$, leaving off the $\tfrac12$, which gives $12\,\hat\imath + 8\,\hat\jmath$.
 
 - id: apphysc-mech-01-components-below
   type: mcq
@@ -84,16 +84,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A puck's position is $x(t) = 8t$ and $y(t) = 20 - 3t^2$, in meters with $t$ in seconds. What is its velocity at $t = 1$ s? (sin 37° = 0.6, cos 37° = 0.8)
+    A puck's position is $x(t) = 8t$ and $y(t) = 20 - 2t^3$, in meters with $t$ in seconds. What is its velocity at $t = 1$ s? (sin 37° = 0.6, cos 37° = 0.8)
   choices:
     - { id: a, text: "10 m/s, 37° below the +x-axis" }
     - { id: b, text: "10 m/s, 53° below the +x-axis" }
     - { id: c, text: "10 m/s, 37° above the +x-axis" }
-    - { id: d, text: "8.5 m/s, 21° below the +x-axis" }
+    - { id: d, text: "8.2 m/s, 14° below the +x-axis" }
   answer: a
   explanation: |
-    $v_x = dx/dt = 8$ m/s and $v_y = dy/dt = -6t = -6$ m/s at 1 s. The speed is $\sqrt{8^2 + 6^2} = 10$ m/s, and $\tan\theta = 6/8 = 0.75$ puts it 37° below the $+x$-axis.
-    (B) takes the angle from $v_x/|v_y|$, measuring from the $y$-axis. (C) drops the minus sign on $v_y$. (D) is the average velocity over the first second, $(8\,\hat\imath - 3\,\hat\jmath)$ m/s, not the velocity at 1 s.
+    $v_x = dx/dt = 8$ m/s and $v_y = dy/dt = -6t^2 = -6$ m/s at 1 s. The speed is $\sqrt{8^2 + 6^2} = 10$ m/s, and $\tan\theta = 6/8 = 0.75$ puts it 37° below the $+x$-axis.
+    (B) takes the angle from $v_x/|v_y|$, measuring from the $y$-axis. (C) drops the minus sign on $v_y$. (D) is the average velocity over the first second, $\big(\vec r(1) - \vec r(0)\big)/1\text{ s} = (8\,\hat\imath - 2\,\hat\jmath)$ m/s, not the velocity at 1 s.
 
 - id: apphysc-mech-01-second-quadrant
   type: mcq
@@ -296,16 +296,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle's position is $\vec r(t) = (t^2)\,\hat\imath + (4t - t^2)\,\hat\jmath$, in meters with $t$ in seconds. At what time is its velocity perpendicular to its acceleration, and what is its speed at that time?
+    A particle's position is $\vec r(t) = \left(\tfrac13t^3\right)\hat\imath + (3t - t^2)\,\hat\jmath$, in meters with $t$ in seconds. At what time $t > 0$ is its velocity perpendicular to its acceleration, and what is its speed at that time?
   choices:
-    - { id: a, text: "t = 1 s; 2.8 m/s" }
-    - { id: b, text: "t = 2 s; 4.0 m/s" }
-    - { id: c, text: "t = 0; 4.0 m/s" }
-    - { id: d, text: "t = 1 s; 4.0 m/s" }
+    - { id: a, text: "t = 1 s; 1.4 m/s" }
+    - { id: b, text: "t = 1.5 s; 2.3 m/s" }
+    - { id: c, text: "t = 0; 3.0 m/s" }
+    - { id: d, text: "t = 1 s; 2.0 m/s" }
   answer: a
   explanation: |
-    $\vec v = (2t)\,\hat\imath + (4 - 2t)\,\hat\jmath$ and $\vec a = 2\,\hat\imath - 2\,\hat\jmath$. Perpendicular means $\vec v\cdot\vec a = 4t - 2(4 - 2t) = 8t - 8 = 0$, so $t = 1$ s. Then $\vec v = 2\,\hat\imath + 2\,\hat\jmath$ m/s, a speed of $\sqrt8 = 2.8$ m/s. (This is the slowest the particle goes, since $d(v^2)/dt = 2\,\vec v\cdot\vec a$.)
-    (B) is when $v_y = 0$, and (C) is when $v_x = 0$; neither makes the dot product zero. (D) adds the components, $2 + 2$, instead of using the Pythagorean theorem.
+    $\vec v = (t^2)\,\hat\imath + (3 - 2t)\,\hat\jmath$ and $\vec a = (2t)\,\hat\imath - 2\,\hat\jmath$. Perpendicular means $\vec v\cdot\vec a = 2t^3 - 2(3 - 2t) = 2t^3 + 4t - 6 = 2(t - 1)(t^2 + t + 3) = 0$. The quadratic factor has no real roots, so $t = 1$ s. Then $\vec v = 1\,\hat\imath + 1\,\hat\jmath$ m/s, a speed of $\sqrt2 = 1.4$ m/s. (This is the slowest the particle goes, since $d(v^2)/dt = 2\,\vec v\cdot\vec a$.)
+    (B) is when $v_y = 0$, where the speed is $v_x = 2.25$ m/s, and (C) is when $v_x = 0$; neither makes the dot product zero. (D) adds the components, $1 + 1$, instead of using the Pythagorean theorem.
 
 - id: apphysc-mech-01-third-quadrant-angle
   type: mcq
@@ -317,7 +317,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle's position is $\vec r(t) = (-t^2)\,\hat\imath + \sqrt3\,(2t - 2t^2)\,\hat\jmath$, in meters with $t$ in seconds. In what direction is it moving at $t = 1$ s, measured counterclockwise from the $+x$-axis?
+    A particle's position is $\vec r(t) = (1 - t^3)\,\hat\imath + 3\sqrt3\,(t - t^2)\,\hat\jmath$, in meters with $t$ in seconds. In what direction is it moving at $t = 1$ s, measured counterclockwise from the $+x$-axis?
   choices:
     - { id: a, text: "60°" }
     - { id: b, text: "240°" }
@@ -325,8 +325,8 @@
     - { id: d, text: "120°" }
   answer: b
   explanation: |
-    $\vec v = (-2t)\,\hat\imath + \sqrt3\,(2 - 4t)\,\hat\jmath$, which is $-2\,\hat\imath - 2\sqrt3\,\hat\jmath$ m/s at 1 s. Both components are negative (third quadrant), and $\tan^{-1}(2\sqrt3/2) = 60°$ below the $-x$-axis, so the direction is $180° + 60° = 240°$.
-    (A) is the calculator's $\tan^{-1}\big((-2\sqrt3)/(-2)\big)$, which loses the quadrant. (C) swaps the components (30° below the $-x$-axis). (D) drops the minus sign on $v_y$.
+    $\vec v = (-3t^2)\,\hat\imath + 3\sqrt3\,(1 - 2t)\,\hat\jmath$, which is $-3\,\hat\imath - 3\sqrt3\,\hat\jmath$ m/s at 1 s. Both components are negative (third quadrant), and $\tan^{-1}(3\sqrt3/3) = 60°$ below the $-x$-axis, so the direction is $180° + 60° = 240°$.
+    (A) is the calculator's $\tan^{-1}\big((-3\sqrt3)/(-3)\big)$, which loses the quadrant. (C) swaps the components (30° below the $-x$-axis). (D) drops the minus sign on $v_y$.
 
 - id: apphysc-mech-01-speed-equals-five
   type: mcq
@@ -338,16 +338,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle's position is $\vec r(t) = (6t - t^2)\,\hat\imath + (4t)\,\hat\jmath$, in meters with $t$ in seconds. At what times is its speed 5 m/s?
+    A particle's position is $\vec r(t) = (t^3 - 6t^2 + 12t)\,\hat\imath + (4t)\,\hat\jmath$, in meters with $t$ in seconds. At what times is its speed 5 m/s?
   choices:
-    - { id: a, text: "t = 1.5 s only" }
-    - { id: b, text: "t = 2.5 s and t = 3.5 s" }
-    - { id: c, text: "t = 1.5 s and t = 4.5 s" }
-    - { id: d, text: "t = 3.0 s only" }
+    - { id: a, text: "t = 1 s only" }
+    - { id: b, text: "t = 1.4 s and t = 2.6 s" }
+    - { id: c, text: "t = 1 s and t = 3 s" }
+    - { id: d, text: "t = 2 s only" }
   answer: c
   explanation: |
-    $\vec v = (6 - 2t)\,\hat\imath + 4\,\hat\jmath$. Speed 5 m/s means $(6 - 2t)^2 + 16 = 25$, so $6 - 2t = \pm 3$: $t = 1.5$ s or $t = 4.5$ s.
-    (A) keeps only the $+3$ root. (B) sets $|v_x| = 5 - 4 = 1$, subtracting magnitudes instead of using the Pythagorean theorem. (D) is when $v_x = 0$, where the speed is its smallest value, 4 m/s.
+    $\vec v = (3t^2 - 12t + 12)\,\hat\imath + 4\,\hat\jmath = 3(t - 2)^2\,\hat\imath + 4\,\hat\jmath$. Speed 5 m/s means $v_x^2 + 16 = 25$, so $|v_x| = 3$. Since $v_x = 3(t - 2)^2$ is never negative, $v_x = 3$: $(t - 2)^2 = 1$, so $t = 1$ s or $t = 3$ s.
+    (A) keeps only the first root. (B) sets $v_x = 5 - 4 = 1$, subtracting magnitudes instead of using the Pythagorean theorem. (D) is when $v_x = 0$, where the speed is its smallest value, 4 m/s.
 
 # ---------------------------------------------------------------------------
 # 1.2 Displacement, velocity, and acceleration
@@ -577,16 +577,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    An object's velocity is $v(t) = 6 - 3t$ (m/s, $t$ in seconds). What **distance** does it travel from $t = 0$ to $t = 4$ s?
+    An object's velocity is $v(t) = 3t^2 - 6t$ (m/s, $t$ in seconds). What **distance** does it travel from $t = 0$ to $t = 3$ s?
   choices:
     - { id: a, text: "0 m" }
-    - { id: b, text: "6 m" }
-    - { id: c, text: "24 m" }
-    - { id: d, text: "12 m" }
+    - { id: b, text: "4 m" }
+    - { id: c, text: "27 m" }
+    - { id: d, text: "8 m" }
   answer: d
   explanation: |
-    It turns around when $v = 0$, at $t = 2$ s. From 0 to 2 s it moves $\int_0^2 (6 - 3t)\,dt = 12 - 6 = 6$ m forward, and from 2 to 4 s it moves $\int_2^4 (6 - 3t)\,dt = -6$ m, 6 m back. The distance is 6 + 6 = 12 m.
-    (A) is the displacement, which is zero because it ends where it started. (B) counts only one leg. (C) is $v(0) \times 4$ s.
+    $v = 3t(t - 2)$ is negative from 0 to 2 s and positive after, so it turns around at $t = 2$ s. With $x(t) = \int_0^t v\,dt = t^3 - 3t^2$: from 0 to 2 s it moves $x(2) = -4$ m, 4 m back, and from 2 to 3 s it moves $x(3) - x(2) = 0 - (-4) = +4$ m. The distance is $4 + 4 = 8$ m.
+    (A) is the displacement, which is zero because it ends where it started. (B) counts only one leg. (C) multiplies the velocity at 3 s, 9 m/s, by 3 s, as if the velocity had been constant.
 
 
 - id: apphysc-mech-01-coasting-boat
@@ -660,20 +660,20 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 1
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A cart's position is $x(t) = t^2$ (meters, seconds). At what time does its instantaneous velocity equal its average velocity from $t = 1$ s to $t = 3$ s?
+    A cart's position is $x(t) = t^3$ (meters, seconds). At what time does its instantaneous velocity equal its average velocity from $t = 1$ s to $t = 3$ s?
   choices:
     - { id: a, text: "1.0 s" }
     - { id: b, text: "1.5 s" }
-    - { id: c, text: "2.2 s" }
-    - { id: d, text: "2.0 s" }
+    - { id: c, text: "2.0 s" }
+    - { id: d, text: "2.1 s" }
   answer: d
   explanation: |
-    Average velocity: $(9 - 1)/(3 - 1) = 4$ m/s. Instantaneous velocity: $v = 2t$, which equals 4 m/s at $t = 2.0$ s.
-    For constant acceleration the average velocity over an interval always equals the instantaneous velocity at the interval's midpoint. (A) is the start of the interval, where $v = 2$ m/s. (B) halves the interval's end time, 3 s, instead of taking the midpoint of 1 s and 3 s. (C) is $\sqrt{5}$ s, when the position (5 m) equals the average of the two positions, which isn't the same thing.
+    Average velocity: $\dfrac{x(3) - x(1)}{3 - 1} = \dfrac{27 - 1}{2} = 13$ m/s. Instantaneous velocity: $v = dx/dt = 3t^2$, which equals 13 m/s at $t = \sqrt{13/3} = 2.1$ s.
+    (C) is the midpoint of the interval. That works only for a constant acceleration; here $a = 6t$ grows, so the cart reaches its average velocity later than halfway. (A) is the start of the interval, where $v = 3$ m/s. (B) halves the interval's end time, 3 s, instead of solving $v(t) = v_{\text{avg}}$.
 
 
 - id: apphysc-mech-01-condition-not-at-zero
@@ -780,18 +780,18 @@
   group: velocity-graph-a
   authors: ["Claude"]
   prompt: |
-    The graph shows the velocity of a cart moving along a straight track. What is the cart's acceleration at $t = 7$ s?
+    The graph shows the velocity of a cart moving along a straight track, $v(t) = 6t - t^2$, with $v$ in m/s and $t$ in seconds. What is the cart's acceleration at $t = 5$ s?
   image: ./images/unit-1/velocity-graph-a.svg
-  imageAlt: "Velocity versus time from 0 to 10 s. The velocity rises in a straight line from 0 at t = 0 to 8 m/s at t = 4 s, stays at 8 m/s until t = 6 s, then falls in a straight line to −4 m/s at t = 10 s."
+  imageAlt: "Velocity versus time from 0 to 8 s, following v = 6t − t². The curve starts at 0, rises to a peak of 9 m/s at t = 3 s, crosses zero at t = 6 s, and falls to −16 m/s at t = 8 s."
   choices:
-    - { id: a, text: "−3 m/s²" }
-    - { id: b, text: "−4 m/s²" }
-    - { id: c, text: "0 m/s²" }
-    - { id: d, text: "+2 m/s²" }
+    - { id: a, text: "−4 m/s²" }
+    - { id: b, text: "+5 m/s²" }
+    - { id: c, text: "+1 m/s²" }
+    - { id: d, text: "−2 m/s²" }
   answer: a
   explanation: |
-    The acceleration is the slope of the velocity graph. From 6 s to 10 s the velocity goes from 8 m/s to −4 m/s: slope $= (-4 - 8)/(10 - 6) = -3$ m/s².
-    (B) is the final velocity's value, not a slope. (C) is the slope from 4 to 6 s, and (D) the slope from 0 to 4 s.
+    The acceleration is the slope of the velocity graph, $a = dv/dt = 6 - 2t$, which is $-4$ m/s² at 5 s: the tangent line there slopes down.
+    (B) is the velocity at 5 s, $v(5) = 5$ m/s, read as if it were the slope. (C) is the average acceleration from 0 to 5 s, $v(5)/5$, the slope of a chord from the origin. (D) is the slope of the chord from the peak at 3 s to 5 s, $(5 - 9)/2$; a chord's slope isn't the tangent's slope on a curve.
 
 
 - id: apphysc-mech-01-graph-a-turnaround
@@ -805,18 +805,18 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    The graph shows the velocity of a cart moving along a straight track. At about what time is the cart farthest in the $+x$ direction from where it started?
+    The graph shows the velocity of a cart moving along a straight track, $v(t) = 6t - t^2$, with $v$ in m/s and $t$ in seconds. When is the cart farthest in the $+x$ direction from where it started at $t = 0$, and how far is it then?
   image: ./images/unit-1/velocity-graph-a.svg
-  imageAlt: "Velocity versus time from 0 to 10 s. The velocity rises in a straight line from 0 at t = 0 to 8 m/s at t = 4 s, stays at 8 m/s until t = 6 s, then falls in a straight line to −4 m/s at t = 10 s."
+  imageAlt: "Velocity versus time from 0 to 8 s, following v = 6t − t². The curve starts at 0, rises to a peak of 9 m/s at t = 3 s, crosses zero at t = 6 s, and falls to −16 m/s at t = 8 s."
   choices:
-    - { id: a, text: "At t = 4 s, when the velocity stops increasing" }
-    - { id: b, text: "At t = 6 s, when the velocity starts decreasing" }
-    - { id: c, text: "At t ≈ 8.7 s, when the velocity changes sign" }
-    - { id: d, text: "At t = 10 s, at the end of the time shown" }
+    - { id: a, text: "At t = 3 s, 18 m from the start" }
+    - { id: b, text: "At t = 6 s, 27 m from the start" }
+    - { id: c, text: "At t = 6 s, 36 m from the start" }
+    - { id: d, text: "At t = 8 s, 21 m from the start" }
   answer: c
   explanation: |
-    Position is the integral of velocity, $x(t) = \int_0^t v\,dt$, so $x$ grows while $v > 0$ and shrinks while $v < 0$. It is largest where $dx/dt = v = 0$, where the graph crosses the time axis. The line from (6 s, 8 m/s) has slope −3 m/s², so it reaches zero $8/3 = 2.7$ s later, at about 8.7 s.
-    At 4 s (A) and 6 s (B) only the acceleration changes; the velocity is still positive, so the cart keeps moving forward. After 8.7 s the area is negative, so the cart is moving back, and at 10 s (D) it is closer than its farthest point.
+    Position is the integral of velocity, $x(t) = \int_0^t (6t' - t'^2)\,dt' = 3t^2 - \tfrac13t^3$. It grows while $v > 0$ and shrinks while $v < 0$, so it is largest where $dx/dt = v = 0$, at $t = 6$ s. Then $x(6) = 108 - 72 = 36$ m.
+    (A) stops where the velocity is largest, but the cart is still moving forward after 3 s. (B) treats the area under the curve from 0 to 6 s as a triangle, $\tfrac12(6)(9)$; the parabola bulges above that triangle. (D) is the position at the end of the graph, after the cart has come back 15 m.
 
 - id: apphysc-mech-01-graph-a-displacement
   type: mcq
@@ -829,19 +829,18 @@
   group: velocity-graph-a
   authors: ["Claude"]
   prompt: |
-    The graph shows the velocity of a cart moving along a straight track. What is the cart's displacement from $t = 0$ to $t = 10$ s?
+    The graph shows the velocity of a cart moving along a straight track, $v(t) = 6t - t^2$, with $v$ in m/s and $t$ in seconds. What **distance** does the cart travel from $t = 0$ to $t = 8$ s?
   image: ./images/unit-1/velocity-graph-a.svg
-  imageAlt: "Velocity versus time from 0 to 10 s. The velocity rises in a straight line from 0 at t = 0 to 8 m/s at t = 4 s, stays at 8 m/s until t = 6 s, then falls in a straight line to −4 m/s at t = 10 s."
+  imageAlt: "Velocity versus time from 0 to 8 s, following v = 6t − t². The curve starts at 0, rises to a peak of 9 m/s at t = 3 s, crosses zero at t = 6 s, and falls to −16 m/s at t = 8 s."
   choices:
-    - { id: a, text: "45 m" }
-    - { id: b, text: "40 m" }
-    - { id: c, text: "32 m" }
-    - { id: d, text: "48 m" }
+    - { id: a, text: "21 m" }
+    - { id: b, text: "51 m" }
+    - { id: c, text: "36 m" }
+    - { id: d, text: "57 m" }
   answer: b
   explanation: |
-    Add the signed areas. 0–4 s: $\tfrac12(4)(8) = 16$ m. 4–6 s: $2 \times 8 = 16$ m. The line crosses zero at $t = 6 + 8/3$ s, so 6 s to 8.67 s: $\tfrac12(8/3)(8) = 10.7$ m, and 8.67 s to 10 s: $-\tfrac12(4/3)(4) = -2.7$ m.
-    Total: $16 + 16 + 10.7 - 2.7 = 40$ m.
-    (A) adds the last area as positive, which gives the distance. (C) stops at 6 s. (D) treats the area from 6 to 10 s as a single triangle above the axis.
+    With $x(t) = 3t^2 - \tfrac13t^3$, the cart moves forward until $v = 0$ at 6 s, reaching $x(6) = 36$ m, then back to $x(8) = 192 - 170.7 = 21.3$ m. The distance is the forward leg plus the backward leg: $36 + (36 - 21.3) = 50.7 \approx 51$ m.
+    (A) is the displacement, $\int_0^8 v\,dt$, which subtracts the backward leg. (C) counts only the forward leg. (D) adds the displacement to the forward leg, $36 + 21$, instead of adding the 15 m the cart moves back.
 
 
 - id: apphysc-mech-01-pqrs-rest-positive-a
@@ -927,18 +926,18 @@
   group: acceleration-graph-a
   authors: ["Claude"]
   prompt: |
-    A cart starts from rest at $t = 0$, and its acceleration is shown in the graph. What is its velocity at $t = 7$ s?
+    A cart starts from rest at $t = 0$. Its acceleration, shown in the graph, is $a(t) = t^2 - 8t + 12$, with $a$ in m/s² and $t$ in seconds. What is the cart's greatest speed between $t = 0$ and $t = 6$ s?
   image: ./images/unit-1/acceleration-graph-a.svg
-  imageAlt: "Acceleration versus time from 0 to 7 s. The acceleration is 3 m/s² from 0 to 2 s, 0 from 2 to 4 s, and −2 m/s² from 4 to 7 s."
+  imageAlt: "Acceleration versus time from 0 to 6 s, following a = t² − 8t + 12. The curve starts at 12 m/s², falls through zero at t = 2 s, reaches a minimum of −4 m/s² at t = 4 s, and rises back to zero at t = 6 s."
   choices:
-    - { id: a, text: "6 m/s" }
-    - { id: b, text: "0 m/s" }
-    - { id: c, text: "−2 m/s" }
-    - { id: d, text: "12 m/s" }
+    - { id: a, text: "24 m/s" }
+    - { id: b, text: "10.7 m/s" }
+    - { id: c, text: "12 m/s" }
+    - { id: d, text: "16 m/s" }
   answer: b
   explanation: |
-    The change in velocity is the area under the acceleration graph: $3(2) + 0(2) + (-2)(3) = 6 + 0 - 6 = 0$. Starting from rest, the velocity at 7 s is 0.
-    (A) is the velocity from 2 to 4 s. (C) is the acceleration at 7 s. (D) adds the last area as positive.
+    Integrating from rest, $v(t) = \tfrac13t^3 - 4t^2 + 12t = \tfrac13t(t - 6)^2$, which is never negative here. The speed grows while $a > 0$ and shrinks once $a < 0$, so it is largest where $a = (t - 2)(t - 6) = 0$, at $t = 2$ s: $v(2) = \tfrac13(2)(16) = 10.7$ m/s.
+    (A) treats the starting acceleration, 12 m/s², as constant for 2 s. (C) treats the area under the curve from 0 to 2 s as a triangle, $\tfrac12(2)(12)$. (D) integrates $t^2$ to $t^3$, leaving out the $\tfrac13$.
 
 
 - id: apphysc-mech-01-accel-graph-displacement
@@ -947,24 +946,23 @@
   chapter: 1
   sections: ["1.3"]
   cedTopics: ["1.3"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   group: acceleration-graph-a
   authors: ["Claude"]
   prompt: |
-    A cart starts from rest at $t = 0$, and its acceleration is shown in the graph. How far does it travel from $t = 0$ to $t = 7$ s?
+    A cart starts from rest at $x = 0$ at $t = 0$. Its acceleration, shown in the graph, is $a(t) = t^2 - 8t + 12$, with $a$ in m/s² and $t$ in seconds. How far does it travel from $t = 0$ to $t = 6$ s?
   image: ./images/unit-1/acceleration-graph-a.svg
-  imageAlt: "Acceleration versus time from 0 to 7 s. The acceleration is 3 m/s² from 0 to 2 s, 0 from 2 to 4 s, and −2 m/s² from 4 to 7 s."
+  imageAlt: "Acceleration versus time from 0 to 6 s, following a = t² − 8t + 12. The curve starts at 12 m/s², falls through zero at t = 2 s, reaches a minimum of −4 m/s² at t = 4 s, and rises back to zero at t = 6 s."
   choices:
-    - { id: a, text: "12 m" }
-    - { id: b, text: "18 m" }
-    - { id: c, text: "27 m" }
-    - { id: d, text: "42 m" }
+    - { id: a, text: "64 m" }
+    - { id: b, text: "15 m" }
+    - { id: c, text: "36 m" }
+    - { id: d, text: "32 m" }
   answer: c
   explanation: |
-    Work out the velocity graph first: it rises from 0 to 6 m/s over 0–2 s, stays at 6 m/s for 2–4 s, and falls from 6 m/s to 0 over 4–7 s. The velocity never goes negative, so distance equals displacement.
-    Areas under the velocity graph: $\tfrac12(2)(6) + 2(6) + \tfrac12(3)(6) = 6 + 12 + 9 = 27$ m.
-    (A) is the middle part only. (B) stops at 4 s. (D) uses the top speed, 6 m/s, for the whole 7 s.
+    Integrate twice from rest at the origin: $v = \tfrac13t^3 - 4t^2 + 12t = \tfrac13t(t - 6)^2$ and $x = \tfrac1{12}t^4 - \tfrac43t^3 + 6t^2$. The velocity is never negative, so distance equals displacement: $x(6) = 108 - 288 + 216 = 36$ m.
+    (A) uses the greatest speed, 10.7 m/s at 2 s, for the whole 6 s. (B) stops at 2 s, where the speed is greatest, but the cart keeps moving forward until it stops at 6 s. (D) treats the velocity graph as a triangle from 0 to 6 s with a peak of 10.7 m/s, $\tfrac12(6)(10.7)$.
 
 
 - id: apphysc-mech-01-motion-diagram-direction
@@ -978,14 +976,14 @@
   prompt: |
     A motion diagram shows a puck's position every 0.2 s from $t = 0$ to $t = 3$ s. The dots go from left to right ($+x$), and the space between neighboring dots gets smaller with each step. Which position function (meters, seconds) could describe the puck?
   choices:
-    - { id: a, text: '$x = t^2$' }
-    - { id: b, text: '$x = 6t - t^2$' }
-    - { id: c, text: '$x = 9 - 6t + t^2$' }
-    - { id: d, text: '$x = 2t + t^2$' }
+    - { id: a, text: '$x = t^3$' }
+    - { id: b, text: '$x = 27t - t^3$' }
+    - { id: c, text: '$x = 27 - 27t + t^3$' }
+    - { id: d, text: '$x = 2t + t^3$' }
   answer: b
   explanation: |
-    The dots move in $+x$, so $v > 0$, and the spacing shrinks, so the speed is decreasing. For (B), $v = 6 - 2t$, which is positive and falling for $0 < t < 3$ s, and $a = -2$ m/s² is opposite the velocity.
-    (A) and (D) have $v$ and $a$ both positive, so the dots would spread apart. (C) has $v = -6 + 2t < 0$: it slows down, but moving in the $-x$ direction, from right to left.
+    The dots move in $+x$, so $v > 0$, and the spacing shrinks, so the speed is decreasing: $v$ and $a$ have opposite signs. For (B), $v = dx/dt = 27 - 3t^2$, which is positive and falling for $0 < t < 3$ s, and $a = -6t$ is opposite the velocity.
+    (A) and (D) have $v$ and $a$ both positive, so the dots would spread apart. (C) has $v = -27 + 3t^2 < 0$ and $a = 6t > 0$: it slows down, but moving in the $-x$ direction, from right to left.
 
 - id: apphysc-mech-01-merge-acceleration
   type: mcq
@@ -1072,7 +1070,7 @@
     At burnout, $y(2) = 32$ m and $v = dy/dt = 12t^2 = 48$ m/s. From there it coasts with $a = -g$, rising another $v^2/2g = 48^2/20 = 115.2$ m. The highest point is $32 + 115 = 147$ m.
     (A) stops at burnout, but the rocket is still moving up at 48 m/s. (C) leaves out the 32 m gained during the burn. (D) drops the 2 in $v^2/2g$.
 
-- id: apphysc-mech-01-thrown-up-from-cliff
+- id: apphysc-mech-01-drone-landing-speed
   type: mcq
   subject: apphysc-mech
   chapter: 1
@@ -1082,16 +1080,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A ball is thrown upward from the edge of a cliff. Its height above the ground below is $y(t) = 25 + 20t - 5t^2$, with $y$ in meters and $t$ in seconds. How fast is it moving when it hits the ground?
+    A drone takes off from the ground, and its height is $y(t) = 1.2t^2 - 0.1t^3$, with $y$ in meters and $t$ in seconds, until it lands at $t = 12$ s. How fast is it moving when it lands?
   choices:
-    - { id: a, text: "20 m/s" }
-    - { id: b, text: "50 m/s" }
-    - { id: c, text: "30 m/s" }
-    - { id: d, text: "13 m/s" }
+    - { id: a, text: "4.8 m/s" }
+    - { id: b, text: "4.3 m/s" }
+    - { id: c, text: "14 m/s" }
+    - { id: d, text: "43 m/s" }
   answer: c
   explanation: |
-    It hits the ground when $y = 0$: $5t^2 - 20t - 25 = 0$, or $(t - 5)(t + 1) = 0$, so $t = 5$ s. $v = dy/dt = 20 - 10t = -30$ m/s then, a speed of 30 m/s.
-    (A) is the launch speed. (B) leaves out the initial 20 m/s and uses only $-10t$. (D) is the average speed for the trip (20 m up plus 45 m down, in 5 s).
+    $v = dy/dt = 2.4t - 0.3t^2$, so $v(12) = 28.8 - 43.2 = -14.4$ m/s: a speed of 14 m/s, moving down.
+    (A) is its greatest upward speed, at $t = 4$ s where $a = 2.4 - 0.6t = 0$. (B) is its average speed for the flight: it rises to $y(8) = 25.6$ m and comes back down, 51.2 m in 12 s. (D) keeps only the $-0.3t^2$ term of the velocity.
 
 - id: apphysc-mech-01-largest-lead
   type: mcq
@@ -1164,16 +1162,16 @@
   difficulty: 2
   authors: ["Claude"]
   prompt: |
-    An object's velocity graph is a straight line from $+4$ m/s at $t = 0$ to $-4$ m/s at $t = 4$ s. Which statement is correct?
+    An object's velocity is $v(t) = 3 - t^2$ (m/s, $t$ in seconds) for $0 \le t \le 3$ s. Which statement is correct?
   choices:
-    - { id: a, text: "Its displacement from 0 to 4 s is 8 m in the +x direction" }
-    - { id: b, text: "Its acceleration is zero at t = 2 s, where the line crosses the axis" }
-    - { id: c, text: "It is back at its starting position at t = 4 s" }
-    - { id: d, text: "It speeds up from 0 to 2 s and slows down from 2 to 4 s" }
+    - { id: a, text: "It travels a total distance of 3.5 m from 0 to 3 s" }
+    - { id: b, text: "Its acceleration is zero at t = 1.7 s, where v crosses zero" }
+    - { id: c, text: "It is back at its starting position at t = 3 s" }
+    - { id: d, text: "It speeds up until t = 1.7 s and slows down afterward" }
   answer: c
   explanation: |
-    The area from 0 to 2 s is $+4$ m and from 2 to 4 s is $-4$ m, so the displacement is zero: it returns to where it started.
-    (A) is the distance traveled, not the displacement. The slope (acceleration) is $-2$ m/s² everywhere, including at 2 s (B). It slows down first and speeds up afterward, the reverse of (D).
+    The displacement is $\int_0^3 (3 - t^2)\,dt = 9 - 9 = 0$, so it is back where it started at 3 s.
+    (A) is only the forward leg, $\int_0^{\sqrt3}(3 - t^2)\,dt = 2\sqrt3 = 3.5$ m; it then comes 3.5 m back, for a distance of 6.9 m. (B) confuses zero velocity with zero acceleration: $a = dv/dt = -2t$, which is $-3.5$ m/s² at $t = \sqrt3$ s. (D) is backward: $v > 0$ and $a < 0$ before $\sqrt3$ s, so it slows down first, then speeds up in the $-x$ direction.
 
 
 - id: apphysc-mech-01-double-speed-stop
@@ -1275,16 +1273,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Two trains run on parallel tracks, with $+x$ toward the east. Train A's position is $x_A = 30t$ and train B's is $x_B = 500 - 20t - t^2$, in meters with $t$ in seconds. What is train B's velocity as measured by a passenger on train A at $t = 5$ s?
+    Two trains run on parallel tracks, with $+x$ toward the east. Train A's position is $x_A = 30t$ and train B's is $x_B = 500 - 15t - 0.2t^3$, in meters with $t$ in seconds. What is train B's velocity as measured by a passenger on train A at $t = 5$ s?
   choices:
-    - { id: a, text: "50 m/s west" }
+    - { id: a, text: "45 m/s west" }
     - { id: b, text: "60 m/s west" }
     - { id: c, text: "30 m/s west" }
     - { id: d, text: "0 m/s" }
   answer: b
   explanation: |
-    $v_A = dx_A/dt = 30$ m/s and $v_B = dx_B/dt = -20 - 2t = -30$ m/s at 5 s. B's velocity relative to A is $v_B - v_A = -30 - 30 = -60$ m/s, or 60 m/s west.
-    (A) uses B's velocity at $t = 0$, $-20$ m/s, but B is speeding up. (C) is B's velocity relative to the ground. (D) adds the velocities instead of subtracting A's.
+    $v_A = dx_A/dt = 30$ m/s and $v_B = dx_B/dt = -15 - 0.6t^2 = -30$ m/s at 5 s. B's velocity relative to A is $v_B - v_A = -30 - 30 = -60$ m/s, or 60 m/s west.
+    (A) uses B's velocity at $t = 0$, $-15$ m/s, but B is speeding up. (C) is B's velocity relative to the ground. (D) adds the velocities instead of subtracting A's.
 
 - id: apphysc-mech-01-down-the-escalator
   type: mcq
@@ -1401,15 +1399,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A car's position relative to the road is $x = 1.5t^2 + 4t$ (meters, seconds). A passenger on a train moving alongside at a constant 20 m/s measures the car's position relative to the train, $x' = x - 20t$. What acceleration does the passenger measure for the car at $t = 2$ s?
+    A car's position relative to the road is $x = 0.5t^3 + 4t$ (meters, seconds). A passenger on a train moving alongside at a constant 20 m/s measures the car's position relative to the train, $x' = x - 20t$. What acceleration does the passenger measure for the car at $t = 2$ s?
   choices:
-    - { id: a, text: "3 m/s²" }
+    - { id: a, text: "6 m/s²" }
     - { id: b, text: "−10 m/s²" }
-    - { id: c, text: "−17 m/s²" }
+    - { id: c, text: "−14 m/s²" }
     - { id: d, text: "0 m/s²" }
   answer: a
   explanation: |
-    $v' = dx'/dt = 3t + 4 - 20$ and $a' = dv'/dt = 3$ m/s². The $-20t$ term disappears after two derivatives, so every inertial observer measures the same acceleration as the road does.
+    $v' = dx'/dt = 1.5t^2 + 4 - 20$ and $a' = dv'/dt = 3t = 6$ m/s² at 2 s. The $-20t$ term disappears after two derivatives, so every inertial observer measures the same acceleration as the road does.
     (B) is the car's velocity relative to the train at 2 s, in m/s, not an acceleration. (C) subtracts the train's speed from the acceleration. (D) assumes a moving observer sees no acceleration.
 
 - id: apphysc-mech-01-accelerating-truck
@@ -1485,16 +1483,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    At $t = 0$, ship A is at the origin moving east at 4 m/s, and ship B is 300 m due north of it, moving south at 3 m/s. Both keep constant velocities. What is the smallest distance between them?
+    At $t = 0$, boat A is at rest at the origin and starts speeding up toward the east, with $x_A = 0.5t^2$. Boat B is 150 m due north of it, moving south at a constant 10 m/s (meters, seconds). What is the smallest distance between them?
   choices:
-    - { id: a, text: "300 m" }
-    - { id: b, text: "240 m" }
-    - { id: c, text: "192 m" }
-    - { id: d, text: "144 m" }
+    - { id: a, text: "150 m" }
+    - { id: b, text: "71 m" }
+    - { id: c, text: "50 m" }
+    - { id: d, text: "113 m" }
   answer: b
   explanation: |
-    B's position relative to A is $\vec r = (-4t)\,\hat\imath + (300 - 3t)\,\hat\jmath$. Minimize $r^2 = 16t^2 + (300 - 3t)^2$: $\dfrac{d(r^2)}{dt} = 32t - 6(300 - 3t) = 50t - 1800 = 0$, so $t = 36$ s. Then $r^2 = 16(36)^2 + (192)^2 = 57{,}600$ m², and $r = 240$ m.
-    (A) is the starting distance; the ships do get closer. (C) is only the north–south separation at 36 s, and (D) only the east–west separation.
+    B's position relative to A is $\vec r = (-0.5t^2)\,\hat\imath + (150 - 10t)\,\hat\jmath$. Minimize $r^2 = 0.25t^4 + (150 - 10t)^2$: $\dfrac{d(r^2)}{dt} = t^3 - 20(150 - 10t) = t^3 + 200t - 3000 = 0$. The left side only increases with $t$, and $t = 10$ s satisfies it ($1000 + 2000$). Then $\vec r = -50\,\hat\imath + 50\,\hat\jmath$ m, and $r = 50\sqrt2 = 71$ m.
+    (A) is the starting distance; the boats do get closer. (C) is only one component of the separation at 10 s. (D) assumes they are closest when B crosses A's east–west line, at 15 s, when A is 113 m east; by then A has pulled away.
 
 - id: apphysc-mech-01-moving-frame-position
   type: mcq
@@ -1527,16 +1525,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    An elevator's floor is at height $y_E = 2t + 0.5t^2$ (meters, seconds). At $t = 2$ s a bolt comes loose from the ceiling, 2.75 m above the floor, and falls freely. How long does it take to hit the floor? Use $g = 10$ m/s².
+    A tall freight elevator's floor is at height $y_E = 2t + \tfrac16t^3$ (meters, seconds). At $t = 2$ s a bolt comes loose from the ceiling, 8.0 m above the floor, and falls freely. Relative to the floor, what are the bolt's velocity and acceleration 1.0 s after it comes loose? Use $g = 10$ m/s² and take up as positive.
   choices:
-    - { id: a, text: "0.78 s" }
-    - { id: b, text: "0.43 s" }
-    - { id: c, text: "0.74 s" }
-    - { id: d, text: "0.71 s" }
-  answer: d
+    - { id: a, text: "−12.5 m/s and −13 m/s²" }
+    - { id: b, text: "−12 m/s and −12 m/s²" }
+    - { id: c, text: "−6.0 m/s and −10 m/s²" }
+    - { id: d, text: "−10 m/s and −10 m/s²" }
+  answer: a
   explanation: |
-    The elevator's acceleration is $d^2y_E/dt^2 = 1$ m/s² upward. When the bolt comes loose it has the elevator's velocity, so relative to the floor it starts at rest. Relative to the floor, its acceleration is $-10 - 1 = -11$ m/s². Then $2.75 = \tfrac12(11)t^2$, so $t = \sqrt{0.5} = 0.71$ s.
-    (C) ignores the elevator's acceleration. (A) subtracts it, using 9 m/s². (B) adds the elevator's velocity, 4 m/s, to the relative motion, but the bolt and the floor share that velocity at release.
+    The floor's velocity is $v_E = dy_E/dt = 2 + \tfrac12t^2$ and its acceleration is $a_E = t$. At release the bolt has the elevator's velocity, $v_E(2) = 4$ m/s, and then falls freely, so 1.0 s later it is moving at $4 - 10 = -6$ m/s. The floor is then moving at $v_E(3) = 6.5$ m/s, so relative to the floor the bolt moves at $-6 - 6.5 = -12.5$ m/s. Its relative acceleration is $-10 - a_E(3) = -13$ m/s². (The gap closes at $12\tau + \tfrac12\tau^2$, where $\tau$ is the time since release, so in that second it closes by $\int_0^1 (12\tau + \tfrac12\tau^2)\,d\tau = 6.2$ m, less than 8.0 m: the bolt hasn't landed yet.)
+    (B) keeps the floor's acceleration at its value at release, 2 m/s², as if it were constant. (C) is the bolt's velocity and acceleration relative to the ground. (D) ignores the elevator's acceleration, treating the floor as an inertial frame.
 
 # ---------------------------------------------------------------------------
 # 1.5 Motion in two dimensions
@@ -1731,16 +1729,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle's position is $\vec{r}(t) = (4t - t^2)\,\hat{\imath} + (3t^2)\,\hat{\jmath}$, in meters with $t$ in seconds. What is the magnitude of its acceleration?
+    A particle's position is $\vec{r}(t) = (4t - t^3)\,\hat{\imath} + (3t^2)\,\hat{\jmath}$, in meters with $t$ in seconds. What is the magnitude of its acceleration at $t = 1$ s?
   choices:
-    - { id: a, text: "6.3 m/s², at every time" }
-    - { id: b, text: "4.0 m/s², at every time" }
-    - { id: c, text: "8.0 m/s², at every time" }
-    - { id: d, text: "It changes with time" }
+    - { id: a, text: "8.5 m/s²" }
+    - { id: b, text: "0 m/s²" }
+    - { id: c, text: "12 m/s²" }
+    - { id: d, text: "6.1 m/s²" }
   answer: a
   explanation: |
-    $\vec{v} = (4 - 2t)\,\hat{\imath} + 6t\,\hat{\jmath}$ and $\vec{a} = -2\,\hat{\imath} + 6\,\hat{\jmath}$ m/s², which doesn't depend on $t$. Its magnitude is $\sqrt{4 + 36} = \sqrt{40} = 6.3$ m/s².
-    (B) adds the components with their signs, and (C) adds their sizes. The acceleration is constant even though the velocity changes (D).
+    $\vec{v} = (4 - 3t^2)\,\hat{\imath} + 6t\,\hat{\jmath}$ and $\vec{a} = (-6t)\,\hat{\imath} + 6\,\hat{\jmath}$, which is $-6\,\hat\imath + 6\,\hat\jmath$ m/s² at 1 s. Its magnitude is $\sqrt{36 + 36} = 8.5$ m/s².
+    (B) adds the components with their signs, and (C) adds their sizes; components combine with the Pythagorean theorem. (D) stops after one derivative: it is the speed at 1 s, $\sqrt{1^2 + 6^2}$.
 
 
 - id: apphysc-mech-01-perpendicular-v-a
@@ -1817,16 +1815,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle moves with $x(t) = 3t$ and $y(t) = 2t^2$ (meters, seconds). At what point is it moving at 45° to the $x$-axis?
+    A particle moves with $x(t) = 3t$ and $y(t) = t^3$ (meters, seconds). At what point is it moving at 45° to the $x$-axis?
   choices:
-    - { id: a, text: "(4.5 m, 4.5 m)" }
-    - { id: b, text: "(3.0 m, 2.0 m)" }
-    - { id: c, text: "(2.25 m, 1.13 m)" }
-    - { id: d, text: "(0.75 m, 0.13 m)" }
+    - { id: a, text: "(5.2 m, 5.2 m)" }
+    - { id: b, text: "(1.5 m, 0.13 m)" }
+    - { id: c, text: "(3.0 m, 1.0 m)" }
+    - { id: d, text: "(1.7 m, 0.19 m)" }
   answer: c
   explanation: |
-    The velocity is tangent to the path, so it's at 45° when $v_y = v_x$: $4t = 3$, $t = 0.75$ s. Then $x = 2.25$ m and $y = 2(0.75)^2 = 1.125$ m. (Equivalently, the path's slope is $dy/dx = v_y/v_x = 4t/3$.)
-    (A) is where $y = x$, which is where the position vector is at 45°, not the velocity. (B) is the point at $t = 1$ s, where the velocity is at $\tan^{-1}(4/3) = 53°$. (D) sets $dy/dt = 1$ instead of $dy/dx = 1$, leaving out $dx/dt$.
+    The velocity is tangent to the path, so it's at 45° when $v_y = v_x$: $3t^2 = 3$, $t = 1$ s. Then $x = 3.0$ m and $y = 1.0$ m. (Equivalently, the path's slope is $dy/dx = v_y/v_x = t^2$.)
+    (A) is where $y = x$, at $t = \sqrt3$ s, which is where the position vector is at 45°, not the velocity. (B) sets $a_y = 6t$ equal to $v_x$, using the acceleration instead of the velocity. (D) sets $dy/dt = 1$ instead of $dy/dx = 1$, leaving out $dx/dt$.
 
 - id: apphysc-mech-01-parabola-chain-rule
   type: mcq

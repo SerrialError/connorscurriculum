@@ -235,7 +235,6 @@ export interface SearchHit {
   missing: string[];
 }
 
-
 /** A typed word, then shorter forms of it (without a common ending), each at least 4 letters. */
 function forms(word: string): string[] {
   if (/[\d +-]/.test(word)) return [word];

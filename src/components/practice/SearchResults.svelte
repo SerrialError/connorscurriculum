@@ -274,7 +274,7 @@
           <p class="badges hit-topics">
             {#each meta.cedTopics as t (t)}
               <!-- The text in its own span: the badge's flex gap would split a mark from the rest of a word. -->
-              <span class="badge topic"><span {@attach marked(undefined, `AP exam · ${t} ${topicTitles.get(t)}`)}></span></span>
+              <span class="badge topic"><span {@attach marked(undefined, `AP exam · ${t} ${topicTitles.get(t)}`, !(hit.byId && parsed.wholeId))}></span></span>
             {:else}
               <span class="badge not-ap">Class only</span>
             {/each}

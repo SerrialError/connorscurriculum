@@ -334,14 +334,14 @@
     A particle's velocity is $v(t) = t^2 - 5t + 4$ (m/s, s). During which time intervals between $t = 0$ and $t = 5$ s is its kinetic energy decreasing?
   choices:
     - { id: a, text: "0 < t < 1 s and 2.5 < t < 4 s" }
-    - { id: b, text: "0 < t < 2.5 s only" }
-    - { id: c, text: "1 < t < 4 s only, while v < 0" }
-    - { id: d, text: "2.5 < t < 4 s only" }
+    - { id: b, text: "0 < t < 2.5 s" }
+    - { id: c, text: "1 < t < 4 s" }
+    - { id: d, text: "0 < t < 1 s and 4 < t < 5 s" }
   answer: a
   explanation: |
     $K$ decreases when $v$ and $a$ have opposite signs ($dK/dt = mva < 0$). Here $v = (t - 1)(t - 4)$ and $a = 2t - 5$.
     From 0 to 1 s, $v > 0$ and $a < 0$: decreasing. From 1 to 2.5 s, both are negative: increasing. From 2.5 to 4 s, $v < 0$ and $a > 0$: decreasing. After 4 s, both are positive: increasing.
-    (B) is where $a < 0$, ignoring the sign of $v$. (C) is where $v < 0$, ignoring the sign of $a$. (D) misses the first interval.
+    (B) is where $a < 0$, ignoring the sign of $v$. (C) is where $v < 0$, ignoring the sign of $a$. (D) is where $v > 0$, when the particle moves forward, not when it slows.
 
 - id: apphysc-mech-03-ke-max-between-stops
   type: mcq
@@ -536,7 +536,7 @@
     (A) is the rate in the ground's frame, $mva = (3.0)(2.0)(2.0)$. (B) takes the cart's acceleration in the train's frame to be zero; a frame moving at constant velocity measures the same acceleration, $a' = a$. (D) adds the train's speed instead of subtracting it, $m(v + 4)a$.
 
 
-- id: apphysc-mech-03-ke-quarter-with-drag
+- id: apphysc-mech-03-ke-ninth-with-drag
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -551,38 +551,125 @@
   choices:
     - { id: a, text: "11 s" }
     - { id: b, text: "5.5 s" }
-    - { id: c, text: "1.7 s" }
+    - { id: c, text: "2.7 s" }
     - { id: d, text: "23 s" }
   answer: b
   explanation: |
     $m\dfrac{dv}{dt} = -kv$ separates to $\dfrac{dv}{v} = -\dfrac{k}{m}dt$, so $v = v_0e^{-kt/m}$ and $K = K_0e^{-2kt/m}$. One ninth of $K_0$ means $e^{-2kt/m} = \frac{1}{9}$: $t = \dfrac{m\ln9}{2k} = \dfrac{(3.0)(2.20)}{1.2} = 5.5$ s. The answer doesn't depend on the starting speed.
-    (A) is when the speed falls to a ninth, $(m/k)\ln 9$; kinetic energy falls twice as fast in the exponent because it goes as $v^2$. (C) is when the kinetic energy falls to half. (D) is $m\cdot 9/(2k)$, using 9 in place of $\ln 9$.
+    (A) is when the speed falls to a ninth, $(m/k)\ln 9$; kinetic energy falls twice as fast in the exponent because it goes as $v^2$. (C) sets $e^{-2kt/m} = \frac{1}{3}$, putting the speed ratio into the energy's exponent: $(m/2k)\ln 3 = (2.5)(1.10)$. (D) is $m\cdot 9/(2k)$, using 9 in place of $\ln 9$.
+
+- id: apphysc-mech-03-ke-drag-distance
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.1"]
+  cedTopics: ["3.1", "2.9"]
+  difficulty: 3
+  calculation: true
+  group: linear-drag-distance
+  authors: ["Claude"]
+  prompt: |
+    A 3.0 kg puck passes a marker at 8.0 m/s on level ice. The only horizontal force on it is a drag force $\vec F = -k\vec v$ with $k = 0.60$ kg/s. How far past the marker is it when its kinetic energy has fallen to one quarter of its value at the marker?
+  choices:
+    - { id: a, text: "40 m" }
+    - { id: b, text: "30 m" }
+    - { id: c, text: "20 m" }
+    - { id: d, text: "3.5 m" }
+  answer: c
+  explanation: |
+    Write the acceleration in terms of position with $a = v\,\dfrac{dv}{dx}$: $mv\dfrac{dv}{dx} = -kv$, so $\dfrac{dv}{dx} = -\dfrac{k}{m} = -0.20$ s⁻¹ and $v = 8.0 - 0.20x$. The speed falls linearly with distance. One quarter of the kinetic energy means half the speed, 4.0 m/s, which happens at $x = 20$ m.
+    (A) is where the puck stops, $mv_0/k$. (B) assumes $K$ falls linearly with distance, losing three quarters of it by three quarters of the stopping distance; that would need a constant force, but the drag weakens as the puck slows. (D) uses an exponential in $x$, $v = v_0e^{-kx/m}$, and solves $v = v_0/2$: $(m/k)\ln 2 = 3.5$ m.
 
 
 # ---------------------------------------------------------------------------
 # 3.2 Work
 # ---------------------------------------------------------------------------
 
-- id: apphysc-mech-03-work-dot-components
+- id: apphysc-mech-03-work-curved-path
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2"]
-  difficulty: 1
+  difficulty: 3
+  calculation: true
+  group: work-2d-path
+  authors: ["Claude"]
+  prompt: |
+    A force $\vec F = \left(2y\,\hat\imath + x\,\hat\jmath\right)$ N, with $x$ and $y$ in meters, acts on a bead threaded on a wire bent into the parabola $y = x^2$. The bead slides along the wire from $(0, 0)$ to $(2\text{ m}, 4\text{ m})$. How much work does the force do?
+  choices:
+    - { id: a, text: "5.3 J" }
+    - { id: b, text: "12 J" }
+    - { id: c, text: "24 J" }
+    - { id: d, text: "11 J" }
+  answer: d
+  explanation: |
+    On the wire, $y = x^2$ and $dy = 2x\,dx$. Then $\vec F\cdot d\vec r = F_x\,dx + F_y\,dy = 2x^2\,dx + x(2x\,dx) = 4x^2\,dx$, and $W = \displaystyle\int_0^2 4x^2\,dx = \tfrac{4}{3}(8) = 10.7$ J, about 11 J.
+    (A) counts only the $F_x\,dx$ term, $\int_0^2 2x^2\,dx = 5.3$ J. (B) integrates along the straight line $y = 2x$ between the same end points, $\int_0^2 6x\,dx = 12$ J; this force isn't conservative, so its work depends on the path. (C) dots the force at the end point, $(8\,\hat\imath + 2\,\hat\jmath)$ N, with the whole displacement, as if that force acted the whole way.
+
+- id: apphysc-mech-03-work-linear-drag-distance
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.2"]
+  cedTopics: ["3.2", "2.9"]
+  difficulty: 3
+  calculation: true
+  group: linear-drag-distance
+  authors: ["Claude"]
+  prompt: |
+    A 2.0 kg puck slides across level ice at 6.0 m/s. The only horizontal force on it is a drag force $\vec F = -k\vec v$ with $k = 0.50$ kg/s. How much work does the drag force do on the puck over the next 8.0 m?
+  choices:
+    - { id: a, text: "−20 J" }
+    - { id: b, text: "−24 J" }
+    - { id: c, text: "−40 J" }
+    - { id: d, text: "−4.0 J" }
+  answer: a
+  explanation: |
+    The drag depends on speed, so first find $v(x)$. With $a = v\,dv/dx$: $mv\dfrac{dv}{dx} = -kv$, so $\dfrac{dv}{dx} = -\dfrac{k}{m} = -0.25$ s⁻¹ and $v = 6.0 - 0.25x$. At 8.0 m the speed is 4.0 m/s. By the work–energy theorem, $W = \frac{1}{2}(2.0)(4.0^2 - 6.0^2) = -20$ J. (Directly: $W = -\int_0^8 k(6.0 - 0.25x)\,dx = -0.50(48 - 8) = -20$ J.)
+    (B) treats the drag as constant at its starting value, $kv_0 = 3.0$ N, over 8.0 m. (C) drops the $\frac{1}{2}$ from the kinetic energy. (D) uses $\frac{1}{2}m(\Delta v)^2$, the square of the change in speed, instead of the change in $\frac{1}{2}mv^2$.
+
+- id: apphysc-mech-03-work-energy-travel-time
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.2"]
+  cedTopics: ["3.2", "1.2"]
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A constant force $\vec F = (4\,\hat\imath - 2\,\hat\jmath)$ N acts on an object while it moves through a displacement $\vec d = (3\,\hat\imath + 5\,\hat\jmath)$ m. How much work does the force do?
+    A 2.0 kg cart on a frictionless track passes $x = 1.0$ m moving in the $+x$ direction at 2.0 m/s. The net force on it is $F(x) = 8x$ (newtons, $x$ in meters). How long does it take to get from $x = 1.0$ m to $x = 4.0$ m?
   choices:
-    - { id: a, text: "22 J" }
-    - { id: b, text: "12 J" }
-    - { id: c, text: "26 J" }
-    - { id: d, text: "2.0 J" }
-  answer: d
+    - { id: a, text: "0.60 s" }
+    - { id: b, text: "0.50 s" }
+    - { id: c, text: "0.69 s" }
+    - { id: d, text: "0.82 s" }
+  answer: c
   explanation: |
-    $W = \vec F\cdot\vec d = F_x\Delta x + F_y\Delta y = (4)(3) + (-2)(5) = 2.0$ J.
-    (A) drops the minus sign on $F_y$. (B) counts only the $x$-components. (C) multiplies the magnitudes, $|\vec F||\vec d| = (4.47)(5.83)$, as if the force pointed along the displacement.
+    First find $v(x)$ from the work–energy theorem: $\frac{1}{2}(2.0)v^2 - \frac{1}{2}(2.0)(2.0)^2 = \displaystyle\int_1^x 8x'\,dx' = 4x^2 - 4$, so $v^2 = 4x^2$ and $v = 2x$. Then $dt = dx/v$: $t = \displaystyle\int_1^4 \frac{dx}{2x} = \tfrac{1}{2}\ln 4 = 0.69$ s.
+    (A) divides 3.0 m by the average of the end speeds, $(2 + 8)/2 = 5$ m/s; that average only works for constant acceleration. (B) uses the acceleration at $x = 4.0$ m, 16 m/s², for the whole trip. (D) uses the starting acceleration, 4.0 m/s², for the whole trip and solves $3 = 2t + 2t^2$.
+
+- id: apphysc-mech-03-work-chain-off-table
+  type: mcq
+  subject: apphysc-mech
+  chapter: 3
+  sections: ["3.2"]
+  cedTopics: ["3.2"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A uniform 1.0 kg chain, 2.0 m long, lies on a frictionless table with 0.50 m of it hanging over a smooth edge. It is released from rest. Use $g = 10$ m/s². How fast is the chain moving when its last link leaves the table?
+  choices:
+    - { id: a, text: "4.3 m/s" }
+    - { id: b, text: "2.7 m/s" }
+    - { id: c, text: "5.5 m/s" }
+    - { id: d, text: "6.1 m/s" }
+  answer: a
+  explanation: |
+    When a length $x$ hangs, gravity pulls on that part only, with force $(M/L)gx = 5x$ N. As the chain moves another $dx$, that force does work $5x\,dx$, so $W = \displaystyle\int_{0.5}^{2.0} 5x\,dx = 2.5(4.0 - 0.25) = 9.4$ J. The whole 1.0 kg chain moves together, so $\frac{1}{2}(1.0)v^2 = 9.4$ and $v = 4.3$ m/s.
+    (B) keeps the hanging weight at its starting value, 2.5 N, for the whole 1.5 m (3.75 J). (C) uses the full weight, 10 N, for the whole 1.5 m (15 J). (D) drops the $\frac{1}{2}$ from integrating $x$ (18.75 J).
 
 - id: apphysc-mech-03-work-polynomial
   type: mcq
@@ -681,7 +768,7 @@
   prompt: |
     The graph shows the net force $F$ on a cart as a function of its position $x$. How much net work is done on the cart as it moves from $x = 0$ to $x = 8$ m?
   image: ./images/unit-3/force-graph.svg
-  imageAlt: "Graph of force against position. The force rises linearly from 0 at x = 0 to 8 N at x = 2 m, stays at 8 N until x = 4 m, falls linearly to −4 N at x = 6 m (crossing zero at x = 5.33 m), and stays at −4 N until x = 8 m."
+  imageAlt: "Graph of force against position. The force rises linearly from 0 at x = 0 to 8 N at x = 2 m, stays at 8 N until x = 4 m, falls linearly to −4 N at x = 6 m, and stays at −4 N until x = 8 m."
   choices:
     - { id: a, text: "20 J" }
     - { id: b, text: "28 J" }
@@ -705,7 +792,7 @@
   prompt: |
     The graph shows the net force $F$ on a 2.0 kg cart as a function of its position $x$. The cart starts from rest at $x = 0$. What is its speed at $x = 6$ m?
   image: ./images/unit-3/force-graph.svg
-  imageAlt: "Graph of force against position. The force rises linearly from 0 at x = 0 to 8 N at x = 2 m, stays at 8 N until x = 4 m, falls linearly to −4 N at x = 6 m (crossing zero at x = 5.33 m), and stays at −4 N until x = 8 m."
+  imageAlt: "Graph of force against position. The force rises linearly from 0 at x = 0 to 8 N at x = 2 m, stays at 8 N until x = 4 m, falls linearly to −4 N at x = 6 m, and stays at −4 N until x = 8 m."
   choices:
     - { id: a, text: "4.5 m/s" }
     - { id: b, text: "3.7 m/s" }
@@ -728,7 +815,7 @@
   prompt: |
     The graph shows the net force $F$ on a cart as a function of its position $x$. The cart starts from rest at $x = 0$. At which position is its speed greatest?
   image: ./images/unit-3/force-graph.svg
-  imageAlt: "Graph of force against position. The force rises linearly from 0 at x = 0 to 8 N at x = 2 m, stays at 8 N until x = 4 m, falls linearly to −4 N at x = 6 m (crossing zero at x = 5.33 m), and stays at −4 N until x = 8 m."
+  imageAlt: "Graph of force against position. The force rises linearly from 0 at x = 0 to 8 N at x = 2 m, stays at 8 N until x = 4 m, falls linearly to −4 N at x = 6 m, and stays at −4 N until x = 8 m."
   choices:
     - { id: a, text: "x = 5.3 m" }
     - { id: b, text: "x = 2.0 m" }
@@ -839,11 +926,11 @@
     - { id: a, text: "−GMm/(4R)" }
     - { id: b, text: "+GMm/(4R)" }
     - { id: c, text: "−GMm/(2R)" }
-    - { id: d, text: "−3GMm/(8R)" }
+    - { id: d, text: "−GMm/(8R)" }
   answer: a
   explanation: |
     $W_g = \displaystyle\int_{2R}^{4R}\left(-\frac{GMm}{r^2}\right)dr = GMm\left(\frac{1}{4R} - \frac{1}{2R}\right) = -\frac{GMm}{4R}$. It's negative because gravity pulls inward while the satellite moves outward.
-    (B) has the sign backward. (C) uses only the starting distance, the work to go from $2R$ all the way to infinity. (D) multiplies the change in force, $\frac{3GMm}{16R^2}$, by the distance moved, $2R$, which treats the force as if its change were what does the work.
+    (B) has the sign backward. (C) uses only the starting distance, the work to go from $2R$ all the way to infinity. (D) treats the force as constant at its final value, $\frac{GMm}{16R^2}$, over the whole $2R$; the force is four times stronger at $2R$, so this underestimates the work.
 
 
 - id: apphysc-mech-03-work-friction-closed-path
@@ -1064,6 +1151,7 @@
   cedTopics: ["3.2"]
   difficulty: 3
   calculation: true
+  group: work-2d-path
   authors: ["Claude"]
   prompt: |
     A force $\vec F = \left(2y\,\hat\imath + 2x\,\hat\jmath\right)$ N, with $x$ and $y$ in meters, acts on a particle that moves in a straight line from $(0, 0)$ to $(1\text{ m}, 2\text{ m})$. How much work does the force do?
@@ -1146,7 +1234,7 @@
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2", "2.6"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1301,7 +1389,7 @@
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1365,7 +1453,7 @@
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2", "3.1"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   group: force-reverses
   authors: ["Claude"]

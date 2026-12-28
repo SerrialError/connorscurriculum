@@ -166,7 +166,7 @@ const L1 = join(LESSONS, '03-translational-kinetic-energy');
     const py = oy - sy * (16 * t - 5 * t * t);
     b.push(ball(px, py, 7));
     const bh = k * 0.9;
-    const bx = name === 'top' ? px - 11 : name === 'launch' ? px + 14 : px - 36;
+    const bx = name === 'top' ? px - 11 : name === 'launch' ? px - 34 : px + 12;
     const by = name === 'top' ? py - 16 : py - 4;
     b.push(`<rect x="${r1(bx)}" y="${r1(by - bh)}" width="22" height="${r1(bh)}" fill="${BLUE}" fill-opacity="0.85"/>`);
     b.push(text(bx + 11, by - bh - 6, `${k} J`, { size: 13, anchor: 'middle', fill: BLUE }));
@@ -222,7 +222,7 @@ const L1 = join(LESSONS, '03-translational-kinetic-energy');
   b.push(arrow(px + 18, 120, px + 70, 120, { color: GREEN, width: 2.6 }));
   b.push(text(px + 18, 106, '1.5 m/s relative to the train', { size: 13, fill: GREEN }));
   b.push(arrow(540, 135, 640, 135, { color: BLUE, width: 3 }));
-  b.push(text(590, 125, 'train: 20 m/s', { size: 13, anchor: 'middle', fill: BLUE }));
+  b.push(text(590, 117, 'train: 20 m/s', { size: 13, anchor: 'middle', fill: BLUE }));
   b.push(text(190, 238, 'Train frame', { size: 15, anchor: 'middle', weight: 'bold' }));
   b.push(text(190, 260, '*v* = 1.5 m/s', { size: 14, anchor: 'middle' }));
   b.push(text(190, 282, '*K* = ½(60)(1.5)^{2} = 67.5 J', { size: 14, anchor: 'middle' }));
@@ -582,21 +582,25 @@ const L3 = join(LESSONS, '03-potential-energy');
   const W = 560;
   const H = 520;
   const b = [title(W, 'U(x) = 2x³ − 6x and F = −dU/dx')];
-  const gu = axes({ x: 90, y: 60, w: 380, h: 170, xr: [-2, 2], yr: [-6, 6], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [-2, -1, 1, 2], yticks: [-4, 4] });
+  const gu = axes({ x: 90, y: 60, w: 380, h: 170, xr: [-2, 2], yr: [-6, 6], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [-1, 1, 2], yticks: [-4, 4] });
   b.push(...gu.out);
   b.push(gu.curve((x) => 2 * x ** 3 - 6 * x, -2, 2));
   b.push(dot(gu.X(-1), gu.Y(4), { r: 4.5, fill: RED }));
   b.push(dot(gu.X(1), gu.Y(-4), { r: 4.5, fill: GREEN }));
   b.push(text(gu.X(-1), gu.Y(4) - 12, 'max (unstable)', { size: 13, anchor: 'middle', fill: RED }));
   b.push(text(gu.X(1), gu.Y(-4) + 22, 'min (stable)', { size: 13, anchor: 'middle', fill: GREEN }));
-  const gf = axes({ x: 90, y: 300, w: 380, h: 170, xr: [-2, 2], yr: [-19, 8], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [-2, -1, 1, 2], yticks: [-18, -12, -6, 6] });
+  const gf = axes({ x: 90, y: 300, w: 380, h: 170, xr: [-2, 2], yr: [-19, 8], xlabel: '*x* (m)', ylabel: '*F* (N)', xticks: [-1, 1, 2], yticks: [-18, -12, -6, 6] });
   b.push(...gf.out);
   b.push(gf.curve((x) => 6 - 6 * x * x, -2, 2));
   b.push(dot(gf.X(-1), gf.Y(0), { r: 4.5, fill: RED }));
   b.push(dot(gf.X(1), gf.Y(0), { r: 4.5, fill: GREEN }));
   b.push(text(gf.X(0.1), gf.Y(6) - 8, '+6 N', { size: 13, fill: BLUE }));
   b.push(text(gf.X(1.35), gf.Y(-14), '*F* = 6 − 6*x*^{2}', { size: 14, anchor: 'end', fill: BLUE }));
-  for (const x of [-1, 1]) b.push(line(gu.X(x), gu.Y(x === 1 ? -4 : 4), gf.X(x), gf.Y(0), { stroke: GREY, width: 1, dash: '3 4' }));
+  // Guides from each extremum down to F = 0, with a gap where they would cross the U axis's tick label.
+  const guide = { stroke: GREY, width: 1, dash: '3 4' };
+  b.push(line(gu.X(-1), gu.Y(4), gu.X(-1), gu.Y(0) + 4, guide));
+  b.push(line(gu.X(-1), gu.Y(0) + 24, gf.X(-1), gf.Y(0), guide));
+  b.push(line(gu.X(1), gu.Y(-4), gf.X(1), gf.Y(0), guide));
   b.push(text(W / 2, 510, 'Where *U* slopes down, *F* > 0; where *U* slopes up, *F* < 0.', { size: 13, anchor: 'middle', fill: GREY }));
   write(L3, 'force-from-potential.svg', svg(W, H, b));
 }
@@ -626,8 +630,8 @@ const L3 = join(LESSONS, '03-potential-energy');
   arrowsAt(7.8, 1, RED);
   b.push(text(g.X(3), g.Y(valley[1]) + 26, 'stable: local minimum', { size: 14, anchor: 'middle', fill: GREEN, weight: 'bold' }));
   b.push(text(g.X(3), g.Y(valley[1]) + 44, 'force points back', { size: 13, anchor: 'middle', fill: GREEN }));
-  b.push(text(g.X(7), g.Y(hill[1]) - 40, 'unstable: local maximum', { size: 14, anchor: 'middle', fill: RED, weight: 'bold' }));
-  b.push(text(g.X(7), g.Y(hill[1]) - 58, 'force points away', { size: 13, anchor: 'middle', fill: RED }));
+  b.push(text(g.X(7), g.Y(hill[1]) - 58, 'unstable: local maximum', { size: 14, anchor: 'middle', fill: RED, weight: 'bold' }));
+  b.push(text(g.X(7), g.Y(hill[1]) - 41, 'force points away', { size: 13, anchor: 'middle', fill: RED }));
   b.push(text(W / 2, 328, 'Arrows: *F* = −*dU*/*dx*, always toward lower *U*.', { size: 13, anchor: 'middle', fill: GREY }));
   write(L3, 'equilibrium-stability.svg', svg(W, H, b));
 }
@@ -643,8 +647,8 @@ const L3 = join(LESSONS, '03-potential-energy');
   const C = [160 + side / 2, 270 - side * Math.sin(rad(60))];
   for (const [p, q] of [[A, B], [B, C], [C, A]]) b.push(line(p[0], p[1], q[0], q[1], { stroke: GREY, width: 1.8, dash: '6 4' }));
   for (const p of [A, B, C]) {
-    b.push(ball(p[0], p[1], 16, '#d7e7ee'));
-    b.push(text(p[0], p[1] + 5, '2.0', { size: 12, anchor: 'middle' }));
+    b.push(ball(p[0], p[1], 22, '#d7e7ee'));
+    b.push(text(p[0], p[1] + 4, '2.0 kg', { size: 11, anchor: 'middle' }));
   }
   b.push(text((A[0] + B[0]) / 2, 300, '1.0 m:  *U* = −4*G*', { size: 14, anchor: 'middle', fill: BLUE }));
   b.push(text((B[0] + C[0]) / 2 + 18, (B[1] + C[1]) / 2, '−4*G*', { size: 14, fill: BLUE }));
@@ -746,7 +750,7 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   b.push(g.curve((y) => -5 * y, 0, 0.2, { stroke: GREEN }));
   b.push(g.curve((y) => 25 * y * y, 0, 0.2, { stroke: AMBER }));
   b.push(g.curve((y) => 5 * y - 25 * y * y, 0, 0.2, { stroke: BLUE }));
-  b.push(text(g.X(0.2) + 6, g.Y(-1) + 4, '*U*_{g} = −*mgy*', { size: 13, fill: GREEN }));
+  b.push(text(g.X(0.2) + 12, g.Y(-1) + 5, '*U*_{g} = −*mgy*', { size: 13, fill: GREEN }));
   b.push(text(g.X(0.2) + 6, g.Y(1) + 4, '*U*_{s} = ½*ky*^{2}', { size: 13, fill: AMBER }));
   b.push(text(g.X(0.03), g.Y(0.55), '*K*: max 0.25 J at 0.10 m', { size: 13, fill: BLUE }));
   b.push(dot(g.X(0.1), g.Y(0.25), { r: 4.5, fill: BLUE }));
@@ -759,7 +763,7 @@ const L4 = join(LESSONS, '03-conservation-of-energy');
   const W = 600;
   const H = 380;
   const b = [title(W, 'Turning points: U(x) = x⁴ − 4x²')];
-  const g = axes({ x: 80, y: 60, w: 440, h: 260, xr: [-2.4, 2.4], yr: [-5, 4], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [-2, -1, 1, 2], yticks: [-4, -2, 2, 4] });
+  const g = axes({ x: 80, y: 60, w: 440, h: 260, xr: [-2.4, 2.4], yr: [-5, 4], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [-1, 1], yticks: [-4, -2, 2, 4] });
   b.push(...g.out);
   const U = (x) => x ** 4 - 4 * x * x;
   b.push(g.curve(U, -2.19, 2.19));
@@ -975,7 +979,7 @@ const L5 = join(LESSONS, '03-power');
   const [qx, qy] = at(-55, 12);
   const [qx2, qy2] = at(-93, 12);
   b.push(arrow(qx, qy, qx2, qy2, { color: GREY, width: 3 }));
-  const [lx, ly] = at(-60, -36);
+  const [lx, ly] = at(-52, -42);
   b.push(text(lx, ly, 'resistance 500 N', { size: 13, anchor: 'end', fill: GREY }));
   b.push(text(470, 300, '*v* = 20 m/s,  *P* = (1700 N)(20 m/s) = 34 kW', { size: 14, anchor: 'middle', weight: 'bold' }));
   b.push(text(470, 230, 'slope drawn steeper than', { size: 12, anchor: 'middle', fill: GREY }));
@@ -1052,17 +1056,17 @@ const L5 = join(LESSONS, '03-power');
   write(QUESTIONS, 'power-graph.svg', svg(W, H, b));
 }
 
-// Picture choices: K(t) for a projectile over level ground.
+// Picture choices: dK/dt against t for a projectile over level ground.
 {
   const choices = {
-    'ke-time-a': (t) => 0.36 + (1 - 0.36) * (2 * t - 1) ** 2,
-    'ke-time-b': (t) => (2 * t - 1) ** 2,
-    'ke-time-c': (t) => 0.36 + (1 - 0.36) * Math.abs(2 * t - 1),
-    'ke-time-d': () => 0.7,
+    'ke-rate-time-a': (t) => 0.9 * (2 * t - 1) ** 2,
+    'ke-rate-time-b': () => -0.6,
+    'ke-rate-time-c': (t) => 0.9 * (2 * t - 1),
+    'ke-rate-time-d': (t) => -0.9 * (2 * t - 1),
   };
   for (const [name, f] of Object.entries(choices)) {
     const c = [];
-    const gc = axes({ x: 40, y: 36, w: 190, h: 150, xr: [0, 1], yr: [0, 1.15], xlabel: '*t*', ylabel: '*K*', grid: false, tickLabels: false });
+    const gc = axes({ x: 40, y: 36, w: 190, h: 150, xr: [0, 1], yr: [-1.1, 1.1], xlabel: '*t*', ylabel: '*dK*/*dt*', grid: false, tickLabels: false });
     c.push(...gc.out);
     c.push(gc.curve(f, 0, 1, { width: 3 }));
     write(QUESTIONS, `${name}.svg`, svg(260, 210, c));
@@ -1101,7 +1105,7 @@ const L5 = join(LESSONS, '03-power');
   write(QUESTIONS, 'incline-bars-d.svg', chart(30, 0, 50));
 }
 
-// FRQ: block released at height H on a frictionless curved ramp onto a floor with μk = bx.
+// FRQ: block released at height H on a frictionless curved ramp onto a floor with μk = μ0(1 + x/L).
 {
   const W = 640;
   const H = 280;
@@ -1126,7 +1130,7 @@ const L5 = join(LESSONS, '03-power');
   b.push(text(170, 150, 'frictionless ramp', { size: 15, fill: GREY }));
   b.push(line(270, floor, 270, floor + 26, { stroke: GREY, width: 1.2, dash: '3 3' }));
   b.push(text(270, floor + 42, '*x* = 0', { size: 15, anchor: 'middle' }));
-  b.push(text(410, floor - 16, 'rough floor: *μ*_{k} = *bx*', { size: 15, anchor: 'middle', fill: GREY }));
+  b.push(text(410, floor - 16, 'rough floor: *μ*_{k} = *μ*_{0}(1 + *x*/*L*)', { size: 15, anchor: 'middle', fill: GREY }));
   b.push(`<rect x="530" y="${floor - 22}" width="26" height="16" fill="none" stroke="${GREY}" stroke-width="1.5" stroke-dasharray="4 3"/>`);
   b.push(line(543, floor, 543, floor + 26, { stroke: GREY, width: 1.2, dash: '3 3' }));
   b.push(text(543, floor + 42, '*x* = *d*', { size: 15, anchor: 'middle' }));

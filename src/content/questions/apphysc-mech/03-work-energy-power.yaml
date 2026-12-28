@@ -126,6 +126,7 @@
   cedTopics: ["3.1", "1.5"]
   difficulty: 2
   calculation: true
+  group: ke-rate-gravity
   authors: ["Claude"]
   prompt: |
     A 2.0 kg ball is thrown with velocity $\vec v = (6\,\hat\imath + 8\,\hat\jmath)$ m/s, where $\hat\jmath$ is up. Air resistance is negligible. Use $g = 10$ m/s². At what rate is its kinetic energy changing just after it leaves the hand?
@@ -139,7 +140,7 @@
     $K = \frac{1}{2}m(v_x^2 + v_y^2)$, and only $v_y$ changes, so $\dfrac{dK}{dt} = mv_y\dfrac{dv_y}{dt} = (2.0)(8)(-10) = -160$ J/s.
     (A) uses $v_x = 6$ m/s, the component that doesn't change. (B) uses the full speed of 10 m/s, but gravity is perpendicular to the horizontal part of the velocity and only the vertical part counts. (C) is true only at the top of the path.
 
-- id: apphysc-mech-03-ke-time-graph-choice
+- id: apphysc-mech-03-ke-rate-graph-choice
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -148,24 +149,24 @@
   difficulty: 2
   authors: ["Claude"]
   prompt: |
-    A ball is launched at an angle above the horizontal from level ground and lands at the same height. Air resistance is negligible. Which graph best shows the ball's kinetic energy $K$ as a function of time from launch until just before landing?
+    A ball is launched at an angle above the horizontal from level ground and lands at the same height. Air resistance is negligible. Which graph best shows the rate of change of its kinetic energy, $dK/dt$, as a function of time from launch until just before landing?
   choices:
     - id: a
-      text: "A parabola opening upward whose minimum is above zero at the middle"
-      image: ./images/unit-3/ke-time-a.svg
+      text: "A parabola opening upward that touches zero at the middle"
+      image: ./images/unit-3/ke-rate-time-a.svg
     - id: b
-      text: "A parabola opening upward whose minimum touches zero at the middle"
-      image: ./images/unit-3/ke-time-b.svg
+      text: "A horizontal line below zero"
+      image: ./images/unit-3/ke-rate-time-b.svg
     - id: c
-      text: "A V shape made of two straight lines with its minimum above zero"
-      image: ./images/unit-3/ke-time-c.svg
+      text: "A straight line rising from negative, through zero at the middle, to positive"
+      image: ./images/unit-3/ke-rate-time-c.svg
     - id: d
-      text: "A horizontal line, the same kinetic energy at every time"
-      image: ./images/unit-3/ke-time-d.svg
-  answer: a
+      text: "A straight line falling from positive, through zero at the middle, to negative"
+      image: ./images/unit-3/ke-rate-time-d.svg
+  answer: c
   explanation: |
-    $K(t) = \frac{1}{2}m\left[v_x^2 + (v_{y0} - gt)^2\right]$ is quadratic in $t$, so its graph is a parabola. It's smallest at the top, where $v_y = 0$, but the horizontal velocity never changes, so the minimum is $\frac{1}{2}mv_x^2 > 0$.
-    (B) would be right only for a ball thrown straight up. (C) would mean $dK/dt$ jumps suddenly at the top; in fact $dK/dt = -mgv_y$ changes smoothly through zero. (D) ignores that gravity slows the ball on the way up and speeds it up on the way down.
+    $K(t) = \frac{1}{2}m\left[v_x^2 + (v_{y0} - gt)^2\right]$, so $\dfrac{dK}{dt} = -mg(v_{y0} - gt) = -mgv_y$. That's linear in $t$: negative while the ball rises and slows, zero at the top, and positive while it falls and speeds up.
+    (A) is the shape of $K$ itself for a ball thrown straight up, not its derivative. (B) would mean the ball loses kinetic energy the whole time at a steady rate. (D) has the sign backward: gravity takes kinetic energy away on the way up.
 
 - id: apphysc-mech-03-ke-two-frames
   type: mcq
@@ -283,20 +284,21 @@
   chapter: 3
   sections: ["3.1"]
   cedTopics: ["3.1", "2.9"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
+  group: exp-decay-ke
   authors: ["Claude"]
   prompt: |
-    A coasting boat's velocity is $v(t) = 5.0\,e^{-t/10}$ (m/s, with $t$ in seconds). At what time is its kinetic energy half of its value at $t = 0$?
+    A coasting boat's velocity is $v(t) = 5.0\,e^{-t/10}$ (m/s, with $t$ in seconds). How far does it travel from $t = 0$ until its kinetic energy is half of its value at $t = 0$?
   choices:
-    - { id: a, text: "6.9 s" }
-    - { id: b, text: "5.0 s" }
-    - { id: c, text: "3.5 s" }
-    - { id: d, text: "10 s" }
+    - { id: a, text: "17 m" }
+    - { id: b, text: "25 m" }
+    - { id: c, text: "15 m" }
+    - { id: d, text: "50 m" }
   answer: c
   explanation: |
-    $K \propto v^2 \propto e^{-2t/10} = e^{-t/5}$. Setting $e^{-t/5} = \frac{1}{2}$ gives $t = 5\ln 2 = 3.5$ s.
-    (A) is $10\ln 2$, when the velocity is half its initial value; the kinetic energy has dropped to a quarter by then. (B) is the time constant of $K$, when it has fallen to $e^{-1} = 37\%$. (D) is the time constant of $v$.
+    $K \propto v^2 \propto e^{-t/5}$, so $K$ halves at $t = 5\ln 2 = 3.47$ s, when $v = 5.0/\sqrt2$. The distance is $\displaystyle\int_0^{3.47} 5.0\,e^{-t/10}\,dt = 50\left(1 - e^{-0.347}\right) = 50\left(1 - \tfrac{1}{\sqrt2}\right) = 14.6$ m, or 15 m.
+    (A) assumes the boat keeps its starting speed, $(5.0)(3.47) = 17.3$ m. (B) is the distance until the speed halves, $50(1 - \frac{1}{2})$. (D) is the total distance as $t \to \infty$.
 
 - id: apphysc-mech-03-ke-components-from-position
   type: mcq
@@ -369,6 +371,7 @@
   cedTopics: ["3.1"]
   difficulty: 1
   calculation: true
+  group: ke-rate-gravity
   authors: ["Claude"]
   prompt: |
     A 0.30 kg ball is dropped from rest. Air resistance is negligible. Use $g = 10$ m/s². At what rate is its kinetic energy increasing at $t = 2.0$ s?
@@ -380,7 +383,7 @@
   answer: b
   explanation: |
     $K = \frac{1}{2}m(gt)^2$, so $\dfrac{dK}{dt} = mg^2t = (0.30)(100)(2.0) = 60$ J/s. Equivalently, $dK/dt = F_{\text{net}}v = (3.0\text{ N})(20\text{ m/s})$.
-    (A) keeps the $\frac{1}{2}$ after differentiating $t^2$. (C) is $mgt$, the momentum, not a rate of energy change. (D) doubles the correct value, differentiating $t^2$ to $2t$ but dropping the $\frac{1}{2}$ first.
+    (A) differentiates $t^2$ as $t$ but keeps the $\frac{1}{2}$: $\frac{1}{2}mg^2t = 30$ J/s. (C) is $mgt$, the momentum, not a rate of energy change. (D) doubles the correct value, differentiating $t^2$ to $2t$ but dropping the $\frac{1}{2}$ first.
 
 - id: apphysc-mech-03-ke-derivative-wrt-speed
   type: mcq
@@ -516,7 +519,7 @@
   chapter: 3
   sections: ["3.1"]
   cedTopics: ["3.1", "1.4"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -529,7 +532,7 @@
   answer: c
   explanation: |
     Relative to the train, the cart's velocity is $v' = 2t - 4$, so $K' = \frac{1}{2}m(2t - 4)^2$ and $\dfrac{dK'}{dt} = m(2t - 4)(2) = (3.0)(-2.0)(2.0) = -12$ J/s at $t = 1$ s. The passenger sees the cart moving backward and slowing down, so its kinetic energy is falling, while on the ground it is rising.
-    (A) is the rate in the ground's frame, $mva = (3.0)(2.0)(2.0)$. (B) assumes both observers must agree that the rate is zero or the same. (D) adds the train's speed instead of subtracting it, $m(v + 4)a$.
+    (A) is the rate in the ground's frame, $mva = (3.0)(2.0)(2.0)$. (B) takes the cart's acceleration in the train's frame to be zero; a frame moving at constant velocity measures the same acceleration, $a' = a$. (D) adds the train's speed instead of subtracting it, $m(v + 4)a$.
 
 
 - id: apphysc-mech-03-ke-quarter-with-drag
@@ -540,6 +543,7 @@
   cedTopics: ["3.1", "2.9"]
   difficulty: 3
   calculation: true
+  group: exp-decay-ke
   authors: ["Claude"]
   prompt: |
     A 2.0 kg puck slides across level ice. The only horizontal force on it is a drag force $\vec F = -k\vec v$ with $k = 0.50$ kg/s. How long after it passes a marker does its kinetic energy fall to one quarter of its value at the marker?
@@ -847,20 +851,20 @@
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2"]
-  difficulty: 1
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A box is pushed around a square path with 2.0 m sides on a level floor, ending where it started. The kinetic friction force on it is 6.0 N throughout. How much work do friction and gravity each do on the box over the whole trip?
+    A box is pushed once around a square path with 2.0 m sides on a level floor, ending where it started. As the floor gets rougher along the way, the kinetic friction force on the box is $f(s) = 4.0 + 0.50s$ (newtons), where $s$ is the distance traveled in meters. How much work do friction and gravity each do on the box over the whole trip?
   choices:
     - { id: a, text: "Friction: −48 J; gravity: 0" }
     - { id: b, text: "Friction: 0; gravity: 0, since it ends at its start" }
-    - { id: c, text: "Friction: −12 J; gravity: 0" }
-    - { id: d, text: "Friction: +48 J; gravity: −48 J" }
+    - { id: c, text: "Friction: −9.0 J; gravity: 0" }
+    - { id: d, text: "Friction: −64 J; gravity: 0" }
   answer: a
   explanation: |
-    Friction opposes the motion along every side, so its work depends on the path length: $-(6.0)(8.0) = -48$ J. Gravity is conservative, so its work around a closed path is zero (and here the box never moves vertically anyway).
-    (B) treats friction as conservative; only conservative forces do zero work around a closed path. (C) uses the length of one side instead of the whole 8.0 m path. (D) gives friction the wrong sign and invents work by gravity.
+    Friction opposes the motion along every side, so each step $ds$ adds $-f\,ds$: $W_f = -\displaystyle\int_0^{8.0}(4.0 + 0.50s)\,ds = -(32 + 16) = -48$ J. Gravity is conservative, so its work around a closed path is zero (and here the box never moves vertically anyway).
+    (B) treats friction as conservative; only conservative forces do zero work around a closed path. (C) integrates over one side only, $-\int_0^{2.0}(4.0 + 0.50s)\,ds$. (D) multiplies the final friction force, 8.0 N, by the whole 8.0 m path.
 
 - id: apphysc-mech-03-work-2d-force-along-x
   type: mcq
@@ -872,16 +876,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A force $\vec F = \left(4x^3\,\hat\imath + 2\,\hat\jmath\right)$ N, with $x$ in meters, acts on a bead that slides along the $x$-axis from $x = 0$ to $x = 1.5$ m. How much work does the force do?
+    A force $\vec F = \left(3x^2\,\hat\imath + 2\,\hat\jmath\right)$ N, with $x$ in meters, acts on a bead that slides along the $x$-axis from $x = 0$ to $x = 1.5$ m. How much work does the force do?
   choices:
-    - { id: a, text: "8.1 J" }
-    - { id: b, text: "20 J" }
+    - { id: a, text: "6.4 J" }
+    - { id: b, text: "10 J" }
     - { id: c, text: "3.0 J" }
-    - { id: d, text: "5.1 J" }
+    - { id: d, text: "3.4 J" }
   answer: d
   explanation: |
-    $W = \displaystyle\int \vec F\cdot d\vec r$, and along the $x$-axis $d\vec r = dx\,\hat\imath$, so only $F_x$ counts: $\int_0^{1.5} 4x^3\,dx = (1.5)^4 = 5.1$ J. The $y$-component is perpendicular to the motion and does no work.
-    (A) adds the $y$-component times the distance, 3.0 J. (B) multiplies the $x$-force at the end, 13.5 N, by 1.5 m. (C) counts only the $y$-component.
+    $W = \displaystyle\int \vec F\cdot d\vec r$, and along the $x$-axis $d\vec r = dx\,\hat\imath$, so only $F_x$ counts: $\int_0^{1.5} 3x^2\,dx = (1.5)^3 = 3.4$ J. The $y$-component is perpendicular to the motion and does no work.
+    (A) adds the $y$-component times the distance, 3.0 J. (B) multiplies the $x$-force at the end, 6.75 N, by 1.5 m. (C) counts only the $y$-component.
 
 - id: apphysc-mech-03-work-energy-cubic-force
   type: mcq
@@ -998,16 +1002,16 @@
   difficulty: 3
   authors: ["Claude"]
   prompt: |
-    A 60 kg person crouches and jumps straight up. During the push-off, while the feet stay flat on the floor, the floor's normal force on the person is $N(y) = 1500 - 1000y$ (newtons), where $y$ is how far the person's center of mass has risen, from 0 to 0.40 m. Use $g = 10$ m/s². How much work does the floor's normal force do on the person during the push-off?
+    A 60 kg person crouches and jumps straight up. During the push-off the floor's normal force on the person is $N(y) = 1500 - 3750y$ (newtons), where $y$ is how far the person's center of mass has risen. It falls to zero at $y = 0.40$ m, when the feet leave the floor. Use $g = 10$ m/s². How much work does the floor's normal force do on the person during the push-off?
   choices:
-    - { id: a, text: "520 J" }
+    - { id: a, text: "300 J" }
     - { id: b, text: "0 J" }
-    - { id: c, text: "280 J" }
-    - { id: d, text: "−520 J" }
+    - { id: c, text: "60 J" }
+    - { id: d, text: "−300 J" }
   answer: b
   explanation: |
     Work uses the displacement of the point where the force is applied. The normal force acts on the soles of the feet, which don't move during the push-off, so the floor does zero work. The person's kinetic energy and gravitational potential energy come from chemical energy in the muscles.
-    (A) integrates the normal force over the center of mass's rise, $\int_0^{0.40}(1500 - 1000y)\,dy = 520$ J, but the center of mass isn't where the force acts. (C) is $\int(N - mg)\,dy = 520 - 240$, the person's kinetic energy at takeoff, which comes from the muscles, not the floor. (D) has the sign backward as well as the wrong displacement.
+    (A) integrates the normal force over the center of mass's rise, $\int_0^{0.40}(1500 - 3750y)\,dy = 600 - 300 = 300$ J, but the center of mass isn't where the force acts. (C) is $\int(N - mg)\,dy = 300 - 240$, the person's kinetic energy at takeoff, which comes from the muscles, not the floor. (D) has the sign backward as well as the wrong displacement.
 
 - id: apphysc-mech-03-work-zero-net-area
   type: mcq
@@ -1040,16 +1044,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 0.50 kg pendulum bob on a 2.0 m string swings from 60° away from the vertical down to the lowest point. Use $g = 10$ m/s². How much work does gravity do?
+    A 0.50 kg bob hangs from a 2.0 m string. A small motor pushes it along its arc with a force that always points along the arc in the direction of motion and has magnitude $F = 4.0\theta$ (newtons, $\theta$ in radians from the vertical). How much work does the push do as the bob moves from $\theta = 0$ to $\theta = \pi/3$?
   choices:
-    - { id: a, text: "5.0 J" }
-    - { id: b, text: "8.7 J" }
-    - { id: c, text: "10 J" }
-    - { id: d, text: "1.3 J" }
+    - { id: a, text: "4.4 J" }
+    - { id: b, text: "5.0 J" }
+    - { id: c, text: "2.2 J" }
+    - { id: d, text: "8.8 J" }
   answer: a
   explanation: |
-    $W = \displaystyle\int_0^{60°} mg\sin\theta\,L\,d\theta = mgL\Big[-\cos\theta\Big]_0^{60°} = mgL(1 - \cos 60°) = (0.50)(10)(2.0)(0.5) = 5.0$ J. (Swinging down, the tangential component of gravity points along the motion, so every piece of work is positive; integrating the angle from 0 to 60° just counts those pieces.) That equals $mg\,\Delta y$ for the 1.0 m drop, as it must for a conservative force.
-    (B) uses $\sin 60°$ instead of $1 - \cos 60°$, which is the horizontal distance, not the drop. (C) is $mgL$, the work for a 90° swing. (D) uses $mgL(1 - \sin 60°)$, mixing up sine and cosine for the drop.
+    A step along the arc has length $ds = L\,d\theta$, and the push is parallel to it, so $W = \displaystyle\int_0^{\pi/3} 4.0\theta\,L\,d\theta = 4.0L\cdot\frac{1}{2}\left(\frac{\pi}{3}\right)^2 = (4.0)(2.0)(0.548) = 4.4$ J.
+    (B) is the gain in gravitational potential energy, $mgL(1 - \cos 60°) = 5.0$ J, which isn't the push's work (gravity does work too, and the bob's kinetic energy changes). (C) integrates with respect to $\theta$ and forgets the factor $L$ in $ds$. (D) drops the $\frac{1}{2}$ from integrating $\theta$, the same as multiplying the final force, 4.19 N, by the whole 2.09 m arc.
 
 - id: apphysc-mech-03-work-2d-line-integral
   type: mcq
@@ -1255,6 +1259,7 @@
   cedTopics: ["3.2"]
   difficulty: 2
   calculation: true
+  group: k-of-x
   authors: ["Claude"]
   prompt: |
     A 3.0 kg object's speed depends on its position as $v = 2\sqrt{x}$ (m/s, with $x$ in meters). What is the net force on it?
@@ -1428,18 +1433,19 @@
   sections: ["3.3"]
   cedTopics: ["3.3"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle has potential energy $U(x) = x^3 - 27x$ (joules, meters). Where are its equilibrium positions, and which are stable?
+    A particle has potential energy $U(x) = x^3 - 3x^2 - 9x$ (joules, meters). Where are its equilibrium positions, and which are stable?
   choices:
-    - { id: a, text: "x = 3 m is unstable and x = −3 m is stable" }
-    - { id: b, text: "x = 0 is stable, the only equilibrium position" }
-    - { id: c, text: "x = ±5.2 m, where U = 0, are both stable" }
-    - { id: d, text: "x = 3 m is stable and x = −3 m is unstable" }
+    - { id: a, text: "x = 3 m is unstable and x = −1 m is stable" }
+    - { id: b, text: "x = 1 m only, where the curve changes concavity" }
+    - { id: c, text: "x = 0 only, where U = 0, and it is stable" }
+    - { id: d, text: "x = 3 m is stable and x = −1 m is unstable" }
   answer: d
   explanation: |
-    Equilibrium where $dU/dx = 3x^2 - 27 = 0$: $x = \pm 3$ m. The second derivative $6x$ is positive at $x = 3$ m (a minimum of $U$, stable) and negative at $x = -3$ m (a maximum, unstable).
-    (A) swaps them. (B) and (C) look at where $U$ or $x$ is zero rather than where the slope of $U$ is zero; the force depends on the slope, not the value.
+    Equilibrium where $dU/dx = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0$: $x = 3$ m and $x = -1$ m. The second derivative $6x - 6$ is $+12$ at $x = 3$ m (a minimum of $U$, stable) and $-12$ at $x = -1$ m (a maximum, unstable).
+    (A) swaps them. (B) is where $d^2U/dx^2 = 0$, an inflection point; the force there is $-dU/dx = 12$ N, not zero. (C) looks at where $U$ is zero rather than where its slope is zero; the force depends on the slope, not the value.
 
 - id: apphysc-mech-03-pe-inverse-square-integral
   type: mcq
@@ -1515,6 +1521,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   group: potential-graph-unit3
   prompt: |
@@ -1630,6 +1637,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3", "2.6"]
   difficulty: 1
+  group: ug-slope
   authors: ["Claude"]
   prompt: |
     The potential energy of a planet–moon system is $U_G(r) = -GMm/r$, which increases toward zero as the separation $r$ increases. What does this say about the gravitational force on the moon?
@@ -1713,6 +1721,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A particle has potential energy $U(x) = 4\sin\left(\dfrac{\pi x}{2}\right)$ (joules, $x$ in meters). Between $x = 0$ and $x = 4$ m, where is it in stable equilibrium?
@@ -1856,6 +1865,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3"]
   difficulty: 1
+  group: force-slope-sign
   authors: ["Claude"]
   prompt: |
     At point P, a particle's potential energy decreases as $x$ increases, and $U$ is positive there. In what direction is the conservative force on the particle at P?
@@ -1897,6 +1907,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3", "2.6"]
   difficulty: 2
+  group: ug-slope
   authors: ["Claude"]
   prompt: |
     For an object of mass $m$ and a planet of mass $M$ and radius $R$, $U_G(r) = -GMm/r$. What is the slope $dU_G/dr$ at the planet's surface, where $g$ is the surface gravitational field?
@@ -2001,6 +2012,7 @@
   cedTopics: ["3.3"]
   difficulty: 1
   calculation: true
+  group: force-slope-sign
   authors: ["Claude"]
   prompt: |
     A particle's potential energy decreases linearly from 12 J at $x = 0$ to 0 at $x = 3.0$ m. What is the force on it at $x = 1.5$ m?
@@ -2020,7 +2032,8 @@
   chapter: 3
   sections: ["3.3"]
   cedTopics: ["3.3"]
-  difficulty: 3
+  difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A particle moving along the $x$-axis has potential energy $U(x) = x^2e^{-x}$ (joules, meters) for $x \ge 0$. Which describes its equilibrium positions?
@@ -2124,6 +2137,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3", "2.5"]
   difficulty: 1
+  calculation: true
   authors: ["Claude"]
   prompt: |
     A particle moves along the $x$-axis with potential energy $U(x) = x^3 - 3x^2$ (joules, meters) and no other forces. At which positions is its acceleration zero?
@@ -2204,26 +2218,26 @@
     $K(t) = \frac{1}{2}mv_0^2e^{-2kt/m}$, so at $t = m/k$ the boat keeps $e^{-2} = 14\%$ of its kinetic energy and $1 - e^{-2} = 86\%$ has been dissipated. (Integrating the drag power, $\int_0^{m/k} kv^2\,dt$, gives the same $\frac{1}{2}mv_0^2(1 - e^{-2})$.)
     (A) is the fraction of the velocity lost, $1 - e^{-1}$; kinetic energy depends on $v^2$, so it falls twice as fast in the exponent. (B) is the fraction of velocity remaining. (C) assumes the energy falls linearly.
 
-- id: apphysc-mech-03-cons-terminal-rate
+- id: apphysc-mech-03-cons-drag-energy-rate
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "2.9"]
-  difficulty: 1
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 0.10 kg ball falls at a constant terminal speed of 6.0 m/s. Use $g = 10$ m/s². At what rate is the mechanical energy of the ball–Earth system decreasing?
+    A 0.10 kg ball is dropped from rest. With drag, its downward velocity is $v(t) = 10\left(1 - e^{-t}\right)$ (m/s, $t$ in seconds). Use $g = 10$ m/s². At $t = \ln 4 = 1.39$ s, at what rate is the mechanical energy of the ball–Earth system decreasing?
   choices:
-    - { id: a, text: "0, since its kinetic energy is constant" }
-    - { id: b, text: "6.0 J/s" }
-    - { id: c, text: "1.8 J/s" }
-    - { id: d, text: "60 J/s" }
-  answer: b
+    - { id: a, text: "7.5 J/s" }
+    - { id: b, text: "1.9 J/s" }
+    - { id: c, text: "10 J/s" }
+    - { id: d, text: "5.6 J/s" }
+  answer: d
   explanation: |
-    $K$ is constant, but $U_g$ falls at $\left|\dfrac{dU}{dt}\right| = mg\left|\dfrac{dy}{dt}\right| = (0.10)(10)(6.0) = 6.0$ J/s. Equivalently, drag (equal to $mg$ at terminal speed) removes energy at $F_rv = 6.0$ W.
-    (A) forgets the potential energy. (C) is the ball's kinetic energy, not a rate. (D) leaves out the mass.
+    At $t = \ln 4$, $e^{-t} = \frac{1}{4}$, so $v = 7.5$ m/s and $a = dv/dt = 10e^{-t} = 2.5$ m/s². Then $\dfrac{dE}{dt} = \dfrac{dK}{dt} + \dfrac{dU_g}{dt} = mva - mgv = (0.10)(7.5)(2.5 - 10) = -5.6$ J/s. Equivalently, the drag force is $m(g - a) = 0.75$ N, and it removes energy at $(0.75)(7.5) = 5.6$ W.
+    (A) is the rate $U_g$ falls, $mgv$, leaving out the kinetic energy the ball gains. (B) is the rate the kinetic energy rises, $mva$. (C) is the rate at terminal speed, $mgv_T$, but the ball hasn't reached 10 m/s yet.
 
 - id: apphysc-mech-03-cons-hanging-spring-max-speed
   type: mcq
@@ -2578,16 +2592,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg ball is dropped from rest. With drag, its velocity is $v(t) = 5.0\left(1 - e^{-2t}\right)$ m/s downward ($t$ in seconds). Use $g = 10$ m/s². How much mechanical energy has the ball–Earth system lost during the first 1.0 s?
+    A 1.0 kg ball is dropped from rest. With drag, its velocity is $v(t) = 4.0\left(1 - e^{-2.5t}\right)$ m/s downward ($t$ in seconds). Use $g = 10$ m/s². How much mechanical energy has the ball–Earth system lost during the first 1.0 s?
   choices:
-    - { id: a, text: "57 J" }
-    - { id: b, text: "19 J" }
-    - { id: c, text: "38 J" }
-    - { id: d, text: "100 J" }
+    - { id: a, text: "25 J" }
+    - { id: b, text: "6.7 J" }
+    - { id: c, text: "19 J" }
+    - { id: d, text: "40 J" }
   answer: c
   explanation: |
-    Distance fallen: $y = \displaystyle\int_0^1 5.0(1 - e^{-2t})\,dt = 5.0 - 2.5(1 - e^{-2}) = 2.84$ m, so $U_g$ decreases by $(2.0)(10)(2.84) = 56.8$ J. At 1.0 s, $v = 5.0(1 - e^{-2}) = 4.32$ m/s and $K = \frac{1}{2}(2.0)(4.32)^2 = 18.7$ J. Lost: $56.8 - 18.7 = 38$ J.
-    (A) is the drop in potential energy alone. (B) is the kinetic energy gained. (D) uses the terminal-speed rate, $mgv_T = 100$ W, for the whole second, but the ball moves slower than terminal speed during it.
+    Distance fallen: $y = \displaystyle\int_0^1 4.0(1 - e^{-2.5t})\,dt = 4.0 - 1.6(1 - e^{-2.5}) = 2.53$ m, so $U_g$ decreases by $(1.0)(10)(2.53) = 25.3$ J. At 1.0 s, $v = 4.0(1 - e^{-2.5}) = 3.67$ m/s and $K = \frac{1}{2}(1.0)(3.67)^2 = 6.7$ J. Lost: $25.3 - 6.7 = 19$ J.
+    (A) is the drop in potential energy alone. (B) is the kinetic energy gained. (D) uses the terminal-speed rate, $mgv_T = 40$ W, for the whole second, but the ball moves slower than terminal speed during it.
 
 - id: apphysc-mech-03-cons-spring-potential-at-time
   type: mcq
@@ -2738,25 +2752,26 @@
     The probe starts at $r = \frac{5}{4}R$ from the center. $\frac{1}{2}mv^2 = GMm\left(\frac{1}{R} - \frac{4}{5R}\right) = \frac{GMm}{5R}$. With $GM = gR^2$ (from $g = GM/R^2$), $v^2 = \frac{2}{5}gR = 2.56\times10^7$ m²/s², so $v = 5.1\times10^3$ m/s.
     (A) is the escape speed, $\sqrt{2gR}$, the speed of a probe falling from infinitely far away. (C) drops the $\frac{1}{2}$ from the kinetic energy, $v^2 = \frac{1}{5}gR$. (D) treats gravity as constant, $v^2 = 2g(R/4)$, which overestimates the work because gravity is weaker above the surface.
 
-- id: apphysc-mech-03-cons-loop-minimum-height
+- id: apphysc-mech-03-cons-bead-force-speed
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.4"]
-  cedTopics: ["3.4", "2.10"]
+  cedTopics: ["3.4", "3.3"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
-    A small cart starts from rest on a frictionless track and rolls down into a vertical loop of radius $R$. From what minimum height above the bottom of the loop must it start so that it stays on the track at the top of the loop?
+    A 0.50 kg bead slides on a frictionless horizontal wire. The only force along the wire is conservative, $F(x) = -4x + x^3$ (newtons, $x$ in meters). The bead is released from rest at $x = 1.0$ m. What is its speed when it passes $x = 0$?
   choices:
-    - { id: a, text: "2.0R" }
-    - { id: b, text: "3.0R" }
-    - { id: c, text: "1.5R" }
-    - { id: d, text: "2.5R" }
+    - { id: a, text: "2.8 m/s" }
+    - { id: b, text: "1.9 m/s" }
+    - { id: c, text: "3.5 m/s" }
+    - { id: d, text: "2.6 m/s" }
   answer: d
   explanation: |
-    At the top, the track's normal force can't pull, so the slowest possible speed is where gravity alone provides the centripetal force: $mg = mv^2/R$, so $v^2 = gR$. Energy from the start: $mgh = mg(2R) + \frac{1}{2}mgR$, so $h = 2.5R$.
-    (A) lets the cart arrive at the top with zero speed, but then it would fall off before getting there. (B) uses $v^2 = 2gR$ at the top. (C) forgets that the top of the loop is $2R$ above the bottom, not $R$.
+    With $U(0) = 0$, $U(x) = -\displaystyle\int_0^x F\,dx' = 2x^2 - \frac{x^4}{4}$, so $U(1.0) = 2 - 0.25 = 1.75$ J. All of that becomes kinetic energy at $x = 0$: $v = \sqrt{2(1.75)/0.50} = \sqrt{7.0} = 2.6$ m/s.
+    (A) drops the $x^3$ term, so $U(1.0) = 2.0$ J and $v = \sqrt8$. (B) solves $v^2 = K/m$, leaving out the 2. (C) multiplies the force at the start, 3.0 N, by the 1.0 m distance, as if the force were constant.
 
 - id: apphysc-mech-03-cons-bar-chart-choice
   type: mcq
@@ -2967,7 +2982,7 @@
     Area from 0 to 10 s: the triangle (40 kJ) plus the rectangle from 4 to 10 s, $(20\text{ kW})(6\text{ s}) = 120$ kJ, for 160 kJ. Then $\frac{1}{2}(800)v^2 = 160{,}000$ and $v = 20$ m/s.
     (A) counts only the rectangle. (B) treats the power as 20 kW for the whole 10 s (200 kJ). (C) solves $v^2 = W/m$.
 
-- id: apphysc-mech-03-power-graph-force-4s
+- id: apphysc-mech-03-power-graph-force-7s
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -2978,18 +2993,18 @@
   authors: ["Claude"]
   group: power-graph-unit3
   prompt: |
-    The graph shows the power delivered to an 800 kg car that starts from rest on a level road. Assume all of this power goes into the car's kinetic energy. What net force acts on the car at $t = 4$ s?
+    The graph shows the power delivered to an 800 kg car that starts from rest on a level road. Assume all of this power goes into the car's kinetic energy. What net force acts on the car at $t = 7$ s?
   image: ./images/unit-3/power-graph.svg
   imageAlt: "Graph of power in kilowatts against time in seconds. Power rises linearly from 0 at t = 0 to 20 kW at t = 4 s, stays at 20 kW until t = 10 s, then falls linearly to 0 at t = 12 s."
   choices:
-    - { id: a, text: "5000 N" }
-    - { id: b, text: "2000 N" }
-    - { id: c, text: "4000 N" }
-    - { id: d, text: "1000 N" }
-  answer: b
+    - { id: a, text: "2.9 × 10³ N" }
+    - { id: b, text: "2.0 × 10³ N" }
+    - { id: c, text: "1.3 × 10³ N" }
+    - { id: d, text: "1.0 × 10³ N" }
+  answer: c
   explanation: |
-    At 4 s, $K = 40$ kJ (the triangle), so $v = 10$ m/s, and $F = P/v = 20{,}000/10 = 2000$ N. (In fact, during the first 4 s $K = 2500t^2$, so $v = 2.5t$: the acceleration is a constant 2.5 m/s² and the force is a constant $ma = 2000$ N.)
-    (A) divides power by time, which gives the rate of change of power, not a force. (C) divides by the average speed over the first 4 s, 5 m/s, instead of the speed at 4 s. (D) divides by the speed at 10 s.
+    $K$ is the area under the graph: the triangle to 4 s is 40 kJ and the rectangle from 4 to 7 s is 60 kJ, so $K = 100$ kJ and $v = \sqrt{2(100{,}000)/800} = 15.8$ m/s. Then $F = P/v = 20{,}000/15.8 = 1.3\times10^3$ N. With constant power, the force falls as the car speeds up.
+    (A) divides the power by the time, $20{,}000/7$, which isn't a force. (B) is the force during the first 4 s, when it was constant, carried on as if it stayed constant. (D) uses the speed at 10 s, 20 m/s.
 
 - id: apphysc-mech-03-power-graph-average
   type: mcq
@@ -3023,6 +3038,7 @@
   cedTopics: ["3.5"]
   difficulty: 2
   calculation: true
+  group: constant-power-car
   authors: ["Claude"]
   prompt: |
     A 1200 kg car starts from rest on a level road, and its engine delivers a constant 60 kW to the car's kinetic energy. Ignore friction and drag. How long does it take to reach 30 m/s?
@@ -3044,6 +3060,7 @@
   cedTopics: ["3.5", "1.2"]
   difficulty: 2
   calculation: true
+  group: constant-power-car
   authors: ["Claude"]
   prompt: |
     A 1000 kg car starts from rest, and its engine delivers a constant 32 kW to its kinetic energy, so its speed is $v(t) = \sqrt{2Pt/m} = 8\sqrt t$ m/s. Ignore friction and drag. How long does it take to travel 144 m?
@@ -3065,6 +3082,7 @@
   cedTopics: ["3.5", "1.2"]
   difficulty: 2
   calculation: true
+  group: constant-power-car
   authors: ["Claude"]
   prompt: |
     A 1250 kg car starts from rest with its engine delivering a constant 40 kW to its kinetic energy, so $v(t) = \sqrt{2Pt/m} = 8\sqrt t$ m/s. Ignore friction and drag. What is its acceleration at $t = 4.0$ s?
@@ -3078,26 +3096,26 @@
     $a = \dfrac{dv}{dt} = \dfrac{8}{2\sqrt t} = \dfrac{4}{\sqrt t} = 2.0$ m/s² at $t = 4$ s. Check: $v = 16$ m/s, $F = P/v = 40{,}000/16 = 2500$ N, and $F/m = 2.0$ m/s².
     (A) is the average acceleration over the first 4 s, $v/t = 16/4$. (B) divides power by mass and time, which has the wrong units for an acceleration. (D) puts $\sqrt t = 4$ into $a = 4/\sqrt t$, the acceleration at $t = 16$ s.
 
-- id: apphysc-mech-03-power-drag-scaling
+- id: apphysc-mech-03-power-work-with-drag
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.5"]
   cedTopics: ["3.5", "2.9"]
-  difficulty: 1
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A boat moving at a steady 20 m/s needs 30 kW of engine power to overcome a resistive force $F_r = kv$. How much power does it need to move at a steady 30 m/s?
+    A 100 kg boat starts from rest, and its position is $x(t) = t^2$ (meters, $t$ in seconds). The water exerts a resistive force $\vec F_r = -k\vec v$ with $k = 20$ kg/s. How much work does the engine do from $t = 0$ to $t = 3.0$ s?
   choices:
-    - { id: a, text: "68 kW" }
-    - { id: b, text: "45 kW" }
-    - { id: c, text: "101 kW" }
-    - { id: d, text: "30 kW" }
-  answer: a
+    - { id: a, text: "1.8 kJ" }
+    - { id: b, text: "2.5 kJ" }
+    - { id: c, text: "5.8 kJ" }
+    - { id: d, text: "0.72 kJ" }
+  answer: b
   explanation: |
-    At constant speed the engine force equals $kv$, so $P = kv\cdot v = kv^2$. Raising the speed by a factor of 1.5 raises the power by $1.5^2 = 2.25$: $(30)(2.25) = 68$ kW.
-    (B) scales linearly with $v$, as for a constant resistive force. (C) multiplies by $1.5^3$, cubing the speed ratio instead of squaring it. (D) assumes the power doesn't depend on speed.
+    $v = dx/dt = 2t$ and $a = 2$ m/s², so the engine force is $F = ma + kv = 200 + 40t$ and its power is $P = Fv = (200 + 40t)(2t) = 400t + 80t^2$. The work is $\displaystyle\int_0^{3}(400t + 80t^2)\,dt = 1800 + 720 = 2520$ J, or 2.5 kJ: 1.8 kJ of kinetic energy plus 0.72 kJ removed by the water.
+    (A) is only the kinetic energy at 3.0 s, leaving out the resistive force. (C) multiplies the power at 3.0 s, 1920 W, by 3.0 s, as if the power were that large the whole time. (D) is only the energy the water removes.
 
 - id: apphysc-mech-03-power-accelerating-uphill
   type: mcq
@@ -3440,17 +3458,17 @@
   difficulty: 3
   authors: ["Claude"]
   prompt: |
-    A small block of mass $m$ is released from rest at height $H$ on a frictionless curved ramp, as shown. At the bottom, the ramp meets a horizontal floor at $x = 0$. The floor is rough, with a coefficient of kinetic friction that increases with distance: $\mu_k = bx$, where $b$ is a positive constant. The block slides along the floor and comes to rest at $x = d$. Air resistance is negligible. The system is the block, Earth, the ramp, and the floor.
+    A small block of mass $m$ is released from rest at height $H$ on a frictionless curved ramp, as shown. At the bottom, the ramp meets a horizontal floor at $x = 0$. The floor is rough, with a coefficient of kinetic friction that increases with distance: $\mu_k = \mu_0\left(1 + \dfrac{x}{L}\right)$, where $\mu_0$ and $L$ are positive constants. The block slides along the floor and comes to rest at $x = d$. Air resistance is negligible. The system is the block, Earth, the ramp, and the floor.
   image: ./images/unit-3/frq-ramp-floor.svg
-  imageAlt: "A block at height H on a curved frictionless ramp that levels off at x = 0 onto a horizontal floor. The floor from x = 0 to the right is shaded and labeled μk = bx, and the block's stopping point is marked x = d."
+  imageAlt: "A block at height H on a curved frictionless ramp that levels off at x = 0 onto a horizontal floor. The floor from x = 0 to the right is shaded and labeled μk = μ0(1 + x/L), and the block's stopping point is marked x = d."
   parts:
     - label: a
       points: 3
       prompt: |
-        Draw energy bar charts for the system (bars for $K$, $U_g$, and $\Delta E_{\text{th}}$, the thermal energy produced by friction) at three moments: (i) at release, (ii) as the block passes $x = d/2$, and (iii) when the block stops. Take $U_g = 0$ at floor level and draw the bars to scale relative to one another.
+        For this part only, suppose the block stops at $d = 2L$. Draw energy bar charts for the system (bars for $K$, $U_g$, and $\Delta E_{\text{th}}$, the thermal energy produced by friction) at three moments: (i) at release, (ii) as the block passes $x = L$, and (iii) when the block stops. Take $U_g = 0$ at floor level and draw the bars to scale relative to one another.
       scoring:
         - "(i) Only a U_g bar."
-        - "(ii) A K bar three quarters of the height of the U_g bar in (i) and a ΔE_th bar one quarter of it, with no U_g bar (friction's energy grows as x², so at d/2 it is a quarter of the total)."
+        - "(ii) A ΔE_th bar 3/8 of the height of the U_g bar in (i) and a K bar 5/8 of it, with no U_g bar (friction has done μ₀mg(L + L/2) of its μ₀mg(2L + 2L) total)."
         - "(iii) Only a ΔE_th bar, the same height as the U_g bar in (i), so the total is the same in all three charts."
     - label: b
       points: 2
@@ -3460,33 +3478,33 @@
         - "v₀ = √(2gH)."
     - label: c
       points: 3
-      prompt: Derive an expression for the stopping distance $d$, in terms of $H$, $b$, and physical constants as appropriate.
+      prompt: Derive an expression for the stopping distance $d$, in terms of $H$, $\mu_0$, $L$, and physical constants as appropriate.
       scoring:
-        - "Writes the energy removed by friction as an integral with μk = bx and the normal force mg: ∫ bx·mg dx."
-        - "Uses limits 0 to d, giving ½bmgd², and sets it equal to mgH (or ½mv₀²)."
-        - "d = √(2H/b)."
+        - "Writes the energy removed by friction as an integral with the given μk and the normal force mg: ∫ μ₀(1 + x/L)mg dx."
+        - "Uses limits 0 to d, giving μ₀mg(d + d²/2L), and sets it equal to mgH (or ½mv₀²)."
+        - "Solves the quadratic for the positive root: d = L[√(1 + 2H/(μ₀L)) − 1]."
     - label: d
       points: 2
       prompt: Sketch a graph of the block's kinetic energy $K$ as a function of position $x$, from $x = 0$ to $x = d$. Label the starting value on the vertical axis.
       scoring:
-        - "Starts at mgH at x = 0 with zero slope (horizontal tangent)."
-        - "Decreases, concave down, reaching zero at x = d with its steepest slope there."
+        - "Starts at mgH at x = 0 and is already decreasing there (a nonzero, negative slope)."
+        - "Concave down, getting steeper as x increases, and reaching zero at x = d."
     - label: e
       points: 2
       prompt: A student says, "The block loses kinetic energy fastest right after it reaches the rough floor, because that's when it's moving fastest." Explain why the shape of your graph in part (d) contradicts the student, using an equation for $dK/dx$.
       scoring:
-        - "dK/dx = −f_k = −μk mg = −bmgx (the slope of K against x is the friction force)."
-        - "The friction force, and so the rate of energy loss per meter, is zero at x = 0 and largest at x = d; the speed does not set dK/dx, so the student is wrong."
+        - "dK/dx = −f_k = −μ₀mg(1 + x/L) (the slope of K against x is the friction force)."
+        - "The magnitude of the slope is smallest at x = 0 (μ₀mg) and largest at x = d, so the block loses the least energy per meter where it's fastest; speed does not set dK/dx, so the student is wrong."
   explanation: |
-    (a) At release all the energy is $U_g = mgH$, and at $x = 0$ it is all kinetic. On the floor, friction has produced $\Delta E_{\text{th}} = \int_0^x bmgx'\,dx' = \frac{1}{2}bmgx^2$, which grows as $x^2$. At $x = d/2$ that is $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$ of the amount at $x = d$, so $\Delta E_{\text{th}} = \frac{1}{4}mgH$ and $K = \frac{3}{4}mgH$. When the block stops, friction has turned it all into thermal energy, $\Delta E_{\text{th}} = mgH$. Nothing outside the system does work, so the total is the same in each chart.
+    (a) At release all the energy is $U_g = mgH$, and at $x = 0$ it is all kinetic. On the floor, friction has produced $\Delta E_{\text{th}} = \displaystyle\int_0^x \mu_0 mg\left(1 + \frac{x'}{L}\right)dx' = \mu_0 mg\left(x + \frac{x^2}{2L}\right)$. With $d = 2L$ the total is $\mu_0 mg(2L + 2L) = 4\mu_0 mgL$, which equals $mgH$. At $x = L$ it is $\mu_0 mg\left(L + \frac{L}{2}\right) = 1.5\mu_0 mgL$, or $\frac{3}{8}$ of the total, so $\Delta E_{\text{th}} = \frac{3}{8}mgH$ and $K = \frac{5}{8}mgH$. When the block stops, friction has turned it all into thermal energy, $\Delta E_{\text{th}} = mgH$. Nothing outside the system does work, so the total is the same in each chart.
 
     (b) The ramp is frictionless, so $mgH = \frac{1}{2}mv_0^2$ and $v_0 = \sqrt{2gH}$.
 
-    (c) The normal force on the floor is $mg$, so friction is $bx\,mg$ and removes $\displaystyle\int_0^d bmgx\,dx = \frac{1}{2}bmgd^2$. Setting this equal to $mgH$: $d = \sqrt{2H/b}$.
+    (c) The normal force on the floor is $mg$, so friction removes $\displaystyle\int_0^d \mu_0 mg\left(1 + \frac{x}{L}\right)dx = \mu_0 mg\left(d + \frac{d^2}{2L}\right)$. Setting this equal to $mgH$ gives $\dfrac{d^2}{2L} + d - \dfrac{H}{\mu_0} = 0$, whose positive root is $d = L\left[\sqrt{1 + \dfrac{2H}{\mu_0 L}} - 1\right]$. (Check: $H = 4\mu_0 L$ gives $d = L(3 - 1) = 2L$, as in part (a).)
 
-    (d) $K(x) = mgH - \frac{1}{2}bmgx^2$: a downward-opening parabola that starts at $mgH$ with zero slope and reaches zero at $x = d$.
+    (d) $K(x) = mgH - \mu_0 mg\left(x + \dfrac{x^2}{2L}\right)$: a downward-opening parabola that starts at $mgH$ with slope $-\mu_0 mg$, gets steeper, and reaches zero at $x = d$.
 
-    (e) By the work–energy theorem, $dK/dx = -f_k = -bmgx$. At $x = 0$ the friction force is zero, so the graph is flat there and the block barely loses energy per meter, even though it's moving fastest. The friction force grows with $x$, so the energy loss per meter is greatest just before the block stops. (Speed would matter for the loss per second, $f_kv$, but the student's claim is about where on the floor the energy goes.)
+    (e) By the work–energy theorem, $dK/dx = -f_k = -\mu_0 mg\left(1 + x/L\right)$. Its magnitude is smallest at $x = 0$, where the block is fastest, and grows with $x$, so the energy loss per meter is greatest just before the block stops. (Speed would matter for the loss per second, $f_kv$, but the student's claim is about where on the floor the energy goes.)
 
 - id: apphysc-mech-03-frq-rubber-band-launcher
   type: frq
@@ -3501,15 +3519,13 @@
     Students want to find out how well a rubber-band launcher turns the energy stored in a stretched band into the kinetic energy of a 0.25 kg cart on a level track with negligible friction. Rubber bands do not obey Hooke's law. The students have a force sensor, a meterstick, and a motion detector.
   parts:
     - label: a
-      points: 4
-      prompt: Describe an experimental procedure the students could use to collect data for several different stretches of the band, and describe how they could analyze the data to find the fraction of the stored energy that becomes the cart's kinetic energy. Include enough detail that another student could repeat the experiment.
+      points: 2
+      prompt: Describe an experimental procedure the students could use to find the energy stored in the band and the cart's launch speed for several different stretches. Include enough detail that another student could repeat the experiment.
       scoring:
         - "Uses the force sensor and meterstick to measure the force on the band at many stretches up to each launch stretch, and finds the stored energy as the area under the force–stretch graph."
-        - "Pulls the cart back to each of several stretches, releases it from rest, and measures its speed just after it leaves the band with the motion detector (repeating trials and averaging)."
-        - "Keeps the cart, band, and track the same for every trial."
-        - "Analysis: graphs ½mv² (or v²) against the stored energy and uses the slope of the best-fit line to find the fraction (or compares ½mv² with the stored energy for each stretch)."
+        - "Pulls the cart back to each of several stretches, releases it from rest, and measures its speed just after it leaves the band with the motion detector, keeping the cart, band, and track the same (repeating trials and averaging)."
     - label: b
-      points: 2
+      points: 4
       prompt: |
         Another group uses a different band. For each stretch, they measure the force on the band at many points as they pull it back, find the stored energy $E$ as the area under their force–stretch curve, and then measure the launch speed $v$:
 
@@ -3519,7 +3535,9 @@
 
         Indicate quantities that could be graphed to give a straight line whose slope could be used to find the fraction of the stored energy that becomes the cart's kinetic energy. Plot those quantities on a graph with labeled axes and units, and draw a best-fit line.
       scoring:
-        - "Chooses v² against E (or ½mv² against E), calculates the v² values (1.32, 2.50, 3.88, 5.06, 6.40 m²/s²), and plots all five points correctly on labeled, linear, evenly scaled axes with units."
+        - "Chooses quantities that give a straight line: v² against E (or ½mv² against E)."
+        - "Labels both axes with quantities and units, on linear, evenly spaced scales."
+        - "Plots all five points correctly, using the computed v² values (1.32, 2.50, 3.88, 5.06, 6.40 m²/s²)."
         - "Draws a single straight best-fit line through the data (not connect-the-dots)."
     - label: c
       points: 2
@@ -3534,9 +3552,9 @@
         - "E = ∫₀^0.20 (40x − 75x²) dx = [20x² − 25x³] = 0.80 − 0.20 = 0.60 J."
         - "½(0.25)v² = (0.80)(0.60 J) gives v ≈ 2.0 m/s (consistent with the fraction from part (c))."
   explanation: |
-    (a) First, hook the force sensor to the band and pull it back in steps of 0.01 m up to 0.25 m, measuring each stretch with the meterstick and recording the force. The stored energy at any stretch $s$ is the area under the force–stretch graph from 0 to $s$, $\int_0^s F\,dx$. Next, fix the launcher at one end of the track with the motion detector at the other. Pull the cart back so the band stretches 0.05 m and release it from rest, recording the speed just after the cart leaves the band. Repeat three times and average, then do the same for 0.10, 0.15, 0.20, and 0.25 m with the same cart and band. To analyze, graph $\frac{1}{2}mv^2$ against the stored energy for each stretch; the slope of the best-fit line is the fraction of the stored energy that becomes kinetic energy.
+    (a) First, hook the force sensor to the band and pull it back in steps of 0.01 m up to 0.25 m, measuring each stretch with the meterstick and recording the force. The stored energy at any stretch $s$ is the area under the force–stretch graph from 0 to $s$, $\int_0^s F\,dx$. Next, fix the launcher at one end of the track with the motion detector at the other. Pull the cart back so the band stretches 0.05 m and release it from rest, recording the speed just after the cart leaves the band. Repeat three times and average, then do the same for 0.10, 0.15, 0.20, and 0.25 m with the same cart and band.
 
-    (b) Since $\frac{1}{2}mv^2 = fE$, where $f$ is the fraction converted, $v^2 = \dfrac{2f}{m}E$: a graph of $v^2$ against $E$ is a straight line through the origin with slope $2f/m$. The $v^2$ values are 1.32, 2.50, 3.88, 5.06, and 6.40 m²/s².
+    (b) Since $\frac{1}{2}mv^2 = fE$, where $f$ is the fraction converted, $v^2 = \dfrac{2f}{m}E$: a graph of $v^2$ against $E$ is a straight line through the origin with slope $2f/m$. (Graphing $\frac{1}{2}mv^2$ against $E$ works too; its slope is $f$ itself.) The $v^2$ values are 1.32, 2.50, 3.88, 5.06, and 6.40 m²/s².
 
     (c) The slope is about $\dfrac{6.40 - 1.32}{1.00 - 0.20} = 6.35$ m²/(s²·J), so $f = (6.35)(0.25)/2 = 0.79$, about 80%. Rubber bands return less force while contracting than they took to stretch, so some energy is dissipated as thermal energy in the band; the band also carries some kinetic energy of its own, and any friction takes a little more.
 

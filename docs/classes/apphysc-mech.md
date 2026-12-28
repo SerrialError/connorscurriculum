@@ -34,7 +34,10 @@ new unit, and keep plenty of honest `difficulty: 3` questions (multi-step calcul
 - **Boundary statements** go in each unit's `notOnAP`. Read them before writing. Unit 1: inertial frames
   only, quantitative motion in two dimensions only. Unit 2: forces on a free-body diagram are single arrows
   from the dot (no components), no proof of the shell theorem, springs only all-series or all-parallel, no
-  Kepler's first or second laws.
+  Kepler's first or second laws. Unit 3: only transfers of mechanical energy are assessed; students should
+  know that friction and other nonconservative forces turn mechanical energy into thermal energy or sound and
+  calculate how much is lost, but they don't analyze thermal energy or sound themselves. Escape speed is
+  CED topic 6.6, so Unit 3 questions on it carry `cedTopics` 6.6 alongside 3.4.
 - **Exam format** (CED, updated summer 2026): 42 MCQ in 85 minutes, then 4 FRQs in 95 minutes: Mathematical
   Routines (10 points), Translation Between Representations (12), Experimental Design and Analysis (10), and
   Qualitative/Quantitative Translation (8). The 2025 FRQ booklet still says 1 hour 40 minutes; trust the
@@ -50,12 +53,15 @@ layer is garbled: render the pages with `pdftoppm` and read them. Don't tell stu
 on it, and derive anything a lesson uses that isn't on it.
 
 - Not on the sheet, so lessons teach them: v = dx/dt, a = dv/dt, g = GM/r², series/parallel spring rules,
-  terminal speed, Kepler's third law. v = 2πr/T isn't printed, but it's one step from the sheet's v = rω
-  and T = 2π/ω.
+  terminal speed, Kepler's third law, P = F·v, the work–energy theorem in the form ΔK = ∫F dx with
+  v dv/dx, conservation of mechanical energy, and escape speed. v = 2πr/T isn't printed, but it's one
+  step from the sheet's v = rω and T = 2π/ω.
 - On the sheet (easy to forget): the three constant-acceleration equations, Δx = ∫v dt, Δv = ∫a dt,
   derivative and integral rules including
   ∫dx/(x + a), vector identities, a trig table with 37° and 53°, a_sys = ΣF/m, Newton's gravitation,
-  |F_f| ≤ |μF_N|, F_s = −kΔx, a_c = v²/r, T = 1/f, and the center-of-mass and λ equations.
+  |F_f| ≤ |μF_N|, F_s = −kΔx, a_c = v²/r, T = 1/f, the center-of-mass and λ equations, and for Unit 3:
+  K = ½mv², W = ∫F·dr, ΔK = ΣW_i, ΔU = −∫F·dr, F_x = −dU/dx, U_s = ½kΔx², U_G = −Gm₁m₂/r, ΔU_g = mgΔy,
+  P_avg = W/Δt = ΔE/Δt, P_inst = dW/dt, and the dot product.
 - Drag uses the CED's F_r = −kv (a different k from a spring's).
 - **g:** the CED uses 10 m/s² (9.8 and 9.81 aren't penalized) while the sheet prints 9.8. Prompts say
   "Use g = 10 m/s²". Angles of 37° and 53° give 3-4-5 triangles.
@@ -78,6 +84,7 @@ science-practice labels for these, so the skills are ours (`skillsSource: "unoff
 ## Figures
 
 One generator per unit draws every figure for its lessons and questions: `scripts/kinematics-figures.mjs`
-(Unit 1) and `scripts/dynamics-figures.mjs` (Unit 2), both built on the shared primitives in
+(Unit 1), `scripts/dynamics-figures.mjs` (Unit 2) and `scripts/energy-figures.mjs` (Unit 3), all built on the shared primitives in
 `scripts/figure-kit.mjs`. A new unit gets its own generator on the same kit. Rerun the generator after
-editing a figure in it; regenerating an unchanged unit gives no diff.
+editing a figure in it; regenerating an unchanged unit gives no diff. A change to the kit can redraw
+other units' figures: rerun every generator and check any SVG that changes.

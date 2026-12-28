@@ -116,7 +116,7 @@ $$
 When $h \ll R$, $R + h \approx R$, so $\Delta U \approx \dfrac{GMm}{R^2}h = mgh$, using $g = GM/R^2$. The
 near-surface formula is the straight-line (tangent) approximation of the curve.
 
-For a height of $h = R$, the exact answer is $\frac{GMm}{2R} = \frac{1}{2}mgR$, half of what $mgh$ predicts.
+At $h = R$ this is half of what $mgh$ predicts, the result the Work lesson found by integrating the force.
 For $h = 0.01R$ (64 km above Earth), the two differ by only 1%.
 
 ## 5. Force from potential energy
@@ -159,8 +159,8 @@ same shape as the track, and a marble settles in the dips.
 
 <Callout type="ap-tip">
 To justify stability on an FRQ, describe the force on each side: "for $x$ slightly greater than 1 m, $U$
-increases with $x$, so $F = -dU/dx$ is negative and points back toward $x = 1$ m." A sentence like that
-earns the point; "it's at the bottom" may not.
+increases with $x$, so $F = -dU/dx$ is negative and points back toward $x = 1$ m." That names the force and
+its direction, which "it's at the bottom" doesn't.
 </Callout>
 
 ## 7. Potential energy of several objects
@@ -185,17 +185,18 @@ distances takes $+8.0\times10^{-10}$ J of work, the same as the energy released 
 
 <Reveal label="Worked example: from a force to its potential energy">
 
-**Question:** A conservative force $F(x) = 12 - 3x^2$ N acts on a particle moving along the $x$-axis. Find
-the potential energy $U(x)$, taking $U(0) = 0$. Then find the equilibrium positions and say whether each is
-stable or unstable.
+**Question:** A conservative force $F(x) = \dfrac{8}{x^3} - \dfrac{4}{x^2}$ N acts on a particle moving along
+the positive $x$-axis ($x$ in meters). Find the potential energy $U(x)$, taking $U = 0$ as $x \to \infty$. Then
+find the equilibrium position and say whether it is stable or unstable.
 
-**Answer:** $U(x) = -\displaystyle\int_0^x \left(12 - 3x'^2\right)dx' = -12x + x^3$.
+**Answer:** $U(x) = -\displaystyle\int_\infty^x \left(\frac{8}{x'^3} - \frac{4}{x'^2}\right)dx' = -\left[-\frac{4}{x'^2} + \frac{4}{x'}\right]_\infty^x = \frac{4}{x^2} - \frac{4}{x}$.
 
-Equilibrium where $F = 0$: $12 - 3x^2 = 0$, so $x = \pm 2$ m.
+Equilibrium where $F = 0$: $\dfrac{8}{x^3} = \dfrac{4}{x^2}$, so $x = 2$ m, where $U = 1 - 2 = -1$ J.
 
-$\dfrac{d^2U}{dx^2} = 6x$. At $x = 2$ m it's positive, so $U$ has a minimum there ($U = -24 + 8 = -16$ J):
-**stable**. At $x = -2$ m it's negative, a maximum ($U = 24 - 8 = +16$ J): **unstable**. Check with the
-force: just to the right of $x = 2$ m, $F = 12 - 3x^2 < 0$, pointing back toward 2 m.
+$\dfrac{d^2U}{dx^2} = \dfrac{24}{x^4} - \dfrac{8}{x^3} = 1.5 - 1.0 = 0.5$ J/m² at $x = 2$ m. It's positive, so $U$
+has a minimum there: **stable**. Check with the force: at $x = 1$ m, $F = 8 - 4 = +4$ N, and at $x = 3$ m,
+$F = 0.30 - 0.44 < 0$. On both sides it points back toward 2 m. A particle with $-1 \text{ J} < E < 0$ is
+trapped near $x = 2$ m; with $E \ge 0$ it can escape to large $x$.
 
 </Reveal>
 

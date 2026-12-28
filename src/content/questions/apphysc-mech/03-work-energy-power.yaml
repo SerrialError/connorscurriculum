@@ -19,7 +19,7 @@
   chapter: 3
   sections: ["3.1"]
   cedTopics: ["3.1"]
-  difficulty: 1
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -146,28 +146,29 @@
   subject: apphysc-mech
   chapter: 3
   sections: ["3.1"]
-  cedTopics: ["3.1", "3.5", "1.5"]
+  cedTopics: ["3.1", "3.5"]
   difficulty: 2
+  group: spring-cosine-power
   authors: ["Claude"]
   prompt: |
-    A ball is launched at an angle above the horizontal from level ground and lands at the same height. Air resistance is negligible. Which graph best shows the rate of change of its kinetic energy, $dK/dt$, as a function of time from launch until just before landing?
+    A block on a horizontal spring is released from rest at $x = A$ at $t = 0$ and then moves with $x(t) = A\cos(\omega t)$. Which graph best shows the rate of change of its kinetic energy, $dK/dt$, over one period, from $t = 0$ to $t = 2\pi/\omega$?
   choices:
     - id: a
-      text: "A parabola opening upward that touches zero at the middle"
+      text: "A sine curve that starts at zero, rises first, and completes one cycle"
       image: ./images/unit-3/ke-rate-time-a.svg
     - id: b
-      text: "A horizontal line below zero"
+      text: "Two humps above zero, touching zero at the start, middle, and end"
       image: ./images/unit-3/ke-rate-time-b.svg
     - id: c
-      text: "A straight line rising from negative, through zero at the middle, to positive"
+      text: "A sine curve that starts at zero, rises first, and completes two cycles"
       image: ./images/unit-3/ke-rate-time-c.svg
     - id: d
-      text: "A straight line falling from positive, through zero at the middle, to negative"
+      text: "A sine curve that starts at zero, falls first, and completes two cycles"
       image: ./images/unit-3/ke-rate-time-d.svg
   answer: c
   explanation: |
-    $K(t) = \frac{1}{2}m\left[v_x^2 + (v_{y0} - gt)^2\right]$, so $\dfrac{dK}{dt} = -mg(v_{y0} - gt) = -mgv_y$. That's linear in $t$: negative while the ball rises and slows, zero at the top, and positive while it falls and speeds up.
-    (A) is the shape of $K$ itself for a ball thrown straight up, not its derivative. (B) would mean the ball loses kinetic energy the whole time at a steady rate. (D) has the sign backward: gravity takes kinetic energy away on the way up.
+    $v = dx/dt = -A\omega\sin(\omega t)$, so $K = \frac{1}{2}mA^2\omega^2\sin^2(\omega t)$. By the chain rule, $\dfrac{dK}{dt} = mA^2\omega^3\sin(\omega t)\cos(\omega t) = \tfrac{1}{2}mA^2\omega^3\sin(2\omega t)$. It starts at zero and goes positive as the spring speeds the block up toward $x = 0$, and it goes through two cycles per period because the block speeds up and slows down twice in each oscillation.
+    (A) is the shape of $\sin(\omega t)$, which follows the velocity; it misses that $K$ goes as $v^2$. (B) is the shape of $K$ itself, not its rate of change. (D) has the sign backward: released from rest at full stretch, the block speeds up first.
 
 - id: apphysc-mech-03-ke-two-frames
   type: mcq
@@ -180,7 +181,7 @@
   authors: ["Claude"]
   group: cart-frame-block
   prompt: |
-    A flatbed cart moves to the right at a constant 4.0 m/s relative to the ground. A 2.0 kg block starts from rest on the cart at $t = 0$ and slides toward the front, with position relative to the cart $x'(t) = 0.50t^3$ (meters, seconds). What is the block's kinetic energy in the ground's frame at $t = 2.0$ s?
+    A flatbed cart moves to the right at a constant 4.0 m/s relative to the ground. A 2.0 kg block starts from rest on the cart at $t = 0$ and is pushed toward the front, with position relative to the cart $x'(t) = 0.50t^3$ (meters, seconds). What is the block's kinetic energy in the ground's frame at $t = 2.0$ s?
   choices:
     - { id: a, text: "36 J" }
     - { id: b, text: "52 J" }
@@ -548,8 +549,8 @@
   choices:
     - { id: a, text: "t = 0, where the acceleration is largest" }
     - { id: b, text: "t = 3.0 s, where the speed is largest" }
-    - { id: c, text: "t = 4.7 s" }
-    - { id: d, text: "t = 1.3 s" }
+    - { id: c, text: "t = 4.7 s, after the speed peaks" }
+    - { id: d, text: "t = 1.3 s, before the speed peaks" }
   answer: d
   explanation: |
     $\dfrac{dK}{dt} = mva = 2(6t - t^2)(6 - 2t)$. To find where this is largest, set its derivative to zero: $\dfrac{d}{dt}\left[(6t - t^2)(6 - 2t)\right] = (6 - 2t)^2 - 2(6t - t^2) = 6t^2 - 36t + 36 = 0$, so $t = 3 \pm \sqrt 3$. At $t = 3 - \sqrt 3 = 1.3$ s, $dK/dt = +42$ J/s, the largest value.
@@ -1174,16 +1175,16 @@
   group: work-2d-path
   authors: ["Claude"]
   prompt: |
-    A force $\vec F = \left(2y\,\hat\imath + 2x\,\hat\jmath\right)$ N, with $x$ and $y$ in meters, acts on a particle that moves in a straight line from $(0, 0)$ to $(1\text{ m}, 2\text{ m})$. How much work does the force do?
+    A force $\vec F = \left(2y\,\hat\imath + x^2\,\hat\jmath\right)$ N, with $x$ and $y$ in meters, acts on a particle that moves in a straight line from $(0, 0)$ to $(1\text{ m}, 2\text{ m})$. How much work does the force do?
   choices:
     - { id: a, text: "2.0 J" }
-    - { id: b, text: "8.0 J" }
-    - { id: c, text: "4.0 J" }
-    - { id: d, text: "3.0 J" }
+    - { id: b, text: "6.0 J" }
+    - { id: c, text: "2.7 J" }
+    - { id: d, text: "2.3 J" }
   answer: c
   explanation: |
-    Along the line, $y = 2x$, so $dy = 2\,dx$. Then $\vec F\cdot d\vec r = F_x\,dx + F_y\,dy = (2)(2x)\,dx + (2x)(2\,dx) = 8x\,dx$, and $W = \displaystyle\int_0^1 8x\,dx = 4.0$ J.
-    (A) counts only the $F_x\,dx$ term. (B) dots the force at the end point, $(4\,\hat\imath + 2\,\hat\jmath)$ N, with the whole displacement, as if that force acted the whole way. (D) uses $dy = dx$ instead of $dy = 2\,dx$: $\int_0^1 (4x + 2x)\,dx = 3.0$ J.
+    Along the line, $y = 2x$, so $dy = 2\,dx$. Then $\vec F\cdot d\vec r = F_x\,dx + F_y\,dy = (2)(2x)\,dx + x^2(2\,dx) = \left(4x + 2x^2\right)dx$, and $W = \displaystyle\int_0^1\left(4x + 2x^2\right)dx = 2 + \tfrac{2}{3} = 2.7$ J.
+    (A) counts only the $F_x\,dx$ term. (B) dots the force at the end point, $(4\,\hat\imath + 1\,\hat\jmath)$ N, with the whole displacement, as if that force acted the whole way. (D) uses $dy = dx$ instead of $dy = 2\,dx$: $\int_0^1\left(4x + x^2\right)dx = 2.3$ J.
 
 - id: apphysc-mech-03-work-energy-with-friction
   type: mcq
@@ -1509,7 +1510,7 @@
     The kinetic energy grows while the push is larger than friction and is largest where they are equal: $(x + 1)^2 = 12$, so $x = 2.46$ m. Up to there, $W_{\text{push}} = \displaystyle\int_0^{2.46}\frac{24}{(x + 1)^2}\,dx = 24\left(1 - \frac{1}{3.46}\right) = 17.1$ J and $W_f = -(2.0)(2.46) = -4.9$ J, so $K_{\max} = 12$ J.
     (B) leaves out friction's work. (C) integrates $1/(x + 1)^2$ as $\ln(x + 1)$, giving $24\ln 3.46 = 29.8$ J, then subtracts friction's 4.9 J. (D) is the most work the push could ever do (all the way to $x \to \infty$), with no friction.
 
-- id: apphysc-mech-03-work-arc-vs-chord
+- id: apphysc-mech-03-work-parabola-vs-chord
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -1519,16 +1520,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A force $\vec F = \left(-y\,\hat\imath + x\,\hat\jmath\right)$ N, with $x$ and $y$ in meters, acts on a bead. The bead moves from $(2\text{ m}, 0)$ to $(0, 2\text{ m})$ either counterclockwise along the quarter circle $x^2 + y^2 = 4$ or along the straight chord between those points. How much more work does the force do along the arc than along the chord?
+    A force $\vec F = \left(-y\,\hat\imath + x\,\hat\jmath\right)$ N, with $x$ and $y$ in meters, acts on a bead. The bead moves from $(2\text{ m}, 0)$ to $(0, 2\text{ m})$ either along the parabola $y = 2 - \tfrac{1}{2}x^2$ or along the straight chord between those points. How much more work does the force do along the parabola than along the chord?
   choices:
-    - { id: a, text: "6.3 J" }
+    - { id: a, text: "5.3 J" }
     - { id: b, text: "4.0 J" }
     - { id: c, text: "0, since the endpoints are the same" }
-    - { id: d, text: "2.3 J" }
+    - { id: d, text: "1.3 J" }
   answer: d
   explanation: |
-    Arc: with $x = 2\cos\theta$ and $y = 2\sin\theta$, $\vec F\cdot d\vec r = (-2\sin\theta)(-2\sin\theta\,d\theta) + (2\cos\theta)(2\cos\theta\,d\theta) = 4\,d\theta$, so $W_{\text{arc}} = 4(\pi/2) = 2\pi = 6.3$ J. Chord: $x = 2 - y$ and $dx = -dy$, so $\vec F\cdot d\vec r = -y\,dx + x\,dy = y\,dy + (2 - y)\,dy = 2\,dy$, and $W_{\text{chord}} = 4.0$ J. The difference is $2\pi - 4 = 2.3$ J.
-    (A) is the work along the arc alone. (B) is the work along the chord alone. (C) assumes the force is conservative, but this one circulates around the origin, so its work depends on the path.
+    Parabola: $y = 2 - \frac{1}{2}x^2$ and $dy = -x\,dx$, so $\vec F\cdot d\vec r = -y\,dx + x\,dy = -\left(2 - \tfrac{1}{2}x^2\right)dx - x^2\,dx = -\left(2 + \tfrac{1}{2}x^2\right)dx$. The bead goes from $x = 2$ to $x = 0$, so $W_{\text{parabola}} = \displaystyle\int_2^0 -\left(2 + \tfrac{1}{2}x^2\right)dx = \int_0^2\left(2 + \tfrac{1}{2}x^2\right)dx = 4 + \tfrac{4}{3} = 5.3$ J. Chord: $x = 2 - y$ and $dx = -dy$, so $\vec F\cdot d\vec r = y\,dy + (2 - y)\,dy = 2\,dy$, and $W_{\text{chord}} = 4.0$ J. The difference is $\tfrac{4}{3} = 1.3$ J.
+    (A) is the work along the parabola alone. (B) is the work along the chord alone. (C) assumes the force is conservative, but this one circulates around the origin, so its work depends on the path.
 
 # ---------------------------------------------------------------------------
 # 3.3 Potential energy
@@ -1632,7 +1633,7 @@
   imageAlt: "Graph of U(x) = x³ − 6x² + 9x from x = 0 to 4 m. U rises from 0 at x = 0 to a peak of 4 J at x = 1 m, falls to 0 at x = 3 m, and rises to 4 J at x = 4 m."
   choices:
     - { id: a, text: "At x = 1 m, the top of the hill" }
-    - { id: b, text: "At x = 2 m" }
+    - { id: b, text: "At x = 2 m, between the hill and the valley" }
     - { id: c, text: "At x = 3 m, the bottom of the valley" }
     - { id: d, text: "At x = 0, where U is changing fastest" }
   answer: b
@@ -2104,16 +2105,16 @@
   difficulty: 2
   authors: ["Claude"]
   prompt: |
-    Inside a uniform planet of mass $M$ and radius $R$, the gravitational force on an object of mass $m$ at distance $r$ from the center is $F_r = -\dfrac{GMm\,r}{R^3}$. By how much does the potential energy increase when the object moves from the center to the surface?
+    A planet of mass $M$ and radius $R$ is denser toward its surface: its density is proportional to the distance from its center. Inside it, the gravitational force on an object of mass $m$ at distance $r$ from the center is $F_r = -\dfrac{GMm\,r^2}{R^4}$. By how much does the potential energy increase when the object moves from the center to the surface?
   choices:
     - { id: a, text: "GMm/R" }
-    - { id: b, text: "GMm/(2R)" }
-    - { id: c, text: "−GMm/(2R)" }
-    - { id: d, text: "3GMm/(2R)" }
+    - { id: b, text: "GMm/(3R)" }
+    - { id: c, text: "−GMm/(3R)" }
+    - { id: d, text: "GMm/(2R)" }
   answer: b
   explanation: |
-    $\Delta U = -\displaystyle\int_0^R F_r\,dr = \int_0^R \frac{GMm\,r}{R^3}\,dr = \frac{GMm}{R^3}\cdot\frac{R^2}{2} = \frac{GMm}{2R}$.
-    (A) uses the surface force, $GMm/R^2$, over the whole distance $R$, as if the force were constant. (C) drops the minus sign in $\Delta U = -\int F_r\,dr$; moving outward against an inward force raises $U$. (D) adds the outside value $GMm/R$ to the right answer; $3GMm/(2R)$ is how far $U$ at the center sits below zero at infinity, not the change from the center to the surface.
+    $\Delta U = -\displaystyle\int_0^R F_r\,dr = \int_0^R \frac{GMm\,r^2}{R^4}\,dr = \frac{GMm}{R^4}\cdot\frac{R^3}{3} = \frac{GMm}{3R}$.
+    (A) uses the surface force, $GMm/R^2$, over the whole distance $R$, as if the force were constant. (C) drops the minus sign in $\Delta U = -\int F_r\,dr$; moving outward against an inward force raises $U$. (D) treats the force as growing in proportion to $r$, the triangle under a straight line, which is the result for a uniform planet.
 
 - id: apphysc-mech-03-pe-acceleration-from-u
   type: mcq
@@ -2206,7 +2207,7 @@
   chapter: 3
   sections: ["3.3"]
   cedTopics: ["3.3", "2.8"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2378,7 +2379,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "3.2"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3243,19 +3244,19 @@
   cedTopics: ["3.5", "1.2"]
   difficulty: 2
   calculation: true
-  authors: ["Claude"]
   group: constant-power-car
+  authors: ["Claude"]
   prompt: |
-    A 1200 kg car starts from rest on a level road, and its engine delivers a constant 60 kW to the car's kinetic energy. Ignore friction and drag. How far does the car travel while it speeds up to 30 m/s?
+    A 1000 kg car starts from rest on a level road, and its engine delivers a constant 40 kW to the car's kinetic energy. Ignore friction and drag. How far does the car travel while it speeds up to 20 m/s?
   choices:
-    - { id: a, text: "135 m" }
-    - { id: b, text: "270 m" }
-    - { id: c, text: "90 m" }
-    - { id: d, text: "180 m" }
+    - { id: a, text: "50 m" }
+    - { id: b, text: "100 m" }
+    - { id: c, text: "33 m" }
+    - { id: d, text: "67 m" }
   answer: d
   explanation: |
-    $P = Fv = \left(mv\dfrac{dv}{dx}\right)v$, which separates to $mv^2\,dv = P\,dx$. Integrating from rest, $x = \dfrac{mv^3}{3P} = \dfrac{(1200)(30)^3}{3(60{,}000)} = 180$ m. (Or: $\frac{1}{2}mv^2 = Pt$ gives $v = 10\sqrt t$, which reaches 30 m/s at $t = 9.0$ s, and $x = \int_0^9 10\sqrt t\,dt = 180$ m.)
-    (A) takes the average speed to be 15 m/s over the 9.0 s, as for constant acceleration; with constant power the car gains speed fastest at the start. (B) uses the final speed for the whole 9.0 s. (C) is half the right answer: it integrates $v^2\,dv$ as $v^3/6$.
+    $P = Fv = \left(mv\dfrac{dv}{dx}\right)v$, which separates to $mv^2\,dv = P\,dx$. Integrating from rest, $x = \dfrac{mv^3}{3P} = \dfrac{(1000)(20)^3}{3(40{,}000)} = 67$ m. (Or: $\frac{1}{2}mv^2 = Pt$ gives $v = \sqrt{80t}$, which reaches 20 m/s at $t = 5.0$ s, and $x = \int_0^5 \sqrt{80t}\,dt = 67$ m.)
+    (A) takes the average speed to be 10 m/s over the 5.0 s, as for constant acceleration; with constant power the car gains speed fastest at the start. (B) uses the final speed for the whole 5.0 s. (C) is half the right answer: it integrates $v^2\,dv$ as $v^3/6$.
 
 - id: apphysc-mech-03-power-constant-time-for-distance
   type: mcq
@@ -3350,7 +3351,7 @@
   chapter: 3
   sections: ["3.5"]
   cedTopics: ["3.5", "2.5"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3415,6 +3416,7 @@
   cedTopics: ["3.5", "2.8"]
   difficulty: 2
   calculation: true
+  group: spring-cosine-power
   authors: ["Claude"]
   prompt: |
     A block on a horizontal spring ($k = 50$ N/m) moves with $x(t) = 0.10\cos(10t)$ (meters, seconds). What power does the spring deliver to the block at $t = \pi/40$ s?

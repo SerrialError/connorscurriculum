@@ -1011,6 +1011,7 @@ const L5 = join(LESSONS, '03-power');
   const g = axes({ x: 70, y: 40, w: 380, h: 230, xr: [0, 4.3], yr: [0, 5], xlabel: '*x* (m)', ylabel: '*U* (J)', xticks: [1, 2, 3, 4], yticks: [1, 2, 3, 4, 5] });
   b.push(...g.out);
   b.push(g.curve((x) => x ** 3 - 6 * x * x + 9 * x, 0, 4, { width: 3 }));
+  b.push(text(g.X(1.5), g.Y(4.6), '*U* = *x*^{3} − 6*x*^{2} + 9*x*', { size: 15, fill: BLUE }));
   write(QUESTIONS, 'potential-graph.svg', svg(W, H, b));
 }
 
@@ -1058,13 +1059,13 @@ const L5 = join(LESSONS, '03-power');
   write(QUESTIONS, 'power-graph.svg', svg(W, H, b));
 }
 
-// Picture choices: dK/dt against t for a projectile over level ground.
+// Picture choices: dK/dt against t over one period for a block on a spring, x = A cos ωt.
 {
   const choices = {
-    'ke-rate-time-a': (t) => 0.9 * (2 * t - 1) ** 2,
-    'ke-rate-time-b': () => -0.6,
-    'ke-rate-time-c': (t) => 0.9 * (2 * t - 1),
-    'ke-rate-time-d': (t) => -0.9 * (2 * t - 1),
+    'ke-rate-time-a': (t) => 0.9 * Math.sin(2 * Math.PI * t),
+    'ke-rate-time-b': (t) => 0.9 * Math.sin(2 * Math.PI * t) ** 2,
+    'ke-rate-time-c': (t) => 0.9 * Math.sin(4 * Math.PI * t),
+    'ke-rate-time-d': (t) => -0.9 * Math.sin(4 * Math.PI * t),
   };
   for (const [name, f] of Object.entries(choices)) {
     const c = [];

@@ -13,9 +13,9 @@ derivatives and integrals). Keep calculus-free questions to the few topics with 
 Count calculus strictly: a question counts only if solving it needs a derivative, an integral, or a
 differential equation. These don't count: constant acceleration or a constant force written in calculus
 notation ($x = 3t^2$, $v = 6 - 3t$), triangle and rectangle areas read off a piecewise-linear graph, a linear
-rate ($F = kx$ with $dx/dt$ constant), plugging into a given solution, and a 1% change estimated with a
+rate ($F = kx$ with $dx/dt$ constant), plugging into a given solution, and a small change estimated with a
 derivative. Use cubics, exponentials, sinusoids, $a(x)$ and $a(v)$, and curved graphs with their equation
-given. Units 1 and 2 follow this rule: 87 of 96 (91%) and 154 of 173 (89%). The rest are free-body diagrams,
+given. Units 1 and 2 follow this rule: 87 of 96 (91%) and 150 of 173 (87%). The rest are free-body diagrams,
 third-law pairs, the shell theorem, the equivalence principle, and the like. Aim for at least 85–90% in each
 new unit, and keep plenty of honest `difficulty: 3` questions (multi-step calculus, not long algebra).
 

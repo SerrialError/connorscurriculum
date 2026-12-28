@@ -21,7 +21,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Three carts move along the $x$-axis: a 1 kg cart at $x_1 = t^3$, a 2 kg cart at $x_2 = 3 + t$, and a 3 kg cart at $x_3 = 5 - t^2$ (meters, seconds). What is the acceleration of the system's center of mass at $t = 2$ s?
+    Three carts move on parallel tracks along the $x$-direction: a 1 kg cart at $x_1 = t^3$, a 2 kg cart at $x_2 = 3 + t$, and a 3 kg cart at $x_3 = 5 - t^2$ (meters, seconds). What is the acceleration of the system's center of mass at $t = 2$ s?
   choices:
     - { id: a, text: "+3.3 m/s²" }
     - { id: b, text: "+6.0 m/s²" }
@@ -151,7 +151,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    Astronaut A (60 kg) and astronaut B (90 kg) float at rest together in deep space, with their center of mass at $x = 0$. They push off each other. During the push, A's position is $x_A = -0.8t^3$ (meters, seconds). What is B's speed at $t = 0.50$ s?
+    Astronaut A (60 kg) and astronaut B (90 kg) float at rest together in deep space, with their center of mass at $x = 0$. They push off each other. During the push, A's displacement from where it started is $x_A = -0.8t^3$ (meters, seconds). What is B's speed at $t = 0.50$ s?
   choices:
     - { id: a, text: "0.90 m/s" }
     - { id: b, text: "0.60 m/s" }
@@ -159,7 +159,7 @@
     - { id: d, text: "0.13 m/s" }
   answer: c
   explanation: |
-    The pushes are internal, so with no external force the center of mass stays at $x = 0$: $60x_A + 90x_B = 0$, which gives $x_B = -\tfrac23x_A = \tfrac{1.6}{3}t^3$. Then $v_B = dx_B/dt = 1.6t^2 = 0.40$ m/s at 0.50 s (and $v_A = -2.4t^2 = -0.60$ m/s).
+    The pushes are internal, so with no external force the center of mass stays put: the displacements satisfy $60x_A + 90x_B = 0$, which gives $x_B = -\tfrac23x_A = \tfrac{1.6}{3}t^3$. Then $v_B = dx_B/dt = 1.6t^2 = 0.40$ m/s at 0.50 s (and $v_A = -2.4t^2 = -0.60$ m/s).
     (B) gives both astronauts the same speed. (A) inverts the mass ratio, giving the heavier astronaut the larger speed. (D) is B's average velocity over the push so far, $x_B/t$, not its velocity at 0.50 s.
 
 - id: apphysc-mech-02-system-external
@@ -315,7 +315,7 @@
   chapter: 2
   sections: ["2.1"]
   cedTopics: ["2.1"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -498,16 +498,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 4.0 kg box rests on a frictionless floor. Starting at $t = 0$, a student pushes on it with a force $F = 8t$ (newtons, seconds) directed 37° **below** the horizontal. What are the box's speed and the normal force on it at $t = 2.0$ s? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
+    A 4.0 kg box rests on a frictionless floor. Starting at $t = 0$, a student pushes on it with a force $F = 6t^2$ (newtons, seconds) directed 37° **below** the horizontal. What are the box's speed and the normal force on it at $t = 2.0$ s? Use $g = 10$ m/s² (sin 37° = 0.6, cos 37° = 0.8).
   choices:
     - { id: a, text: "4.0 m/s, with a normal force of 40 N" }
     - { id: b, text: "3.2 m/s, with a normal force of 40 N" }
-    - { id: c, text: "3.2 m/s, with a normal force of 49.6 N" }
-    - { id: d, text: "6.4 m/s, with a normal force of 49.6 N" }
+    - { id: c, text: "3.2 m/s, with a normal force of 54.4 N" }
+    - { id: d, text: "9.6 m/s, with a normal force of 54.4 N" }
   answer: c
   explanation: |
-    Horizontally, $ma = F\cos 37°$, so $a = \dfrac{0.8(8t)}{4.0} = 1.6t$ and $v = \int_0^2 1.6t\,dt = 0.8(2)^2 = 3.2$ m/s. Vertically there's no acceleration, so $F_N = mg + F\sin 37° = 40 + 0.6(16) = 49.6$ N.
-    (A) treats the push as horizontal, so all of it speeds up the box and none of it presses down. (B) leaves the push's downward component out of the normal force. (D) multiplies the acceleration at 2 s, 3.2 m/s², by 2 s, as if it had been constant.
+    Horizontally, $ma = F\cos 37°$, so $a = \dfrac{0.8(6t^2)}{4.0} = 1.2t^2$ and $v = \int_0^2 1.2t^2\,dt = 0.4(2)^3 = 3.2$ m/s. Vertically there's no acceleration, so $F_N = mg + F\sin 37° = 40 + 0.6(24) = 54.4$ N.
+    (A) treats the push as horizontal, so all of it speeds up the box and none of it presses down. (B) leaves the push's downward component out of the normal force. (D) multiplies the acceleration at 2 s, 4.8 m/s², by 2 s, as if it had been constant.
 
 - id: apphysc-mech-02-car-forward-force
   type: mcq
@@ -633,16 +633,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 10 kg sled starts from rest on frictionless ice. It is pulled by a rope directed 37° above the horizontal with tension $T = 10t$ (newtons, seconds). What is its speed at $t = 5.0$ s? (sin 37° = 0.6, cos 37° = 0.8)
+    A 10 kg sled starts from rest on frictionless ice. It is pulled by a rope directed 37° above the horizontal with tension $T = 3t^2$ (newtons, seconds). What is its speed at $t = 5.0$ s? (sin 37° = 0.6, cos 37° = 0.8)
   choices:
     - { id: a, text: "7.5 m/s" }
-    - { id: b, text: "20 m/s" }
+    - { id: b, text: "30 m/s" }
     - { id: c, text: "10 m/s" }
     - { id: d, text: "12.5 m/s" }
   answer: c
   explanation: |
-    Only the horizontal component of the tension speeds the sled up: $a = \dfrac{0.8(10t)}{10} = 0.8t$, so $v = \int_0^5 0.8t\,dt = 0.4(5)^2 = 10$ m/s. (The sled stays on the ice: the normal force is $100 - 6t = 70$ N at 5 s.)
-    (B) multiplies the acceleration at 5 s by 5 s. (A) uses $\sin 37°$ for the horizontal component. (D) treats the whole tension as horizontal.
+    Only the horizontal component of the tension speeds the sled up: $a = \dfrac{0.8(3t^2)}{10} = 0.24t^2$, so $v = \int_0^5 0.24t^2\,dt = 0.08(5)^3 = 10$ m/s. (The sled stays on the ice: the normal force is $100 - 0.6(3t^2) = 55$ N at 5 s.)
+    (B) multiplies the acceleration at 5 s, 6 m/s², by 5 s. (A) uses $\sin 37°$ for the horizontal component. (D) treats the whole tension as horizontal.
 
 - id: apphysc-mech-02-block-against-wall
   type: mcq
@@ -785,16 +785,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 4000 kg truck collides head-on with a 1000 kg car. Take the truck's direction of motion as $+x$. During the 0.10 s collision, the truck's velocity is $v_T = 20 - 500t^2$ (m/s, $t$ in seconds). The car was moving at $-15$ m/s just before. What is the car's velocity at the end of the collision?
+    A 4000 kg truck collides head-on with a 1000 kg car. Take the truck's direction of motion as $+x$. During the 0.10 s collision, the truck's velocity is $v_T = 20 - 1000t^2$ (m/s, $t$ in seconds). The car was moving at $-15$ m/s just before. What is the car's velocity at the end of the collision?
   choices:
     - { id: a, text: "0 m/s" }
-    - { id: b, text: "−10 m/s" }
-    - { id: c, text: "−14 m/s" }
-    - { id: d, text: "+5 m/s" }
+    - { id: b, text: "−5 m/s" }
+    - { id: c, text: "−12.5 m/s" }
+    - { id: d, text: "+25 m/s" }
   answer: d
   explanation: |
-    The car exerts $m_T\,dv_T/dt = (4000)(-1000t) = -4.0 \times 10^6\,t$ N on the truck. By Newton's third law the truck exerts $+4.0 \times 10^6\,t$ N on the car at every instant, so the car's acceleration is $+4000t$ m/s². Integrating over the collision, its velocity changes by $\int_0^{0.10} 4000t\,dt = 2000(0.10)^2 = +20$ m/s, from $-15$ to $+5$ m/s.
-    (B) gives the car a change in velocity as large as the truck's, $500(0.10)^2 = 5$ m/s; equal forces give equal changes only for equal masses. (C) scales the truck's change by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$. (A) assumes the car stops.
+    The car exerts $m_T\,dv_T/dt = (4000)(-2000t) = -8.0 \times 10^6\,t$ N on the truck. By Newton's third law the truck exerts $+8.0 \times 10^6\,t$ N on the car at every instant, so the car's acceleration is $+8000t$ m/s². Integrating over the collision, its velocity changes by $\int_0^{0.10} 8000t\,dt = 4000(0.10)^2 = +40$ m/s, from $-15$ to $+25$ m/s. (The truck ends at $20 - 10 = 10$ m/s, so the car pulls ahead of it, as it must once they separate.)
+    (B) gives the car a change in velocity as large as the truck's, $1000(0.10)^2 = 10$ m/s; equal forces give equal changes only for equal masses. (C) scales the truck's change by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$. (A) assumes the car stops.
 
 - id: apphysc-mech-02-weight-partner
   type: mcq
@@ -913,16 +913,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 3.0 kg block and a 2.0 kg block are joined by a light string on a frictionless table. A force $F = 10t$ (newtons, seconds) pulls the 2.0 kg block, starting from rest, and the 3.0 kg block trails behind. The string breaks when its tension reaches 18 N. How fast are the blocks moving when it breaks?
+    A 3.0 kg block and a 2.0 kg block are joined by a light string on a frictionless table. A force $F = 10t^2$ (newtons, seconds) pulls the 2.0 kg block, starting from rest, and the 3.0 kg block trails behind. The string breaks when its tension reaches 24 N. How fast are the blocks moving when it breaks?
   choices:
-    - { id: a, text: "20 m/s" }
-    - { id: b, text: "18 m/s" }
-    - { id: c, text: "3.2 m/s" }
-    - { id: d, text: "9.0 m/s" }
+    - { id: a, text: "9.8 m/s" }
+    - { id: b, text: "16 m/s" }
+    - { id: c, text: "2.5 m/s" }
+    - { id: d, text: "5.3 m/s" }
   answer: d
   explanation: |
-    Both blocks have $a = \dfrac{10t}{5.0} = 2t$. The string is the only horizontal force on the trailing 3.0 kg block, so $T = 3.0(2t) = 6t$, which reaches 18 N at $t = 3.0$ s. Then $v = \int_0^3 2t\,dt = 9.0$ m/s.
-    (B) multiplies the acceleration at 3.0 s by 3.0 s. (C) sets the tension equal to the pull, $10t = 18$; the string only has to accelerate the trailing block. (A) uses the front block's mass in $T = ma$.
+    Both blocks have $a = \dfrac{10t^2}{5.0} = 2t^2$. The string is the only horizontal force on the trailing 3.0 kg block, so $T = 3.0(2t^2) = 6t^2$, which reaches 24 N at $t = 2.0$ s. Then $v = \int_0^2 2t^2\,dt = \tfrac23(2)^3 = 5.3$ m/s.
+    (B) multiplies the acceleration at 2.0 s, 8 m/s², by 2.0 s. (C) sets the pull equal to 24 N, $10t^2 = 24$; the string only has to accelerate the trailing block. (A) uses the front block's mass in $T = ma$, so $4t^2 = 24$.
 
 - id: apphysc-mech-02-heavy-rope-midpoint
   type: mcq
@@ -1147,16 +1147,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A ball rests on the smooth (frictionless) floor of a bus moving at 20 m/s, 3.0 m behind the bus's front wall. At $t = 0$ the bus starts braking harder and harder, and its position becomes $x_{\text{bus}} = 20t - 0.375t^3$ (meters, seconds). When does the ball reach the front wall?
+    A ball rests on the smooth (frictionless) floor of a bus moving at 20 m/s, 3.0 m behind the bus's front wall. At $t = 0$ the bus starts braking harder and harder, and its velocity becomes $v_{\text{bus}} = 20 - 1.125t^2$ (m/s, $t$ in seconds). When does the ball reach the front wall?
   choices:
-    - { id: a, text: "2.8 s" }
+    - { id: a, text: "1.4 s" }
     - { id: b, text: "2.0 s" }
     - { id: c, text: "0.15 s" }
     - { id: d, text: "Never, since nothing pushes the ball forward" }
   answer: b
   explanation: |
-    With no horizontal force on it, the ball keeps its velocity (Newton's first law): $x_{\text{ball}} = 20t$. Its position relative to the bus is $x_{\text{ball}} - x_{\text{bus}} = 0.375t^3$, which reaches 3.0 m when $t^3 = 8$, at $t = 2.0$ s. (The bus's deceleration, $d^2x_{\text{bus}}/dt^2 = -2.25t$, is why the gap closes.)
-    (A) solves $0.375t^2 = 3.0$, the constant-deceleration form, which doesn't match this bus's motion. (C) divides 3.0 m by 20 m/s, the ball's speed relative to the ground. (D) is right that no force pushes the ball; the bus slows down under it.
+    With no horizontal force on it, the ball keeps its velocity (Newton's first law): $v_{\text{ball}} = 20$ m/s. Relative to the bus it moves forward at $v_{\text{ball}} - v_{\text{bus}} = 1.125t^2$, so its position relative to the bus changes by $\int_0^t 1.125t'^2\,dt' = 0.375t^3$. That reaches 3.0 m when $t^3 = 8$, at $t = 2.0$ s.
+    (A) multiplies the relative velocity at time $t$ by $t$, solving $1.125t^3 = 3.0$; the relative velocity grows, so it has to be integrated. (C) divides 3.0 m by 20 m/s, the ball's speed relative to the ground. (D) is right that no force pushes the ball; the bus slows down under it.
 
 - id: apphysc-mech-02-crate-constant-push
   type: mcq
@@ -1359,16 +1359,16 @@
   difficulty: 1
   authors: ["Claude"]
   prompt: |
-    A net force $F = ct$, where $c$ is a constant, acts on an object of mass $m$ that starts from rest. At time $T$ its speed is $v$. If instead a net force $2ct$ acts on an object of mass $m/2$, starting from rest, what is its speed at time $T$?
+    A net force $F = ct$, where $c$ is a constant, acts on an object of mass $m$ that starts from rest. At time $T$ its speed is $v$. At what time is its speed $4v$?
   choices:
-    - { id: a, text: "v" }
-    - { id: b, text: "2v" }
-    - { id: c, text: "4v" }
-    - { id: d, text: "8v" }
-  answer: c
+    - { id: a, text: "4T" }
+    - { id: b, text: "2T" }
+    - { id: c, text: "16T" }
+    - { id: d, text: "1.6T" }
+  answer: b
   explanation: |
-    $v = \int_0^T \dfrac{ct}{m}\,dt = \dfrac{cT^2}{2m}$. Doubling $c$ and halving $m$ each double the result, so the new speed is $4v$.
-    (A) assumes the changes cancel. (B) accounts for only one of the two changes. (D) also doubles for the time dependence, which hasn't changed.
+    $v(t) = \int_0^t \dfrac{ct'}{m}\,dt' = \dfrac{ct^2}{2m}$, so the speed grows as $t^2$. Four times the speed takes $\sqrt4 = 2$ times as long: $2T$.
+    (A) treats the force as constant, so that $v \propto t$. (C) inverts the power, as if $v \propto \sqrt t$. (D) is $4^{1/3}T$, the time for the object to go 4 times as far, since its position grows as $t^3$.
 
 - id: apphysc-mech-02-table-hanging-tension
   type: mcq
@@ -1673,16 +1673,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A light rope passes over an ideal pulley. A monkey hangs from one end, and a block with the same mass as the monkey hangs from the other; both start at rest. Starting at $t = 0$, the monkey climbs so that it moves up **along the rope** at $u = 0.5t$ (m/s, $t$ in seconds). How far has the block risen at $t = 4.0$ s?
+    A light rope passes over an ideal pulley. A monkey hangs from one end, and a block with the same mass as the monkey hangs from the other; both start at rest. Starting at $t = 0$, the monkey climbs so that it moves up **along the rope** at $u = 0.3t^2$ (m/s, $t$ in seconds). How far has the block risen at $t = 4.0$ s?
   choices:
-    - { id: a, text: "2.0 m" }
-    - { id: b, text: "4.0 m" }
+    - { id: a, text: "3.2 m" }
+    - { id: b, text: "6.4 m" }
     - { id: c, text: "0 m" }
-    - { id: d, text: "1.0 m" }
+    - { id: d, text: "9.6 m" }
   answer: a
   explanation: |
-    The rope has the same tension on both sides, and the monkey and block have the same mass and weight, so they have the same acceleration and, starting from rest, the same velocity $v$ upward. The rope on the monkey's side moves down at $v$ (because the block's side moves up), so the monkey's speed along the rope is $u = v + v = 2v$. Then $v = 0.25t$, and the block rises $\int_0^4 0.25t\,dt = 2.0$ m.
-    (B) gives the block the monkey's whole speed along the rope. (C) assumes the block can't move unless the monkey pulls harder than its weight, but any climbing raises the tension above the weight. (D) integrates $0.25t$ to $0.0625t^2$, halving twice.
+    The rope has the same tension on both sides, and the monkey and block have the same mass and weight, so they have the same acceleration and, starting from rest, the same velocity $v$ upward. The rope on the monkey's side moves down at $v$ (because the block's side moves up), so the monkey's speed along the rope is $u = v + v = 2v$. Then $v = 0.15t^2$, and the block rises $\int_0^4 0.15t^2\,dt = 0.05(4)^3 = 3.2$ m.
+    (B) gives the block the monkey's whole speed along the rope. (C) assumes the block can't move unless the monkey pulls harder than its weight, but any climbing raises the tension above the weight. (D) multiplies the block's speed at 4.0 s, 2.4 m/s, by 4.0 s instead of integrating.
 
 - id: apphysc-mech-02-atwood-in-elevator
   type: mcq
@@ -2544,17 +2544,18 @@
   cedTopics: ["2.8"]
   difficulty: 1
   calculation: true
+  group: springs-300-600
   authors: ["Claude"]
   prompt: |
-    Springs with constants 300 N/m and 600 N/m are connected end to end (in series). One end is fixed, and the free end is pulled slowly so that the total stretch is $x = 0.025t^2$ (meters, seconds). At what rate is the force on the free end increasing at $t = 2.0$ s?
+    Springs with constants 300 N/m and 600 N/m are connected end to end (in series). One end is fixed, and the free end is pulled slowly so that the total stretch is $x = 0.0050t^3$ (meters, seconds). At what rate is the force on the free end increasing at $t = 2.0$ s?
   choices:
-    - { id: a, text: "30 N/s" }
-    - { id: b, text: "90 N/s" }
-    - { id: c, text: "45 N/s" }
-    - { id: d, text: "20 N/s" }
+    - { id: a, text: "18 N/s" }
+    - { id: b, text: "54 N/s" }
+    - { id: c, text: "27 N/s" }
+    - { id: d, text: "12 N/s" }
   answer: d
   explanation: |
-    In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{300} + \dfrac1{600} = \dfrac1{200}$, so $k_{\text{eq}} = 200$ N/m and $F = k_{\text{eq}}x$. Then $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 200(0.050t)$, which is 20 N/s at 2.0 s.
+    In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{300} + \dfrac1{600} = \dfrac1{200}$, so $k_{\text{eq}} = 200$ N/m and $F = k_{\text{eq}}x$. Then $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 200(0.015t^2)$, which is $200(0.060) = 12$ N/s at 2.0 s.
     (B) uses the parallel combination, 900 N/m. (C) averages the two constants. (A) uses the 300 N/m spring alone; the series pair is softer than either spring.
 
 - id: apphysc-mech-02-parallel-300-600
@@ -2565,17 +2566,18 @@
   cedTopics: ["2.8", "2.4"]
   difficulty: 2
   calculation: true
+  group: springs-300-600
   authors: ["Claude"]
   prompt: |
-    A bucket hangs from a bar supported by two springs side by side (in parallel), with constants 300 N/m and 600 N/m. Water pours in faster and faster: the mass of water in the bucket is $0.060t^2$ (kilograms, seconds). The bucket fills slowly enough that it stays in equilibrium. How fast is the bucket moving down at $t = 3.0$ s? Use $g = 10$ m/s².
+    A bucket hangs from a bar supported by two springs side by side (in parallel), with constants 300 N/m and 600 N/m, placed so the bar stays level. Water pours in faster and faster: the mass of water in the bucket is $0.020t^3$ (kilograms, seconds). The bucket fills slowly enough that it stays in equilibrium. How fast is the bucket moving down at $t = 3.0$ s? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "12 mm/s" }
-    - { id: b, text: "18 mm/s" }
-    - { id: c, text: "4.0 mm/s" }
-    - { id: d, text: "8.0 mm/s" }
+    - { id: a, text: "18 mm/s" }
+    - { id: b, text: "27 mm/s" }
+    - { id: c, text: "6.0 mm/s" }
+    - { id: d, text: "12 mm/s" }
   answer: c
   explanation: |
-    In parallel, $k_{\text{eq}} = 300 + 600 = 900$ N/m. In equilibrium $k_{\text{eq}}x = mg$, so $\dfrac{dx}{dt} = \dfrac{g}{k_{\text{eq}}}\dfrac{dm}{dt}$. Here $\dfrac{dm}{dt} = 0.12t = 0.36$ kg/s at 3.0 s, so $\dfrac{dx}{dt} = \dfrac{(10)(0.36)}{900} = 0.0040$ m/s.
+    In parallel, $k_{\text{eq}} = 300 + 600 = 900$ N/m. In equilibrium $k_{\text{eq}}x = mg$, so $\dfrac{dx}{dt} = \dfrac{g}{k_{\text{eq}}}\dfrac{dm}{dt}$. Here $\dfrac{dm}{dt} = 0.060t^2 = 0.54$ kg/s at 3.0 s, so $\dfrac{dx}{dt} = \dfrac{(10)(0.54)}{900} = 0.0060$ m/s.
     (B) uses the series combination, 200 N/m. (A) uses the 300 N/m spring alone. (D) uses the average, 450 N/m.
 
 - id: apphysc-mech-02-graph-ab-series
@@ -2588,18 +2590,18 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    The graph shows the force needed to stretch two ideal springs, A and B. The springs are connected end to end (in series), with one end fixed. The free end is pulled so that the total stretch is $x = 0.050t^2$ (meters, seconds). At what rate is the tension increasing at $t = 0.50$ s?
+    The graph shows the force needed to stretch two ideal springs, A and B. The springs are connected end to end (in series), with one end fixed. The free end is pulled so that the total stretch is $x = 0.10t^3$ (meters, seconds). At what rate is the tension increasing at $t = 0.50$ s?
   image: ./images/unit-2/spring-graphs-ab.svg
   imageAlt: "Force versus stretch for springs A and B, both straight lines through the origin. Line A reaches 20 N at a stretch of 0.5 m. Line B reaches 5 N at 0.5 m."
   choices:
-    - { id: a, text: "2.5 N/s" }
-    - { id: b, text: "1.25 N/s" }
-    - { id: c, text: "0.40 N/s" }
-    - { id: d, text: "0.50 N/s" }
+    - { id: a, text: "3.75 N/s" }
+    - { id: b, text: "1.9 N/s" }
+    - { id: c, text: "0.60 N/s" }
+    - { id: d, text: "0.75 N/s" }
   answer: c
   explanation: |
-    Each spring constant is the slope of its line, $k = dF/dx$: $k_A = 20/0.5 = 40$ N/m and $k_B = 5/0.5 = 10$ N/m. In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{40} + \dfrac1{10}$, so $k_{\text{eq}} = 8$ N/m. The stretch grows at $dx/dt = 0.10t = 0.050$ m/s at 0.50 s, so $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 8(0.050) = 0.40$ N/s.
-    (A) uses the parallel combination, 50 N/m. (B) averages the constants. (D) uses spring B alone; in series the pair is softer than the softer spring.
+    Each spring constant is the slope of its line, $k = dF/dx$: $k_A = 20/0.5 = 40$ N/m and $k_B = 5/0.5 = 10$ N/m. In series, $\dfrac1{k_{\text{eq}}} = \dfrac1{40} + \dfrac1{10}$, so $k_{\text{eq}} = 8$ N/m. The stretch grows at $dx/dt = 0.30t^2 = 0.075$ m/s at 0.50 s, so $\dfrac{dF}{dt} = k_{\text{eq}}\dfrac{dx}{dt} = 8(0.075) = 0.60$ N/s.
+    (A) uses the parallel combination, 50 N/m. (B) averages the constants, 25 N/m. (D) uses spring B alone; in series the pair is softer than the softer spring.
 
 - id: apphysc-mech-02-nonideal-spring-stiffness
   type: mcq
@@ -2695,16 +2697,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A block on a frictionless table sits between two horizontal springs whose far ends are fixed to walls: a 100 N/m spring on the left and a 300 N/m spring on the right. Both are relaxed when the block is at $x = 0$. A hand moves the block so that $x = 0.020t^2$ (meters, seconds). At what rate is the net spring force on the block changing at $t = 3.0$ s?
+    A block on a frictionless table sits between two horizontal springs whose far ends are fixed to walls: a 100 N/m spring on the left and a 300 N/m spring on the right. Both are relaxed when the block is at $x = 0$. A hand moves the block so that $x = 0.010t^3$ (meters, seconds). At what rate is the net spring force on the block changing at $t = 2.0$ s?
   choices:
     - { id: a, text: "−36 N/s" }
     - { id: b, text: "−24 N/s" }
     - { id: c, text: "−48 N/s" }
-    - { id: d, text: "−72 N/s" }
+    - { id: d, text: "−32 N/s" }
   answer: c
   explanation: |
-    Moving right stretches the left spring and compresses the right one, and both push the block back toward $x = 0$: $F = -(100 + 300)x = -400x$. So $\dfrac{dF}{dt} = -400\dfrac{dx}{dt} = -400(0.040t) = -48$ N/s at 3.0 s.
-    (B) subtracts the spring constants, as if the springs pushed in opposite directions. (A) uses only the stiffer spring. (D) uses the position at 3.0 s, 0.18 m, in place of the velocity.
+    Moving right stretches the left spring and compresses the right one, and both push the block back toward $x = 0$: $F = -(100 + 300)x = -400x$. So $\dfrac{dF}{dt} = -400\dfrac{dx}{dt} = -400(0.030t^2) = -400(0.12) = -48$ N/s at 2.0 s.
+    (B) subtracts the spring constants, as if the springs pushed in opposite directions. (A) uses only the stiffer spring. (D) uses the position at 2.0 s, 0.080 m, in place of the velocity.
 
 - id: apphysc-mech-02-heavy-spring-own-weight
   type: mcq
@@ -2736,16 +2738,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 4.0 kg block rests on a rough floor ($\mu_s = 0.50$), attached to a horizontal spring ($k = 200$ N/m) at its relaxed length. Starting at $t = 0$, the spring's free end is pulled away from the block with a velocity that grows, $v = 0.20t$ (m/s, $t$ in seconds). When does the block start to slide? Use $g = 10$ m/s².
+    A 4.0 kg block rests on a rough floor ($\mu_s = 0.50$), attached to a horizontal spring ($k = 200$ N/m) at its relaxed length. Starting at $t = 0$, the spring's free end is pulled away from the block with a velocity that grows, $v = 0.15t^2$ (m/s, $t$ in seconds). When does the block start to slide? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "1.0 s" }
-    - { id: b, text: "0.32 s" }
-    - { id: c, text: "1.4 s" }
-    - { id: d, text: "0.71 s" }
+    - { id: a, text: "1.3 s" }
+    - { id: b, text: "0.58 s" }
+    - { id: c, text: "1.6 s" }
+    - { id: d, text: "0.87 s" }
   answer: a
   explanation: |
-    While the block is still, the stretch is how far the free end has moved, $x = \int_0^t 0.20t'\,dt' = 0.10t^2$, so the spring force is $kx = 20t^2$ N. It reaches the maximum static friction, $\mu_smg = 20$ N, at $t = 1.0$ s.
-    (B) leaves $g$ out of the friction, using $\mu_sm = 2$. (C) waits for the spring force to reach the block's weight, 40 N, instead of $\mu_s$ times it. (D) takes the stretch as $vt = 0.20t^2$, which treats the final velocity as if it had lasted the whole time.
+    While the block is still, the stretch is how far the free end has moved, $x = \int_0^t 0.15t'^2\,dt' = 0.050t^3$, so the spring force is $kx = 10t^3$ N. It reaches the maximum static friction, $\mu_smg = 20$ N, when $t^3 = 2$, at $t = 1.3$ s.
+    (B) leaves $g$ out of the friction, using $\mu_sm = 2$. (C) waits for the spring force to reach the block's weight, 40 N, instead of $\mu_s$ times it. (D) takes the stretch as $vt = 0.15t^3$, which treats the end's speed at time $t$ as if it had lasted the whole time.
 
 - id: apphysc-mech-02-hand-moves-spring-block
   type: mcq
@@ -2776,17 +2778,18 @@
   cedTopics: ["2.8"]
   difficulty: 2
   calculation: true
+  group: springs-300-600
   authors: ["Claude"]
   prompt: |
-    A bucket hangs from two light springs connected end to end (in series). The upper spring, $k_1 = 300$ N/m, is attached to the ceiling, and the lower spring, $k_2 = 600$ N/m, holds the bucket. Sand pours in faster and faster: the mass of sand in the bucket is $0.050t^2$ (kilograms, seconds), and it fills slowly enough that the bucket's acceleration and the sand's impact are negligible. At $t = 3.0$ s, how fast are the bucket and the point where the springs join moving downward? Use $g = 10$ m/s².
+    A bucket hangs from two light springs connected end to end (in series). The upper spring, $k_1 = 300$ N/m, is attached to the ceiling, and the lower spring, $k_2 = 600$ N/m, holds the bucket. Sand pours in faster and faster: the mass of sand in the bucket is $0.010t^3$ (kilograms, seconds), and it fills slowly enough that the bucket's acceleration and the sand's impact are negligible. At $t = 3.0$ s, how fast are the bucket and the point where the springs join moving downward? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "Bucket 1.5 cm/s; junction 0.50 cm/s" }
-    - { id: b, text: "Bucket 0.33 cm/s; junction 1.0 cm/s" }
-    - { id: c, text: "Bucket 1.5 cm/s; junction 1.0 cm/s" }
-    - { id: d, text: "Bucket 1.5 cm/s; junction 0.75 cm/s" }
+    - { id: a, text: "Bucket 1.35 cm/s; junction 0.45 cm/s" }
+    - { id: b, text: "Bucket 0.30 cm/s; junction 0.90 cm/s" }
+    - { id: c, text: "Bucket 1.35 cm/s; junction 0.90 cm/s" }
+    - { id: d, text: "Bucket 1.35 cm/s; junction 0.68 cm/s" }
   answer: c
   explanation: |
-    The sand arrives at $\dfrac{dm}{dt} = 0.10t = 0.30$ kg/s at 3.0 s. Light springs in series carry the same force, here the weight $mg$ of the bucket and sand. The upper spring stretches $x_1 = mg/k_1$, and the junction moves down by that much, so it moves at $\dfrac{dx_1}{dt} = \dfrac{g}{k_1}\dfrac{dm}{dt} = \dfrac{(10)(0.30)}{300} = 0.010$ m/s. The bucket moves down by both stretches, $mg\left(\dfrac1{k_1} + \dfrac1{k_2}\right) = \dfrac{mg}{200\text{ N/m}}$, so it moves at $\dfrac{(10)(0.30)}{200} = 0.015$ m/s.
+    The sand arrives at $\dfrac{dm}{dt} = 0.030t^2 = 0.27$ kg/s at 3.0 s. Light springs in series carry the same force, here the weight $mg$ of the bucket and sand. The upper spring stretches $x_1 = mg/k_1$, and the junction moves down by that much, so it moves at $\dfrac{dx_1}{dt} = \dfrac{g}{k_1}\dfrac{dm}{dt} = \dfrac{(10)(0.27)}{300} = 0.0090$ m/s. The bucket moves down by both stretches, $mg\left(\dfrac1{k_1} + \dfrac1{k_2}\right) = \dfrac{mg}{200\text{ N/m}}$, so it moves at $\dfrac{(10)(0.27)}{200} = 0.0135$ m/s.
     (A) uses the lower spring's constant for the junction. (B) adds the spring constants as if the springs were in parallel ($k = 900$ N/m) for the bucket. (D) puts the junction halfway down, which is only true for identical springs.
 
 - id: apphysc-mech-02-spring-on-cart
@@ -3321,7 +3324,7 @@
     - { id: d, text: "28 m/s" }
   answer: b
   explanation: |
-    Static friction supplies the whole acceleration: tangential $a_t = dv/dt = 0.25t$ and centripetal $a_c = v^2/r = (0.125t^2)^2/81$. These are perpendicular, and friction can give at most $\mu_sg = 5$ m/s² in total. Both parts grow with time, so the tires slip the first time $\sqrt{a_t^2 + a_c^2} = 5$. At $t = 12$ s, $a_t = 3$ m/s², $v = 18$ m/s, and $a_c = 324/81 = 4$ m/s², so the total is exactly 5 m/s²: the tires slip at 18 m/s.
+    Static friction supplies the whole acceleration: tangential $a_t = dv/dt = 0.25t$ and centripetal $a_c = v^2/r = (0.125t^2)^2/81$. These are perpendicular, and friction can give at most $\mu_sg = 5$ m/s² in total. Both parts grow with time, so the tires slip the first time $\sqrt{(0.25t)^2 + (t^4/5184)^2} = 5$. Squaring gives $t^2/16 + t^8/5184^2 = 25$, and $t = 12$ s satisfies it: there $a_t = 3$ m/s², $v = 18$ m/s, and $a_c = 324/81 = 4$ m/s². So the tires slip at 18 m/s.
     (A) is $\sqrt{\mu_sgr}$, which ignores the friction used to speed up. (C) adds the two parts as numbers, $a_t + a_c = 5$ m/s², instead of as perpendicular vectors, which happens at about 10.5 s. (D) uses $g$ instead of $\mu_sg$ for the friction limit and also ignores the tangential part: $v = \sqrt{gr}$.
 
 - id: apphysc-mech-02-banked-design-speed
@@ -3330,7 +3333,7 @@
   chapter: 2
   sections: ["2.10"]
   cedTopics: ["2.7", "2.10"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3463,15 +3466,15 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A car on a circular track of radius 50 m has traveled a distance $s = 5t + 0.2t^3$ (meters, seconds) along the track. What is the magnitude of its total acceleration at $t = 5.0$ s?
+    A car on a circular track of radius 80 m has traveled a distance $s = 5t + 0.2t^3$ (meters, seconds) along the track. What is the magnitude of its total acceleration at $t = 5.0$ s?
   choices:
-    - { id: a, text: "14 m/s²" }
-    - { id: b, text: "10 m/s²" }
-    - { id: c, text: "8.0 m/s²" }
+    - { id: a, text: "11 m/s²" }
+    - { id: b, text: "7.8 m/s²" }
+    - { id: c, text: "5.0 m/s²" }
     - { id: d, text: "6.0 m/s²" }
   answer: b
   explanation: |
-    $v = ds/dt = 5 + 0.6t^2 = 20$ m/s and $a_t = dv/dt = 1.2t = 6.0$ m/s² at 5.0 s. The centripetal part is $v^2/r = 400/50 = 8.0$ m/s². The two are perpendicular: $a = \sqrt{8.0^2 + 6.0^2} = 10$ m/s².
+    $v = ds/dt = 5 + 0.6t^2 = 20$ m/s and $a_t = dv/dt = 1.2t = 6.0$ m/s² at 5.0 s. The centripetal part is $v^2/r = 400/80 = 5.0$ m/s². The two are perpendicular: $a = \sqrt{5.0^2 + 6.0^2} = 7.8$ m/s².
     (A) adds them as if they were parallel. (C) is the centripetal part only and (D) the tangential part only.
 
 - id: apphysc-mech-02-string-released
@@ -3501,7 +3504,7 @@
   chapter: 2
   sections: ["2.10"]
   cedTopics: ["2.6", "2.10"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -3589,16 +3592,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    In an amusement-park rotor, riders stand against the inside wall of a vertical cylinder of radius 2.5 m. Starting from rest, the wall moves so that a point on it has traveled $s = \tfrac16t^3$ (meters, seconds). The coefficient of static friction between riders and wall is 0.40. Ignoring the friction needed to speed riders up, at what time can the floor drop away without riders sliding down? Use $g = 10$ m/s².
+    In an amusement-park rotor, riders stand against the inside wall of a vertical cylinder of radius 2.5 m. Starting from rest, the wall speeds up slowly, so that a point on it has traveled $s = \tfrac1{24}t^3$ (meters, seconds). The coefficient of static friction between riders and wall is 0.40. At what time can the floor drop away without riders sliding down? Use $g = 10$ m/s².
   choices:
-    - { id: a, text: "4.0 s" }
-    - { id: b, text: "2.5 s" }
-    - { id: c, text: "6.9 s" }
+    - { id: a, text: "8.0 s" }
+    - { id: b, text: "5.0 s" }
+    - { id: c, text: "14 s" }
     - { id: d, text: "Never, since friction can't exceed a rider's weight" }
   answer: a
   explanation: |
-    The wall's normal force provides the centripetal force, $F_N = mv^2/r$, and friction must hold up the rider: $mg \le \mu_sF_N$. So $v^2 \ge gr/\mu_s = 62.5$ m²/s² and $v \ge 7.9$ m/s. The wall's speed is $v = ds/dt = \tfrac12t^2$, which reaches 7.9 m/s when $t^2 = 15.8$ s², at $t = 4.0$ s.
-    (B) puts $\mu_s$ on the wrong side, using $v^2 = \mu_sgr = 10$ m²/s². (C) uses the average speed, $s/t = \tfrac16t^2$, instead of $ds/dt$. (D) forgets that friction depends on the normal force, which grows with the speed.
+    The wall's normal force provides the centripetal force, $F_N = mv^2/r$, and friction must hold up the rider: $mg \le \mu_sF_N$. So $v^2 \ge gr/\mu_s = 62.5$ m²/s² and $v \ge 7.9$ m/s. The wall's speed is $v = ds/dt = \tfrac18t^2$, which reaches 7.9 m/s when $t^2 = 63$ s², at $t = 8.0$ s. (Friction also has to speed the riders up, but at 8.0 s that takes only $a_t = dv/dt = \tfrac14t = 2$ m/s², which raises the friction needed by 2% and doesn't change the answer at this precision.)
+    (B) puts $\mu_s$ on the wrong side, using $v^2 = \mu_sgr = 10$ m²/s². (C) uses the average speed, $s/t = \tfrac1{24}t^2$, instead of $ds/dt$. (D) forgets that friction depends on the normal force, which grows with the speed.
 
 - id: apphysc-mech-02-arc-length-total-accel-time
   type: mcq

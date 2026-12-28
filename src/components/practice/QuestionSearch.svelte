@@ -1,8 +1,3 @@
-<script lang="ts" module>
-  /** Times the box has been shown: after the first, it's a return from a set. */
-  let shown = 0;
-</script>
-
 <script lang="ts">
   // "Find a question" on the setup screen: look through every question's words (or its id) and
   // practice one of the matches, or all of them. Typing only lists matches; nothing starts until a
@@ -20,11 +15,13 @@
     text: QuestionText;
     /** What's typed, as typed (kept in the address as ?q=). */
     query: string;
+    /** Shown again after a set, not as the page opens. */
+    back: boolean;
     /** Practice these questions (one, or every match), in this order. */
     onfound: (ids: string[]) => void;
   }
 
-  let { all, text, query = $bindable(), onfound }: Props = $props();
+  let { all, text, query = $bindable(), back, onfound }: Props = $props();
 
   let Results = $state<typeof SearchResultsComponent | null>(null);
   let status = $state('');
@@ -47,9 +44,9 @@
   }
 
   // Back from a set found by a search: the box has focus, unless the results put it on what started
-  // the set (SearchResults). The first time (the page opening) nothing takes focus.
+  // the set (SearchResults). As the page opens, nothing takes focus.
   onMount(() => {
-    if (shown++ && query.trim() && document.activeElement === document.body) input?.focus({ preventScroll: true });
+    if (back && query.trim() && document.activeElement === document.body) input?.focus({ preventScroll: true });
   });
 
   // A search in the address (a shared link, or Back from a set) shows its matches straight away.

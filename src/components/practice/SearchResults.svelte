@@ -71,6 +71,8 @@
     return otherClasses.find((c) => c.id === from);
   });
   const hits = $derived(data && searching && !elsewhere ? searchQuestions(data.index, parsed) : []);
+  /** An id of this class that no question has (from an old report, say); not just a hyphenated word like "free-body". */
+  const missingId = $derived(!!parsed.id?.startsWith(`${subject}-`) && !hits.some((h) => h.byId));
   /** How many matches show: one page whenever the search changes (or as many as before a set started from them). */
   let shown = $derived.by(() => (started?.query === searchKey ? started.shown : PAGE));
   const visible = $derived(hits.slice(0, shown));
@@ -202,7 +204,7 @@
           ? SEARCH_LOADING
           : hits.length === 0
             ? `No questions match ${quoteSearch(query)}. Try fewer or different words.`
-            : (parsed.id && !hits.some((h) => h.byId) ? `No question's id has “${parsed.id}”. ` : '') +
+            : (missingId ? `No question's id has “${parsed.id}”. ` : '') +
               found() +
               (hits.length > visible.length ? ` Showing the best ${visible.length}.` : '');
   });

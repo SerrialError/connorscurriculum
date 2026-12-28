@@ -25,6 +25,8 @@
     filters: Filters;
     /** What's typed in "Find a question". */
     search: string;
+    /** Shown again after a set, not as the page opens (read when this screen appears). */
+    back: boolean;
     /** Show the "Weakest topics" quick start (there is history with weak topics). */
     weakest: boolean;
     /** Start a set from these filters; `exam`: a practice exam of their class test. */
@@ -33,7 +35,7 @@
     onfound: (ids: string[]) => void;
   }
 
-  let { all, text, filters = $bindable(), search = $bindable(), weakest, onstart, onfound }: Props = $props();
+  let { all, text, filters = $bindable(), search = $bindable(), back, weakest, onstart, onfound }: Props = $props();
   const { tests, chapters, laterChapters, units, presets, chapterTopics, frqs, hrefs, terms } = getCourse();
   /** The teacher's tests; practice quizzes start from Quick start, not as a filter. */
   const classTests = tests.filter((t) => t.kind !== 'quiz');
@@ -107,7 +109,7 @@
   </Chip>
 {/snippet}
 
-<QuestionSearch {all} {text} bind:query={search} {onfound} />
+<QuestionSearch {all} {text} bind:query={search} {back} {onfound} />
 
 {#if hasQuickStart}
   <Presets {all} {weakest} {onstart} />

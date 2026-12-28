@@ -360,6 +360,7 @@
     {text}
     bind:filters
     bind:search
+    back={ready}
     weakest={weakSpots.length > 0}
     onstart={(f, exam) => begin(f, { exam })}
     onfound={(ids) => begin(emptyFilters(), { ids, q: search })}

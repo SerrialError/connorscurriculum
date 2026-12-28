@@ -3,12 +3,12 @@
 // built by build.ts searchEntry): each question's prompt, choices, and FRQ parts as plain text,
 // math written out ("H₂O", "Δx = ∫v dt"). Matching is forgiving: case, accents, subscripts and
 // superscripts (H₂O = H2O = H_2O), Greek letters by name (ΔH = "delta H" = \Delta H, μ_k = "mu_k"),
-// TeX typed into the box (\ce{H2O}, Fe^{3+}), possessives ("Atwood's" = "Atwood"), common word
+// TeX typed into the box (\ce{H2O}, Fe^{3+}), charges (Cl⁻ = "Cl-", SO₄²⁻ = "SO4 2-"), possessives ("Atwood's" = "Atwood"), common word
 // endings ("inclined" finds "incline"), and punctuation are all ignored. Words of one or two
 // letters (the "H" in "delta H") only match as whole words. Filler words ("the Atwood
 // machine one") are left out, and the words in a question's id and AP topics count too ("hess"
-// finds apchem-05-hess-reverse-double, "2.5" the questions on topic 2.5). When few questions have
-// every word, those with the rarest of them follow.
+// finds apchem-05-hess-reverse-double, "2.5" the questions on topic 2.5 after those with 2.5 in
+// their text). When few questions have every word, those with the rarest of them follow.
 
 /** A choice or an FRQ part: its label ("a") and text. */
 export interface Labeled {
@@ -45,9 +45,11 @@ const APOSTROPHE = /['’ʼ]/;
 const DROP = /['’ʼ_^]/;
 /** Subscript letters (ₖ in μₖ, ₛ, ₓ). */
 const SUB_LETTER = /[ₐ-ₜᵢ-ᵪ]/;
+/** Signs kept, as "+" or "-", where they end a formula: an ion's charge ("Cl⁻", "Fe³⁺", "SO₄²⁻"). */
+const CHARGE: Record<string, string> = { '+': '+', '⁺': '+', '-': '-', '−': '-', '⁻': '-' };
 
 /**
- * Lower case, without accents, subscripts and superscripts as plain digits and signs, Greek letters
+ * Lower case, without accents, subscripts and superscripts as plain digits, a charge ending a formula as "+" or "-" ("Cl⁻" → "cl-"), Greek letters
  * spelled out as words ("ΔH" → "delta h"), a possessive "'s" dropped ("Atwood's" → "atwood"), other
  * apostrophes and `_` `^` dropped ("F_N" → "fn", "H_2O" → "h2o"), and other punctuation as single
  * spaces. A letter after a subscript letter starts a new word ("μₖF_N" → "mu k fn"), but not after a
@@ -80,6 +82,11 @@ export function normalize(s: string): Normalized {
     if (DROP.test(c)) continue;
     if ((c === '.' || c === ',') && /\d/.test(chars[k - 1] ?? '') && /\d/.test(chars[k + 1] ?? '')) {
       text += '.';
+      from.push(i);
+      continue;
+    }
+    if (CHARGE[c] && text && !text.endsWith(' ') && !KEEP.test(chars[k + 1] ?? '')) {
+      text += CHARGE[c];
       from.push(i);
       continue;
     }
@@ -129,8 +136,11 @@ export interface Query {
 /** The shortest query that searches: one character matches nearly everything. */
 export const MIN_QUERY = 2;
 
-/** Words that only pad out a description of a question: dropped unless nothing else is typed. */
-const FILLER = new Set(['the', 'a', 'an', 'of', 'on', 'in', 'for', 'to', 'one', 'ones', 'that', 'which', 'with', 'about', 'question', 'problem']);
+/**
+ * Words that only pad out a description of a question: dropped unless nothing else is typed. "37
+ * degrees" is "37°" in a question, and a ° is dropped like other punctuation.
+ */
+const FILLER = new Set(['the', 'a', 'an', 'of', 'on', 'in', 'for', 'to', 'one', 'ones', 'that', 'which', 'with', 'about', 'question', 'problem', 'degree', 'degrees', 'deg']);
 
 export function parseQuery(typed: string): Query {
   const raw = typed.trim().toLowerCase();
@@ -147,14 +157,16 @@ export function parseQuery(typed: string): Query {
   const all = text.split(' ').filter(Boolean);
   const useAll = all.every((w) => FILLER.has(w));
   // A lone letter, or a short one after a Greek letter, is matched together with the word before
-  // it ("ΔG" → "delta g", "mol/L" → "mol l"), so the "g" of a "(g)" doesn't count.
+  // it ("ΔG" → "delta g", "mol/L" → "mol l"), so the "g" of a "(g)" doesn't count. A charge typed
+  // apart joins its formula ("SO4 2-" → "so42-").
   const words: string[] = [];
   all.forEach((w, k) => {
     if (!useAll && FILLER.has(w)) return;
     const prev = all[k - 1];
     const prevKept = prev !== undefined && (useAll || !FILLER.has(prev));
-    const joins = prevKept && /^\p{L}+$/u.test(w) && (w.length === 1 || (w.length <= SHORT && GREEK_NAMES.has(prev)));
-    if (joins) words[words.length - 1] += ` ${w}`;
+    const charge = /^\d*[+-]$/.test(w);
+    const joins = prevKept && (charge || (/^\p{L}+$/u.test(w) && (w.length === 1 || (w.length <= SHORT && GREEK_NAMES.has(prev)))));
+    if (joins) words[words.length - 1] += charge ? w : ` ${w}`;
     else words.push(w);
   });
   // The phrase without filler at either end ("the Atwood machine one" → "atwood machine"), but
@@ -204,12 +216,14 @@ const FEW = 10;
 
 /** A typed word, then shorter forms of it (without a common ending), each at least 4 letters. */
 function forms(word: string): string[] {
-  if (/[\d ]/.test(word)) return [word];
+  if (/[\d +-]/.test(word)) return [word];
   return [word, ...ENDINGS.filter((e) => word.endsWith(e) && word.length - e.length >= 4).map((e) => word.slice(0, -e.length))];
 }
 
 const startsWord = (text: string, at: number) => at === 0 || text[at - 1] === ' ';
-const endsWord = (text: string, at: number) => at === text.length || text[at] === ' ';
+/** At the end of a word, or of a formula before its charge ("cl" in "cl-"). */
+const endsWord = (text: string, at: number): boolean =>
+  at === text.length || text[at] === ' ' || ((text[at] === '+' || text[at] === '-') && endsWord(text, at + 1));
 
 /**
  * Where a typed word is in normalized text, as [start, length, score]: 4 as a whole word ("h2o" in

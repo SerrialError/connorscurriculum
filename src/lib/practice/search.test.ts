@@ -23,7 +23,7 @@ describe('normalize', () => {
 
   it('reads subscripts and superscripts as digits and signs', () => {
     expect(normalize('H₂O').text).toBe('h2o');
-    expect(normalize('Fe³⁺ and SO₄²⁻').text).toBe('fe3 and so42');
+    expect(normalize('Fe³⁺ and SO₄²⁻').text).toBe('fe3+ and so42-');
     expect(normalize('v² = 2gh').text).toBe('v2 2gh');
   });
 
@@ -66,7 +66,7 @@ describe('parseQuery', () => {
     expect(parseQuery('$\\Delta H$').words).toEqual(['delta h']);
     expect(parseQuery('\\frac{1}{2}').words).toEqual(['1', '2']);
     expect(parseQuery('H_2O').words).toEqual(['h2o']);
-    expect(parseQuery('Fe^{3+}').words).toEqual(['fe3']);
+    expect(parseQuery('Fe^{3+}').words).toEqual(['fe3+']);
     expect(parseQuery('F_N').words).toEqual(['fn']);
   });
 
@@ -77,6 +77,17 @@ describe('parseQuery', () => {
     expect(parseQuery('x component').words).toEqual(['x', 'component']);
     // Not across a filler word: "the component of v" may read "component v" in no question.
     expect(parseQuery('component of v').words).toEqual(['component', 'v']);
+  });
+
+  it('keeps an ion\'s charge with its formula', () => {
+    for (const typed of ['SO4 2-', 'SO4^2-', 'SO₄²⁻', '\\ce{SO4^2-}']) expect(parseQuery(typed).words).toEqual(['so42-']);
+    expect(parseQuery('K+').words).toEqual(['k+']);
+    expect(parseQuery('e-').words).toEqual(['e-']);
+    expect(parseQuery('37 degrees').words).toEqual(['37']);
+    // A sign between words or numbers isn't a charge.
+    expect(normalize('ΔH = −92 kJ').text).toBe('delta h 92 kj');
+    expect(normalize('free-body x-2 H₂ + O₂').text).toBe('free body x 2 h2 o2');
+    expect(normalize('OH⁻(aq) and Fe³⁺').text).toBe('oh- aq and fe3+');
   });
 
   it('needs two characters', () => {
@@ -150,6 +161,21 @@ describe('searchQuestions', () => {
   it('tries a word without a common ending', () => {
     expect(ids('ramps')).toEqual(['phys-02-002']);
     expect(ids('decomposed')).toEqual(['chem-05-002']);
+  });
+
+  it('matches ions by their charge, and formulas with or without one', () => {
+    const idx = [
+      toSearchable({ id: 'x-1', prompt: 'The sample is 47.55% Cl by mass.' }),
+      toSearchable({ id: 'x-2', prompt: 'Which ion is larger, Cl⁻ or K⁺?' }),
+      toSearchable({ id: 'x-3', prompt: 'Find [SO₄²⁻] in Al₂(SO₄)₃.' }),
+    ];
+    const found = (typed: string) => searchQuestions(idx, parseQuery(typed)).map((h) => h.id);
+    expect(found('Cl-')).toEqual(['x-2']);
+    expect(found('Cl')).toEqual(['x-1', 'x-2']);
+    expect(found('K+')).toEqual(['x-2']);
+    expect(found('SO4 2-')).toEqual(['x-3']);
+    expect(found('SO4')).toEqual(['x-3']);
+    expect(marked('Which ion is larger, Cl⁻ or K⁺?', 'K+')).toBe('Which ion is larger, Cl⁻ or [K⁺]?');
   });
 
   it('matches a Greek letter and its variable together', () => {

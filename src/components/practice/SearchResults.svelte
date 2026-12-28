@@ -15,7 +15,7 @@
   // once something is typed, lists the best matches with their text, math included, and the
   // search's words marked (each match's text loads with its chapter, QuestionText), and says what
   // it found in `status`. Back from a set started here puts focus back where it was.
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { emptyFilters } from '../../lib/practice/filters';
   import { highlight } from '../../lib/practice/highlight';
   import { DIFFICULTY_LABELS, SEARCH_FAILED, SEARCH_LOADING, TYPE_LABELS, quoteSearch } from '../../lib/practice/labels';
@@ -38,7 +38,7 @@
   }
 
   let { all, text, query, status = $bindable(), onfound }: Props = $props();
-  const { subject, searchIndex, otherClasses, topicTitles, units, laterChapters, terms } = getCourse();
+  const { subject, searchIndex, otherClasses, topicTitles, units, chapters, laterChapters, terms } = getCourse();
 
   /** Where a long prompt starts to fade, as a share of its height (12.5rem of 15rem in .hit-prompt). */
   const FADE_FROM = 12.5 / 15;
@@ -58,7 +58,21 @@
 
   const byId = $derived(new Map(all.map((q) => [q.id, q])));
   const entryById = $derived(new Map((data?.entries ?? []).map((e) => [e.id, e])));
-  const parsed = $derived(parseQuery(query));
+  /**
+   * What's typed, once typing pauses briefly (each search looks through every question), or at once
+   * when the box is first shown or cleared.
+   */
+  let typed = $state('');
+  $effect(() => {
+    const now = query;
+    if (!untrack(() => typed) || !now.trim()) {
+      typed = now;
+      return;
+    }
+    const wait = setTimeout(() => (typed = now), 150);
+    return () => clearTimeout(wait);
+  });
+  const parsed = $derived(parseQuery(typed));
   const searching = $derived(parsed.words.length > 0 || parsed.id !== null);
   /** Which search this is, to tell whether a set was started from these same matches. */
   const searchKey = $derived(`${parsed.words.join(' ')}|${parsed.id ?? ''}`);
@@ -71,11 +85,11 @@
       .sort((a, b) => b.length - a.length)[0];
     return otherClasses.find((c) => c.id === from);
   });
-  /** "Unit 2" or "Ch. 5" typed: a whole chapter is picked in the filters, so the status says so. */
+  /** "Unit 2" or "Ch. 5" typed, for one with questions: it's picked in the filters, so the status says so. */
   const chapterHint = $derived.by(() => {
     const names = [terms.chapter.one, terms.chapter.short].map((w) => w.replace(/\.$/, '')).join('|');
-    const n = new RegExp(`^(?:${names})\\.?\\s*(\\d+)$`, 'i').exec(query.trim())?.[1];
-    return n ? `To practice all of ${terms.chapter.one} ${n}, pick it in the filters below.` : '';
+    const n = Number(new RegExp(`^(?:${names})\\.?\\s*(\\d+)$`, 'i').exec(typed.trim())?.[1]);
+    return chapters.some((c) => c.number === n && c.hasQuestions) ? `To practice all of ${terms.chapter.one} ${n}, pick it in the filters below.` : '';
   });
   const hits = $derived(data && searching && !elsewhere && !chapterHint ? searchQuestions(data.index, parsed) : []);
   /** An id of this class that no question has (from an old report, say); not just a hyphenated word like "free-body". */
@@ -83,7 +97,12 @@
   /** How many matches show: one page whenever the search changes (or as many as before a set started from them). */
   let shown = $derived.by(() => (started?.query === searchKey ? started.shown : PAGE));
   const visible = $derived(hits.slice(0, shown));
-  const toPractice = $derived(hits.slice(0, MAX_SET).map((h) => h.id));
+  /** What "Practice all" starts: the matches with every word, or the near ones when none has them all. */
+  const pool = $derived.by(() => {
+    const complete = hits.filter((h) => !h.missing.length);
+    return complete.length ? complete : hits;
+  });
+  const toPractice = $derived(pool.slice(0, MAX_SET).map((h) => h.id));
 
   /** The search index, once; after a failed fetch, the next change to the box tries again. */
   let loading: Promise<void> | null = null;
@@ -150,7 +169,7 @@
     practice([id], id);
   }
 
-  const link = (id: string) => setToQuery({ filters: emptyFilters(), exam: false, seed: null, ids: [id], q: query.trim() });
+  const link = (id: string) => setToQuery({ filters: emptyFilters(), exam: false, seed: null, ids: [id], q: typed.trim() });
 
   /** Rendered text (or the plain text until its chapter loads), with the search's words marked. */
   const marked = (html: string | undefined, plain: string, mark = true) => (el: HTMLElement) => {
@@ -187,8 +206,8 @@
     const count = (n: number, one: string, many: string) => `${plural(n, 'question')} ${n === 1 ? one : many}`;
     if (lacking.length) return `${count(close, 'matches', 'match')} all but ${lacking.map((w) => `“${w}”`).join(' and ')}, ${everywhere}.`;
     if (!complete) return `No question has every word. ${count(close, 'has', 'have')} some of them, ${everywhere}.`;
-    const all = `${count(complete, 'matches', 'match')} ${everywhere}`;
-    return close ? `${all}, and ${close} more ${close === 1 ? 'has' : 'have'} some of the words.` : `${all}.`;
+    const matched = `${count(complete, 'matches', 'match')} ${everywhere}`;
+    return close ? `${matched}, and ${close} more ${close === 1 ? 'has' : 'have'} some of the words.` : `${matched}.`;
   }
 
   /** Show the next page of matches, and move to the first of them. */
@@ -200,23 +219,23 @@
 
   /** What the status line under the box says. */
   function describe(): string {
-    if (!query.trim()) return '';
+    if (!typed.trim()) return '';
     if (!searching) {
       return parsed.phrase
-        ? `Words like ${quoteSearch(query)} are in nearly every question. Add a word from the one you want.`
+        ? `Words like ${quoteSearch(typed)} are in nearly every question. Add a word from the one you want.`
         : `Type at least ${MIN_QUERY} letters or numbers.`;
     }
     if (elsewhere) return `That id is from ${elsewhere.name}.`;
     // QuestionSearch says these too, while this component's own code loads.
     if (failed) return SEARCH_FAILED;
     if (!data) return SEARCH_LOADING;
-    const noId = missingId ? `No question's id has “${parsed.id}”.` : '';
     if (chapterHint) return chapterHint;
+    const noId = missingId ? `No question's id has “${parsed.id}”.` : '';
     if (!hits.length) {
       if (noId) return noId;
       return parsed.words.length === 1 && parsed.words[0]!.length <= SHORT
-        ? `No question has the word ${quoteSearch(query)}. Keep typing, or try another word.`
-        : `No questions match ${quoteSearch(query)}. Try fewer or different words.`;
+        ? `No question has the word ${quoteSearch(typed)}. Keep typing, or try another word.`
+        : `No questions match ${quoteSearch(typed)}. Try fewer or different words.`;
     }
     const more = hits.length > visible.length ? ` Showing the best ${visible.length}.` : '';
     return [noId, found() + more].filter(Boolean).join(' ');
@@ -228,13 +247,13 @@
 </script>
 
 {#if elsewhere}
-  <p class="elsewhere"><a data-arrow href={`${elsewhere.practice}?${new URLSearchParams({ q: query.trim() })}`}>Find it in {elsewhere.name} practice →</a></p>
+  <p class="elsewhere"><a data-arrow href={`${elsewhere.practice}?${new URLSearchParams({ q: typed.trim() })}`}>Find it in {elsewhere.name} practice →</a></p>
 {/if}
 
-{#if hits.length > 1}
+{#if pool.length > 1}
   <p class="practice-all">
     <button class="button small" type="button" data-arrow bind:this={allButton} onclick={() => practice(toPractice, ALL)}>
-      {hits.length <= MAX_SET ? `Practice all ${hits.length}` : `Practice the best ${MAX_SET}`}
+      {pool.length <= MAX_SET ? `Practice all ${pool.length}` : `Practice the best ${MAX_SET}`}
     </button>
   </p>
 {/if}
@@ -254,7 +273,8 @@
         {#if units.length > 0}
           <p class="badges hit-topics">
             {#each meta.cedTopics as t (t)}
-              <span class="badge topic" {@attach marked(undefined, `AP exam · ${t} ${topicTitles.get(t)}`)}></span>
+              <!-- The text in its own span: the badge's flex gap would split a mark from the rest of a word. -->
+              <span class="badge topic"><span {@attach marked(undefined, `AP exam · ${t} ${topicTitles.get(t)}`)}></span></span>
             {:else}
               <span class="badge not-ap">Class only</span>
             {/each}
@@ -353,7 +373,6 @@
     background: var(--warn-soft);
     box-shadow: inset 0 -2px var(--warn);
     color: inherit;
-    padding: 0 0.1em;
     border-radius: 2px;
   }
   .hit-foot {

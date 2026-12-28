@@ -40,8 +40,9 @@ describe('link notices', () => {
     expect(linkNotice({ kind: 'unknown', values: ['Ch. 99'], test: true })).toBe(
       "That link asked for Ch. 99, which this class doesn't have, and a class test that isn't on the site any more, so they were left out.",
     );
-    expect(linkNotice({ kind: 'gone', filtered: true })).toBe("That set's questions aren't on the site any more. Here are the filters it was made from.");
-    expect(linkNotice({ kind: 'gone', filtered: false })).toBe("That set's questions aren't on the site any more.");
+    expect(linkNotice({ kind: 'gone', filtered: true, one: false })).toBe("That set's questions aren't on the site any more. Here are the filters it was made from.");
+    expect(linkNotice({ kind: 'gone', filtered: false, one: false })).toBe("That set's questions aren't on the site any more.");
+    expect(linkNotice({ kind: 'gone', filtered: false, one: true })).toBe("That question isn't on the site any more.");
     expect(linkNotice({ kind: 'empty' })).toMatch(/^No questions match that link/);
   });
 

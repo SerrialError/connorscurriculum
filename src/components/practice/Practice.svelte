@@ -171,7 +171,7 @@
       reviewing = !!landed.entry.reviewing;
       phase = landed.entry.phase;
     } else {
-      showSetup(!spec || !fits ? null : spec.ids ? { kind: 'gone', filtered: activeFilterCount(spec.filters) > 0 } : { kind: 'empty' });
+      showSetup(!spec || !fits ? null : spec.ids ? { kind: 'gone', filtered: activeFilterCount(spec.filters) > 0, one: spec.ids.length === 1 } : { kind: 'empty' });
       // A link to one question that's gone (from a "Report a problem" issue, say): look for its id,
       // which finds it if it was renamed.
       if (fits && spec?.ids?.length === 1 && !search) search = spec.ids[0]!;

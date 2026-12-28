@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadRegistry } from './registry';
+import { loadRegistry, referenceSchema } from './registry';
 import { periodicPosition, searchElements } from './elements';
 import { cell, tex } from './reference';
 
@@ -49,18 +49,19 @@ describe('reference math', () => {
     expect(cell('$10^{9}$')).toContain('katex');
   });
 
-  it('renders every equation, key, and constant on each class sheet', () => {
+  it('renders every equation, key, constant, and table cell on each class sheet', () => {
     for (const [id, data] of loadRegistry()) {
       const ref = data.reference;
       if (!ref) continue;
       for (const s of ref.sections) {
-        for (const t of [...s.equations, ...s.key.map((k) => k[0]), ...s.constants.map((c) => c[1])]) {
+        const groups = s.groups.flatMap((g) => [...g.equations, ...g.key.map((k) => k[0])]);
+        for (const t of [...groups, ...s.equations, ...s.key.map((k) => k[0]), ...s.constants.map((c) => c[1])]) {
           expect(() => tex(t), `${id}: ${t}`).not.toThrow();
         }
-      }
-      for (const t of ref.tables) {
-        if ('math' in t) t.math.forEach((m) => expect(() => tex(m), `${id}: ${m}`).not.toThrow());
-        else t.rows.flat().forEach((c) => expect(() => cell(c), `${id}: ${c}`).not.toThrow());
+        for (const t of s.tables) {
+          if ('math' in t) t.math.forEach((m) => expect(() => tex(m), `${id}: ${m}`).not.toThrow());
+          else [...(t.columns ?? []), ...t.rows.flat()].forEach((c) => expect(() => cell(c), `${id}: ${c}`).not.toThrow());
+        }
       }
     }
   });
@@ -70,5 +71,65 @@ describe('reference math', () => {
     const mass = (sym: string) => els.find((e) => e.symbol === sym)?.mass;
     expect(els).toHaveLength(118);
     expect([mass('H'), mass('C'), mass('Cl'), mass('Pb'), mass('Tc'), mass('U')]).toEqual(['1.008', '12.01', '35.45', '207.2', null, '238.03']);
+  });
+});
+
+describe('reference.json', () => {
+  const official = { label: 'Sheet', url: 'https://example.com/sheet.pdf', differences: 'Laid out for screens.' };
+  const sheet = (sections: unknown[]) => referenceSchema.safeParse({ title: 'Sheet', givenOn: 'tests', official, sections });
+
+  it('takes boxes with only constants, notes, groups, or a headerless table', () => {
+    expect(sheet([{ title: 'Constants', constants: [['Speed of light', 'c = 3 \\times 10^8']] }]).success).toBe(true);
+    expect(sheet([{ intro: 'The following conventions are used.', notes: ['Air resistance is negligible.'] }]).success).toBe(true);
+    expect(sheet([{ title: 'Shapes', groups: [{ label: 'Circle', equations: ['A = \\pi r^2'] }] }]).success).toBe(true);
+    expect(sheet([{ title: 'Units', tables: [{ rows: [['meter', 'm']] }] }]).success).toBe(true);
+  });
+
+  it('refuses an empty box, an unsafe figure name, and a copy that says nothing about how it differs', () => {
+    expect(sheet([{ title: 'Empty' }]).success).toBe(false);
+    expect(sheet([{ title: 'S', groups: [{ equations: ['x'], figure: { file: '../x.svg', alt: 'x' } }] }]).success).toBe(false);
+    const { differences: _, ...bare } = official;
+    expect(referenceSchema.safeParse({ title: 'S', givenOn: 'tests', official: bare, sections: [{ equations: ['x'] }] }).success).toBe(false);
+  });
+});
+
+describe('the AP Physics C: Mechanics sheet', () => {
+  // Spot checks against the official sheet (ap-physics-c-mechanics-equations-sheet.pdf).
+  const ref = loadRegistry().get('apphysc-mech')!.reference!;
+  const section = (title: string) => ref.sections.find((s) => s.title === title)!;
+
+  it('has every box of the original and no periodic table', () => {
+    expect(ref.sections.map((s) => s.title ?? '(conventions)')).toEqual([
+      'Constants and conversion factors',
+      'Mechanics',
+      'Geometry and trigonometry',
+      'Vectors',
+      'Calculus',
+      'Identities',
+      'Values of trigonometric functions for common angles',
+      'Prefixes',
+      'Unit symbols',
+      '(conventions)',
+    ]);
+    expect(loadRegistry().get('apphysc-mech')!.elements).toEqual([]);
+  });
+
+  it('copies the Mechanics columns and their keys whole', () => {
+    const [left, right] = section('Mechanics').groups;
+    expect([left!.equations.length, right!.equations.length]).toEqual([28, 22]);
+    expect([left!.key.length, right!.key.length]).toEqual([23, 23]);
+    expect(section('Calculus').equations).toHaveLength(11);
+    expect(section('Vectors').equations).toHaveLength(5);
+    expect(section('Identities').equations).toHaveLength(4);
+  });
+
+  it('gives g as 9.8 and the 3-4-5 trig values', () => {
+    expect(section('Constants and conversion factors').constants.map(([, v]) => v.slice(0, 7))).toEqual(['G = {6.', 'g = 9.8', 'g = 9.8']);
+    const trig = section('Values of trigonometric functions for common angles').tables[0]!;
+    expect('rows' in trig && trig.rows.map((r) => [r[0], r[3], r[5]])).toEqual([
+      ['$\\sin\\theta$', '$3/5$', '$4/5$'],
+      ['$\\cos\\theta$', '$4/5$', '$3/5$'],
+      ['$\\tan\\theta$', '$3/4$', '$4/3$'],
+    ]);
   });
 });

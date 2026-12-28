@@ -1,137 +1,12 @@
 {
   "title": "AP Chemistry equations and constants",
+  "givenOn": "tests",
   "official": {
     "label": "Official equations and constants sheet",
     "url": "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf",
-    "note": "College Board's current sheet, the same one handed out with class tests"
+    "note": "College Board's current sheet, the same one handed out with class tests",
+    "differences": "Same equations and constants as the official sheet, laid out for screens: one equation per line, and the unit tables at the end."
   },
-  "tables": [
-    {
-      "title": "Unit symbols",
-      "columns": [
-        "Unit",
-        "Symbol"
-      ],
-      "rows": [
-        [
-          "gram",
-          "g"
-        ],
-        [
-          "mole",
-          "mol"
-        ],
-        [
-          "liter",
-          "L"
-        ],
-        [
-          "meter",
-          "m"
-        ],
-        [
-          "second",
-          "s"
-        ],
-        [
-          "hertz",
-          "Hz"
-        ],
-        [
-          "atmosphere",
-          "atm"
-        ],
-        [
-          "millimeter of mercury",
-          "mm Hg"
-        ],
-        [
-          "degree Celsius",
-          "°C"
-        ],
-        [
-          "kelvin",
-          "K"
-        ],
-        [
-          "joule",
-          "J"
-        ],
-        [
-          "volt",
-          "V"
-        ],
-        [
-          "coulomb",
-          "C"
-        ],
-        [
-          "ampere",
-          "A"
-        ]
-      ]
-    },
-    {
-      "title": "Unit conversions",
-      "math": [
-        "1\\ \\text{hertz} = 1\\ \\text{s}^{-1}",
-        "1\\ \\text{atm} = 760\\ \\text{mm Hg} = 760\\ \\text{torr}",
-        "\\text{K} = {}^\\circ\\text{C} + 273.15",
-        "1\\ \\text{volt} = \\dfrac{1\\ \\text{joule}}{1\\ \\text{coulomb}}",
-        "1\\ \\text{ampere} = \\dfrac{1\\ \\text{coulomb}}{1\\ \\text{second}}"
-      ]
-    },
-    {
-      "title": "Metric prefixes",
-      "columns": [
-        "Factor",
-        "Prefix",
-        "Symbol"
-      ],
-      "rows": [
-        [
-          "$10^{9}$",
-          "giga",
-          "G"
-        ],
-        [
-          "$10^{6}$",
-          "mega",
-          "M"
-        ],
-        [
-          "$10^{3}$",
-          "kilo",
-          "k"
-        ],
-        [
-          "$10^{-2}$",
-          "centi",
-          "c"
-        ],
-        [
-          "$10^{-3}$",
-          "milli",
-          "m"
-        ],
-        [
-          "$10^{-6}$",
-          "micro",
-          "μ"
-        ],
-        [
-          "$10^{-9}$",
-          "nano",
-          "n"
-        ],
-        [
-          "$10^{-12}$",
-          "pico",
-          "p"
-        ]
-      ]
-    }
-  ],
   "sections": [
     {
       "title": "Atomic structure",
@@ -418,11 +293,142 @@
           "F = 96{,}485\\ \\text{coulombs}/\\text{1 mol e}^-"
         ]
       ]
+    },
+    {
+      "title": "Units and prefixes",
+      "tables": [
+        {
+          "title": "Unit symbols",
+          "columns": [
+            "Unit",
+            "Symbol"
+          ],
+          "rows": [
+            [
+              "gram",
+              "g"
+            ],
+            [
+              "mole",
+              "mol"
+            ],
+            [
+              "liter",
+              "L"
+            ],
+            [
+              "meter",
+              "m"
+            ],
+            [
+              "second",
+              "s"
+            ],
+            [
+              "hertz",
+              "Hz"
+            ],
+            [
+              "atmosphere",
+              "atm"
+            ],
+            [
+              "millimeter of mercury",
+              "mm Hg"
+            ],
+            [
+              "degree Celsius",
+              "°C"
+            ],
+            [
+              "kelvin",
+              "K"
+            ],
+            [
+              "joule",
+              "J"
+            ],
+            [
+              "volt",
+              "V"
+            ],
+            [
+              "coulomb",
+              "C"
+            ],
+            [
+              "ampere",
+              "A"
+            ]
+          ]
+        },
+        {
+          "title": "Unit conversions",
+          "math": [
+            "1\\ \\text{hertz} = 1\\ \\text{s}^{-1}",
+            "1\\ \\text{atm} = 760\\ \\text{mm Hg} = 760\\ \\text{torr}",
+            "\\text{K} = {}^\\circ\\text{C} + 273.15",
+            "1\\ \\text{volt} = \\dfrac{1\\ \\text{joule}}{1\\ \\text{coulomb}}",
+            "1\\ \\text{ampere} = \\dfrac{1\\ \\text{coulomb}}{1\\ \\text{second}}"
+          ]
+        },
+        {
+          "title": "Metric prefixes",
+          "columns": [
+            "Factor",
+            "Prefix",
+            "Symbol"
+          ],
+          "rows": [
+            [
+              "$10^{9}$",
+              "giga",
+              "G"
+            ],
+            [
+              "$10^{6}$",
+              "mega",
+              "M"
+            ],
+            [
+              "$10^{3}$",
+              "kilo",
+              "k"
+            ],
+            [
+              "$10^{-2}$",
+              "centi",
+              "c"
+            ],
+            [
+              "$10^{-3}$",
+              "milli",
+              "m"
+            ],
+            [
+              "$10^{-6}$",
+              "micro",
+              "μ"
+            ],
+            [
+              "$10^{-9}$",
+              "nano",
+              "n"
+            ],
+            [
+              "$10^{-12}$",
+              "pico",
+              "p"
+            ]
+          ]
+        }
+      ]
     }
   ],
   "periodicTable": {
     "label": "Official AP Chemistry periodic table",
     "url": "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-course-and-exam-description-effective-fall-2024.pdf#page=233",
-    "note": "Appendix 1 of the AP Chemistry Course and Exam Description: printed page 226, page 233 of the PDF"
+    "note": "Appendix 1 of the AP Chemistry Course and Exam Description: printed page 226, page 233 of the PDF",
+    "differences": "Same numbers and masses as the official table. Element names are added here."
   }
 }

@@ -100,6 +100,16 @@
         "readyRatio": 2.2,
         "ready": 2000
       }
+    },
+    {
+      "name": "reference (phys)",
+      "path": "/apphysc-mech/reference/",
+      "budget": {
+        "kb": 115,
+        "total": 200,
+        "readyRatio": 2.2,
+        "ready": 2000
+      }
     }
   ]
 }

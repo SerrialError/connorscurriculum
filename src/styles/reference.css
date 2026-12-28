@@ -3,12 +3,27 @@
    scoped under its part's class. */
 
 /* EquationSheet */
+/* Boxes stack, except that boxes marked shareRow sit side by side when they fit, each as wide as
+   its content. */
 .sheet {
   container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2rem;
 }
 .sheet .sheet-section {
+  flex: 1 1 100%;
+  min-width: 0;
   padding: 0.9rem 0 1rem;
   border-top: 1px solid var(--border);
+}
+.sheet .sheet-section.share-row {
+  flex-basis: auto;
+}
+/* Its content sets its width, not its heading (the trig one is long): the heading wraps instead. */
+.sheet .share-row .sheet-h {
+  width: min-content;
+  min-width: 100%;
 }
 .sheet .sheet-section:first-child {
   border-top: 0;
@@ -64,10 +79,14 @@
 .sheet dl {
   margin: 0;
 }
+/* A key reads down balanced columns, as on the printed sheets. */
 .sheet .key {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  gap: 0.15rem 0.9rem;
+  columns: 9.5rem 4;
+  column-gap: 0.9rem;
+}
+.sheet .key div {
+  break-inside: avoid;
+  padding-bottom: 0.15rem;
 }
 .sheet .key div,
 .sheet .constants div {
@@ -127,21 +146,94 @@
   gap: 1rem 1.25rem;
   align-items: start;
 }
+/* Plain ruled rows, not the boxed tables of lessons (global.css); a wide one scrolls sideways. */
+.sheet .table-scroll {
+  overflow-x: auto;
+}
 .sheet table {
+  display: table;
   width: 100%;
+  margin: 0;
   border-collapse: collapse;
   font-size: 0.85em;
+}
+.sheet th,
+.sheet td {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
 }
 .sheet th {
   text-align: left;
   font-weight: 600;
   color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  padding: 0.2rem 0.4rem 0.2rem 0;
+  padding: 0.2rem 0.75rem 0.2rem 0;
 }
 .sheet td {
-  padding: 0.15rem 0.4rem 0.15rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0.15rem 0.75rem 0.15rem 0;
+}
+.sheet .sheet-intro {
+  margin: 0 0 0.3rem;
+  font-size: 0.9em;
+}
+.sheet .sheet-notes {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9em;
+  color: var(--text-2);
+}
+/* Equation groups: labelled shapes side by side, at most three across, or columns that each have
+   their own key stacked, with a rule between them. */
+.sheet .eq-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(10rem, 30%), 1fr));
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+/* Once there are two columns (2 × 10rem + gap), a shape with a diagram takes both, its diagram
+   beside its equations, as on the printed sheet. */
+@container (min-width: 21.5rem) {
+  .sheet .eq-groups:not(.keyed) .eq-group:has(.sheet-fig) {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 1.5rem;
+    align-items: start;
+  }
+  .sheet .eq-group:has(.sheet-fig) > .key-title {
+    grid-column: 1 / -1;
+  }
+  .sheet .eq-group:has(.sheet-fig) > .sheet-fig {
+    margin-top: 0;
+  }
+}
+/* With three columns of at least 16rem (3 × 16rem + 2 gaps), a diagram fits beside its equations
+   in one column, so the shape keeps to its own cell and leaves no blank strip. */
+@container (min-width: 50.5rem) {
+  .sheet .eq-groups:not(.keyed) .eq-group:has(.sheet-fig) {
+    grid-column: auto;
+  }
+}
+.sheet .eq-groups.keyed {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.sheet .eq-groups.keyed .eq-group + .eq-group {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+}
+.sheet .eq-groups + .sheet-main {
+  margin-top: 1rem;
+}
+.sheet .sheet-fig {
+  margin-top: 0.6rem;
+}
+.sheet .sheet-fig svg {
+  display: block;
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
 }
 /* Wide enough for equations beside their key, as on the printed sheet. */
 @container (min-width: 36rem) {
@@ -151,8 +243,8 @@
     /* In a very wide panel, keep the key near the equations it explains. */
     max-width: 48rem;
   }
-  .sheet .key {
-    grid-template-columns: 1fr;
+  .sheet .sheet-cols .key {
+    columns: 1;
   }
 }
 
@@ -350,4 +442,21 @@
   border-top: 1px solid var(--border);
   color: var(--muted);
   line-height: 1.55;
+}
+
+/* Room for both of a box's keyed columns side by side, as on the printed sheet (the Mechanics
+   box on the full page). */
+@container (min-width: 54rem) {
+  .sheet .eq-groups.keyed {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+  .sheet .eq-groups.keyed .eq-group + .eq-group {
+    margin-top: 0;
+    padding: 0 0 0 1.25rem;
+    border-top: 0;
+    border-left: 1px dashed var(--border);
+  }
+  .sheet .eq-groups.keyed .eq-group:first-child {
+    padding-right: 1.25rem;
+  }
 }

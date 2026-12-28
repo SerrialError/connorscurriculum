@@ -1,0 +1,9 @@
+{
+  "title": "Biology formulas",
+  "givenOn": "the exam",
+  "official": { "label": "Official formula sheet", "url": "https://example.com/formulas.pdf", "differences": "Laid out for screens." },
+  "sections": [
+    { "title": "Populations", "groups": [{ "label": "Growth", "equations": ["\\dfrac{dN}{dt} = rN"], "figure": { "file": "growth.svg", "alt": "An exponential curve." } }] },
+    { "intro": "Assume ideal conditions.", "notes": ["Populations are closed."] }
+  ]
+}

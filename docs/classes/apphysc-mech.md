@@ -30,12 +30,16 @@ derivatives and integrals). Keep calculus-free questions to the few topics with 
 
 ## Equation sheet
 
-The CED appendix's "Table of Information: Equations" (last pages of the PDF). The equations are images:
-render the pages with `pdftoppm` and read them. Don't tell students to memorize anything on it, and derive
-anything a lesson uses that isn't on it.
+College Board's "Exam Reference Information"
+([PDF](https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-equations-sheet.pdf)), also in
+the CED appendix. The site's copy is `src/data/apphysc-mech/reference.json` (with its two figures in
+`reference-figures/`), shown in the Reference panel and at `/apphysc-mech/reference/`. The PDF's text
+layer is garbled: render the pages with `pdftoppm` and read them. Don't tell students to memorize anything
+on it, and derive anything a lesson uses that isn't on it.
 
-- Not on the sheet, so lessons teach them: v = dx/dt, a = dv/dt, g = GM/r², v = 2πr/T, series/parallel
-  spring rules, terminal speed, Kepler's third law.
+- Not on the sheet, so lessons teach them: v = dx/dt, a = dv/dt, g = GM/r², series/parallel spring rules,
+  terminal speed, Kepler's third law. v = 2πr/T isn't printed, but it's one step from the sheet's v = rω
+  and T = 2π/ω.
 - On the sheet (easy to forget): the three constant-acceleration equations, Δx = ∫v dt, Δv = ∫a dt,
   derivative and integral rules including
   ∫dx/(x + a), vector identities, a trig table with 37° and 53°, a_sys = ΣF/m, Newton's gravitation,

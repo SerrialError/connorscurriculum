@@ -1,10 +1,11 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cmsConfig } from './cms';
-import { classCardLinks, hasPastFrqs, hasTests, hasTopics, navKeyFor, searchPlaceholder, subjectNav } from './features';
+import { classCardLinks, hasPastFrqs, hasPeriodicTable, hasReference, hasTests, hasTopics, navKeyFor, referenceName, searchPlaceholder, subjectNav } from './features';
 import { DataError, loadRegistry } from './registry';
 
-// Two made-up classes: "chem" has standards, a test, and past FRQs; "bio" has only chapters.
+// Two made-up classes: "chem" has standards, a test, and past FRQs; "bio" has chapters and a
+// reference sheet without a periodic table.
 // Nothing in the registry, nav, search, or editor config should assume AP Chemistry.
 const fixtures = join(import.meta.dirname, 'fixtures');
 const registry = loadRegistry(join(fixtures, 'two-classes'));
@@ -48,6 +49,17 @@ describe('a site with two classes', () => {
     const fields = (id: string) => cmsConfig(registry).collections.find((c) => c.name === `lessons-${id}`)!.fields.map((f) => f.name);
     expect(fields('chem')).toContain('cedTopics');
     expect(fields('bio')).not.toContain('cedTopics');
+  });
+
+  it('gives a class its reference sheet without assuming a periodic table', () => {
+    expect([hasReference(bio), hasPeriodicTable(bio), referenceName(bio)]).toEqual([true, false, 'Equation sheet']);
+    expect(hasReference(chem)).toBe(false);
+    expect(bio.reference!.givenOn).toBe('the exam');
+    expect(bio.referenceFigures.get('growth.svg')).toContain('<svg');
+  });
+
+  it('refuses a reference figure that isn\'t there', () => {
+    expect(() => loadRegistry(join(fixtures, 'missing-reference-figure'))).toThrow(/reference-figures/);
   });
 
   it('refuses a standardsUrl for a class without a ced.json', () => {

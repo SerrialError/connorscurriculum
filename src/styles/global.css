@@ -105,6 +105,12 @@ svg {
   max-width: 100%;
 }
 
+/* KaTeX draws vector arrows and other stretchy marks as absolutely positioned SVGs inside a
+   zero-width box, so the rule above would shrink them to nothing (every \vec lost its arrow). */
+.katex svg {
+  max-width: none;
+}
+
 img {
   height: auto;
 }
@@ -619,6 +625,7 @@ button.button {
 
 /* Small pill buttons in the header (Search, theme) and the search dialog. */
 .icon-button {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;

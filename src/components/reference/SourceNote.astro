@@ -1,16 +1,15 @@
 ---
-// Under each reference sheet: this is a copy laid out for screens, and where the official one is.
+// Under each reference sheet: how this copy differs from the official one, and where that is.
 interface Props {
-  source: { label: string; url: string; note?: string };
-  /** How this copy differs from the official one, as a sentence. */
-  differences: string;
+  source: { label: string; url: string; note?: string; differences: string };
+  /** Where students get the official one, after "on" (reference.json givenOn). */
+  givenOn: string;
 }
 
-const { source, differences } = Astro.props;
+const { source, givenOn } = Astro.props;
 ---
 
 <p class="source-note small">
-  {differences} On a test you get the official one:{' '}
+  {source.differences} On {givenOn} you get the official one:{' '}
   <a href={source.url} target="_blank" rel="noopener">{source.label}</a>{source.note && <span class="muted"> ({source.note})</span>}.
 </p>
-

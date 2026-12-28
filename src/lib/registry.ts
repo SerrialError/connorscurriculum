@@ -212,38 +212,76 @@ const officialSourceSchema = z.object({
   url: z.url({ protocol: /^https$/ }),
   /** Where it's from or what it is, after the label ("the PDF handed out with the AP exam"). */
   note: z.string().min(1).optional(),
+  /** How the site's copy differs from this original, as a sentence shown under the copy. */
+  differences: z.string().min(1),
+});
+
+/** Symbol (TeX) and what it stands for. */
+const symbolKeySchema = z.array(z.tuple([z.string().min(1), z.string().min(1)])).default([]);
+
+/**
+ * A table (with a header row if 'columns' is given), or a list of math lines. Table cells and
+ * headers may hold inline math in $…$.
+ */
+const referenceTableSchema = z.union([
+  z.object({
+    title: z.string().min(1).optional(),
+    columns: z.array(z.string().min(1)).min(1).optional(),
+    rows: z.array(z.array(z.string())).min(1),
+    /** The first cell of each row labels it ("sin θ" in a table of trig values). */
+    rowHeaders: z.boolean().default(false),
+  }),
+  z.object({ title: z.string().min(1).optional(), math: z.array(z.string().min(1)).min(1) }),
+]);
+
+/**
+ * Equations that belong together on the official sheet: a labelled shape's formulas ("Circle"),
+ * or one column of equations with its own symbol key. An SVG figure from the class's
+ * reference-figures/ folder can go with them; it's inlined, so draw it in currentColor.
+ */
+const equationGroupSchema = z.object({
+  label: z.string().min(1).optional(),
+  equations: z.array(z.string().min(1)).min(1),
+  key: symbolKeySchema,
+  figure: z.object({ file: z.string().regex(/^[a-z0-9-]+\.svg$/), alt: z.string().min(1) }).optional(),
 });
 
 /**
- * The reference sheet students get on tests (reference.json): equations, constants, and unit
- * tables, plus a periodic table if periodic-table.json exists. Math is TeX; table cells may hold
- * inline math in $…$. Shown in the Reference panel and on the class's reference page.
+ * One box of the official sheet. Its parts show in this order: a sentence and bullet notes,
+ * groups, equations beside their key and constants, then tables. A section needs at least one.
+ */
+const referenceSectionSchema = z
+  .object({
+    /** The box's heading. Leave it out only where the original has none. */
+    title: z.string().min(1).optional(),
+    intro: z.string().min(1).optional(),
+    notes: z.array(z.string().min(1)).default([]),
+    groups: z.array(equationGroupSchema).default([]),
+    equations: z.array(z.string().min(1)).default([]),
+    key: symbolKeySchema,
+    keyTitle: z.string().min(1).optional(),
+    /** Name and value (TeX). */
+    constants: z.array(z.tuple([z.string().min(1), z.string().min(1)])).default([]),
+    tables: z.array(referenceTableSchema).default([]),
+    /** A narrow box: it sits beside the next shareRow box when both fit, as on the printed sheet. */
+    shareRow: z.boolean().default(false),
+  })
+  .refine((s) => s.intro || [s.notes, s.groups, s.equations, s.key, s.constants, s.tables].some((part) => part.length > 0), {
+    message: 'a section needs equations, groups, a key, constants, notes, or tables',
+  });
+
+/**
+ * The official reference sheet students get on tests or the AP exam (reference.json): its boxes
+ * in order, plus a periodic table if periodic-table.json exists. Math is TeX. Shown in the
+ * Reference panel and on the class's reference page.
  */
 export const referenceSchema = z.object({
   title: z.string().min(1),
+  /** Where students get the official sheet, after "on": "tests", "the AP exam". */
+  givenOn: z.string().min(1),
   /** The official sheet this one copies, always linked next to it. */
   official: officialSourceSchema,
-  tables: z
-    .array(
-      z.union([
-        z.object({ title: z.string().min(1), columns: z.array(z.string().min(1)).min(1), rows: z.array(z.array(z.string())).min(1) }),
-        z.object({ title: z.string().min(1), math: z.array(z.string().min(1)).min(1) }),
-      ]),
-    )
-    .default([]),
-  sections: z
-    .array(
-      z.object({
-        title: z.string().min(1),
-        equations: z.array(z.string().min(1)).min(1),
-        /** Symbol (TeX) and what it stands for. */
-        key: z.array(z.tuple([z.string().min(1), z.string().min(1)])).default([]),
-        keyTitle: z.string().min(1).optional(),
-        /** Name and value (TeX). */
-        constants: z.array(z.tuple([z.string().min(1), z.string().min(1)])).default([]),
-      }),
-    )
-    .min(1),
+  sections: z.array(referenceSectionSchema).min(1),
   /** Where the periodic table's values come from (required when periodic-table.json exists). */
   periodicTable: officialSourceSchema.optional(),
 });
@@ -321,8 +359,10 @@ export interface SubjectData {
     topics: Map<string, TextbookGap>;
     other: (TextbookGap & { title: string })[];
   };
-  /** The test reference sheet (null if reference.json is missing). */
+  /** The official reference sheet (null if reference.json is missing). */
   reference: Reference | null;
+  /** The reference sheet's figures: file name (as in reference.json) -> SVG markup. */
+  referenceFigures: Map<string, string>;
   /** Elements 1–118 in order (empty if periodic-table.json is missing). */
   elements: Element[];
 }
@@ -497,6 +537,15 @@ function loadSubject(subject: Subject, dataDir: string): SubjectData {
 
   const referenceFile = join(dir, 'reference.json');
   const reference = existsSync(referenceFile) ? readJson(referenceFile, referenceSchema) : null;
+  const referenceFigures = new Map<string, string>();
+  reference?.sections.forEach((section, s) => {
+    section.groups.forEach(({ figure }, g) => {
+      if (!figure) return;
+      const file = join(dir, 'reference-figures', figure.file);
+      if (!existsSync(file)) throw new DataError(referenceFile, `sections[${s}].groups[${g}].figure.file`, `no such file ${relative(process.cwd(), file)}`);
+      referenceFigures.set(figure.file, readFileSync(file, 'utf8'));
+    });
+  });
   const elementsFile = join(dir, 'periodic-table.json');
   const elements = existsSync(elementsFile) ? readJson(elementsFile, z.array(elementSchema)) : [];
   if (elements.length > 0) {
@@ -507,7 +556,7 @@ function loadSubject(subject: Subject, dataDir: string): SubjectData {
     if (elements.length !== 118) throw new DataError(elementsFile, '(root)', `lists ${elements.length} elements, not 118`);
   }
 
-  return { subject, terms, ced, chapters, tests, topics, skills, chapterMap, topicChapters, progress, pastFrqs, textbookGaps, reference, elements };
+  return { subject, terms, ced, chapters, tests, topics, skills, chapterMap, topicChapters, progress, pastFrqs, textbookGaps, reference, referenceFigures, elements };
 }
 
 /** Cross-checks for tests.json: unique ids, and chapters and sections the class has. */

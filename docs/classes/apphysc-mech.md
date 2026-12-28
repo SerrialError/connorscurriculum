@@ -10,6 +10,18 @@ practice: **pretty much every question and worked example should need calculus**
 of motion, variable forces, mass distributions, separable differential equations, slopes and areas read as
 derivatives and integrals). Keep calculus-free questions to the few topics with no calculus angle.
 
+Count calculus strictly: a question counts only if solving it needs a derivative, an integral, or a
+differential equation. These don't count: constant acceleration or a constant force written in calculus
+notation ($x = 3t^2$, $v = 6 - 3t$), triangle and rectangle areas read off a piecewise-linear graph, a force
+linear in time integrated from rest for a speed (that's the triangle under the $F$–$t$ graph, Physics 1
+impulse), a linear density (a trapezoid), uniform circular motion with $\omega$ given, a linear rate ($F = kx$
+with $dx/dt$ constant), plugging into a given solution, and a small change estimated with a derivative. Use
+quadratic and higher forces, cubics, exponentials, sinusoids, $a(x)$ and $a(v)$, speeds that change around a
+circle, and curved graphs with their equation given. Units 1 and 2 follow this rule: 89 of 96 (93%) and 150
+of 173 (87%). The rest are free-body diagrams, third-law pairs, the shell theorem, the equivalence principle,
+conical pendulums and circular orbits, and the like. Aim for at least 85–90% in each
+new unit, and keep plenty of honest `difficulty: 3` questions (multi-step calculus, not long algebra).
+
 ## Scope
 
 - **The CED alone:** *AP Physics C: Mechanics Course and Exam Description, Effective Fall 2024*

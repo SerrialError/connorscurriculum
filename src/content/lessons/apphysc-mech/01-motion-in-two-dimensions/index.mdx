@@ -62,6 +62,15 @@ The velocity is always **tangent to the path**. The acceleration doesn't have to
 up the whole time, toward the inside of the curve. The part of $\vec{a}$ along $\vec{v}$ changes the speed;
 the part perpendicular to $\vec{v}$ turns the path.
 
+You can see this with calculus. Differentiating $|\vec v| = \sqrt{v_x^2 + v_y^2}$ with the chain rule gives
+
+$$
+\frac{d|\vec v|}{dt} = \frac{v_xa_x + v_ya_y}{|\vec v|} = \frac{\vec v\cdot\vec a}{|\vec v|}
+$$
+
+which is the component of $\vec a$ along $\vec v$. When $\vec a$ is perpendicular to $\vec v$, the dot
+product is zero and the speed isn't changing at that instant, even though the velocity is.
+
 <Reveal label="Worked example: a particle with a given position function">
 
 **Question:** A particle's position is $\vec{r}(t) = (3t^2)\,\hat{\imath} + (4t - t^3)\,\hat{\jmath}$, in meters,

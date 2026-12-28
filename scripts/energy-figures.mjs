@@ -1075,14 +1075,13 @@ const L5 = join(LESSONS, '03-power');
   }
 }
 
-// μk against position for a rough strip: μk = 0.10x² from 0 to 2 m (0.40 at the end), zero elsewhere.
+// μk against position for a rough strip: μk = 0.10x² from 0 to 2 m (0.40 at the end), zero after it.
 {
   const W = 520;
   const H = 300;
   const b = [];
-  const g = axes({ x: 70, y: 40, w: 380, h: 210, xr: [-1, 3.5], yr: [0, 0.5], xlabel: '*x* (m)', ylabel: '*μ*_{k}', xticks: [-1, 1, 2, 3], yticks: [0.1, 0.2, 0.3, 0.4, 0.5] });
+  const g = axes({ x: 70, y: 40, w: 380, h: 210, xr: [0, 3.5], yr: [0, 0.5], xlabel: '*x* (m)', ylabel: '*μ*_{k}', xticks: [1, 2, 3], yticks: [0.1, 0.2, 0.3, 0.4, 0.5] });
   b.push(...g.out);
-  b.push(g.poly([[-1, 0], [0, 0]], { width: 3 }));
   b.push(g.curve((x) => 0.1 * x * x, 0, 2, { width: 3 }));
   b.push(text(g.X(0.15), g.Y(0.3), '*μ*_{k} = 0.10*x*^{2}', { size: 15, fill: BLUE }));
   b.push(line(g.X(2), g.Y(0.4), g.X(2), g.Y(0), { stroke: BLUE, width: 1.6, dash: '4 3' }));

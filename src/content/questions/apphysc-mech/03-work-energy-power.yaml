@@ -130,16 +130,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 0.50 kg bead is pushed along a smooth wire bent into the parabola $y = x^2$ (meters), so that its $x$-coordinate is $x(t) = 2t$ ($t$ in seconds). At what rate is the bead's kinetic energy changing at $t = 1.0$ s?
+    A 0.50 kg bead is pushed along a smooth wire bent into the parabola $y = x^2$ (meters), so that its $x$-coordinate is $x(t) = t^2$ ($t$ in seconds). At what rate is the bead's kinetic energy changing at $t = 1.0$ s?
   choices:
-    - { id: a, text: "8.0 J/s" }
-    - { id: b, text: "32 J/s" }
-    - { id: c, text: "17 J/s" }
-    - { id: d, text: "0 J/s" }
+    - { id: a, text: "6.0 J/s" }
+    - { id: b, text: "26 J/s" }
+    - { id: c, text: "5.0 J/s" }
+    - { id: d, text: "2.0 J/s" }
   answer: b
   explanation: |
-    On the wire $y = x^2 = 4t^2$, so $v_x = 2$ m/s and $v_y = dy/dt = 8t$. Then $K = \frac{1}{2}m\left(4 + 64t^2\right)$ and $\dfrac{dK}{dt} = 64mt = (64)(0.50)(1.0) = 32$ J/s.
-    (A) takes $v_y = dy/dx = 2x = 4t$, leaving out the chain-rule factor $dx/dt = 2$. (C) is the kinetic energy itself at $t = 1$ s, $\frac{1}{2}(0.50)(4 + 64)$. (D) looks only at $v_x$, which is constant, but the bead also climbs faster and faster.
+    On the wire $y = x^2 = t^4$, so $\vec v = \left(2t, 4t^3\right) = (2, 4)$ m/s and $\vec a = \left(2, 12t^2\right) = (2, 12)$ m/s² at $t = 1.0$ s. Then $\dfrac{dK}{dt} = m\vec v\cdot\vec a = (0.50)(4 + 48) = 26$ J/s.
+    (A) takes $v_y = dy/dx = 2x = 2t^2$, leaving out the chain-rule factor $dx/dt$. (C) is the kinetic energy itself at $t = 1.0$ s, $\frac{1}{2}(0.50)(4 + 16)$. (D) keeps only the $x$-motion, $mv_xa_x$; the bead also climbs faster and faster.
 
 - id: apphysc-mech-03-ke-rate-graph-choice
   type: mcq
@@ -175,7 +175,7 @@
   chapter: 3
   sections: ["3.1"]
   cedTopics: ["3.1", "1.4"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   group: cart-frame-block
@@ -1001,6 +1001,7 @@
   cedTopics: ["3.2"]
   difficulty: 2
   calculation: true
+  group: cubic-force-12
   authors: ["Claude"]
   prompt: |
     A 4.0 kg block starts from rest at $x = 0$ on a frictionless floor. The only horizontal force on it is $F(x) = 12 - 3x^2$ (newtons, $x$ in meters). What is its speed at $x = 2.0$ m?
@@ -1022,6 +1023,7 @@
   cedTopics: ["3.2"]
   difficulty: 2
   calculation: true
+  group: cubic-force-12
   authors: ["Claude"]
   prompt: |
     A 2.0 kg puck slides across frictionless ice and passes $x = 0$ moving in the $+x$ direction at 2.0 m/s. The only horizontal force on it is $F(x) = 12 - 3x^2$ (newtons, $x$ in meters). What is its maximum speed, and where does it occur?
@@ -1150,7 +1152,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 0.50 kg bob hangs from a 2.0 m string. A small motor pushes it along its arc with a force that always points along the arc in the direction of motion and has magnitude $F = 3.0\theta^2$ (newtons, $\theta$ in radians from the vertical). Use $g = 10$ m/s². How much work does the push do as the bob moves from $\theta = 0$ to $\theta = \pi/3$?
+    A 0.50 kg bob hangs from a 2.0 m string. A small motor pushes it along its arc with a force that always points along the arc in the direction of motion and has magnitude $F = 3.0\theta^2$ (newtons, $\theta$ in radians from the vertical). The bob passes the bottom moving fast enough to reach $\theta = \pi/3$. Use $g = 10$ m/s². How much work does the push do as the bob moves from $\theta = 0$ to $\theta = \pi/3$?
   choices:
     - { id: a, text: "1.1 J" }
     - { id: b, text: "6.9 J" }
@@ -1315,7 +1317,7 @@
     $\displaystyle\int_0^{L/2} kx^2\,dx = \frac{kL^3}{24}$ and $\displaystyle\int_{L/2}^{L} kx^2\,dx = \frac{kL^3}{3} - \frac{kL^3}{24} = \frac{7kL^3}{24}$, a ratio of 7.
     (A) compares the forces at $L$ and $L/2$. (C) compares $L^2 - (L/2)^2$ with $(L/2)^2$, which is the answer for a force proportional to $x$. (D) compares the total work with the first half's.
 
-- id: apphysc-mech-03-work-quartic-spring-launch
+- id: apphysc-mech-03-work-cubic-spring-launch
   type: mcq
   subject: apphysc-mech
   chapter: 3
@@ -1386,7 +1388,7 @@
   chapter: 3
   sections: ["3.2"]
   cedTopics: ["3.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1505,7 +1507,7 @@
   answer: a
   explanation: |
     The kinetic energy grows while the push is larger than friction and is largest where they are equal: $(x + 1)^2 = 12$, so $x = 2.46$ m. Up to there, $W_{\text{push}} = \displaystyle\int_0^{2.46}\frac{24}{(x + 1)^2}\,dx = 24\left(1 - \frac{1}{3.46}\right) = 17.1$ J and $W_f = -(2.0)(2.46) = -4.9$ J, so $K_{\max} = 12$ J.
-    (B) leaves out friction's work. (C) integrates $1/(x + 1)^2$ as $\ln(x + 1)$. (D) is the most work the push could ever do (all the way to $x \to \infty$), with no friction.
+    (B) leaves out friction's work. (C) integrates $1/(x + 1)^2$ as $\ln(x + 1)$, giving $24\ln 3.46 = 29.8$ J, then subtracts friction's 4.9 J. (D) is the most work the push could ever do (all the way to $x \to \infty$), with no friction.
 
 - id: apphysc-mech-03-work-arc-vs-chord
   type: mcq
@@ -1889,19 +1891,20 @@
   chapter: 3
   sections: ["3.3"]
   cedTopics: ["3.3"]
-  difficulty: 1
+  difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
-    Two students describe the same spring system. One writes $U_1(x) = 5x^2$ and the other writes $U_2(x) = 5x^2 - 20$ (joules, meters). Which quantities do their descriptions disagree on?
+    A conservative force $F(x) = -10x + 3x^2$ (newtons, $x$ in meters) acts on a particle. One student finds its potential energy $U_1(x)$ taking $U_1 = 0$ at $x = 0$. Another finds $U_2(x)$ taking $U_2 = 0$ at $x = 2.0$ m. How do their functions compare?
   choices:
-    - { id: a, text: "The values of U only; forces and changes in U agree" }
-    - { id: b, text: "The force at every position, which is 20 N different" }
-    - { id: c, text: "The change in U between any two positions" }
-    - { id: d, text: "Nothing; both give the same U at every position" }
+    - { id: a, text: "U₂ − U₁ = −12 J at every x" }
+    - { id: b, text: "U₂ − U₁ = +12 J at every x" }
+    - { id: c, text: "They differ only at x = 2.0 m, by 12 J" }
+    - { id: d, text: "U₂ − U₁ = 5x² − x³ − 12 J, which varies with x" }
   answer: a
   explanation: |
-    The two functions differ by a constant, which is just a different choice of where $U = 0$. The force $F = -dU/dx = -10x$ is the same for both, since the derivative of a constant is zero, and any change $\Delta U$ is the same because the constant cancels.
-    (B) and (C) are exactly the quantities a constant can't change. (D) misses that the values of $U$ do disagree, by 20 J everywhere; that difference just doesn't change any physical prediction.
+    $U_1(x) = -\displaystyle\int_0^x\left(-10x' + 3x'^2\right)dx' = 5x^2 - x^3$, and $U_1(2.0) = 20 - 8 = 12$ J. $U_2$ is the same integral started from $x = 2.0$ m, so $U_2(x) = U_1(x) - U_1(2.0) = U_1(x) - 12$ J. The two differ by a constant, so they give the same force and the same $\Delta U$ between any two points.
+    (B) has the sign of the shift backward: $U_2$ must be zero where $U_1$ is 12 J. (C) forgets that changing the reference point shifts $U$ everywhere. (D) is $U_2$ itself, $U_1 - 12$, not the difference $U_2 - U_1$.
 
 - id: apphysc-mech-03-pe-offset-spring-force
   type: mcq
@@ -1913,16 +1916,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A block attached to a spring has potential energy $U(x) = 50(x - 0.20)^2$ (joules, $x$ in meters). What is the force on the block at $x = 0.50$ m?
+    A block attached to a stiff spring has potential energy $U(x) = 50(x - 0.20)^2 + 200(x - 0.20)^4$ (joules, $x$ in meters). What is the force on the block at $x = 0.50$ m?
   choices:
-    - { id: a, text: "−30 N" }
-    - { id: b, text: "+30 N" }
-    - { id: c, text: "−15 N" }
-    - { id: d, text: "−4.5 N" }
+    - { id: a, text: "−52 N" }
+    - { id: b, text: "+52 N" }
+    - { id: c, text: "−30 N" }
+    - { id: d, text: "−35 N" }
   answer: a
   explanation: |
-    $F = -\dfrac{dU}{dx} = -100(x - 0.20) = -100(0.30) = -30$ N, pointing back toward the natural length at $x = 0.20$ m. (Here $k = 100$ N/m.)
-    (B) forgets the minus sign. (C) forgets the 2 from differentiating the square. (D) is the value of $U$ at $x = 0.50$ m, 4.5 J, not its slope.
+    $F = -\dfrac{dU}{dx} = -\left[100(x - 0.20) + 800(x - 0.20)^3\right] = -\left[100(0.30) + 800(0.027)\right] = -(30 + 21.6) = -52$ N, pointing back toward the natural length at $x = 0.20$ m.
+    (B) forgets the minus sign. (C) keeps only the quadratic term, as for a Hooke's-law spring. (D) leaves out the 4 when differentiating the fourth power, $200(0.30)^3 = 5.4$ N.
 
 - id: apphysc-mech-03-pe-minimum-from-force
   type: mcq
@@ -1993,6 +1996,7 @@
   sections: ["3.3"]
   cedTopics: ["3.3"]
   difficulty: 2
+  group: double-well
   authors: ["Claude"]
   prompt: |
     A particle has potential energy $U(x) = ax^4 - bx^2$, where $a$ and $b$ are positive constants. Which describes its equilibrium positions?
@@ -2028,25 +2032,26 @@
     $F_x = -\dfrac{dU}{dx} = -\left(3 - \dfrac{4}{x}\right) = -(3 - 2) = -1.0$ N at $x = 2.0$ m. $U$ is increasing there, so the force points toward lower potential energy, toward $-x$.
     (B) has the sign rule backward. (C) uses the value of $U$, which can be shifted by any constant and says nothing about the force. (D) differentiates $-4\ln x$ as $+4/x$.
 
-- id: apphysc-mech-03-pe-hanging-spring-minimum
+- id: apphysc-mech-03-pe-hanging-cord-minimum
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.3"]
-  cedTopics: ["3.3", "2.8"]
+  cedTopics: ["3.3"]
   difficulty: 2
+  group: hanging-cord
   authors: ["Claude"]
   prompt: |
-    A block of mass $m$ hangs from a vertical spring of constant $k$. Measuring $y$ downward from the spring's unstretched length, the system's total potential energy is $U(y) = \tfrac{1}{2}ky^2 - mgy$. What is the minimum value of $U$?
+    A block of mass $m$ hangs from a rubber cord that pulls up with a force of magnitude $ky^2$ when stretched by $y$. Measuring $y$ downward from the cord's unstretched length, the system's total potential energy is $U(y) = \tfrac{1}{3}ky^3 - mgy$ for $y \ge 0$. What is the minimum value of $U$?
   choices:
-    - { id: a, text: "−m²g²/(2k)" }
-    - { id: b, text: "−m²g²/k" }
-    - { id: c, text: "+m²g²/(2k)" }
+    - { id: a, text: "−(2/3)mg√(mg/k)" }
+    - { id: b, text: "−m²g²/(2k)" }
+    - { id: c, text: "−mg√(mg/k)" }
     - { id: d, text: "0, at the unstretched length" }
   answer: a
   explanation: |
-    $dU/dy = ky - mg = 0$ at $y = mg/k$, the equilibrium stretch. There $U = \frac{1}{2}k\left(\frac{mg}{k}\right)^2 - mg\frac{mg}{k} = \frac{m^2g^2}{2k} - \frac{m^2g^2}{k} = -\frac{m^2g^2}{2k}$.
-    (B) keeps only the gravitational term. (C) keeps only the spring term. (D) is $U$ at $y = 0$, where the slope is $-mg$, not zero.
+    $dU/dy = ky^2 - mg = 0$ at $y_0 = \sqrt{mg/k}$, the equilibrium stretch. There $ky_0^2 = mg$, so $U = \tfrac{1}{3}(ky_0^2)y_0 - mgy_0 = \tfrac{1}{3}mgy_0 - mgy_0 = -\tfrac{2}{3}mg\sqrt{mg/k}$.
+    (B) is the result for a Hooke's-law spring, $U = \frac{1}{2}ky^2 - mgy$. (C) keeps only the gravitational term at $y_0$. (D) is $U$ at $y = 0$, where the slope is $-mg$, not zero.
 
 - id: apphysc-mech-03-pe-slope-at-surface
   type: mcq
@@ -2079,7 +2084,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A repulsive conservative force $F(x) = \dfrac{6}{x + 2}$ (newtons, $x$ in meters) acts on a particle moving along the positive $x$-axis. Taking $U = 0$ at $x = 0$, what is $U$ at $x = 4.0$ m?
+    A conservative force $F(x) = \dfrac{6}{x + 2}$ (newtons, $x$ in meters), which pushes toward $+x$, acts on a particle moving along the positive $x$-axis. Taking $U = 0$ at $x = 0$, what is $U$ at $x = 4.0$ m?
   choices:
     - { id: a, text: "−6.6 J" }
     - { id: b, text: "−4.0 J" }
@@ -2203,19 +2208,18 @@
   cedTopics: ["3.3", "2.8"]
   difficulty: 2
   calculation: true
-  group: spring-energy-rate
   authors: ["Claude"]
   prompt: |
-    A block on a horizontal spring ($k = 100$ N/m) is at $x = +0.10$ m (stretched) and moving toward $-x$ at 2.0 m/s. At what rate is the spring's potential energy changing at that instant?
+    A stiff spring stores potential energy $U = \tfrac{1}{4}bx^4$, where $x$ is its stretch and $b = 2.0\times10^4$ N/m³. A block on it is at $x = +0.10$ m and moving toward $-x$ at 2.0 m/s. At what rate is the spring's potential energy changing at that instant?
   choices:
-    - { id: a, text: "Increasing at 20 J/s" }
+    - { id: a, text: "Increasing at 40 J/s" }
     - { id: b, text: "Decreasing at 10 J/s" }
-    - { id: c, text: "Decreasing at 20 J/s" }
+    - { id: c, text: "Decreasing at 40 J/s" }
     - { id: d, text: "Decreasing at 0.50 J/s" }
   answer: c
   explanation: |
-    $U = \frac{1}{2}kx^2$, so $\dfrac{dU}{dt} = kx\dfrac{dx}{dt} = (100)(0.10)(-2.0) = -20$ J/s. The block is moving toward the natural length, so the stretch, and the stored energy, are shrinking.
-    (A) has the sign backward. (B) keeps the $\frac{1}{2}$ after differentiating $x^2$. (D) is the stored energy at that instant, $\frac{1}{2}(100)(0.10)^2 = 0.50$ J, not its rate of change.
+    By the chain rule, $\dfrac{dU}{dt} = \dfrac{dU}{dx}\dfrac{dx}{dt} = bx^3\dfrac{dx}{dt} = \left(2.0\times10^4\right)(0.10)^3(-2.0) = -40$ J/s. The block is moving toward the natural length, so the stretch, and the stored energy, are shrinking.
+    (A) has the sign backward. (B) leaves out the 4 from differentiating $x^4$. (D) is the stored energy at that instant, $\frac{1}{4}\left(2.0\times10^4\right)(0.10)^4 = 0.50$ J, not its rate of change.
 
 - id: apphysc-mech-03-pe-barrier-height
   type: mcq
@@ -2310,16 +2314,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 2.0 m rope hangs straight down from the edge of a flat roof. It is thicker toward the bottom: its mass per length is $\lambda(y) = 1.0 + 0.50y$ (kg/m), where $y$ is the distance below the roof edge in meters. Use $g = 10$ m/s². By how much does the gravitational potential energy of the rope–Earth system increase when the whole rope is pulled up onto the roof?
+    A 2.0 m rope hangs straight down from the edge of a flat roof. It is thicker toward the bottom: its mass per length is $\lambda(y) = 1.0 + 0.50y^2$ (kg/m), where $y$ is the distance below the roof edge in meters. Use $g = 10$ m/s². By how much does the gravitational potential energy of the rope–Earth system increase when the whole rope is pulled up onto the roof?
   choices:
-    - { id: a, text: "33 J" }
-    - { id: b, text: "30 J" }
-    - { id: c, text: "60 J" }
+    - { id: a, text: "40 J" }
+    - { id: b, text: "33 J" }
+    - { id: c, text: "67 J" }
     - { id: d, text: "20 J" }
   answer: a
   explanation: |
-    A piece of length $dy$ at depth $y$ has mass $\lambda(y)\,dy$ and rises a height $y$, so its potential energy goes up by $g\,y\,\lambda(y)\,dy$. Then $\Delta U = g\displaystyle\int_0^{2.0} y(1.0 + 0.50y)\,dy = 10\left[\tfrac{1}{2}y^2 + \tfrac{1}{6}y^3\right]_0^{2.0} = 10(2.0 + 1.33) = 33$ J. (The rope's mass is $\int_0^2\lambda\,dy = 3.0$ kg, and its center of mass is 1.11 m down, below the middle, because the heavier end is at the bottom.)
-    (B) uses the 3.0 kg mass with the center of mass at the middle, 1.0 m down, as if the rope were uniform. (C) lifts the whole 3.0 kg the full 2.0 m. (D) treats the rope as uniform at the top's 1.0 kg/m, $\frac{1}{2}(1.0)(10)(2.0)^2$.
+    A piece of length $dy$ at depth $y$ has mass $\lambda(y)\,dy$ and rises a height $y$, so its potential energy goes up by $g\,y\,\lambda(y)\,dy$. Then $\Delta U = g\displaystyle\int_0^{2.0} y\left(1.0 + 0.50y^2\right)dy = 10\left[\tfrac{1}{2}y^2 + \tfrac{1}{8}y^4\right]_0^{2.0} = 10(2.0 + 2.0) = 40$ J. (The rope's mass is $\int_0^2\lambda\,dy = 3.3$ kg, and its center of mass is 1.2 m down, below the middle, because the heavier end is at the bottom.)
+    (B) uses the 3.3 kg mass with the center of mass at the middle, 1.0 m down, as if the rope were uniform. (C) lifts the whole 3.3 kg the full 2.0 m. (D) treats the rope as uniform at the top's 1.0 kg/m, $\frac{1}{2}(1.0)(10)(2.0)^2$.
 
 - id: apphysc-mech-03-pe-rational-escape
   type: mcq
@@ -2389,18 +2393,18 @@
     Friction removes $\displaystyle\int_0^6 (0.050x^2)(0.50)(10)\,dx = 0.25\cdot\frac{6^3}{3} = 18$ J. The puck started with $\frac{1}{2}(0.50)(10)^2 = 25$ J, so it has 7.0 J left: $v = \sqrt{2(7.0)/0.50} = 5.3$ m/s.
     (A) uses $\mu_k$ at the midpoint, 0.45, as if friction grew linearly. (B) solves $v^2 = K/m$. (C) forgets the $\frac{1}{3}$ from integrating $x^2$ (or uses $\mu_k$ at 6.0 m for the whole patch), which gives 54 J, more than the puck has.
 
-- id: apphysc-mech-03-cons-boat-energy-fraction
+- id: apphysc-mech-03-cons-boat-energy-removed
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "2.9"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   group: exp-decay-ke
   prompt: |
-    A 200 kg boat is coasting at 6.0 m/s when its motor shuts off. The only horizontal force on it is the water's resistive force $\vec F_r = -k\vec v$, with $k = 40$ kg/s. How much kinetic energy has the water dissipated during the next 5.0 s?
+    A 200 kg boat is coasting at 6.0 m/s when its motor shuts off. The only horizontal force on it is the water's resistive force $\vec F_r = -k\vec v$, with $k = 40$ kg/s. How much kinetic energy does the water's resistive force remove from the boat during the next 5.0 s?
   choices:
     - { id: a, text: "3.6 kJ" }
     - { id: b, text: "2.3 kJ" }
@@ -2408,7 +2412,7 @@
     - { id: d, text: "3.1 kJ" }
   answer: d
   explanation: |
-    $m\,dv/dt = -kv$ separates to $\displaystyle\int\frac{dv}{v} = -\frac{k}{m}\int dt$, so $v = 6.0e^{-t/5}$ m/s and $v(5.0) = 6.0/e = 2.2$ m/s. The water dissipated $\frac{1}{2}(200)\left(6.0^2 - 2.2^2\right) = 3.1$ kJ.
+    $m\,dv/dt = -kv$ separates to $\displaystyle\int\frac{dv}{v} = -\frac{k}{m}\int dt$, so $v = 6.0e^{-t/5}$ m/s and $v(5.0) = 6.0/e = 2.2$ m/s. The water's force removed $\frac{1}{2}(200)\left(6.0^2 - 2.2^2\right) = 3.1$ kJ.
     (A) is all of the starting kinetic energy, which the boat loses only as $t \to \infty$. (B) applies $e^{-t/5}$ to the kinetic energy instead of the speed; $K$ falls as $e^{-2t/5}$. (C) is $kv_0^2t$, as if the boat kept its starting speed.
 
 - id: apphysc-mech-03-cons-drag-energy-rate
@@ -2441,6 +2445,7 @@
   cedTopics: ["3.4", "3.2"]
   difficulty: 2
   calculation: true
+  group: hanging-cord
   authors: ["Claude"]
   prompt: |
     A 0.40 kg block hangs from a rubber cord that pulls up with a force of magnitude $ky^2$ when stretched by $y$, where $k = 100$ N/m². The block is held with the cord just taut ($y = 0$) and released from rest. Use $g = 10$ m/s². What is the block's maximum speed?
@@ -2592,6 +2597,7 @@
   cedTopics: ["3.4", "3.3"]
   difficulty: 2
   calculation: true
+  group: double-well
   authors: ["Claude"]
   prompt: |
     A 2.0 kg particle has potential energy $U(x) = x^4 - 8x^2$ (joules, meters) and total mechanical energy 9.0 J, with no other forces acting. What is its maximum speed?
@@ -2681,7 +2687,7 @@
   prompt: |
     A 1.0 kg block moving at 3.0 m/s crosses a rough strip of a level floor. The graph shows the coefficient of kinetic friction, $\mu_k = 0.10x^2$ ($x$ in meters) across the strip from $x = 0$ to $x = 2.0$ m; elsewhere the floor is frictionless. Use $g = 10$ m/s². What is the block's speed after it crosses the strip?
   image: ./images/unit-3/mu-graph.svg
-  imageAlt: "Graph of the coefficient of kinetic friction against position, labeled μk = 0.10x². It is zero before x = 0, curves up from 0 to 0.40 at x = 2.0 m, and drops to zero after x = 2.0 m."
+  imageAlt: "Graph of the coefficient of kinetic friction against position, labeled μk = 0.10x². It curves up from 0 at x = 0 to 0.40 at x = 2.0 m and drops to zero after x = 2.0 m."
   choices:
     - { id: a, text: "It stops within the rough strip" }
     - { id: b, text: "1.0 m/s" }
@@ -2831,16 +2837,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 2.0 kg cart runs along a curved track whose height is $y = 20 - 0.050x^2$ (meters). A motor controls the cart so that its horizontal position is $x(t) = 4.0t$ (meters, seconds). Use $g = 10$ m/s². At what rate is the gravitational potential energy of the cart–Earth system changing at $t = 2.5$ s?
+    A 2.0 kg cart runs along a curved track whose height is $y = 20 - 0.050x^2$ (meters). A motor controls the cart so that its horizontal position is $x(t) = t^2$ (meters, seconds). Use $g = 10$ m/s². At what rate is the gravitational potential energy of the cart–Earth system changing at $t = 2.0$ s?
   choices:
-    - { id: a, text: "Decreasing at 80 J/s" }
-    - { id: b, text: "Increasing at 80 J/s" }
-    - { id: c, text: "Decreasing at 20 J/s" }
-    - { id: d, text: "Decreasing at 40 J/s" }
+    - { id: a, text: "Decreasing at 32 J/s" }
+    - { id: b, text: "Increasing at 32 J/s" }
+    - { id: c, text: "Decreasing at 8.0 J/s" }
+    - { id: d, text: "Decreasing at 16 J/s" }
   answer: a
   explanation: |
-    $\dfrac{dU_g}{dt} = mg\dfrac{dy}{dt} = mg\dfrac{dy}{dx}\dfrac{dx}{dt} = (2.0)(10)(-0.10x)(4.0)$. At $t = 2.5$ s, $x = 10$ m, so $dU_g/dt = (20)(-1.0)(4.0) = -80$ J/s.
-    (B) has the sign backward; the cart is going downhill. (C) uses $dy/dx$ as if it were $dy/dt$, leaving out $dx/dt$. (D) writes $y(t) = 20 - 0.80t^2$ correctly but differentiates it as $-0.80t$.
+    $\dfrac{dU_g}{dt} = mg\dfrac{dy}{dt} = mg\dfrac{dy}{dx}\dfrac{dx}{dt} = mg(-0.10x)(2t)$. At $t = 2.0$ s, $x = 4.0$ m and $dx/dt = 4.0$ m/s, so $dU_g/dt = (20)(-0.40)(4.0) = -32$ J/s.
+    (B) has the sign backward; the cart is going downhill. (C) uses $dy/dx$ as if it were $dy/dt$, leaving out $dx/dt$. (D) uses the average horizontal speed so far, $x/t = 2.0$ m/s, for $dx/dt$.
 
 - id: apphysc-mech-03-cons-linear-drag-distance
   type: mcq
@@ -3151,11 +3157,11 @@
     - { id: a, text: "18 m/s" }
     - { id: b, text: "14 m/s" }
     - { id: c, text: "9.7 m/s" }
-    - { id: d, text: "190 m/s" }
+    - { id: d, text: "13 m/s" }
   answer: b
   explanation: |
     $W = \displaystyle\int_0^4\left(12t - t^2\right)dt = 6t^2 - \frac{t^3}{3}\Big|_0^4 = 96 - 21.3 = 74.7$ kJ. Then $\frac{1}{2}(800)v^2 = 74{,}700$ J, so $v = 14$ m/s.
-    (A) uses the power at 4.0 s, 32 kW, for the whole 4.0 s (128 kJ). (C) solves $v^2 = W/m$, leaving out the 2. (D) stops at $v^2 = 187$ without the square root.
+    (A) uses the power at 4.0 s, 32 kW, for the whole 4.0 s (128 kJ). (C) solves $v^2 = W/m$, leaving out the 2. (D) treats the curve as a straight line from 0 to 32 kW, so $W = \frac{1}{2}(32)(4.0) = 64$ kJ and $v = 12.6$ m/s; the parabola bulges above that line.
 
 - id: apphysc-mech-03-power-graph-speed-10s
   type: mcq
@@ -3211,7 +3217,7 @@
   chapter: 3
   sections: ["3.5"]
   cedTopics: ["3.5"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   group: power-graph-unit3
@@ -3223,11 +3229,11 @@
     - { id: a, text: "24 kW" }
     - { id: b, text: "36 kW" }
     - { id: c, text: "18 kW" }
-    - { id: d, text: "0 kW" }
+    - { id: d, text: "72 kW" }
   answer: a
   explanation: |
     $P_{\text{avg}} = \dfrac{W}{\Delta t} = \dfrac{1}{12}\displaystyle\int_0^{12}\left(12t - t^2\right)dt = \frac{864 - 576}{12} = 24$ kW. For a parabola, the average is two thirds of the peak.
-    (B) is the peak power. (C) is half the peak, the average for a triangle with the same peak. (D) averages only the powers at the two ends, which are both zero.
+    (B) is the peak power. (C) is half the peak, the average for a triangle with the same peak. (D) drops the $-t^2$ term, $864/12 = 72$ kW.
 
 - id: apphysc-mech-03-power-constant-distance-to-speed
   type: mcq
@@ -3409,7 +3415,6 @@
   cedTopics: ["3.5", "2.8"]
   difficulty: 2
   calculation: true
-  group: spring-energy-rate
   authors: ["Claude"]
   prompt: |
     A block on a horizontal spring ($k = 50$ N/m) moves with $x(t) = 0.10\cos(10t)$ (meters, seconds). What power does the spring deliver to the block at $t = \pi/40$ s?

@@ -54,6 +54,7 @@
   /** Bumped when a chapter's text arrives, so its matches show their rendered text. */
   let loaded = $state(0);
   let root = $state<HTMLElement | null>(null);
+  let allButton = $state<HTMLElement | null>(null);
 
   const byId = $derived(new Map(all.map((q) => [q.id, q])));
   const entryById = $derived(new Map((data?.entries ?? []).map((e) => [e.id, e])));
@@ -125,7 +126,7 @@
     restored = true;
     const { target } = started;
     void tick().then(() => {
-      const el = root?.parentElement?.querySelector<HTMLElement>(target === ALL ? '.practice-all button' : `a.hit-link[data-id="${CSS.escape(target)}"]`);
+      const el = target === ALL ? allButton : root?.querySelector<HTMLElement>(`a.hit-link[data-id="${CSS.escape(target)}"]`);
       el?.focus({ preventScroll: true });
       el?.scrollIntoView({ block: 'center' });
     });
@@ -145,19 +146,19 @@
 
   const link = (id: string) => setToQuery({ filters: emptyFilters(), exam: false, seed: null, ids: [id], q: query.trim() });
 
-  /**
-   * Rendered text (or the plain text until its chapter loads), with the search's words marked. A
-   * long prompt fades out (see .hit-prompt); if its first match is in or past the fade, it shows whole.
-   */
+  /** Rendered text (or the plain text until its chapter loads), with the search's words marked. */
   const marked = (html: string | undefined, plain: string, mark = true) => (el: HTMLElement) => {
     if (html === undefined) el.textContent = plain;
     else el.innerHTML = html;
-    if (!mark) return;
-    highlight(el, parsed);
+    if (mark) highlight(el, parsed);
+  };
+
+  /** A prompt, marked. A long one fades out (.hit-prompt); if its first match is in or past the fade, it shows whole. */
+  const markedPrompt = (html: string | undefined, plain: string, mark: boolean) => (el: HTMLElement) => {
+    marked(html, plain, mark)(el);
     el.classList.remove('whole');
-    const first = el.querySelector('mark');
-    const top = el.getBoundingClientRect().top;
-    el.classList.toggle('whole', !!first && el.scrollHeight > el.clientHeight && first.getBoundingClientRect().bottom - top > el.clientHeight * FADE_FROM);
+    const first = mark && el.scrollHeight > el.clientHeight ? el.querySelector('mark') : null;
+    if (first) el.classList.toggle('whole', first.getBoundingClientRect().bottom - el.getBoundingClientRect().top > el.clientHeight * FADE_FROM);
   };
 
   /** The search ignores the filters, and says so. */
@@ -191,6 +192,13 @@
     void tick().then(() => root?.querySelectorAll<HTMLElement>('a.hit-link')[first]?.focus());
   }
 
+  /** "Unit 2" or "Ch. 5" typed: a whole chapter is picked in the filters, so the status says so. */
+  const chapterHint = $derived.by(() => {
+    const names = [terms.chapter.one, terms.chapter.short].map((w) => w.replace(/\.$/, '')).join('|');
+    const n = new RegExp(`^(?:${names})\\.?\\s*(\\d+)$`, 'i').exec(query.trim())?.[1];
+    return n ? `To practice all of ${terms.chapter.one} ${n}, pick it in the filters below.` : '';
+  });
+
   /** What the status line under the box says. */
   function describe(): string {
     if (!query.trim()) return '';
@@ -206,12 +214,13 @@
     const noId = missingId ? `No question's id has “${parsed.id}”.` : '';
     if (!hits.length) {
       if (noId) return noId;
+      if (chapterHint) return chapterHint;
       return parsed.words.length === 1 && parsed.words[0]!.length <= SHORT
         ? `No question has the word ${quoteSearch(query)}. Keep typing, or try another word.`
         : `No questions match ${quoteSearch(query)}. Try fewer or different words.`;
     }
     const more = hits.length > visible.length ? ` Showing the best ${visible.length}.` : '';
-    return `${noId ? `${noId} ` : ''}${found()}${more}`;
+    return [chapterHint, noId, found() + more].filter(Boolean).join(' ');
   }
 
   $effect(() => {
@@ -220,12 +229,12 @@
 </script>
 
 {#if elsewhere}
-  <p class="elsewhere"><a href={`${elsewhere.practice}?${new URLSearchParams({ q: query.trim() })}`}>Find it in {elsewhere.name} practice →</a></p>
+  <p class="elsewhere"><a data-arrow href={`${elsewhere.practice}?${new URLSearchParams({ q: query.trim() })}`}>Find it in {elsewhere.name} practice →</a></p>
 {/if}
 
 {#if hits.length > 1}
   <p class="practice-all">
-    <button class="button small" type="button" onclick={() => practice(toPractice, ALL)}>
+    <button class="button small" type="button" data-arrow bind:this={allButton} onclick={() => practice(toPractice, ALL)}>
       {hits.length <= MAX_SET ? `Practice all ${hits.length}` : `Practice the best ${MAX_SET}`}
     </button>
   </p>
@@ -253,7 +262,7 @@
           </p>
         {/if}
         <!-- Found by its id: the id is what matched, so the text isn't marked. Otherwise the id's words are marked too. -->
-        <div class="hit-prompt" data-scroll-x="Question" {@attach marked(full?.promptHtml, entry.prompt, !hit.byId)}></div>
+        <div class="hit-prompt" data-scroll-x="Question" {@attach markedPrompt(full?.promptHtml, entry.prompt, !hit.byId)}></div>
         {#each hit.extras.slice(0, 2) as i (i)}
           {#if entry.choices}
             {@const c = full?.type === 'mcq' ? full.choices[i] : undefined}
@@ -271,7 +280,7 @@
         {/each}
         <p class="hit-foot">
           <!-- Named with the start of its prompt, so a screen reader's list of links tells them apart. -->
-          <a class="hit-link" href={link(hit.id)} data-id={hit.id} onclick={(e) => open(e, hit.id)}>
+          <a class="hit-link" href={link(hit.id)} data-id={hit.id} data-arrow onclick={(e) => open(e, hit.id)}>
             Practice this question<span class="visually-hidden">: {truncate(entry.prompt, 80)}</span> <span aria-hidden="true">→</span>
           </a>
           {#if hit.byId}
@@ -284,7 +293,7 @@
     {/each}
   </ol>
   {#if hits.length > visible.length}
-    <button class="link-button small more" type="button" onclick={showMore}>
+    <button class="link-button small more" type="button" data-arrow onclick={showMore}>
       Show {Math.min(PAGE, hits.length - visible.length)} more
     </button>
   {/if}

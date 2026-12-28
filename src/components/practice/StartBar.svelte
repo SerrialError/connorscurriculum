@@ -13,17 +13,19 @@
     matching: number;
     /** The picked filters (filterChips). */
     chips: FilterChip[];
+    /** Stay at the bottom of the screen. Off while a search shows its matches, so it doesn't sit under them as if it started them. */
+    sticky: boolean;
     onstart: (f: Filters) => void;
   }
 
-  let { filters = $bindable(), matching, chips, onstart }: Props = $props();
+  let { filters = $bindable(), matching, chips, sticky, onstart }: Props = $props();
   const { everything } = getCourse();
   const setSize = $derived(sessionSize(matching, filters));
 </script>
 
-<!-- Sticky, so Start is always in reach. On phones it is one short row: the count and Start. -->
+<!-- Sticky (unless searching), so Start is always in reach. On phones it is one short row: the count and Start. -->
 <!-- With nothing matching, the picked filters show at every width, each with its remove button. -->
-<div class="start-bar" class:none={matching === 0}>
+<div class="start-bar" class:none={matching === 0} class:sticky>
   <div class="start-info" aria-live="polite">
     {#if matching === 0 && chips.length === 0}
       <strong>No practice questions yet.</strong>
@@ -55,12 +57,9 @@
 </div>
 
 <style>
-  /* Sticky start bar: always in reach while choosing filters. It spans the filters card, whose
-     padding is 1.1rem at the sides. */
+  /* The start bar spans the filters card, whose padding is 1.1rem at the sides. Sticky (always in
+     reach while choosing filters) unless a search is typed in "Find a question". */
   .start-bar {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: 'info start' 'chips start';
@@ -71,6 +70,11 @@
     border-top: 1px solid var(--border);
     background: var(--surface);
     border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .start-bar.sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     box-shadow: 0 -6px 16px -10px rgb(0 0 0 / 0.25);
   }
   .start-bar:not(:has(.active-chips)) {

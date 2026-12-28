@@ -263,7 +263,7 @@
     </p>
   </details>
 
-  <StartBar bind:filters matching={matching.length} {chips} {onstart} />
+  <StartBar bind:filters matching={matching.length} {chips} sticky={!search.trim()} {onstart} />
 </form>
 
 <PastFrqs matches={frqMatches} />

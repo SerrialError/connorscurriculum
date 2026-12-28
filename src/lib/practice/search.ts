@@ -133,9 +133,14 @@ export interface Query {
   /**
    * The typed text if it could be (part of) a question id: "apchem-09-sg-12", "09-sg-12", "sg-12".
    * Ids are hyphenated words, so it needs a hyphen between two of them and no spaces: "Cl-" and
-   * "e-" are ions, not ids. (Spaced words like "09 sg 12" still find the id through its words.)
+   * "e-" are ions, not ids. (Spaced words like "sg 12" still find the id through its words.)
    */
   id: string | null;
+  /**
+   * The text is a whole id: if no question has it, its name's words are matched only in ids, and
+   * only all together, so an old id finds a question renamed since, not every question with a word.
+   */
+  wholeId: boolean;
 }
 
 /** The shortest query that searches: one character matches nearly everything. */
@@ -150,8 +155,8 @@ const ENDINGS = ['ing', 'es', 'ed', 's', 'd'];
 /** Fewer complete matches than this, and questions with only the rarest words follow them. */
 const FEW = 10;
 /**
- * A whole id: class, two-digit chapter, then its name ("apchem-05-hess-reverse-triple"). Its words
- * are only the name's, since the class and chapter are in every question of that chapter.
+ * A whole id: class, two-digit chapter, then its name ("apchem-05-hess-reverse-triple"). Only the
+ * name's words are searched, since the class and chapter are in every question of that chapter.
  */
 const WHOLE_ID = /^[a-z]+(?:-[a-z]+)*-\d{2}-([a-z0-9-]+)$/;
 
@@ -176,7 +181,8 @@ export function parseQuery(typed: string): Query {
     .replace(/\}\s*\{/g, ' ')
     .replace(/[\\$]/g, ' ')
     .replace(/[{}]/g, '');
-  const { text } = normalize((id && WHOLE_ID.exec(id)?.[1]) ?? tex);
+  const name = id ? WHOLE_ID.exec(id)?.[1] : undefined;
+  const { text } = normalize(name ?? tex);
   const all = text.split(' ').filter(Boolean);
   // A lone letter, or a short one after a Greek letter, is matched together with the word before
   // it ("ΔG" → "delta g", "mol/L" → "mol l"), so the "g" of a "(g)" doesn't count. A charge typed
@@ -196,7 +202,7 @@ export function parseQuery(typed: string): Query {
   const first = all.findIndex((w) => !FILLER.has(w));
   const last = all.findLastIndex((w) => !FILLER.has(w));
   const phrase = text.length >= MIN_QUERY ? (first < 0 ? text : all.slice(first, last + 1).join(' ')) : '';
-  return { words: phrase ? [...new Set(words)] : [], phrase, id };
+  return { words: phrase ? [...new Set(words)] : [], phrase, id, wholeId: name !== undefined };
 }
 
 /** A question's text, normalized once when the index loads. */
@@ -205,7 +211,7 @@ export interface Searchable {
   prompt: string;
   /** Choices or FRQ parts. */
   extras: string[];
-  /** The words of its id and AP topics ("apchem 05 hess reverse double 6.9 hess law"). */
+  /** The words of its id's name and its AP topics ("hess reverse double 6.9 hess law"). */
   tags: string;
 }
 
@@ -214,7 +220,7 @@ export const toSearchable = (e: SearchEntry, topics: string[] = []): Searchable 
   id: e.id,
   prompt: normalize(e.prompt).text,
   extras: (e.choices ?? e.parts ?? []).map((x) => normalize(x.text).text),
-  tags: normalize([e.id, ...topics].join(' ')).text,
+  tags: normalize([WHOLE_ID.exec(e.id)?.[1] ?? e.id, ...topics].join(' ')).text,
 });
 
 export interface SearchHit {
@@ -282,8 +288,8 @@ function wordScore(text: string, word: string): number {
  * If fewer than FEW questions have every word, those with some of them follow if they have a word
  * longer than SHORT and either a rare one as a whole word (in fewer than FEW questions, and under 1
  * in 20: "atwood") or more than half the query's weight, a word weighing more the fewer questions
- * have it, and less where it only starts a word. So "atwood xylophone" lists the Atwood questions, and "free-body" in a class without
- * free-body diagrams doesn't list every "body" or "freezing".
+ * have it, and less where it only starts a word. So "atwood xylophone" lists the Atwood questions,
+ * and "free-body" doesn't list every "freezing".
  */
 export function searchQuestions(index: Searchable[], query: Query): SearchHit[] {
   /** `found`: each word's best score in the question (0 if it isn't there). */
@@ -299,10 +305,12 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
     if (!byId && !query.words.length) return;
     let score = 0;
     const extras = new Set<number>();
+    // A whole id no question has: only other ids (see Query.wholeId).
+    const text = query.wholeId ? { prompt: '', extras: [] } : q;
     const found = query.words.map((w, k) => {
-      const inPrompt = wordScore(q.prompt, w);
+      const inPrompt = wordScore(text.prompt, w);
       let best = 0;
-      q.extras.forEach((t, i) => {
+      text.extras.forEach((t, i) => {
         const s = wordScore(t, w);
         if (s && !inPrompt) extras.add(i);
         best = Math.max(best, s);
@@ -320,8 +328,8 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
     }
     if (!found.some(Boolean)) return;
     if (query.words.length > 1) {
-      if (q.prompt.includes(query.phrase)) score += 20;
-      else if (q.extras.some((t) => t.includes(query.phrase))) score += 10;
+      if (text.prompt.includes(query.phrase)) score += 20;
+      else if (text.extras.some((t) => t.includes(query.phrase))) score += 10;
     }
     const missing = query.words.filter((_, k) => !found[k]);
     (missing.length ? partial : complete).push({ hit: { id: q.id, extras: [...extras].sort((a, b) => a - b), byId: false, missing }, score, order, found });
@@ -329,7 +337,7 @@ export function searchQuestions(index: Searchable[], query: Query): SearchHit[] 
   const byScore = (a: Scored, b: Scored) => b.score - a.score || a.order - b.order;
   complete.sort(byScore);
   // An id match is what was looked for: nothing close to it is worth adding.
-  if (complete.length >= FEW || !partial.length || complete.some((s) => s.hit.byId)) return complete.map((s) => s.hit);
+  if (complete.length >= FEW || !partial.length || query.wholeId || complete.some((s) => s.hit.byId)) return complete.map((s) => s.hit);
   // A word nobody has weighs nothing (a typo, or a word no question uses).
   const weights = counts.map((n) => (n ? Math.log((index.length + 1) / n) : 0));
   const total = weights.reduce((a, b) => a + b, 0);

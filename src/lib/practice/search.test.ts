@@ -109,7 +109,8 @@ describe('parseQuery', () => {
     expect(parseQuery('atwood').id).toBeNull();
     // A whole id's words are its name's: every question in its class and chapter has the rest.
     expect(parseQuery('apchem-05-hess-reverse-triple').words).toEqual(['hess', 'reverse', 'triple']);
-    expect(parseQuery('apphysc-mech-02-atwood').words).toEqual(['atwood']);
+    expect(parseQuery('apphysc-mech-02-atwood')).toMatchObject({ words: ['atwood'], wholeId: true });
+    expect(parseQuery('02-atwood').wholeId).toBe(false);
     expect(parseQuery('ΔH = 5').id).toBeNull();
   });
 });
@@ -258,7 +259,7 @@ describe('searchQuestions', () => {
     expect(searchQuestions(index, parseQuery('chem-09-sg-12'))).toEqual([{ id: 'chem-09-sg-12', extras: [], byId: true, missing: [] }]);
     expect(ids('09-sg-12')).toEqual(['chem-09-sg-12']);
     expect(ids('phys-02')).toEqual(['phys-02-001', 'phys-02-002', 'phys-02-003']);
-    expect(ids('chem 09 sg 12')).toEqual(['chem-09-sg-12']);
+    expect(ids('sg 12')).toEqual(['chem-09-sg-12']);
     // Only from the start of one of the id's words.
     expect(searchQuestions(index, parseQuery('em-09-sg-12')).some((h) => h.byId)).toBe(false);
   });
@@ -278,6 +279,21 @@ describe('searchQuestions', () => {
     ];
     expect(searchQuestions(idx, parseQuery("Hess's law")).map((h) => h.id)).toEqual(['x-2', 'x-1']);
     expect(searchQuestions(idx, parseQuery('6.9')).map((h) => h.id)).toEqual(['x-1']);
+  });
+
+  it("matches an id no question has only against other ids' names, all words together", () => {
+    const idx = [
+      toSearchable({ id: 'chem-05-hess-reverse-double', prompt: 'Reverse and double the reaction.' }),
+      toSearchable({ id: 'chem-05-other', prompt: 'Nothing to reverse here.' }),
+      toSearchable({ id: 'chem-02-sg-ions', prompt: 'Count 12 ions.' }),
+    ];
+    const found = (typed: string) => searchQuestions(idx, parseQuery(typed)).map((h) => h.id);
+    expect(found('chem-05-hess-reverse')).toEqual(['chem-05-hess-reverse-double']);
+    expect(found('chem-07-hess-reverse-double')).toEqual(['chem-05-hess-reverse-double']);
+    expect(found('chem-05-reverse-nothing')).toEqual([]);
+    expect(found('chem-09-sg-12')).toEqual([]);
+    // Class and chapter aren't words of any question.
+    expect(found('chem')).toEqual([]);
   });
 
   it('ignores filler words', () => {

@@ -39,7 +39,9 @@
     "number": 3,
     "title": "Work, Energy, and Power",
     "cedTopics": ["3.1", "3.2", "3.3", "3.4", "3.5"],
-    "notOnAP": [],
+    "notOnAP": [
+      "Analyzing thermal energy or sound. Only transfers of mechanical energy are assessed; know that friction and other nonconservative forces dissipate mechanical energy as thermal energy or sound, and calculate how much mechanical energy is lost."
+    ],
     "sections": [
       { "id": "3.1", "title": "Translational Kinetic Energy" },
       { "id": "3.2", "title": "Work" },

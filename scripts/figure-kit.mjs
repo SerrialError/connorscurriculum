@@ -1,6 +1,7 @@
 // Drawing primitives shared by the AP Physics C: Mechanics figure generators
-// (scripts/kinematics-figures.mjs, scripts/dynamics-figures.mjs): one palette, one font, white
-// backgrounds, and plain SVG with no scripts, so every unit's figures look alike.
+// (scripts/kinematics-figures.mjs, scripts/dynamics-figures.mjs, scripts/energy-figures.mjs): one
+// palette, one font, white backgrounds, and plain SVG with no scripts, so every unit's figures look
+// alike.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,17 +51,15 @@ export function text(x, y, s, { size = 15, anchor = 'start', fill = INK, weight 
   let m;
   let shift = 0; // current baseline shift, restored after a sub/superscript
   while ((m = re.exec(s))) {
-    const reset = shift ? ` dy="${-shift}"` : '';
+    const prev = shift;
+    const reset = prev ? ` dy="${-prev}"` : '';
     shift = 0;
     if (m[1]) parts.push(`<tspan font-style="italic"${reset}>${esc(m[1])}</tspan>`);
-    else if (m[2]) {
-      shift = size * 0.3;
-      parts.push(`<tspan font-size="${r1(size * 0.72)}" dy="${r1(shift)}">${esc(m[2])}</tspan>`);
-      if (reset) parts.splice(parts.length - 1, 0, `<tspan${reset}></tspan>`);
-    } else if (m[3]) {
-      shift = -size * 0.38;
-      parts.push(`<tspan font-size="${r1(size * 0.72)}" dy="${r1(shift)}">${esc(m[3])}</tspan>`);
-      if (reset) parts.splice(parts.length - 1, 0, `<tspan${reset}></tspan>`);
+    else if (m[2] || m[3]) {
+      // A sub/superscript right after another one moves straight from the old shift to the new
+      // one in a single dy (browsers ignore dy on an empty tspan, so a separate reset is lost).
+      shift = m[2] ? size * 0.3 : -size * 0.38;
+      parts.push(`<tspan font-size="${r1(size * 0.72)}" dy="${r1(shift - prev)}">${esc(m[2] || m[3])}</tspan>`);
     } else parts.push(`<tspan${reset}>${esc(m[4])}</tspan>`);
   }
   const w = weight === 'normal' ? '' : ` font-weight="${weight}"`;
@@ -98,14 +97,130 @@ export function angleArc(cx, cy, radius, a1, a2, color = GREY) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Pieces for force diagrams
+// ---------------------------------------------------------------------------------------------
+
+export const FILL = '#e8efec';
+export const SHADE = '#c9d6d1';
+
+/** A rectangle with an optional centered label. */
+export function box(x, y, w, h, label = '', { fill = FILL, stroke = INK, size = 16 } = {}) {
+  const out = [`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`];
+  if (label) out.push(text(x + w / 2, y + h / 2 + size * 0.35, label, { size, anchor: 'middle' }));
+  return out.join('');
+}
+
+/** A rectangle of width w and height h sitting on a surface tilted `deg` up to the right, its bottom-center at (x, y). */
+export function tiltedBox(x, y, w, h, deg, label = '') {
+  const c = Math.cos(rad(deg));
+  const s = Math.sin(rad(deg));
+  const pts = [
+    [-w / 2, 0],
+    [w / 2, 0],
+    [w / 2, h],
+    [-w / 2, h],
+  ].map(([u, v]) => [x + u * c - v * s, y - u * s - v * c]);
+  const out = [`<polygon points="${pts.map(([a, b]) => `${r1(a)},${r1(b)}`).join(' ')}" fill="${FILL}" stroke="${INK}" stroke-width="2"/>`];
+  if (label) out.push(text(x - (h / 2) * s, y - (h / 2) * c + 5, label, { size: 15, anchor: 'middle' }));
+  return out.join('');
+}
+
+/** A surface from (x1, y) to (x2, y) with hatching underneath. */
+export function ground(x1, x2, y, { step = 14 } = {}) {
+  const out = [line(x1, y, x2, y, { stroke: INK, width: 2 })];
+  for (let x = x1 + 4; x < x2; x += step) out.push(line(x, y + 1, x - 8, y + 9, { stroke: GREY, width: 1.2 }));
+  return out.join('');
+}
+
+/** A ceiling from (x1, y) to (x2, y) with hatching above. */
+export function ceiling(x1, x2, y, { step = 14 } = {}) {
+  const out = [line(x1, y, x2, y, { stroke: INK, width: 2 })];
+  for (let x = x1 + 4; x < x2; x += step) out.push(line(x, y - 1, x + 8, y - 9, { stroke: GREY, width: 1.2 }));
+  return out.join('');
+}
+
+/** A vertical wall at x from y1 to y2, hatched on the left. */
+export function wall(x, y1, y2, { step = 14 } = {}) {
+  const out = [line(x, y1, x, y2, { stroke: INK, width: 2 })];
+  for (let y = y1 + 4; y < y2; y += step) out.push(line(x - 1, y, x - 9, y + 8, { stroke: GREY, width: 1.2 }));
+  return out.join('');
+}
+
+/** A zigzag spring from (x1, y1) to (x2, y2) with straight leads at each end. */
+export function spring(x1, y1, x2, y2, { coils = 8, amp = 9, lead = 12, color = INK } = {}) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / len;
+  const uy = (y2 - y1) / len;
+  const px = -uy;
+  const py = ux;
+  const pts = [[x1, y1], [x1 + ux * lead, y1 + uy * lead]];
+  const body = len - 2 * lead;
+  const n = coils * 2;
+  for (let i = 1; i < n; i++) {
+    const t = lead + (body * i) / n;
+    const side = i % 2 ? 1 : -1;
+    pts.push([x1 + ux * t + px * amp * side, y1 + uy * t + py * amp * side]);
+  }
+  pts.push([x2 - ux * lead, y2 - uy * lead], [x2, y2]);
+  return path(`M${pts.map(([a, b]) => `${r1(a)},${r1(b)}`).join(' L')}`, { stroke: color, width: 2 });
+}
+
+/** A pulley wheel at (cx, cy). */
+export const pulley = (cx, cy, r = 18) =>
+  `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="2"/>` + dot(cx, cy, { r: 3 });
+
+/** The center-of-mass symbol: a circle with alternate quarters filled. */
+export function cmMark(cx, cy, r = 9, color = RED) {
+  const q = (a1, a2) => {
+    const p = (a) => `${r1(cx + r * Math.cos(rad(a)))},${r1(cy - r * Math.sin(rad(a)))}`;
+    return `<path d="M${r1(cx)},${r1(cy)} L${p(a1)} A${r},${r} 0 0 0 ${p(a2)} Z" fill="${color}"/>`;
+  };
+  return `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r}" fill="#fff" stroke="${color}" stroke-width="2"/>` + q(0, 90) + q(180, 270);
+}
+
+/**
+ * A free-body diagram: a dot at (cx, cy) with one arrow per force. Each force is
+ * { angle (degrees, 0 = right, counterclockwise), len (px), label, color, shift (px sideways, to
+ * draw two same-direction forces side by side), lx, ly (label nudge) }.
+ */
+export function fbd(cx, cy, forces, { size = 15 } = {}) {
+  const out = [];
+  for (const f of forces) {
+    const c = Math.cos(rad(f.angle));
+    const s = Math.sin(rad(f.angle));
+    const sx = (f.shift ?? 0) * -s;
+    const sy = (f.shift ?? 0) * -c;
+    const x0 = cx + sx;
+    const y0 = cy + sy;
+    const x1 = x0 + f.len * c;
+    const y1 = y0 - f.len * s;
+    out.push(arrow(x0, y0, x1, y1, { color: f.color ?? BLUE, width: 2.8, dash: f.dash ?? '' }));
+    if (f.label) {
+      const anchor = c > 0.35 ? 'start' : c < -0.35 ? 'end' : 'middle';
+      const lx = x1 + 10 * c + (f.lx ?? 0);
+      const ly = y1 - 10 * s + (s < -0.35 ? 14 : s > 0.35 ? -2 : 5) + (f.ly ?? 0);
+      out.push(text(lx, ly, f.label, { size, anchor, fill: f.color ?? BLUE }));
+    }
+  }
+  out.push(dot(cx, cy, { r: 6 }));
+  return out.join('');
+}
+
+/** A panel heading centered at x. */
+export const heading = (x, y, s, opts = {}) => text(x, y, s, { size: 15, anchor: 'middle', weight: 'bold', ...opts });
+/** A thin vertical divider between panels. */
+export const divider = (x, y1, y2) => line(x, y1, x, y2, { stroke: GRID, width: 1.5 });
+
+// ---------------------------------------------------------------------------------------------
 // Graphs
 // ---------------------------------------------------------------------------------------------
 
 /**
  * A set of axes in the box (x, y, w, h) for data ranges [x0, x1] × [y0, y1]. Returns the drawing
  * functions bound to its scale. The horizontal axis is drawn at value 0 when 0 is in range.
+ * `labelsAbove` lists x ticks whose labels go above the axis, for example where a shaded area lies below it.
  */
-export function axes({ x, y, w, h, xr, yr, xlabel, ylabel, xticks = [], yticks = [], grid = true, tickLabels = true }) {
+export function axes({ x, y, w, h, xr, yr, xlabel, ylabel, xticks = [], yticks = [], grid = true, tickLabels = true, labelsAbove = [] }) {
   const [x0, x1] = xr;
   const [y0, y1] = yr;
   const X = (v) => x + ((v - x0) / (x1 - x0)) * w;
@@ -123,7 +238,7 @@ export function axes({ x, y, w, h, xr, yr, xlabel, ylabel, xticks = [], yticks =
     for (const t of xticks) {
       if (t === 0) continue;
       out.push(line(X(t), zeroY - 4, X(t), zeroY + 4, { stroke: INK, width: 1.2 }));
-      out.push(text(X(t), zeroY + 18, fmt(t), { size: 13, anchor: 'middle', fill: GREY }));
+      out.push(text(X(t), labelsAbove.includes(t) ? zeroY - 9 : zeroY + 18, fmt(t), { size: 13, anchor: 'middle', fill: GREY }));
     }
     for (const t of yticks) {
       out.push(line(x - 4, Y(t), x + 4, Y(t), { stroke: INK, width: 1.2 }));

@@ -1,0 +1,169 @@
+---
+title: Translational Kinetic Energy
+subject: apphysc-mech
+chapter: 3
+sections: ["3.1"]
+cedTopics: ["3.1"]
+bookSections: ["7.2"]
+order: 1
+authors: ["Claude"]
+summary: Kinetic energy as a scalar that depends on speed alone, finding K(t) from a position or velocity function by differentiating, how K changes along a projectile's path, and why observers in different frames measure different kinetic energies.
+resources:
+  - kind: reading
+    title: 7.2 Kinetic Energy
+    url: https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy
+    by: OpenStax University Physics Volume 1
+    why: Defines kinetic energy for a particle and a system of particles, and has a worked example of one person's kinetic energy measured from two different frames.
+---
+
+Energy is the idea that ties the rest of this course together. Unit 3 starts with the simplest kind: the
+energy an object has because it's moving.
+
+## 1. Kinetic energy
+
+An object of mass $m$ moving with speed $v$ has **translational kinetic energy**
+
+$$
+K = \frac{1}{2}mv^2
+$$
+
+This is on the equation sheet. The unit is the joule: $1\text{ J} = 1\text{ kg·m}^2/\text{s}^2$.
+
+Three things follow from the formula:
+
+- **$K$ is a scalar.** It has no direction. Two objects with the same mass and speed have the same
+  kinetic energy whichever way they move.
+- **$K$ is never negative.** $v^2 \ge 0$, and $K = 0$ only when the object is at rest.
+- **$K$ depends on the square of the speed.** Doubling the mass doubles $K$, but doubling the speed
+  multiplies it by 4.
+
+![Graph of kinetic energy against speed for a 2 kg object: an upward-opening parabola K = v². At 3 m/s the kinetic energy is 9 J, and at 6 m/s it is 36 J, four times as much for twice the speed.](./ke-vs-speed.svg)
+
+Ratio questions are common. If one car has twice the mass of another but half the speed, its kinetic energy
+is $2 \times (1/2)^2 = 1/2$ as large.
+
+## 2. Speed, not velocity
+
+The $v^2$ in $K$ is the square of the speed, which is the dot product of the velocity with itself:
+
+$$
+v^2 = \vec v \cdot \vec v = v_x^2 + v_y^2
+$$
+
+So $K = \frac{1}{2}m\left(v_x^2 + v_y^2\right)$. A 2 kg ball with $\vec v = (3\,\hat\imath + 4\,\hat\jmath)$ m/s has
+speed 5 m/s and $K = \frac{1}{2}(2)(25) = 25$ J, the same as if it moved at 5 m/s in any other direction.
+
+![Three 2 kg balls moving at 5 m/s in different directions: one with velocity (3, 4) m/s up and to the right, one at 5 m/s to the left, and one at 5 m/s straight down. Each has K = 25 J. The first ball's velocity is split into components of 3 m/s and 4 m/s, and K = ½m(vx² + vy²) = ½(2)(9 + 16) = 25 J.](./ke-components.svg)
+
+<Callout type="warning">
+Kinetic energy doesn't have components. You can split $\frac{1}{2}mv^2$ into $\frac{1}{2}mv_x^2 + \frac{1}{2}mv_y^2$,
+but each piece is a number, not a vector, and neither piece points anywhere.
+</Callout>
+
+## 3. Kinetic energy from a position function
+
+When a problem gives position as a function of time, differentiate to get velocity, then square it.
+
+A 0.50 kg cart moves along the $x$-axis with $x(t) = t^3 - 6t^2 + 9t$ (meters, seconds).
+
+1. Velocity: $v(t) = \dfrac{dx}{dt} = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$ m/s.
+2. Kinetic energy: $K(t) = \frac{1}{2}(0.50)v^2 = 0.25\left(3t^2 - 12t + 9\right)^2$ J.
+
+At $t = 0$, $v = 9$ m/s and $K = 20.25$ J. At $t = 1$ s and $t = 3$ s the cart is momentarily at rest, so
+$K = 0$. In between, at $t = 2$ s, $v = -3$ m/s and $K = 2.25$ J: the velocity is negative, but the kinetic
+energy isn't.
+
+![Two stacked graphs for the cart from t = 0 to 4 s. Top: velocity v(t) = 3t² − 12t + 9, a parabola starting at 9 m/s, crossing zero at t = 1 s and t = 3 s, with a minimum of −3 m/s at t = 2 s. Bottom: kinetic energy K(t), starting at 20.25 J, touching zero at t = 1 s and t = 3 s, with a small bump of 2.25 J at t = 2 s, and rising back to 20.25 J at t = 4 s. K is never negative.](./ke-from-position.svg)
+
+### How fast K changes
+
+Differentiate $K = \frac{1}{2}mv^2$ with the chain rule:
+
+$$
+\frac{dK}{dt} = \frac{1}{2}m \cdot 2v\frac{dv}{dt} = mva = F_{\text{net}}\,v
+$$
+
+(in one dimension). This says when $K$ is increasing, decreasing, or at an extreme:
+
+- $K$ increases when $v$ and $a$ have the **same sign** (speeding up) and decreases when they have opposite
+  signs (slowing down).
+- $dK/dt = 0$ when $v = 0$ (as at $t = 1$ s and 3 s) or when $a = 0$. For the cart, $a = 6t - 12 = 0$ at
+  $t = 2$ s, which is the top of the small bump: the cart's speed is greatest there between its two stops.
+
+The quantity $F_{\text{net}}v$ is the rate at which the net force transfers energy to the object. That's
+**power**, the subject of topic 3.5.
+
+## 4. Kinetic energy along a projectile's path
+
+A 0.50 kg ball is launched at 20 m/s at 53° above the horizontal. Its velocity components start at
+$v_x = 20\cos 53° = 12$ m/s and $v_{y0} = 20\sin 53° = 16$ m/s. With $g = 10$ m/s², $v_y = 16 - 10t$, so
+
+$$
+K(t) = \frac{1}{2}(0.50)\left[12^2 + (16 - 10t)^2\right]
+$$
+
+At launch $K = 100$ J. At the top ($t = 1.6$ s), $v_y = 0$ but $v_x$ is still 12 m/s, so
+$K = \frac{1}{2}(0.50)(144) = 36$ J, **not zero**. The ball lands at $t = 3.2$ s with 100 J again.
+
+![Left: the ball's parabolic path with bars showing its kinetic energy at launch (100 J), at the top (36 J), and at landing (100 J). Right: K against time, a parabola opening upward from 100 J at t = 0 down to a minimum of 36 J at t = 1.6 s and back to 100 J at t = 3.2 s.](./projectile-ke.svg)
+
+Check the minimum with calculus: $\dfrac{dK}{dt} = m v_y \dfrac{dv_y}{dt} = -mg\,v_y$, which is zero only when
+$v_y = 0$, at the top. Before the top $dK/dt < 0$ (gravity points against the vertical motion); after it,
+$dK/dt > 0$.
+
+## 5. Sketching kinetic energy graphs
+
+The same object can give very different-looking $K$ graphs depending on what's on the horizontal axis.
+For an object dropped from rest:
+
+- $v = gt$, so $K = \frac{1}{2}mg^2t^2$: a **parabola** against time.
+- $v^2 = 2gd$ after falling a distance $d$, so $K = mgd$: a **straight line** against distance.
+- $K = \frac{1}{2}mv^2$: a **parabola** against speed.
+
+![Three sketches of kinetic energy for an object dropped from rest. Against time t: a parabola starting at the origin and curving upward. Against distance fallen d: a straight line through the origin with slope mg. Against speed v: a parabola through the origin.](./ke-sketches.svg)
+
+The slope of $K$ against distance is $dK/dx = mv\,\dfrac{dv}{dx}$, which (using $a = v\,dv/dx$) equals
+$ma = F_{\text{net}}$. A straight-line $K$–$d$ graph means a constant net force. That connection is the
+work–energy theorem in topic 3.2.
+
+## 6. Kinetic energy depends on the frame
+
+Speed depends on who's measuring it, so kinetic energy does too.
+
+A 60 kg passenger walks toward the front of a train at 1.5 m/s relative to the train, which moves at 20 m/s
+relative to the ground.
+
+- In the train's frame: $K = \frac{1}{2}(60)(1.5)^2 = 67.5$ J.
+- In the ground's frame, the passenger's speed is $20 + 1.5 = 21.5$ m/s, so
+  $K = \frac{1}{2}(60)(21.5)^2 = 1.39 \times 10^4$ J.
+
+![A train moving right at 20 m/s relative to the ground, with a passenger walking right at 1.5 m/s relative to the train. The train observer measures the passenger's kinetic energy as 67.5 J; the ground observer measures 21.5 m/s and 13,900 J.](./frames-ke.svg)
+
+Both are correct in their own frames. Notice that you can't get the ground value by adding the passenger's
+kinetic energy on the train to $\frac{1}{2}(60)(20)^2 = 12{,}000$ J: that gives 12,067.5 J, not 13,867.5 J.
+Velocities add; kinetic energies don't, because $K$ depends on $v^2$.
+
+<Callout type="ap-tip">
+Unless a question names another observer, use the ground's frame. When a question compares two observers, find each one's speed first, then square it.
+</Callout>
+
+<Reveal label="Worked example: a cart that turns around">
+
+**Question:** A 3.0 kg cart has velocity $v(t) = 6 - 2t$ (m/s, s). (a) What is its kinetic energy at
+$t = 1$ s? (b) When is its kinetic energy zero? (c) When does it next have the kinetic energy it had at
+$t = 0$? (d) Is $K$ increasing or decreasing at $t = 4$ s?
+
+**Answer:**
+
+(a) $v(1) = 4$ m/s, so $K = \frac{1}{2}(3.0)(4)^2 = 24$ J.
+
+(b) $K = 0$ when $v = 0$: $t = 3$ s.
+
+(c) At $t = 0$, $K = \frac{1}{2}(3.0)(36) = 54$ J. The cart has that kinetic energy again when $|v| = 6$ m/s
+with $t > 0$: $6 - 2t = -6$, so $t = 6$ s.
+
+(d) $dK/dt = mva$. At $t = 4$ s, $v = -2$ m/s and $a = dv/dt = -2$ m/s², so
+$dK/dt = (3.0)(-2)(-2) = +12$ J/s. Velocity and acceleration have the same sign, so the cart is speeding up
+and $K$ is increasing.
+
+</Reveal>

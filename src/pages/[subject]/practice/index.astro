@@ -12,6 +12,7 @@ import {
   lessonHref,
   pastFrqLinks,
   quizzes,
+  subjectIds,
   subjectPaths,
   testsByDate,
   topicIds,
@@ -37,6 +38,10 @@ const course: PracticeCourse = {
   terms: data.terms,
   questions: questions.map((q) => questionMeta(subject, q)),
   questionsBase: url(`${subject}/practice/questions/`),
+  searchIndex: url(`${subject}/practice/search.json`),
+  otherClasses: subjectIds()
+    .filter((s) => s !== subject)
+    .map((s) => ({ id: s, name: getSubjectData(s).subject.name, practice: url(`${s}/practice/`) })),
   prefetchChapters: data.progress.current.filter((n) => chapterNumbers.has(n)),
   chapters: data.chapters.map((c) => ({
     number: c.number,

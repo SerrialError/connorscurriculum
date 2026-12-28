@@ -1,12 +1,14 @@
 // The practice page's question data, built at build time (server only). questionMeta is the
 // small part every question carries on the practice page itself; toPractice adds the text, with
 // Markdown and KaTeX pre-rendered to HTML so the practice island ships no Markdown or math parser.
-// The text is served one chapter per file (pages/[subject]/practice/questions/[chapter].json.ts).
+// The text is served one chapter per file (pages/[subject]/practice/questions/[chapter].json.ts),
+// and as plain text for the "Find a question" box (searchEntry, pages/[subject]/practice/search.json.ts).
 import { dirname, join } from 'node:path';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { type Question, getSubjectData, isClassContent, topicIds } from '../content';
 import { renderInlineMarkdown, renderMarkdown, renderPlainText } from '../markdown';
+import type { SearchEntry } from './search';
 import type { PracticeImage, PracticeQuestion, QuestionMeta } from './types';
 
 const images = import.meta.glob<ImageMetadata>('/src/content/questions/**/*.{png,jpg,jpeg,webp,gif,avif,svg}', {
@@ -84,4 +86,15 @@ export async function toPractice(subject: string, q: Question): Promise<Practice
       })),
     ),
   };
+}
+
+/**
+ * The question's words for search: prompt, choices, and parts as plain text (no explanation). A
+ * picture choice's text describes the picture for screen readers, and isn't searched.
+ */
+export async function searchEntry(q: Question): Promise<SearchEntry> {
+  const prompt = await renderPlainText(q.data.prompt);
+  const labeled = (items: { label: string; text: string }[]) => Promise.all(items.map(async (x) => ({ label: x.label, text: await renderPlainText(x.text) })));
+  if (q.data.type === 'mcq') return { id: q.id, prompt, choices: await labeled(q.data.choices.map((c) => ({ label: c.id, text: c.image ? '' : c.text }))) };
+  return { id: q.id, prompt, parts: await labeled(q.data.parts.map((p) => ({ label: p.label, text: p.prompt }))) };
 }

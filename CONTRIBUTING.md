@@ -280,6 +280,15 @@ for anything longer than a few words avoids both problems.
 default is 10 shuffled questions. Add `start=1` to start the set right away. While a set is open,
 its address also has a `seed`, so the same link opens the same questions.
 
+`?q=atwood+machine` fills in Practice's "Find a question" box (words from a question, or its id).
+`?start=1&ids=apphysc-mech-02-atwood-in-elevator` opens exactly that question (`ids` takes a
+comma-separated list); each search result links this way, with its `q` added so "← Search" returns
+to the results. The search looks at prompts, choices, FRQ parts, and the words in each id and AP
+topic, not explanations, and it ignores the filters. `q` stays in a set's address only with `ids`;
+a set picked from filters (`start=1` without `ids`) drops it and clears the box. A link to one
+question that's no longer on the site opens the setup screen searching for its id, which finds the
+question if it was renamed.
+
 `/<subject>/lessons/?kind=notes&q=bohr` opens the Lessons page filtered to one kind (`lesson`,
 `notes`, or `review`) and the typed words.
 

@@ -1,7 +1,8 @@
 <script lang="ts">
-  // Above the question: ← Filters, how many are answered, End set; the progress bar; the set's
-  // name; and the question numbers to jump between. In a practice exam being taken, "answered"
-  // counts the multiple-choice questions with a choice picked, and End set is Submit exam.
+  // Above the question: ← Filters (← Search for questions found by a search), how many are
+  // answered, End set; the progress bar; the set's name; and the question numbers to jump between.
+  // In a practice exam being taken, "answered" counts the multiple-choice questions with a choice
+  // picked, and End set is Submit exam.
   import { tick } from 'svelte';
   import type { Attempt } from './attempt.svelte';
   import QuestionDot from './QuestionDot.svelte';
@@ -13,12 +14,14 @@
     note: string;
     /** Opened from the results screen: the top button goes back there. */
     reviewing: boolean;
+    /** The search that found the set's questions, or "". */
+    search: string;
     onfilters: () => void;
     /** End set / See results / Back to results, or Submit exam. */
     onresults: () => void;
   }
 
-  let { attempt, label, note, reviewing, onfilters, onresults }: Props = $props();
+  let { attempt, label, note, reviewing, search, onfilters, onresults }: Props = $props();
 
   /**
    * Sets longer than this keep the question grid closed until it's wanted. A practice exam always
@@ -47,7 +50,7 @@
 </script>
 
 <div class="session-bar">
-  <button class="link-button" type="button" onclick={() => onfilters()}>{attempt.exam ? '← Practice' : '← Filters'}</button>
+  <button class="link-button" type="button" onclick={() => onfilters()}>{attempt.exam ? '← Practice' : search ? '← Search' : '← Filters'}</button>
   <span class="small muted">{done} of {counted}{#if attempt.taking && counted < total}<span class="wide-only">{' multiple choice'}</span>{/if} answered</span>
   <button class="button secondary small" type="button" onclick={() => onresults()}>{endLabel}</button>
 </div>

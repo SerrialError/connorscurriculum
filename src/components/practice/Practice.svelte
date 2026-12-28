@@ -5,16 +5,17 @@
   import { onMount } from 'svelte';
   import { matchFrqs } from '../../lib/frqs';
   import { activeFilterCount, emptyFilters, filterQuestions, filterTopics } from '../../lib/practice/filters';
-  import { EXAM_NOTE, WEAK_NO_HISTORY_NOTE, describeScope, describeSet, examLabel } from '../../lib/practice/labels';
+  import { EXAM_NOTE, WEAK_NO_HISTORY_NOTE, describeScope, describeSet, examLabel, searchScope } from '../../lib/practice/labels';
   import { practiceStarts } from '../../lib/practice/links';
   import { type LinkProblem, RESHUFFLED_NOTE, knownFilters, linkNotice, missingNote } from '../../lib/practice/link-check';
   import { type Entry, type Step, land, readEntry, startSet, syncSetup, toResults, toReview, toSetup } from '../../lib/practice/nav';
   import { type SavedSet, answeredIn, readSavedSets, resumable as findResumable, withSaved } from '../../lib/practice/saved';
   import { amendLastResult, recordResult, weakHasNoHistory, weakTopics } from '../../lib/practice/score';
+  import { QuestionText } from '../../lib/practice/question-text';
   import { newSeed } from '../../lib/practice/random';
   import { questionsForSet } from '../../lib/practice/select';
   import type { Filters, History, PracticeExam, PracticeQuestion, QuestionMeta } from '../../lib/practice/types';
-  import { type SetSpec, filtersToQuery, hasBadSeed, parseFilters, parseSet, setToQuery, setupQuery } from '../../lib/practice/url';
+  import { type SetSpec, hasBadSeed, parseFilters, parseSet, searchText, setToQuery, setupAddress, setupQuery } from '../../lib/practice/url';
   import { readJson, storageKey, writeJson } from '../../lib/storage';
   import { plural } from '../../lib/text';
   import { Attempt } from './attempt.svelte';
@@ -36,9 +37,8 @@
 
   /** Every question, without its text: enough for the setup screen and for picking a set. */
   const all: QuestionMeta[] = course.questions;
-  /** Question text, loaded one chapter at a time (questions/<chapter>.json) when a set needs it. */
-  const texts = new Map<string, PracticeQuestion>();
-  const chapterLoads = new Map<number, Promise<void>>();
+  /** Question text, loaded one chapter at a time when a set (or a search result) needs it. */
+  const text = new QuestionText(course.questionsBase);
   let loadError = $state('');
   /** The address has been read and the right screen is up (until then the setup screen is the built one). */
   let ready = $state(false);
@@ -46,6 +46,8 @@
   let opening = $state(false);
   let phase = $state<'setup' | 'session' | 'results'>('setup');
   let filters = $state<Filters>(emptyFilters());
+  /** What's typed in "Find a question". */
+  let search = $state('');
   let history = $state<History>({});
   let resumable = $state<SavedSet | null>(null);
   const attempt = new Attempt();
@@ -58,6 +60,10 @@
 
   const setFilters = $derived(parseFilters(set.query));
   const setIsExam = $derived(!!parseSet(set.query)?.exam);
+  /** The search the current set's questions were found with, or "". */
+  const setSearch = $derived(parseSet(set.query)?.q ?? '');
+  /** What the current set is from, for naming the sets started from its results. */
+  const setScope = $derived(setSearch ? searchScope(setSearch) : describeScope(setFilters, tests, everything, chapterWord));
 
   /** The blueprint of the practice exam a set's address names, or null for any other set. */
   function examFor(query: string): PracticeExam | null {
@@ -69,39 +75,17 @@
   /** `f` checked against what this class has. */
   const checked = (f: Filters) => knownFilters(f, { chapters: course.chapters.map((c) => c.number), tests, units: course.units, questions: all });
 
-  function loadChapter(n: number): Promise<void> {
-    let load = chapterLoads.get(n);
-    if (!load) {
-      // Already on its way if the page opened with a "Start" link (see practice/index.astro).
-      const early = (window as { __practiceText?: Record<number, Promise<PracticeQuestion[]>> }).__practiceText?.[n];
-      load = (
-        early ??
-        fetch(`${course.questionsBase}${n}.json`).then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json() as Promise<PracticeQuestion[]>;
-        })
-      )
-        .then((qs) => {
-          for (const q of qs) texts.set(q.id, q);
-        });
-      // A failed load can be tried again.
-      load.catch(() => chapterLoads.delete(n));
-      chapterLoads.set(n, load);
-    }
-    return load;
-  }
-
   /**
    * The questions with their text, loading their chapters if needed. "Loading questions…" shows
    * only if that takes long enough to notice.
    */
   async function withText(questions: QuestionMeta[]): Promise<PracticeQuestion[] | null> {
-    const missing = [...new Set(questions.filter((q) => !texts.has(q.id)).map((q) => q.chapter))];
+    const missing = [...new Set(questions.filter((q) => !text.get(q.id)).map((q) => q.chapter))];
     loadError = '';
     if (missing.length) {
       const slow = setTimeout(() => (opening = true), 150);
       try {
-        await Promise.all(missing.map(loadChapter));
+        await Promise.all(missing.map((n) => text.load(n)));
       } catch (err) {
         loadError = `Could not load the questions (${(err as Error).message}). Check your connection and try again.`;
         return null;
@@ -110,7 +94,7 @@
         opening = false;
       }
     }
-    return questions.flatMap((q) => texts.get(q.id) ?? []);
+    return questions.flatMap((q) => text.get(q.id) ?? []);
   }
 
   const entry = (): Entry => readEntry(window.history.state);
@@ -127,7 +111,7 @@
 
   // Keep the URL in sync with the setup filters, so reloading or copying the address keeps them.
   $effect(() => {
-    if (ready && phase === 'setup') navigate(syncSetup(location.search, filtersToQuery(filters)));
+    if (ready && phase === 'setup') navigate(syncSetup(location.search, setupAddress(filters, search)));
   });
 
   // During a set the page title ("Practice") is hidden, so the question starts higher on phones.
@@ -144,6 +128,7 @@
 
   onMount(() => {
     filters = parseFilters(location.search);
+    search = searchText(location.search);
     history = readJson<History>(historyKey, {});
     const onPop = () => void arrive();
     window.addEventListener('popstate', onPop);
@@ -154,7 +139,7 @@
     // student points at or taps a button (Start, a quick start), not on every visit.
     const prefetch = (e: Event) => {
       if (!(e.target as HTMLElement).closest?.('button, a')) return;
-      course.prefetchChapters.forEach((n) => void loadChapter(n).catch(() => {}));
+      course.prefetchChapters.forEach((n) => void text.load(n).catch(() => {}));
       for (const ev of ['pointerover', 'focusin', 'touchstart']) document.removeEventListener(ev, prefetch);
     };
     for (const ev of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(ev, prefetch, { passive: true });
@@ -186,7 +171,10 @@
       reviewing = !!landed.entry.reviewing;
       phase = landed.entry.phase;
     } else {
-      showSetup(!spec || !fits ? null : spec.ids ? { kind: 'gone', filtered: activeFilterCount(spec.filters) > 0 } : { kind: 'empty' });
+      showSetup(!spec || !fits ? null : spec.ids ? { kind: 'gone', filtered: activeFilterCount(spec.filters) > 0, one: spec.ids.length === 1 } : { kind: 'empty' });
+      // A link to one question that's gone (from a "Report a problem" issue, say): look for its id,
+      // which finds it if it was renamed.
+      if (fits && spec?.ids?.length === 1 && !search) search = spec.ids[0]!;
     }
   }
 
@@ -236,9 +224,11 @@
         label ??
         (spec.exam && spec.filters.test
           ? examLabel(spec.filters.test, tests)
-          : spec.ids
-            ? `${describeScope(spec.filters, tests, everything, chapterWord)} · ${plural(questions.length, 'chosen question')}`
-            : describeSet(spec.filters, tests, questions.length, pool.length, everything, chapterWord)),
+          : spec.q
+            ? `${searchScope(spec.q)} · ${plural(questions.length, 'question')}`
+            : spec.ids
+              ? `${describeScope(spec.filters, tests, everything, chapterWord)} · ${plural(questions.length, 'chosen question')}`
+              : describeSet(spec.filters, tests, questions.length, pool.length, everything, chapterWord)),
       note: setNote(spec, questions.length, pool),
     };
     resumable = null;
@@ -255,15 +245,23 @@
     return spec.filters.mode === 'weak' && weakHasNoHistory(pool, history) ? WEAK_NO_HISTORY_NOTE : '';
   }
 
-  /** Start a new set from filters `f`: exact questions for a retry, or a practice exam of the filters' test. */
-  async function begin(f: Filters, { ids = null, label, exam = false }: { ids?: string[] | null; label?: string; exam?: boolean } = {}) {
-    const spec = { filters: f, exam, seed: newSeed(), ids };
+  /**
+   * Start a new set from filters `f`: exact questions for a retry or a search (`q`: the search they
+   * were found with), or a practice exam of the filters' test.
+   */
+  async function begin(f: Filters, { ids = null, label, exam = false, q }: { ids?: string[] | null; label?: string; exam?: boolean; q?: string } = {}) {
+    const spec = { filters: f, exam, seed: newSeed(), ids, ...(q ? { q } : {}) };
     const questions = await withText(questionsForSet(all, spec, tests, history));
     if (!questions?.length) return;
-    if (phase === 'setup') filters = f;
+    // A search leaves the filters as they are; a set from the filters ends the search, so coming
+    // back shows the filters, not the old matches.
+    if (phase === 'setup' && !q) {
+      filters = f;
+      search = '';
+    }
     notice = '';
     loadSet(spec, questions, label);
-    navigate(startSet(phase, entry(), filtersToQuery(f), set));
+    navigate(startSet(phase, entry(), setupAddress(filters, search), set));
     phase = 'session';
   }
 
@@ -289,6 +287,7 @@
   function showSetup(problem: LinkProblem | null = null) {
     const { filters: known, unknown } = checked(parseFilters(location.search));
     filters = known;
+    search = searchText(location.search);
     notice = unknown ? linkNotice({ kind: 'unknown', ...unknown }) : problem ? linkNotice(problem) : '';
     reviewing = false;
     phase = 'setup';
@@ -363,7 +362,16 @@
       </div>
     </section>
   {/if}
-  <Setup {all} bind:filters weakest={weakSpots.length > 0} onstart={(f, exam) => begin(f, { exam })} />
+  <Setup
+    {all}
+    {text}
+    bind:filters
+    bind:search
+    back={ready}
+    weakest={weakSpots.length > 0}
+    onstart={(f, exam) => begin(f, { exam })}
+    onfound={(ids) => begin(emptyFilters(), { ids, q: search })}
+  />
   {#if Object.keys(history).length > 0}
     <PracticeHistory
       count={Object.keys(history).length}
@@ -379,6 +387,7 @@
     label={set.label}
     note={attempt.submitted ? '' : set.note}
     {reviewing}
+    search={setSearch}
     onfilters={() => backToSetup()}
     onresults={() => showResults()}
     onscore={score}
@@ -389,14 +398,16 @@
     {attempt}
     label={set.label}
     filters={setFilters}
+    search={setSearch}
     frqMatches={setFrqTopics.size ? matchFrqs(course.frqs, setFrqTopics) : []}
     onretry={(words) =>
       begin(setFilters, {
         ids: attempt.missed.map((q) => q.id),
-        label: `${describeScope(setFilters, tests, everything, chapterWord)} · ${words}`,
+        label: `${setScope} · ${words}`,
+        q: setSearch,
       })}
     onreview={review}
-    onagain={() => begin(setFilters, { exam: setIsExam })}
+    onagain={() => (setSearch ? begin(setFilters, { ids: attempt.questions.map((q) => q.id), q: setSearch }) : begin(setFilters, { exam: setIsExam }))}
     onfilters={() => backToSetup()}
   />
 {/if}

@@ -20,16 +20,18 @@
     label: string;
     /** The filters that made the set. */
     filters: Filters;
+    /** The search that found the set's questions ("Find a question"), or "". */
+    search: string;
     frqMatches: ReturnType<typeof matchFrqs>;
     onretry: (words: string) => void;
     /** Open question `i` from the results (to answer or review it). */
     onreview: (i: number) => void;
-    /** The same filters again: a new set, or the same one from the start when it's in order. */
+    /** The same filters again: a new set, or the same one from the start when it's in order (or found by a search). */
     onagain: () => void;
     onfilters: () => void;
   }
 
-  let { attempt, label, filters, frqMatches, onretry, onreview, onagain, onfilters }: Props = $props();
+  let { attempt, label, filters, search, frqMatches, onretry, onreview, onagain, onfilters }: Props = $props();
   const { lessons, hrefs, areaLabel, units, terms } = getCourse();
 
   let heading = $state<HTMLElement | null>(null);
@@ -109,12 +111,12 @@
       {/if}
       {#if exam}
         <button class="button" class:secondary={missed.length > 0} type="button" onclick={() => onagain()}>{attempt.exam?.noun === 'quiz' ? 'Take a new quiz' : 'New practice exam'}</button>
-      {:else if attempt.answered > 0 || filters.mode !== 'all'}
-        <!-- In order with nothing answered, starting again would be the same set from the same place. -->
-        <button class="button" class:secondary={missed.length > 0 || unanswered.length > 0} type="button" onclick={() => onagain()}>{againLabel(filters)}</button>
+      {:else if attempt.answered > 0 || (filters.mode !== 'all' && !search)}
+        <!-- In order (or found by a search) with nothing answered, starting again would be the same set from the same place. -->
+        <button class="button" class:secondary={missed.length > 0 || unanswered.length > 0} type="button" onclick={() => onagain()}>{search ? againLabel({ mode: 'all' }) : againLabel(filters)}</button>
       {/if}
       {#if !exam}
-        <button class="button secondary" type="button" onclick={() => onfilters()}>Change filters</button>
+        <button class="button secondary" type="button" onclick={() => onfilters()}>{search ? 'Back to search' : 'Change filters'}</button>
       {/if}
     </div>
   </div>

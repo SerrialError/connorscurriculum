@@ -1,7 +1,7 @@
 // Words shown on the practice screens: filter names, a set's one-line name, and button labels.
 import type { DotStatus, ScoreArea } from './score';
 import type { ApScope, Filters, Mode, PracticeTest, QuestionType } from './types';
-import { CHAPTER, type ChapterWord, byId, chapterRange } from '../text';
+import { CHAPTER, type ChapterWord, byId, chapterRange, truncate } from '../text';
 
 export const DIFFICULTY_LABELS: Record<number, string> = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 export const MODE_LABELS: Record<Mode, string> = { all: 'In order', random: 'Shuffled', weak: 'Weakest first' };
@@ -70,6 +70,16 @@ export function describeScope(f: Filters, tests: PracticeTest[], everything = AL
   if (f.ap) parts.push(f.ap === 'ap' ? 'AP exam only' : 'Class only');
   return parts.length ? parts.join(' · ') : everything;
 }
+
+/** "Find a question" while its search loads, and when it can't. */
+export const SEARCH_LOADING = 'Loading questions…';
+export const SEARCH_FAILED = 'Could not load the questions to search. Check your connection and try again.';
+
+/** The typed words as the search's labels quote them, shortened if long. */
+export const quoteSearch = (q: string): string => `“${truncate(q.trim(), 40)}”`;
+
+/** What a set of questions found with "Find a question" is from: 'Search “atwood”'. */
+export const searchScope = (q: string): string => `Search ${quoteSearch(q)}`;
 
 /**
  * How a set picks `size` of its `matching` questions: "10 random", "all 8 in order",

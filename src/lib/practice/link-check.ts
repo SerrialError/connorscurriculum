@@ -50,7 +50,7 @@ export type LinkProblem =
   /** Filter values the class doesn't have, left out. */
   | ({ kind: 'unknown' } & UnknownValues)
   /** A set of exact questions (?ids=), none of which exist any more; `filtered`: it came from narrowing filters. */
-  | { kind: 'gone'; filtered: boolean }
+  | { kind: 'gone'; filtered: boolean; one: boolean }
   /** The link's filters match no questions. */
   | { kind: 'empty' };
 
@@ -64,7 +64,10 @@ export function linkNotice(p: LinkProblem): string {
     const one = p.values.length + Number(p.test) === 1;
     return `That link asked for ${asked.join(', and ')}, so ${one ? 'it was' : 'they were'} left out.`;
   }
-  if (p.kind === 'gone') return `That set's questions aren't on the site any more.${p.filtered ? ' Here are the filters it was made from.' : ''}`;
+  if (p.kind === 'gone') {
+    const gone = p.one ? "That question isn't on the site any more." : "That set's questions aren't on the site any more.";
+    return `${gone}${p.filtered ? ' Here are the filters it was made from.' : ''}`;
+  }
   return 'No questions match that link. Remove a filter below to start a set.';
 }
 

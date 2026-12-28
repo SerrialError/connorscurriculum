@@ -349,6 +349,48 @@
     $\vec v = (3t^2 - 12t + 12)\,\hat\imath + 4\,\hat\jmath = 3(t - 2)^2\,\hat\imath + 4\,\hat\jmath$. Speed 5 m/s means $v_x^2 + 16 = 25$, so $|v_x| = 3$. Since $v_x = 3(t - 2)^2$ is never negative, $v_x = 3$: $(t - 2)^2 = 1$, so $t = 1$ s or $t = 3$ s.
     (A) keeps only the first root. (B) sets $v_x = 5 - 4 = 1$, subtracting magnitudes instead of using the Pythagorean theorem. (D) is when $v_x = 0$, where the speed is its smallest value, 4 m/s.
 
+- id: apphysc-mech-01-path-length-from-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1", "1.2", "1.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle's position is $\vec r(t) = (t^3 - 3t)\,\hat\imath + (3t^2)\,\hat\jmath$, in meters with $t$ in seconds. What **distance** does it travel along its path from $t = 0$ to $t = 2$ s?
+  choices:
+    - { id: a, text: "12 m" }
+    - { id: b, text: "14 m" }
+    - { id: c, text: "30 m" }
+    - { id: d, text: "18 m" }
+  answer: b
+  explanation: |
+    Distance is the integral of speed. $\vec v = (3t^2 - 3)\,\hat\imath + (6t)\,\hat\jmath$, so $|\vec v|^2 = 9t^4 - 18t^2 + 9 + 36t^2 = 9t^4 + 18t^2 + 9 = (3t^2 + 3)^2$, and the speed is $3t^2 + 3$. Then the distance is $\int_0^2 (3t^2 + 3)\,dt = 8 + 6 = 14$ m.
+    (A) is the magnitude of the displacement, $|\vec r(2) - \vec r(0)| = |2\,\hat\imath + 12\,\hat\jmath| = 12.2$ m; the path curves, so it's longer than the straight line. (C) multiplies the speed at 2 s, 15 m/s, by 2 s. (D) averages the speeds at 0 and 2 s, 3 and 15 m/s, which works only if the speed changes at a constant rate.
+
+- id: apphysc-mech-01-distance-from-origin-rate
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.1"]
+  cedTopics: ["1.1", "1.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle's position is $\vec r(t) = \left(\tfrac13t^3\right)\hat\imath + (4t)\,\hat\jmath$, in meters with $t$ in seconds. At $t = 3$ s, how fast is its distance from the origin, $|\vec r|$, increasing?
+  choices:
+    - { id: a, text: "8.6 m/s" }
+    - { id: b, text: "9.8 m/s" }
+    - { id: c, text: "5.0 m/s" }
+    - { id: d, text: "13 m/s" }
+  answer: a
+  explanation: |
+    $|\vec r| = \sqrt{x^2 + y^2}$, so by the chain rule $\dfrac{d|\vec r|}{dt} = \dfrac{x\,v_x + y\,v_y}{|\vec r|} = \dfrac{\vec r\cdot\vec v}{|\vec r|}$. At 3 s, $\vec r = 9\,\hat\imath + 12\,\hat\jmath$ m ($|\vec r| = 15$ m) and $\vec v = (t^2)\,\hat\imath + 4\,\hat\jmath = 9\,\hat\imath + 4\,\hat\jmath$ m/s. So $\dfrac{d|\vec r|}{dt} = \dfrac{81 + 48}{15} = 8.6$ m/s: only the part of the velocity along $\vec r$ changes the distance.
+    (B) is the speed, $|\vec v| = \sqrt{97}$, which counts the sideways part of the velocity too. (C) is the average rate, $|\vec r|/t = 15/3$. (D) adds the velocity components, $9 + 4$.
+
 # ---------------------------------------------------------------------------
 # 1.2 Displacement, velocity, and acceleration
 # ---------------------------------------------------------------------------
@@ -764,6 +806,28 @@
     The question asks about distance, so write $a = v\,\dfrac{dv}{dx}$ (chain rule). Then $v\,\dfrac{dv}{dx} = -2v$, so $\dfrac{dv}{dx} = -2$ s⁻¹: the speed drops linearly with distance, $v = 10 - 2x$. It reaches 4 m/s at $x = 3.0$ m.
     (Solving in time instead gives $v = 10e^{-2t}$, which reaches 4 m/s at $t = \tfrac12\ln 2.5 = 0.46$ s, and $x = \int_0^{0.46} 10e^{-2t}\,dt = 5(1 - 0.4) = 3.0$ m, the same answer.)
     (A) is the total distance before the puck stops ($v = 0$ at $x = 5$ m). (B) is the time in seconds, not a distance. (C) multiplies that time by the starting speed, as if the speed stayed 10 m/s.
+
+- id: apphysc-mech-01-position-dependent-max-speed
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.2"]
+  cedTopics: ["1.2"]
+  difficulty: 3
+  calculation: true
+  group: chain-rule-accel
+  authors: ["Claude"]
+  prompt: |
+    A cart starts from rest at $x = 0$. Its acceleration depends on its position, $a = 6 - 0.5x$, with $a$ in m/s² and $x$ in meters. What is its greatest speed, and where does it have it?
+  choices:
+    - { id: a, text: "6.0 m/s, at x = 12 m" }
+    - { id: b, text: "12 m/s, at x = 12 m" }
+    - { id: c, text: "8.5 m/s, at x = 12 m" }
+    - { id: d, text: "17 m/s, at x = 24 m" }
+  answer: c
+  explanation: |
+    The speed grows while $a > 0$, so it is greatest where $a = 0$, at $x = 12$ m. The acceleration depends on $x$, so use $a = v\,\dfrac{dv}{dx}$: $\int_0^v v\,dv = \int_0^{12}(6 - 0.5x)\,dx$ gives $\tfrac12v^2 = 72 - 36 = 36$ m²/s², so $v = \sqrt{72} = 8.5$ m/s.
+    (A) drops the $\tfrac12$ from $\int v\,dv$, setting $v^2 = 36$. (B) treats the starting acceleration, 6 m/s², as constant over the 12 m: $v^2 = 2(6)(12)$. (D) does the same over 24 m, where the cart actually comes to rest ($6x - 0.25x^2 = 0$).
 
 # ---------------------------------------------------------------------------
 # 1.3 Representing motion
@@ -1237,6 +1301,27 @@
   explanation: |
     $a = \dfrac{dv}{dt} = \dfrac{dv}{dx}\dfrac{dx}{dt} = v\dfrac{dv}{dx}$. With $a$ constant, $\int_{v_0}^{v} v\,dv = a\int_{x_0}^{x} dx$ gives $\tfrac12(v^2 - v_0^2) = a(x - x_0)$, which is the equation. It has no $t$ in it because time was never introduced.
     (B) gives $x = x_0 + v_0t + \tfrac12 at^2$, the position equation. (C) differentiates with respect to the wrong variable: $x$ depends on $t$, and $dx/dx = 1$ says nothing new. (D) doesn't work: squaring gives $v^2 = v_0^2 + 2v_0at + a^2t^2$, and those $t$ terms only become $2a(x - x_0)$ by substituting the position equation, which is algebra, not an integral.
+
+- id: apphysc-mech-01-sqrt-velocity-position
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.3"]
+  cedTopics: ["1.2", "1.3"]
+  difficulty: 2
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A cart starts from rest at $x = 0$, and its velocity is $v = 4\sqrt t$, with $v$ in m/s and $t$ in seconds. What are its position and its velocity at $t = 9$ s?
+  choices:
+    - { id: a, text: "54 m and 12 m/s" }
+    - { id: b, text: "108 m and 12 m/s" }
+    - { id: c, text: "72 m and 0.67 m/s" }
+    - { id: d, text: "72 m and 12 m/s" }
+  answer: d
+  explanation: |
+    $v(9) = 4\sqrt9 = 12$ m/s. The position is $x = \int_0^9 4t^{1/2}\,dt = \tfrac83\Big[t^{3/2}\Big]_0^9 = \tfrac83(27) = 72$ m. Its velocity graph is a curve that rises steeply and then flattens (concave down), so it lies above the straight line from (0, 0) to (9 s, 12 m/s).
+    (A) treats the area under the velocity graph as a triangle, $\tfrac12(9)(12)$, which assumes a constant acceleration. (B) uses the final velocity for the whole 9 s. (C) gives the acceleration at 9 s, $dv/dt = 2/\sqrt t = 0.67$ m/s², in place of the velocity.
 
 # ---------------------------------------------------------------------------
 # 1.4 Reference frames and relative motion
@@ -1912,6 +1997,27 @@
   explanation: |
     The package falls for $\sqrt{2(500)/10} = 10$ s, keeping the 80 m/s it had at release. The plane's velocity is $80 + 0.3t^2$, so its position is $80t + 0.1t^3$. At 10 s it is $0.1(10)^3 = 100$ m ahead.
     (B) would be right if the plane kept a constant velocity. (C) uses the plane's average acceleration, 3 m/s², as a constant; (D) uses its final acceleration, 6 m/s².
+
+- id: apphysc-mech-01-perpendicular-acceleration
+  type: mcq
+  subject: apphysc-mech
+  chapter: 1
+  sections: ["1.5"]
+  cedTopics: ["1.5"]
+  difficulty: 3
+  calculation: true
+  authors: ["Claude"]
+  prompt: |
+    A particle moves with $x(t) = 2t$ and $y(t) = \tfrac13t^3$ (meters, seconds). At $t = 2$ s, what is the component of its acceleration perpendicular to its velocity, the part that bends its path?
+  choices:
+    - { id: a, text: "1.8 m/s²" }
+    - { id: b, text: "4.0 m/s²" }
+    - { id: c, text: "3.6 m/s²" }
+    - { id: d, text: "0.42 m/s²" }
+  answer: a
+  explanation: |
+    $\vec v = 2\,\hat\imath + (t^2)\,\hat\jmath = 2\,\hat\imath + 4\,\hat\jmath$ m/s and $\vec a = d\vec v/dt = (2t)\,\hat\jmath = 4\,\hat\jmath$ m/s² at 2 s. The part of $\vec a$ along $\vec v$ is $\dfrac{\vec a\cdot\vec v}{|\vec v|} = \dfrac{16}{\sqrt{20}} = 3.6$ m/s² (that part changes the speed). The rest is perpendicular: $\sqrt{|\vec a|^2 - 3.6^2} = \sqrt{16 - 12.8} = 1.8$ m/s².
+    (B) is the whole acceleration. (C) is the part along the velocity, which speeds the particle up rather than bending its path. (D) subtracts magnitudes, $4.0 - 3.6$, instead of using the Pythagorean theorem.
 
 # ---------------------------------------------------------------------------
 # Free response

@@ -1635,7 +1635,7 @@
   chapter: 3
   sections: ["3.3"]
   cedTopics: ["3.3"]
-  difficulty: 2
+  difficulty: 1
   authors: ["Claude"]
   prompt: |
     Three small spheres lie on a line, far from anything else: mass $m$ at $x = 0$, mass $2m$ at $x = d$, and mass $3m$ at $x = 2d$. What is the gravitational potential energy of the three-sphere system?
@@ -2201,25 +2201,26 @@
     $a = F/m = -\dfrac{1}{m}\dfrac{dU}{dx} = -\dfrac{1}{m}(3x^2 - 6x)$, which is zero at $x = 0$ and $x = 2$ m. Its speed is greatest at $x = 2$ m (the valley) and, if it gets there, smallest at $x = 0$ (the top of the hill), but in both places the acceleration is momentarily zero.
     (A) uses where $U$ is zero. (B) uses the inflection point, where the force is largest in that region. (C) forgets that the peak is also an equilibrium.
 
-- id: apphysc-mech-03-pe-rod-point-mass
+- id: apphysc-mech-03-pe-nonuniform-rope
   type: mcq
   subject: apphysc-mech
   chapter: 3
   sections: ["3.3"]
-  cedTopics: ["3.3", "2.6"]
+  cedTopics: ["3.3", "2.1"]
   difficulty: 3
+  calculation: true
   authors: ["Claude"]
   prompt: |
-    A thin uniform rod of mass $M$ and length $L$ lies along the $x$-axis from $x = L$ to $x = 2L$. A particle of mass $m$ sits at the origin. Taking $U = 0$ when the two are infinitely far apart, what is the gravitational potential energy of the rod–particle system?
+    A 2.0 m rope hangs straight down from the edge of a flat roof. It is thicker toward the bottom: its mass per length is $\lambda(y) = 1.0 + 0.50y$ (kg/m), where $y$ is the distance below the roof edge in meters. Use $g = 10$ m/s². By how much does the gravitational potential energy of the rope–Earth system increase when the whole rope is pulled up onto the roof?
   choices:
-    - { id: a, text: "−(GMm/L) ln 2" }
-    - { id: b, text: "−2GMm/(3L)" }
-    - { id: c, text: "−GMm/(2L)" }
-    - { id: d, text: "−GMm/L" }
+    - { id: a, text: "33 J" }
+    - { id: b, text: "30 J" }
+    - { id: c, text: "60 J" }
+    - { id: d, text: "20 J" }
   answer: a
   explanation: |
-    Split the rod into pieces. A piece of length $dx$ at position $x$ has mass $\lambda\,dx$ with $\lambda = M/L$, and it adds $dU = -\dfrac{Gm\lambda\,dx}{x}$. Then $U = -\dfrac{GMm}{L}\displaystyle\int_L^{2L}\frac{dx}{x} = -\dfrac{GMm}{L}\ln 2 \approx -0.69\,\dfrac{GMm}{L}$.
-    (B) treats the rod as a point mass at its center, $1.5L$ away; the near half pulls harder than the far half, so the true value is a little larger in size. (C) puts all of the rod at its far end, $2L$. (D) puts all of it at its near end, $L$.
+    A piece of length $dy$ at depth $y$ has mass $\lambda(y)\,dy$ and rises a height $y$, so its potential energy goes up by $g\,y\,\lambda(y)\,dy$. Then $\Delta U = g\displaystyle\int_0^{2.0} y(1.0 + 0.50y)\,dy = 10\left[\tfrac{1}{2}y^2 + \tfrac{1}{6}y^3\right]_0^{2.0} = 10(2.0 + 1.33) = 33$ J. (The rope's mass is $\int_0^2\lambda\,dy = 3.0$ kg, and its center of mass is 1.11 m down, below the middle, because the heavier end is at the bottom.)
+    (B) uses the 3.0 kg mass with the center of mass at the middle, 1.0 m down, as if the rope were uniform. (C) lifts the whole 3.0 kg the full 2.0 m. (D) treats the rope as uniform at the top's 1.0 kg/m, $\frac{1}{2}(1.0)(10)(2.0)^2$.
 
 - id: apphysc-mech-03-pe-rational-escape
   type: mcq
@@ -2353,7 +2354,7 @@
   answer: a
   explanation: |
     Let $y$ be the stretch. Rising from $y = 0.15$ m to $y$, the spring releases $\frac{1}{2}k(0.15^2 - y^2)$ and gravity takes back $mg(0.15 - y)$, so $K(y) = 40(0.0225 - y^2) - 4.0(0.15 - y)$. Then $dK/dy = -80y + 4.0 = 0$ at $y = mg/k = 0.050$ m, the equilibrium stretch. There $K = 40(0.0200) - 4.0(0.10) = 0.80 - 0.40 = 0.40$ J, so $v = \sqrt{2(0.40)/0.40} = 1.4$ m/s.
-    (B) leaves out gravity, counting all 0.80 J of spring energy. (C) assumes the block is fastest at the spring's natural length, $y = 0$, where $K = 0.90 - 0.60 = 0.30$ J; it's already slowing there. (D) solves $v^2 = K/m$.
+    (B) counts the 0.80 J the spring releases between 0.15 m and 0.050 m but forgets the 0.40 J that becomes gravitational potential energy. (C) assumes the block is fastest at the spring's natural length, $y = 0$, where $K = 0.90 - 0.60 = 0.30$ J; it's already slowing there. (D) solves $v^2 = K/m$.
 
 - id: apphysc-mech-03-cons-energy-from-position-function
   type: mcq
@@ -2405,7 +2406,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "3.2", "2.7"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   group: incline-growing-mu
@@ -2449,7 +2450,7 @@
   chapter: 3
   sections: ["3.4"]
   cedTopics: ["3.4", "3.3", "2.7"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2474,7 +2475,7 @@
   group: inverse-cube-force
   authors: ["Claude"]
   prompt: |
-    In a hypothetical universe, a planet of radius $R$ attracts an object of mass $m$ with a force of magnitude $Cm/r^3$, where $C$ is a constant and $r$ is the distance from the planet's center. What is the escape speed from the planet's surface?
+    In a hypothetical universe, a planet of radius $R$ attracts an object of mass $m$ with a force of magnitude $Cm/r^3$, where $C$ is a positive constant and $r$ is the distance from the planet's center. What is the escape speed from the planet's surface?
   choices:
     - { id: a, text: "√(2C)/R" }
     - { id: b, text: "√C/R" }
@@ -3181,7 +3182,7 @@
   chapter: 3
   sections: ["3.5"]
   cedTopics: ["3.5", "1.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   group: constant-power-car
   authors: ["Claude"]
@@ -3462,18 +3463,19 @@
   cedTopics: ["3.5", "2.5"]
   difficulty: 3
   calculation: true
+  group: force-reverses
   authors: ["Claude"]
   prompt: |
     A 2.0 kg object starts from rest at $t = 0$. The net force on it is $F(t) = 8 - 2t$ (newtons, $t$ in seconds), along its line of motion. At what time between $t = 0$ and $t = 6.0$ s is the power delivered by the net force greatest?
   choices:
-    - { id: a, text: "t = 4.0 s, when the speed is greatest" }
-    - { id: b, text: "t = 1.7 s, when dP/dt = 0" }
-    - { id: c, text: "t = 0, when the force is greatest" }
-    - { id: d, text: "t = 6.0 s, at the end of the interval" }
+    - { id: a, text: "t = 4.0 s" }
+    - { id: b, text: "t = 1.7 s" }
+    - { id: c, text: "t = 0" }
+    - { id: d, text: "t = 6.0 s" }
   answer: b
   explanation: |
     $v(t) = \dfrac{1}{m}\displaystyle\int_0^t (8 - 2t')\,dt' = 4t - \frac{t^2}{2}$, so $P = Fv = (8 - 2t)\left(4t - \frac{t^2}{2}\right) = t^3 - 12t^2 + 32t$. Setting $dP/dt = 3t^2 - 24t + 32 = 0$ gives $t = \dfrac{24 \pm \sqrt{192}}{6}$: 1.7 s or 6.3 s. The second is outside the interval, and $d^2P/dt^2 = 6t - 24 < 0$ at 1.7 s, so the power peaks there, at about 25 W.
-    (A) is when the power is zero, since the force is zero then; the speed peaks when the force stops adding energy. (C) has the largest force but zero speed, so zero power. (D): from 4 s to 6 s the force is negative, so the power is negative, taking energy away.
+    (A) is when the speed is greatest, but the force is zero then, so the power is zero; the speed peaks when the force stops adding energy. (C) is when the force is greatest, but the speed is zero, so the power is zero. (D) is the end of the interval: from 4 s to 6 s the force is negative, so the power is negative, taking energy away.
 
 - id: apphysc-mech-03-power-from-v-of-x
   type: mcq
@@ -3510,6 +3512,7 @@
   cedTopics: ["2.8", "3.2", "3.3", "3.4", "3.5"]
   difficulty: 3
   calculation: true
+  group: nonlinear-spring
   authors: ["Claude"]
   prompt: |
     A block of mass $m$ rests on a horizontal, frictionless surface, attached to a spring that does not obey Hooke's law. When the spring is stretched by $x$ from its natural length, it exerts a force $F(x) = -Ax - Bx^3$ on the block, where $A$ and $B$ are positive constants. The block is pulled to $x = D$ and released from rest.
@@ -3673,6 +3676,7 @@
   sections: ["3.2", "3.3", "3.4"]
   cedTopics: ["2.6", "3.2", "3.3", "3.4"]
   difficulty: 3
+  group: gravity-work-radius
   authors: ["Claude"]
   prompt: |
     A probe is launched straight up from the surface of an airless planet of mass $M$ and radius $R$, with speed $v_0$. The launch speed is well below the escape speed, so the probe rises to a maximum height $h_1$ above the surface and falls back. A second, identical probe is launched the same way with speed $2v_0$, still below the escape speed, and rises to a maximum height $h_2$.

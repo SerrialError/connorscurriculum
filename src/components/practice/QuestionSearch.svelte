@@ -54,9 +54,17 @@
     if (query.trim()) load();
   });
 
+  // Until SearchResults' code arrives (or if it can't), the status is said here.
   const shownStatus = $derived(
     failed && query.trim() ? SEARCH_FAILED : !Results && query.trim() ? SEARCH_LOADING : status,
   );
+  /** The status for screen readers, once typing pauses, so they don't read a count per keystroke. */
+  let announced = $state('');
+  $effect(() => {
+    const now = shownStatus;
+    const wait = setTimeout(() => (announced = now), 600);
+    return () => clearTimeout(wait);
+  });
 
   /** ↓ and ↑ move between the box, a link to another class, "Practice all", the matches' links, and "Show more"; Escape clears the box. */
   function onKey(e: KeyboardEvent) {
@@ -91,7 +99,8 @@
     spellcheck="false"
     enterkeyhint="search"
   />
-  <p id="find-status" class="small muted find-status" class:empty={!shownStatus} aria-live="polite">{shownStatus}</p>
+  <p id="find-status" class="small muted find-status" class:empty={!shownStatus}>{shownStatus}</p>
+  <p class="visually-hidden" aria-live="polite">{announced}</p>
   {#if Results}
     <Results {all} {text} {query} bind:status {onfound} />
   {/if}

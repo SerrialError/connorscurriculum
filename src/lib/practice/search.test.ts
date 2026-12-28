@@ -55,10 +55,10 @@ describe('parseQuery', () => {
     expect(parseQuery('  Atwood  Machine ')).toMatchObject({ words: ['atwood', 'machine'], phrase: 'atwood machine', id: null });
   });
 
-  it('leaves out filler words, unless that leaves nothing', () => {
+  it('leaves out filler words, so filler alone searches nothing', () => {
     expect(parseQuery('the Atwood machine one')).toMatchObject({ words: ['atwood', 'machine'], phrase: 'atwood machine' });
     expect(parseQuery('the speed of light').phrase).toBe('speed of light');
-    expect(parseQuery('the one').words).toEqual(['the', 'one']);
+    expect(parseQuery('the one')).toMatchObject({ words: [], phrase: 'the one' });
   });
 
   it('drops TeX layout commands and reads Greek commands by name', () => {
@@ -144,7 +144,8 @@ describe('searchQuestions', () => {
     ]);
     // "block" is in three prompts and "hang" in one, so "hang" alone is enough, "block" alone isn't.
     expect(ids('hanging blocks')).toEqual(['phys-02-001']);
-    expect(ids('hang ramp')).toEqual(['phys-02-001', 'phys-02-002']);
+    // Two words weighing the same: one alone is only half (and in so small an index neither is rare).
+    expect(ids('hang ramp')).toEqual([]);
   });
 
   it('adds questions with a rare word', () => {
@@ -159,6 +160,15 @@ describe('searchQuestions', () => {
     ]);
     // "block" is in most questions: a question with only it isn't close.
     expect(searchQuestions(idx, parseQuery('blocks elevator')).map((h) => h.id)).toEqual(['x-2']);
+  });
+
+  it('adds questions with a rare word only where it is a whole word', () => {
+    const idx = [
+      toSearchable({ id: 'x-1', prompt: 'The freezing point of water.' }),
+      toSearchable({ id: 'x-2', prompt: 'A free electron.' }),
+      ...Array.from({ length: 200 }, (_, i) => toSearchable({ id: `y-${i}`, prompt: `Question ${i} about a body.` })),
+    ];
+    expect(searchQuestions(idx, parseQuery('free-body')).map((h) => h.id)).toEqual(['x-2']);
   });
 
   it('tries a word without a common ending', () => {
@@ -298,6 +308,7 @@ describe('matchRanges', () => {
     expect(marked('Only H₂O₂', 'h2o')).toBe('Only [H₂O]₂');
     expect(marked('An inclined plane', 'incline')).toBe('An [inclined] plane');
     expect(marked('A frictionless track', 'friction')).toBe('A [frictionless] track');
+    expect(marked('Terminal speeds of two balls', 'terminal speed')).toBe('[Terminal speeds] of two balls');
   });
 
   it('marks a one-letter word only as part of the whole phrase', () => {

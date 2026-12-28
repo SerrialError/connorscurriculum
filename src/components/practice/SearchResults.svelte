@@ -191,26 +191,31 @@
     void tick().then(() => root?.querySelectorAll<HTMLElement>('a.hit-link')[first]?.focus());
   }
 
+  /** What the status line under the box says. */
+  function describe(): string {
+    if (!query.trim()) return '';
+    if (!searching) {
+      return parsed.phrase
+        ? `Words like ${quoteSearch(query)} are in nearly every question. Add a word from the one you want.`
+        : `Type at least ${MIN_QUERY} letters or numbers.`;
+    }
+    if (elsewhere) return `That id is from ${elsewhere.name}.`;
+    // QuestionSearch says these too, while this component's own code loads.
+    if (failed) return SEARCH_FAILED;
+    if (!data) return SEARCH_LOADING;
+    const noId = missingId ? `No question's id has “${parsed.id}”.` : '';
+    if (!hits.length) {
+      if (noId) return noId;
+      return parsed.words.length === 1 && parsed.words[0]!.length <= SHORT
+        ? `No question has the word ${quoteSearch(query)}. Keep typing, or try another word.`
+        : `No questions match ${quoteSearch(query)}. Try fewer or different words.`;
+    }
+    const more = hits.length > visible.length ? ` Showing the best ${visible.length}.` : '';
+    return `${noId ? `${noId} ` : ''}${found()}${more}`;
+  }
+
   $effect(() => {
-    status = !searching
-      ? query.trim()
-        ? `Type at least ${MIN_QUERY} letters or numbers.`
-        : ''
-      : elsewhere
-        ? `That id is from ${elsewhere.name}.`
-        : failed
-        ? SEARCH_FAILED
-        : !data
-          ? SEARCH_LOADING
-          : missingId && !hits.length
-            ? `No question's id has “${parsed.id}”.`
-          : hits.length === 0
-            ? parsed.words.length === 1 && parsed.words[0]!.length <= SHORT
-              ? `No question has the word ${quoteSearch(query)}. Keep typing, or try another word.`
-              : `No questions match ${quoteSearch(query)}. Try fewer or different words.`
-            : (missingId ? `No question's id has “${parsed.id}”. ` : '') +
-              found() +
-              (hits.length > visible.length ? ` Showing the best ${visible.length}.` : '');
+    status = describe();
   });
 </script>
 

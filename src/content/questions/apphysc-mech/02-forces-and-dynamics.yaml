@@ -446,7 +446,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 0.50 kg ball is thrown straight up, and air resistance is not negligible. Its height is $y(t) = 1.5 + 12t - 6t^2 + 0.4t^3$ (meters, seconds). At $t = 0.50$ s, while it is still rising, which forces act on it? Use $g = 10$ m/s².
+    A 0.50 kg ball is thrown straight up, and air resistance is not negligible. For the first 0.60 s its height is $y(t) = 1.5 + 12t - 6t^2 + 0.4t^3$ (meters, seconds). At $t = 0.50$ s, while it is still rising, which forces act on it? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "Only gravity, 5.0 N downward" }
     - { id: b, text: "Gravity, 5.0 N down, and air resistance, 0.40 N down" }
@@ -787,14 +787,14 @@
   prompt: |
     A 4000 kg truck moving at 20 m/s collides head-on with a 1000 kg car moving at 15 m/s the other way. Take the truck's direction of motion as $+x$. During the 0.10 s collision, the truck's acceleration is $a_T = -(6.0 \times 10^4)\,t(0.10 - t)$ (m/s², $t$ in seconds). What is the car's velocity at the end of the collision?
   choices:
-    - { id: a, text: "+10 m/s, moving along with the truck" }
+    - { id: a, text: "+10 m/s, the truck's final velocity" }
     - { id: b, text: "−5 m/s" }
     - { id: c, text: "−12.5 m/s" }
     - { id: d, text: "+25 m/s" }
   answer: d
   explanation: |
     The truck's change in velocity is $\int_0^{0.10} a_T\,dt = -(6.0 \times 10^4)\Big[0.05t^2 - \tfrac13t^3\Big]_0^{0.10} = -(6.0 \times 10^4)(1.67 \times 10^{-4}) = -10$ m/s, so it ends at 10 m/s. By Newton's third law the car feels a force equal and opposite to the truck's, $-m_Ta_T$, at every instant, so the car's acceleration is $-(m_T/m_{\text{car}})a_T = -4a_T$, and its velocity changes by $+40$ m/s: from $-15$ to $+25$ m/s. (The car ends faster than the truck, so they separate.)
-    (A) assumes the vehicles end up moving together; that happens partway through, but the force keeps acting until 0.10 s. (B) gives the car a change in velocity as large as the truck's; equal forces give equal changes only for equal masses. (C) scales the truck's change by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$.
+    (A) assumes the car ends with the truck's final velocity, as if they stuck together; the force keeps acting on both until 0.10 s. (B) gives the car a change in velocity as large as the truck's; equal forces give equal changes only for equal masses. (C) scales the truck's change by $m_{\text{car}}/m_{\text{truck}}$ instead of $m_{\text{truck}}/m_{\text{car}}$.
 
 - id: apphysc-mech-02-weight-partner
   type: mcq
@@ -1356,7 +1356,7 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5"]
-  difficulty: 1
+  difficulty: 2
   authors: ["Claude"]
   prompt: |
     A net force $F = ct^2$, where $c$ is a constant, acts on an object of mass $m$ that starts from rest. At time $T$ its speed is $v$. At what time is its speed $4v$?
@@ -2265,7 +2265,7 @@
   chapter: 2
   sections: ["2.7"]
   cedTopics: ["2.5", "2.7"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2278,7 +2278,7 @@
   answer: c
   explanation: |
     The push starts at 50 N, more than $\mu_smg = 40$ N, so the crate slides right away, with kinetic friction $\mu_kmg = 24$ N. Then $a = \dfrac{26 - 0.50t^2}{8.0}$, which is positive until $t = \sqrt{52} = 7.2$ s. The speed peaks there: $v = \dfrac{1}{8.0}\Big[26t - \tfrac16t^3\Big]_0^{7.2} = \dfrac{187.5 - 62.5}{8.0} = 15.6$ m/s.
-    (B) keeps using $\mu_s$ while the crate slides. (A) holds the starting acceleration, 3.25 m/s², for all 7.2 s. (D) compares the push with friction at a later time; it only has to exceed $\mu_smg$ at the start.
+    (B) keeps using $\mu_s$ while the crate slides. (A) holds the starting acceleration, 3.25 m/s², for all 7.2 s. (D) assumes the push has to stay above $\mu_smg$ for the crate to keep sliding; it only has to beat static friction once, at the start.
 
 - id: apphysc-mech-02-brick-face
   type: mcq
@@ -2378,11 +2378,11 @@
     - { id: a, text: "2.4 s" }
     - { id: b, text: "2.2 s" }
     - { id: c, text: "Never, since static friction grows to match" }
-    - { id: d, text: "1.5 s" }
+    - { id: d, text: "0.24 s" }
   answer: a
   explanation: |
     Static friction is the only horizontal force on the crate, so it can give the crate at most $\mu_sg = 3.6$ m/s². The truck's acceleration is $d^2x/dt^2 = 1.5t$, which passes 3.6 m/s² at $t = 2.4$ s.
-    (B) sets the truck's velocity, $0.75t^2$, equal to 3.6. (C) forgets that static friction has a maximum. (D) sets the truck's position equal to 3.6.
+    (B) sets the truck's velocity, $0.75t^2$, equal to 3.6. (C) forgets that static friction has a maximum. (D) leaves $g$ out of the friction limit, solving $1.5t = 0.36$.
 
 - id: apphysc-mech-02-stacked-max-force
   type: mcq
@@ -2719,14 +2719,14 @@
   prompt: |
     A spring of mass $M$ and spring constant $k$ hangs from a ceiling with nothing attached (a nonideal spring, since its mass isn't negligible). Its mass isn't spread evenly: measured along the relaxed spring of length $L$, the part within a distance $s$ of the bottom has mass $Ms^2/L^2$, so the spring is heavier near the top. A short piece of length $ds$ at distance $s$ from the bottom acts like a spring of constant $kL/ds$, and it holds up the part below it. How much does the spring stretch under its own weight?
   choices:
-    - { id: a, text: '$\dfrac{2Mg}{k}$' }
+    - { id: a, text: '$\dfrac{2Mg}{3k}$' }
     - { id: b, text: '$\dfrac{Mg}{k}$' }
     - { id: c, text: '$\dfrac{Mg}{3k}$' }
     - { id: d, text: '$\dfrac{Mg}{2k}$' }
   answer: c
   explanation: |
     The tension at distance $s$ from the bottom holds up the mass below it: $T(s) = Mg\,s^2/L^2$. That piece stretches by $\dfrac{T\,ds}{kL} = \dfrac{Mg\,s^2\,ds}{kL^3}$. Adding up the pieces: $\Delta L = \dfrac{Mg}{kL^3}\int_0^L s^2\,ds = \dfrac{Mg}{3k}$. The top pieces carry most of the weight and stretch the most.
-    (B) is the stretch if all the mass hung from the bottom of a massless spring. (D) is the result for a uniform spring, where $T$ grows in proportion to $s$. (A) multiplies by 2 instead of dividing.
+    (B) is the stretch if all the mass hung from the bottom of a massless spring. (D) is the result for a uniform spring, where $T$ grows in proportion to $s$. (A) gives each piece the weight of the spring above it, $Mg(1 - s^2/L^2)$, instead of the part below it that it holds up.
 
 - id: apphysc-mech-02-spring-end-pulled-slip-time
   type: mcq
@@ -2861,8 +2861,8 @@
     - { id: d, text: "It's the same at all three points" }
   answer: a
   explanation: |
-    Acceleration is the slope of the velocity graph, which is steepest at P. At release there's no drag yet, so the acceleration is $g$; as drag grows, the net force and the slope shrink.
-    (C) confuses the largest speed with the largest acceleration. (D) would be true without air resistance.
+    Acceleration is the slope of the velocity graph, $a = dv/dt$, which is steepest at P. At release there's no drag yet, so the acceleration is $g$; as drag grows, the net force and the slope shrink.
+    (B) picks the middle of the curve, but the slope there is already smaller than at P. (C) confuses the largest speed with the largest acceleration. (D) would be true without air resistance.
 
 
 - id: apphysc-mech-02-drag-graph-drag-rate
@@ -3206,16 +3206,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 600 kg boat starts from rest with a constant forward thrust of 3000 N. The water exerts a resistive force $-k\vec v$ with $k = 150$ kg/s. How long does it take to reach 75% of its terminal speed?
+    A 600 kg boat starts from rest with a constant forward thrust of 4000 N. The water exerts a resistive force $-k\vec v$ with $k = 200$ kg/s. How long does it take to reach 75% of its terminal speed?
   choices:
-    - { id: a, text: "3.0 s" }
-    - { id: b, text: "4.0 s" }
-    - { id: c, text: "5.5 s" }
+    - { id: a, text: "2.3 s" }
+    - { id: b, text: "3.0 s" }
+    - { id: c, text: "4.2 s" }
     - { id: d, text: "It never gets there; it only approaches it" }
   answer: c
   explanation: |
-    $m\,dv/dt = F - kv$; separating and integrating from rest gives $v = \dfrac Fk\left(1 - e^{-kt/m}\right)$, with $v_T = 20$ m/s and $m/k = 4.0$ s. 75% means $e^{-t/4} = 0.25$: $t = 4.0\ln 4 = 5.5$ s.
-    (A) uses the starting acceleration, 5 m/s², as constant to reach 15 m/s. (B) is the time constant, when the boat is at 63% of terminal speed. (D) is true of 100%, not 75%.
+    $m\,dv/dt = F - kv$; separating and integrating from rest gives $v = \dfrac Fk\left(1 - e^{-kt/m}\right)$, with $v_T = 20$ m/s and $m/k = 3.0$ s. 75% means $e^{-t/3} = 0.25$: $t = 3.0\ln 4 = 4.2$ s.
+    (A) uses the starting acceleration, 6.7 m/s², as constant to reach 15 m/s. (B) is the time constant, when the boat is at 63% of terminal speed. (D) is true of 100%, not 75%.
 
 - id: apphysc-mech-02-coasting-ln-graph
   type: mcq
@@ -3223,7 +3223,7 @@
   chapter: 2
   sections: ["2.9"]
   cedTopics: ["2.9"]
-  difficulty: 2
+  difficulty: 1
   group: magnetic-brake
   calculation: true
   authors: ["Claude"]
@@ -3295,7 +3295,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A stone on a string starts from rest and speeds up around a horizontal circle. Its position is $\vec r(t) = (0.50\text{ m})\big(\cos(\pi t^2)\,\hat\imath + \sin(\pi t^2)\,\hat\jmath\big)$, $t$ in seconds. What is the magnitude of its acceleration at $t = 0.50$ s?
+    A small ball fixed to the end of a light rod is turned by a motor around a horizontal circle, starting from rest and speeding up. Its position is $\vec r(t) = (0.50\text{ m})\big(\cos(\pi t^2)\,\hat\imath + \sin(\pi t^2)\,\hat\jmath\big)$, $t$ in seconds. What is the magnitude of its acceleration at $t = 0.50$ s?
   choices:
     - { id: a, text: "5.8 m/s²" }
     - { id: b, text: "4.9 m/s²" }
@@ -3403,7 +3403,7 @@
   group: vertical-circle-6
   authors: ["Claude"]
   prompt: |
-    A motor swings a 2.0 kg ball on a 1.0 m string in a vertical circle, speeding it up. The distance the ball has traveled along the circle is $s = 0.50t^3$ (meters, seconds), and it passes the top of the circle at $t = 2.0$ s. What is the tension in the string at that moment? Use $g = 10$ m/s².
+    A motor turns a light rigid rod 1.0 m long in a vertical circle, with a 2.0 kg ball fixed to its end, and speeds it up. The distance the ball has traveled along the circle is $s = 0.50t^3$ (meters, seconds), and it passes the top of the circle at $t = 2.0$ s. At that moment, how hard does the rod pull the ball toward the center? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "52 N" }
     - { id: b, text: "92 N" }
@@ -3411,8 +3411,8 @@
     - { id: d, text: "20 N" }
   answer: a
   explanation: |
-    The speed is $v = ds/dt = 1.5t^2 = 6.0$ m/s at 2.0 s, so the centripetal acceleration is $v^2/r = 36$ m/s². (The ball is also speeding up, $d^2s/dt^2 = 3t = 6$ m/s², but that part is along the circle and doesn't enter the radial equation.) At the top, the center is straight down, and both tension and gravity point that way: $T + mg = m(36)$, so $T = 72 - 20 = 52$ N.
-    (B) is the tension at the bottom, where gravity points away from the center. (C) leaves out gravity. (D) sets the tension equal to the ball's weight.
+    The speed is $v = ds/dt = 1.5t^2 = 6.0$ m/s at 2.0 s, so the centripetal acceleration is $v^2/r = 36$ m/s². At the top, the center is straight down, and both the rod's pull along its length and gravity point that way: $T + mg = m(36)$, so $T = 72 - 20 = 52$ N. (The ball is also speeding up, $d^2s/dt^2 = 3t = 6$ m/s². The rod supplies that too, with a sideways push of $(2.0)(6) = 12$ N along the circle, which a string couldn't do.)
+    (B) is the pull at the bottom, where gravity points away from the center. (C) leaves out gravity. (D) sets the pull equal to the ball's weight.
 
 - id: apphysc-mech-02-vertical-circle-bottom
   type: mcq
@@ -3425,7 +3425,7 @@
   group: vertical-circle-6
   authors: ["Claude"]
   prompt: |
-    A motor swings a 2.0 kg ball on a 1.0 m string in a vertical circle, speeding it up. The distance the ball has traveled along the circle is $s = 0.50t^3$ (meters, seconds), and it passes the bottom of the circle at $t = 2.0$ s. What is the tension in the string at that moment? Use $g = 10$ m/s².
+    A motor turns a light rigid rod 1.0 m long in a vertical circle, with a 2.0 kg ball fixed to its end, and speeds it up. The distance the ball has traveled along the circle is $s = 0.50t^3$ (meters, seconds), and it passes the bottom of the circle at $t = 2.0$ s. At that moment, how hard does the rod pull the ball toward the center? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "52 N" }
     - { id: b, text: "92 N" }
@@ -3433,8 +3433,8 @@
     - { id: d, text: "20 N" }
   answer: b
   explanation: |
-    The speed is $v = ds/dt = 1.5t^2 = 6.0$ m/s at 2.0 s, so the centripetal acceleration is $v^2/r = 36$ m/s², toward the center. At the bottom the center is straight up, so $T - mg = m(36)$ and $T = 72 + 20 = 92$ N. (The tangential acceleration, $d^2s/dt^2 = 6$ m/s², is along the circle and doesn't change the tension.)
-    (A) is the tension at the top. (C) leaves out gravity. (D) is the weight alone, which would hold the ball only if it weren't accelerating.
+    The speed is $v = ds/dt = 1.5t^2 = 6.0$ m/s at 2.0 s, so the centripetal acceleration is $v^2/r = 36$ m/s², toward the center. At the bottom the center is straight up, so $T - mg = m(36)$ and $T = 72 + 20 = 92$ N. (The tangential acceleration, $d^2s/dt^2 = 6$ m/s², comes from a sideways push by the rod along the circle; it doesn't change the pull along the rod.)
+    (A) is the pull at the top. (C) leaves out gravity. (D) is the weight alone, which would hold the ball only if it weren't accelerating.
 
 - id: apphysc-mech-02-conical-tension
   type: mcq
@@ -3488,7 +3488,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A puck on a string slides around a circle on frictionless ice, speeding up, viewed from above. Its position is $\vec r(t) = (2.0\text{ m})\big(\cos(\tfrac{\pi}{2}t^2)\,\hat\imath + \sin(\tfrac{\pi}{2}t^2)\,\hat\jmath\big)$, $t$ in seconds. The string breaks at $t = 1.0$ s, when the puck is at $(0, 2.0\text{ m})$. How does the puck move afterward?
+    A puck on frictionless ice is held at the end of a light rod that a motor turns about the center, speeding it up, viewed from above. Its position is $\vec r(t) = (2.0\text{ m})\big(\cos(\tfrac{\pi}{2}t^2)\,\hat\imath + \sin(\tfrac{\pi}{2}t^2)\,\hat\jmath\big)$, $t$ in seconds. At $t = 1.0$ s, when the puck is at $(0, 2.0\text{ m})$, it comes loose from the rod. How does the puck move afterward?
   choices:
     - { id: a, text: "In a straight line in −x at 6.3 m/s" }
     - { id: b, text: "In a straight line in +x at 6.3 m/s" }
@@ -3745,7 +3745,7 @@
   group: push-ramp
   authors: ["Claude"]
   prompt: |
-    A block of mass $M$ rests on a horizontal table. The coefficients of static and kinetic friction between them are $\mu_s$ and $\mu_k$, with $\mu_s > \mu_k$. Starting at $t = 0$, a horizontal force $F = \beta t$ pushes on the block, where $\beta$ is a positive constant.
+    A block of mass $M$ rests on a horizontal table. The coefficients of static and kinetic friction between them are $\mu_s$ and $\mu_k$, with $\mu_s > \mu_k$. Starting at $t = 0$, a horizontal force $F = \beta t^2$ pushes on the block, where $\beta$ is a positive constant.
   parts:
     - label: a
       points: 2
@@ -3758,22 +3758,22 @@
       prompt: Derive an expression for the time $t_1$ at which the block starts to slide, in terms of $M$, $\mu_s$, $\beta$, and $g$.
       scoring:
         - "Static friction matches the push until it reaches its maximum, μ_s F_N with F_N = Mg."
-        - "βt₁ = μ_sMg, so t₁ = μ_sMg/β."
+        - "βt₁² = μ_sMg, so t₁ = √(μ_sMg/β)."
     - label: c
       points: 3
-      prompt: Derive an expression for the block's velocity $v(t)$ for $t > t_1$, in terms of $M$, $\mu_s$, $\mu_k$, $\beta$, $g$, and $t$. Begin your derivation with Newton's second law.
+      prompt: Derive an expression for the block's velocity $v(t)$ for $t > t_1$, in terms of $M$, $\mu_k$, $\beta$, $g$, $t$, and $t_1$. Begin your derivation with Newton's second law.
       scoring:
-        - "Mdv/dt = βt − μ_kMg (kinetic friction once sliding)."
-        - "Integrates from t₁ (where v = 0) to t: v = ∫ (βt′/M − μ_kg) dt′."
-        - "v(t) = (β/2M)(t² − t₁²) − μ_kg(t − t₁), with t₁ = μ_sMg/β (or an equivalent form)."
+        - "Mdv/dt = βt² − μ_kMg (kinetic friction once sliding)."
+        - "Integrates from t₁ (where v = 0) to t: v = ∫ (βt′²/M − μ_kg) dt′."
+        - "v(t) = (β/3M)(t³ − t₁³) − μ_kg(t − t₁) (or an equivalent form)."
     - label: d
       points: 3
       prompt: |
         Sketch, or describe in words, graphs of (i) the magnitude of the friction force and (ii) the block's acceleration, each as a function of time from $t = 0$ to a time after $t_1$. Label $t_1$ and the values just before and just after it.
       scoring:
-        - "(i) Friction rises in a straight line from 0 (equal to βt) to μ_sMg at t₁."
+        - "(i) Friction rises from 0 along a parabola (equal to βt²), curving upward, to μ_sMg at t₁."
         - "(i) It then drops suddenly to μ_kMg and stays constant."
-        - "(ii) Acceleration is zero until t₁, jumps to (μ_s − μ_k)g at t₁, then increases linearly with slope β/M."
+        - "(ii) Acceleration is zero until t₁, jumps to (μ_s − μ_k)g at t₁, then increases along a curve that gets steeper (a = βt²/M − μ_kg)."
     - label: e
       points: 2
       prompt: |
@@ -3784,11 +3784,11 @@
   explanation: |
     (a) Earth pulls down, the table pushes up (normal force) and backward (kinetic friction), and the push acts forward. Each gets its own arrow from the dot.
 
-    (b) Before sliding, static friction cancels the push exactly, so the block stays at rest. That works until $\beta t = \mu_sMg$, so $t_1 = \mu_sMg/\beta$.
+    (b) Before sliding, static friction cancels the push exactly, so the block stays at rest. That works until $\beta t^2 = \mu_sMg$, so $t_1 = \sqrt{\mu_sMg/\beta}$.
 
-    (c) Once sliding, $M\dfrac{dv}{dt} = \beta t - \mu_kMg$. Integrating from $t_1$, where $v = 0$: $v(t) = \displaystyle\int_{t_1}^{t}\left(\frac{\beta t'}{M} - \mu_kg\right)dt' = \frac{\beta}{2M}\left(t^2 - t_1^2\right) - \mu_kg(t - t_1)$. Check: at $t = t_1$ this is zero, and its derivative is $\beta t/M - \mu_kg$.
+    (c) Once sliding, $M\dfrac{dv}{dt} = \beta t^2 - \mu_kMg$. Integrating from $t_1$, where $v = 0$: $v(t) = \displaystyle\int_{t_1}^{t}\left(\frac{\beta t'^2}{M} - \mu_kg\right)dt' = \frac{\beta}{3M}\left(t^3 - t_1^3\right) - \mu_kg(t - t_1)$. Check: at $t = t_1$ this is zero, and its derivative is $\beta t^2/M - \mu_kg$.
 
-    (d) Friction follows the push up to $\mu_sMg$, then falls to $\mu_kMg$ when the surfaces start sliding. Just after $t_1$ the net force is $\mu_sMg - \mu_kMg$, so the acceleration jumps from zero to $(\mu_s - \mu_k)g$, then grows as $a = \beta t/M - \mu_kg$.
+    (d) Friction follows the push, a parabola, up to $\mu_sMg$, then falls to $\mu_kMg$ when the surfaces start sliding. Just after $t_1$ the net force is $\mu_sMg - \mu_kMg$, so the acceleration jumps from zero to $(\mu_s - \mu_k)g$, then grows as $a = \beta t^2/M - \mu_kg$, getting steeper with time.
 
     (e) The velocity graph's slope equals the acceleration. It's flat at zero until $t_1$, leaves zero with a nonzero slope (the jump in $a$), and gets steeper as $a$ grows, so it curves upward.
 

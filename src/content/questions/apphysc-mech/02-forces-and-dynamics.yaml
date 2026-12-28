@@ -53,7 +53,7 @@
     $v_{cm} = \dfrac{m_1v_1 + m_2v_2}{m_1 + m_2}$ with $v_1 = dx_1/dt = 3t^2 = 12$ m/s and $v_2 = -2$ m/s: $v_{cm} = \dfrac{2(12) + 3(-2)}{5} = 3.6$ m/s.
     (B) averages the two velocities without weighting by mass. (C) forgets to divide by the total mass. (A) is the center of mass's average velocity from 0 to 2 s, $(6.8 - 6.0)/2$, not its velocity at 2 s.
 
-- id: apphysc-mech-02-cm-triangle
+- id: apphysc-mech-02-cm-root-plate
   type: mcq
   subject: apphysc-mech
   chapter: 2
@@ -2865,7 +2865,7 @@
     (C) confuses the largest speed with the largest acceleration. (D) would be true without air resistance.
 
 
-- id: apphysc-mech-02-drag-graph-net-force
+- id: apphysc-mech-02-drag-graph-drag-rate
   type: mcq
   subject: apphysc-mech
   chapter: 2
@@ -3024,7 +3024,7 @@
     (C) treats the initial deceleration, 2 m/s², as constant, which stops the boat at $v_0^2/(2a) = 16$ m. (B) divides 24 m by the initial speed, as if the boat didn't slow down. (A) solves $e^{-t/4} = 0.75$, the fraction covered instead of the fraction left.
 
 
-- id: apphysc-mech-02-time-constant
+- id: apphysc-mech-02-time-constant-distance
   type: mcq
   subject: apphysc-mech
   chapter: 2

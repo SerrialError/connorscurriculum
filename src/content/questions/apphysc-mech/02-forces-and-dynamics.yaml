@@ -72,7 +72,7 @@
   answer: b
   explanation: |
     The strip at $x$ has height $2\sqrt x$, so its mass is $dm = \sigma\cdot 2x^{1/2}\,dx$. Then $x_{cm} = \dfrac{\int_0^4 x\,dm}{\int_0^4 dm} = \dfrac{\int_0^4 x^{3/2}\,dx}{\int_0^4 x^{1/2}\,dx} = \dfrac{\tfrac25(32)}{\tfrac23(8)} = \dfrac{12.8}{5.33} = 2.4$ m.
-    (A) is the midpoint, which would be right only if every strip had the same mass. (C) is $2L/3$, the result for a triangle, whose strips grow in proportion to $x$; these strips grow more slowly. (D) is $3L/4$, the result for strips that grow as $x^2$.
+    (A) is the midpoint, which would be right only if every strip had the same mass. (C) is $2L/3$, the result for a triangle, whose strips grow in proportion to $x$; these strips grow more slowly. (D) weights each strip by $x^2$ instead of $\sqrt x$.
 
 - id: apphysc-mech-02-cm-rod-x-squared
   type: mcq
@@ -81,6 +81,7 @@
   sections: ["2.1"]
   cedTopics: ["2.1"]
   difficulty: 2
+  group: x-squared-weight
   authors: ["Claude"]
   prompt: |
     A rod lies along the $x$-axis from $x = 0$ to $x = L$. Its linear mass density is $\lambda = Cx^2$, where $C$ is a positive constant. Where is its center of mass?
@@ -138,7 +139,7 @@
   answer: b
   explanation: |
     The mass is $M = \int_0^3 (2 + x^2)\,dx = 15$ kg. Then $\int_0^3 x(2 + x^2)\,dx = \left[x^2 + \tfrac14 x^4\right]_0^3 = 9 + 20.25 = 29.25$ kg·m, so $x_{\text{cm}} = 29.25/15 = 1.95$ m, past the middle because the rod is denser on the right.
-    (A) is the midpoint, which would be right for a uniform rod. (C) is $3L/4$, the result for $\lambda \propto x^2$ with no constant term. (D) multiplies only the constant term by $x$, using $\int (2x + x^2)\,dx = 18$ kg·m.
+    (A) is the midpoint, which would be right for a uniform rod. (C) leaves out the constant 2 in the density. (D) multiplies only the constant term by $x$, using $\int (2x + x^2)\,dx = 18$ kg·m.
 
 
 - id: apphysc-mech-02-cm-astronauts
@@ -256,16 +257,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A square plate 2 m on a side has corners at $(0, 0)$ and $(2\text{ m}, 2\text{ m})$, with sides along the axes. Its mass per unit area increases across the plate as $\sigma = \sigma_0x^2$. Where is its center of mass?
+    A square plate 2 m on a side has corners at $(0, 0)$ and $(2\text{ m}, 2\text{ m})$, with sides along the axes. Its mass per unit area increases across the plate as $\sigma = \sigma_0x^3$. Where is its center of mass?
   choices:
     - { id: a, text: "(1.0 m, 1.0 m)" }
-    - { id: b, text: "(1.5 m, 1.5 m)" }
-    - { id: c, text: "(1.5 m, 1.0 m)" }
-    - { id: d, text: "(1.33 m, 1.0 m)" }
+    - { id: b, text: "(1.6 m, 1.6 m)" }
+    - { id: c, text: "(1.6 m, 1.0 m)" }
+    - { id: d, text: "(1.5 m, 1.0 m)" }
   answer: c
   explanation: |
-    A vertical strip at $x$ has mass $dm = \sigma_0x^2(2\,dx)$. So $x_{cm} = \dfrac{\int_0^2 x\cdot 2\sigma_0x^2\,dx}{\int_0^2 2\sigma_0x^2\,dx} = \dfrac{\int_0^2 x^3\,dx}{\int_0^2 x^2\,dx} = \dfrac{4}{8/3} = 1.5$ m. The density doesn't change with $y$, so by symmetry $y_{cm} = 1.0$ m.
-    (A) ignores the density gradient. (B) shifts $y_{cm}$ too, but the density only changes along $x$. (D) is $\tfrac23$ of the width, the result for $\sigma \propto x$.
+    A vertical strip at $x$ has mass $dm = \sigma_0x^3(2\,dx)$. So $x_{cm} = \dfrac{\int_0^2 x\cdot 2\sigma_0x^3\,dx}{\int_0^2 2\sigma_0x^3\,dx} = \dfrac{\int_0^2 x^4\,dx}{\int_0^2 x^3\,dx} = \dfrac{32/5}{4} = 1.6$ m. The density doesn't change with $y$, so by symmetry $y_{cm} = 1.0$ m.
+    (A) ignores the density gradient. (B) shifts $y_{cm}$ too, but the density only changes along $x$. (D) integrates as if the density grew as $x^2$, one power too low.
 
 - id: apphysc-mech-02-parabolic-plate-cm
   type: mcq
@@ -275,6 +276,7 @@
   cedTopics: ["2.1"]
   difficulty: 3
   calculation: true
+  group: x-squared-weight
   authors: ["Claude"]
   prompt: |
     A thin uniform plate fills the region under the curve $y = x^2$, above the $x$-axis, from $x = 0$ to $x = 2$ m (lengths in meters). Using vertical strips, find its center of mass.
@@ -389,7 +391,7 @@
   answer: d
   explanation: |
     $M = \int_0^L \lambda_0\left(1 + \dfrac{x^2}{L^2}\right)dx = \dfrac43\lambda_0L$ and $\int_0^L x\,\lambda_0\left(1 + \dfrac{x^2}{L^2}\right)dx = \lambda_0\left(\dfrac{L^2}{2} + \dfrac{L^2}{4}\right) = \dfrac34\lambda_0L^2$. So $x_{\text{cm}} = \dfrac{3L^2/4}{4L/3} = \dfrac{9L}{16}$, a bit past the middle.
-    (A) is for a uniform rod. (B) is for $\lambda \propto x^2$, which is much more lopsided (zero density at $x = 0$). (C) averages the results for a uniform rod and a rod with $\lambda \propto x^2$, which isn't how a center of mass combines.
+    (A) is for a uniform rod. (B) leaves out the 1 in the density, which makes the rod much more lopsided (zero density at $x = 0$). (C) averages the results for a uniform rod and a rod with $\lambda \propto x^2$, which isn't how a center of mass combines.
 
 
 - id: apphysc-mech-02-rod-sqrt-density-cm
@@ -419,6 +421,7 @@
   sections: ["2.1"]
   cedTopics: ["2.1"]
   difficulty: 2
+  group: x-squared-weight
   authors: ["Claude"]
   prompt: |
     A solid uniform cone has height $h$ and base radius $R$. Its apex is at the origin and its axis lies along the $x$-axis, so a thin disk at distance $x$ from the apex has radius $Rx/h$. Where is its center of mass?
@@ -1579,7 +1582,7 @@
   answer: d
   explanation: |
     $a = d^2s/dt^2 = t$ (in m/s²). For A moving up, gravity's component (30 N) and kinetic friction ($0.25 \times 40 = 10$ N) both point down the slope: $T - 40 = 5.0t$. For B moving down: $m_Bg + F - T = m_Bt$, so $10m_B + 9.0t - (40 + 5.0t) = m_Bt$, or $m_B(10 - t) = 40 - 4.0t = 4.0(10 - t)$. So $m_B = 4.0$ kg, the same at every instant. (At $t = 0$, where $a = 0$, this is just $10m_B = 40$.)
-    (A) leaves out friction, so $T = 30 + 5.0t$. (B) points friction up the slope, so $T = 20 + 5.0t$. (C) uses the speed at $t = 0$, $ds/dt = 2$ m/s, as if it were the acceleration.
+    (A) leaves out friction, so $T = 30 + 5.0t$, and solves at $t = 0$. (B) points friction up the slope, so $T = 20 + 5.0t$, also solved at $t = 0$. (With either mistake the "mass" would come out different at other times, a sign that something is wrong.) (C) uses the speed at $t = 0$, $ds/dt = 2$ m/s, as if it were the acceleration.
 
 - id: apphysc-mech-02-elevator-slowing-cable
   type: mcq
@@ -1587,7 +1590,7 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1818,7 +1821,7 @@
   chapter: 2
   sections: ["2.5"]
   cedTopics: ["2.5"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1887,6 +1890,7 @@
   cedTopics: ["2.6"]
   difficulty: 2
   calculation: true
+  group: g-derivative
   authors: ["Claude"]
   prompt: |
     A probe moves straight away from Earth at 1000 m/s. At the instant it is a height $R$ above Earth's surface ($r = 2R$ from the center, with $R = 6.4 \times 10^6$ m), at what rate is the gravitational field it feels changing? At Earth's surface, $g = 10$ N/kg.
@@ -1927,7 +1931,7 @@
   chapter: 2
   sections: ["2.6"]
   cedTopics: ["2.5", "2.6"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2012,11 +2016,12 @@
   chapter: 2
   sections: ["2.6"]
   cedTopics: ["2.1", "2.6"]
-  difficulty: 2
+  difficulty: 3
   group: nonuniform-planet
+  calculation: true
   authors: ["Claude"]
   prompt: |
-    A planet of radius $R$ has density $\rho(r) = \rho_0\left(1 - \dfrac rR\right)$, so inside it the gravitational field is $g(r) = 4\pi G\rho_0\left(\dfrac r3 - \dfrac{r^2}{4R}\right)$. Where is the field strongest?
+    A planet of radius $R$ has density $\rho(r) = \rho_0\left(1 - \dfrac rR\right)$. Treating it as nested thin shells, each uniform, where inside it is the gravitational field strongest?
   choices:
     - { id: a, text: "At the surface, r = R" }
     - { id: b, text: "At r = 2R/3" }
@@ -2024,7 +2029,7 @@
     - { id: d, text: "At the center, r = 0" }
   answer: b
   explanation: |
-    $\dfrac{dg}{dr} = 4\pi G\rho_0\left(\dfrac13 - \dfrac{r}{2R}\right) = 0$ at $r = \dfrac{2R}{3}$. The second derivative is negative, so that's a maximum. (Outside the planet the field falls off as $1/r^2$, so it can't be larger there.)
+    The mass inside $r$ is $M(r) = \int_0^r \rho_0\left(1 - \dfrac{r'}{R}\right)4\pi r'^2\,dr' = 4\pi\rho_0\left(\dfrac{r^3}{3} - \dfrac{r^4}{4R}\right)$. By the shell theorem, $g(r) = \dfrac{GM(r)}{r^2} = 4\pi G\rho_0\left(\dfrac r3 - \dfrac{r^2}{4R}\right)$. Then $\dfrac{dg}{dr} = 4\pi G\rho_0\left(\dfrac13 - \dfrac{r}{2R}\right) = 0$ at $r = \dfrac{2R}{3}$, and the second derivative is negative, so that's a maximum. (Outside the planet the field falls off as $1/r^2$, so it can't be larger there.)
     (A) is true for a uniform planet, where $g \propto r$ inside. (C) guesses the middle. (D) is where the field is zero: no mass is inside $r = 0$.
 
 - id: apphysc-mech-02-tunnel-force
@@ -2117,6 +2122,7 @@
   sections: ["2.6"]
   cedTopics: ["2.1", "2.6"]
   difficulty: 2
+  group: planet-density-power
   authors: ["Claude"]
   prompt: |
     A planet of radius $R$ has density $\rho(r) = \rho_0\dfrac Rr$. How does the gravitational field strength inside the planet depend on the distance $r$ from its center? Treat the planet as nested thin shells, each uniform.
@@ -2138,6 +2144,7 @@
   cedTopics: ["2.6"]
   difficulty: 2
   calculation: true
+  group: g-derivative
   authors: ["Claude"]
   prompt: |
     A ball falls 20 m to the ground. Using $dg/dr$ at Earth's surface ($R = 6.4 \times 10^6$ m, $g = 10$ N/kg), by about how much does the gravitational field change over the fall?
@@ -2201,6 +2208,7 @@
   cedTopics: ["2.1", "2.6"]
   difficulty: 2
   calculation: true
+  group: planet-density-power
   authors: ["Claude"]
   prompt: |
     A planet of radius $R$ has density that increases outward, $\rho(r) = \rho_0\dfrac rR$. The gravitational field at its surface is 12 N/kg. What is the field at $r = R/2$?
@@ -2480,7 +2488,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A 20 kg sled slides across level snow at 10 m/s at $t = 0$. Kinetic friction ($\mu_k = 0.10$) and air resistance $-k\vec v$ with $k = 4.0$ kg/s both slow it. How long does it take to stop? Use $g = 10$ m/s².
+    A 20 kg sled slides across level snow at 10 m/s at $t = 0$. Kinetic friction ($\mu_k = 0.20$) and air resistance $-k\vec v$ with $k = 4.0$ kg/s both slow it. How long does it take to stop? Use $g = 10$ m/s².
   choices:
     - { id: a, text: "It never quite stops, since drag fades away" }
     - { id: b, text: "5.0 s" }
@@ -2653,7 +2661,7 @@
   chapter: 2
   sections: ["2.8"]
   cedTopics: ["2.5", "2.8"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2757,7 +2765,7 @@
   chapter: 2
   sections: ["2.8"]
   cedTopics: ["2.5", "2.8"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -2942,7 +2950,7 @@
   chapter: 2
   sections: ["2.9"]
   cedTopics: ["2.9"]
-  difficulty: 3
+  difficulty: 2
   calculation: true
   group: quadratic-coast
   authors: ["Claude"]

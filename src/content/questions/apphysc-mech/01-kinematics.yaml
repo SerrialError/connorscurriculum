@@ -41,17 +41,17 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A runner on a straight track has position $x(t) = t^3 - 6t^2 + 9t$, with $x$ in meters and $t$ in seconds. What are her average speed and the magnitude of her average velocity from $t = 0$ to $t = 4$ s?
+    A runner on a straight track has position $x(t) = 2t^3 - 9t^2 + 12t$, with $x$ in meters and $t$ in seconds. What are her average speed and the magnitude of her average velocity from $t = 0$ to $t = 3$ s?
   choices:
-    - { id: a, text: "Average speed 1 m/s; average velocity 1 m/s" }
-    - { id: b, text: "Average speed 3 m/s; average velocity 0 m/s" }
-    - { id: c, text: "Average speed 3 m/s; average velocity 1 m/s" }
-    - { id: d, text: "Average speed 2 m/s; average velocity 1 m/s" }
+    - { id: a, text: "Average speed 3.0 m/s; average velocity 3.0 m/s" }
+    - { id: b, text: "Average speed 3.7 m/s; average velocity 2.0 m/s" }
+    - { id: c, text: "Average speed 3.7 m/s; average velocity 3.0 m/s" }
+    - { id: d, text: "Average speed 3.3 m/s; average velocity 3.0 m/s" }
   answer: c
   explanation: |
-    $v = dx/dt = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$, so she turns around at 1 s and 3 s. The positions are $x(0) = 0$, $x(1) = 4$ m, $x(3) = 0$, and $x(4) = 4$ m.
-    Distance: $4 + 4 + 4 = 12$ m, so the average speed is $12/4 = 3$ m/s. Displacement: $x(4) - x(0) = 4$ m, so the average velocity is $4/4 = 1$ m/s.
-    (A) uses the displacement as the distance, skipping the turnarounds. (B) takes the displacement at 3 s, when she's back at the start, instead of at 4 s. (D) counts the first two legs, 4 m out and 4 m back, but leaves out the last 4 m, from 3 s to 4 s.
+    $v = dx/dt = 6t^2 - 18t + 12 = 6(t - 1)(t - 2)$, so she turns around at 1 s and 2 s. The positions are $x(0) = 0$, $x(1) = 5$ m, $x(2) = 4$ m, and $x(3) = 9$ m.
+    Distance: $5 + 1 + 5 = 11$ m, so the average speed is $11/3 = 3.7$ m/s. Displacement: $x(3) - x(0) = 9$ m, so the average velocity is $9/3 = 3.0$ m/s.
+    (A) uses the displacement as the distance, skipping the turnarounds. (B) takes the average velocity up to the second turnaround, $x(2)/2$, instead of over the whole 3 s. (D) counts the two forward legs, 5 m each, but leaves out the 1 m she runs back between 1 s and 2 s.
 
 - id: apphysc-mech-01-displacement-from-velocity-2d
   type: mcq
@@ -262,7 +262,7 @@
     - { id: d, text: '$\vec r = (t^2)\,\hat\imath + (2t)\,\hat\jmath$' }
   answer: a
   explanation: |
-    Differentiate and take the dot product. For (A), $\vec v = (-6\sin 2t)\,\hat\imath + (6\cos 2t)\,\hat\jmath$, so $\vec r\cdot\vec v = -18\cos 2t\sin 2t + 18\sin 2t\cos 2t = 0$ at every $t$. That's a circle: the distance from the origin never changes, and $\vec r\cdot\vec v = \tfrac12\,d(r^2)/dt$.
+    Differentiate and take the dot product. For (A), $\vec v = (-6\sin 2t)\,\hat\imath + (6\cos 2t)\,\hat\jmath$, so $\vec r\cdot\vec v = -18\cos 2t\sin 2t + 18\sin 2t\cos 2t = 0$ at every $t$. That's a circle: the distance from the origin never changes.
     (B) has $\vec v = 3\,\hat\imath + 3\,\hat\jmath$, parallel to $\vec r$. (C) is an ellipse: $\vec v = (-6\sin 2t)\,\hat\imath + (4\cos 2t)\,\hat\jmath$ gives $\vec r\cdot\vec v = -10\sin 2t\cos 2t$, zero only at a few instants. (D) gives $\vec r\cdot\vec v = 2t^3 + 4t$, which is positive for every $t > 0$.
 
 - id: apphysc-mech-01-drone-displacement-2d
@@ -292,7 +292,7 @@
   chapter: 1
   sections: ["1.1"]
   cedTopics: ["1.1", "1.5"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -446,16 +446,16 @@
   difficulty: 1
   authors: ["Claude"]
   prompt: |
-    Each choice gives an object's position (meters, seconds). Which object is **not** accelerating?
+    Each choice gives an object's position (meters, seconds). Which object has zero acceleration at $t = 1$ s?
   choices:
     - { id: a, text: '$\vec r = (5\cos t)\,\hat\imath + (5\sin t)\,\hat\jmath$' }
     - { id: b, text: '$x = 4t^2 - t$' }
-    - { id: c, text: '$\vec r = (3t + 2)\,\hat\imath - (4t)\,\hat\jmath$' }
+    - { id: c, text: '$x = t^3 - 3t^2 + 4t$' }
     - { id: d, text: '$x = 8 - 3t^3$' }
   answer: c
   explanation: |
-    Differentiate twice. For (C), $\vec v = 3\,\hat\imath - 4\,\hat\jmath$ m/s is constant, so $\vec a = 0$.
-    (A) moves at a constant speed of 5 m/s, but its direction keeps changing: $\vec a = -(5\cos t)\,\hat\imath - (5\sin t)\,\hat\jmath$, magnitude 5 m/s². (B) has $a = 8$ m/s², and (D) has $a = -18t$ m/s².
+    Differentiate twice. For (C), $v = 3t^2 - 6t + 4$ and $a = 6t - 6$, which is zero at 1 s. (Its velocity then is 1 m/s, so zero acceleration doesn't mean it's at rest.)
+    (A) moves at a constant speed of 5 m/s, but its direction keeps changing: $\vec a = -(5\cos t)\,\hat\imath - (5\sin t)\,\hat\jmath$, magnitude 5 m/s² at every time. (B) has $a = 8$ m/s². (D) has $a = -18t$, which is zero only at $t = 0$.
 
 - id: apphysc-mech-01-derivative-at-two
   type: mcq
@@ -575,16 +575,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    An object has acceleration $a(t) = 4 - 2t$ (m/s², $t$ in seconds) and velocity 3 m/s at $t = 0$. What is its velocity at $t = 3$ s?
+    An object has acceleration $a(t) = 6 - t^2$ (m/s², $t$ in seconds) and velocity 3 m/s at $t = 0$. What is its velocity at $t = 3$ s?
   choices:
-    - { id: a, text: "3 m/s" }
-    - { id: b, text: "−2 m/s" }
-    - { id: c, text: "15 m/s" }
-    - { id: d, text: "6 m/s" }
+    - { id: a, text: "9 m/s" }
+    - { id: b, text: "−3 m/s" }
+    - { id: c, text: "21 m/s" }
+    - { id: d, text: "12 m/s" }
   answer: d
   explanation: |
-    $v(3) = v_0 + \int_0^3 (4 - 2t)\,dt = 3 + \left[4t - t^2\right]_0^3 = 3 + (12 - 9) = 6$ m/s.
-    (A) is the change in velocity, 3 m/s, without adding $v_0$. (B) is the acceleration at 3 s. (C) integrates only the $4$ term.
+    $v(3) = v_0 + \int_0^3 (6 - t^2)\,dt = 3 + \left[6t - \tfrac13t^3\right]_0^3 = 3 + (18 - 9) = 12$ m/s.
+    (A) is the change in velocity, 9 m/s, without adding $v_0$. (B) is the acceleration at 3 s. (C) integrates only the $6$ term.
 
 
 - id: apphysc-mech-01-position-from-velocity
@@ -702,20 +702,20 @@
   chapter: 1
   sections: ["1.2"]
   cedTopics: ["1.2"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
     A cart's position is $x(t) = t^3$ (meters, seconds). At what time does its instantaneous velocity equal its average velocity from $t = 1$ s to $t = 3$ s?
   choices:
     - { id: a, text: "1.0 s" }
-    - { id: b, text: "1.5 s" }
+    - { id: b, text: "2.4 s" }
     - { id: c, text: "2.0 s" }
     - { id: d, text: "2.1 s" }
   answer: d
   explanation: |
     Average velocity: $\dfrac{x(3) - x(1)}{3 - 1} = \dfrac{27 - 1}{2} = 13$ m/s. Instantaneous velocity: $v = dx/dt = 3t^2$, which equals 13 m/s at $t = \sqrt{13/3} = 2.1$ s.
-    (C) is the midpoint of the interval. That works only for a constant acceleration; here $a = 6t$ grows, so the cart reaches its average velocity later than halfway. (A) is the start of the interval, where $v = 3$ m/s. (B) halves the interval's end time, 3 s, instead of solving $v(t) = v_{\text{avg}}$.
+    (C) is the midpoint of the interval. That works only for a constant acceleration; here $a = 6t$ grows, so the cart reaches its average velocity later than halfway. (A) is the start of the interval, where $v = 3$ m/s. (B) finds when the position is halfway between $x(1) = 1$ m and $x(3) = 27$ m, at $t = 14^{1/3}$ s, which isn't when the velocity equals the average velocity.
 
 
 - id: apphysc-mech-01-condition-not-at-zero
@@ -728,16 +728,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    An object's acceleration is $a(t) = 6t - 4$ (m/s²). Its velocity is 2 m/s at $t = 1$ s. What was its velocity at $t = 0$?
+    An object's acceleration is $a(t) = 6t^2 - 4$ (m/s², $t$ in seconds). Its velocity is 2 m/s at $t = 1$ s. What was its velocity at $t = 0$?
   choices:
     - { id: a, text: "2 m/s" }
-    - { id: b, text: "1 m/s" }
-    - { id: c, text: "3 m/s" }
+    - { id: b, text: "0 m/s" }
+    - { id: c, text: "4 m/s" }
     - { id: d, text: "−4 m/s" }
   answer: c
   explanation: |
-    Integrating, $v(t) = 3t^2 - 4t + C$. Using $v(1) = 2$: $3 - 4 + C = 2$, so $C = 3$ m/s, which is $v(0)$.
-    Check: $\int_0^1 (6t - 4)\,dt = 3 - 4 = -1$ m/s, so the velocity drops by 1 m/s from $t = 0$ to $t = 1$ s, from 3 m/s to 2 m/s.
+    Integrating, $v(t) = 2t^3 - 4t + C$. Using $v(1) = 2$: $2 - 4 + C = 2$, so $C = 4$ m/s, which is $v(0)$.
+    Check: $\int_0^1 (6t^2 - 4)\,dt = 2 - 4 = -2$ m/s, so the velocity drops by 2 m/s from $t = 0$ to $t = 1$ s, from 4 m/s to 2 m/s.
     (A) treats the given value as the initial velocity. (B) subtracts the change instead of adding it back. (D) is the acceleration at $t = 0$.
 
 
@@ -815,7 +815,6 @@
   cedTopics: ["1.2"]
   difficulty: 3
   calculation: true
-  group: chain-rule-accel
   authors: ["Claude"]
   prompt: |
     A cart starts from rest at $x = 0$. Its acceleration depends on its position, $a = 6 - 0.5x$, with $a$ in m/s² and $x$ in meters. What is its greatest speed, and where does it have it?
@@ -1224,6 +1223,7 @@
   sections: ["1.3"]
   cedTopics: ["1.3"]
   difficulty: 2
+  calculation: true
   authors: ["Claude"]
   prompt: |
     An object's velocity is $v(t) = 3 - t^2$ (m/s, $t$ in seconds) for $0 \le t \le 3$ s. Which statement is correct?
@@ -1308,7 +1308,7 @@
   chapter: 1
   sections: ["1.3"]
   cedTopics: ["1.2", "1.3"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1397,6 +1397,7 @@
   sections: ["1.4"]
   cedTopics: ["1.4"]
   difficulty: 2
+  group: river-y-squared
   calculation: true
   authors: ["Claude"]
   prompt: |
@@ -1419,18 +1420,19 @@
   sections: ["1.4"]
   cedTopics: ["1.4"]
   difficulty: 2
+  group: river-y-squared
   authors: ["Claude"]
   prompt: |
-    A river's current is zero at the near bank and increases in proportion to the distance $y$ from it, $u = by$. A swimmer heads straight across at a constant speed $v$ relative to the water. What shape is her path relative to the ground?
+    A river's current is zero at the near bank and grows with the square of the distance $y$ from it, $u = by^2$. A swimmer heads straight across at a constant speed $v$ relative to the water. What shape is her path relative to the ground, with $x$ measured downstream?
   choices:
     - { id: a, text: "A straight line angled downstream from her start" }
-    - { id: b, text: "A parabola, bending more downstream near the far bank" }
-    - { id: c, text: "A parabola, bending more downstream near the near bank" }
-    - { id: d, text: "A straight line across, since she heads straight across" }
+    - { id: b, text: "A curve with x ∝ y³, bending downstream more near the far bank" }
+    - { id: c, text: "A curve with x ∝ y², bending downstream more near the far bank" }
+    - { id: d, text: "A curve with x ∝ y³, bending downstream more near the near bank" }
   answer: b
   explanation: |
-    Her ground velocity has components $dy/dt = v$ and $dx/dt = by$ (downstream). The slope of her path is $\dfrac{dx}{dy} = \dfrac{dx/dt}{dy/dt} = \dfrac{by}{v}$, which grows with $y$. Integrating, $x = \dfrac{b}{2v}y^2$: a parabola that starts out straight across and turns more and more downstream.
-    (A) would need a uniform current. (C) gets the direction of the change backward: the current is weakest at the near bank. (D) ignores the current, which always carries her downstream.
+    Her ground velocity has components $dy/dt = v$ and $dx/dt = by^2$ (downstream). The slope of her path is $\dfrac{dx}{dy} = \dfrac{dx/dt}{dy/dt} = \dfrac{by^2}{v}$, which grows with $y$. Integrating from her start, $x = \dfrac{b}{3v}y^3$: a curve that starts out straight across and turns more and more downstream.
+    (A) would need a uniform current. (C) copies the shape of the current, $u \propto y^2$, onto the path; the current sets the path's slope, which has to be integrated. (D) gets the direction of the change backward: the current is weakest at the near bank.
 
 - id: apphysc-mech-01-plane-crosswind
   type: mcq
@@ -1568,7 +1570,7 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    At $t = 0$, boat A is at rest at the origin and starts speeding up toward the east, with $x_A = 0.5t^2$. Boat B is 150 m due north of it, moving south at a constant 10 m/s (meters, seconds). What is the smallest distance between them?
+    At $t = 0$, boat A is at rest at the origin and starts speeding up toward the east, with $x_A = 0.5t^2$ (meters, seconds). Boat B is 150 m due north of it, moving south at a constant 10 m/s. What is the smallest distance between them?
   choices:
     - { id: a, text: "150 m" }
     - { id: b, text: "71 m" }
@@ -1610,16 +1612,16 @@
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A tall freight elevator's floor is at height $y_E = 2t + \tfrac16t^3$ (meters, seconds). At $t = 2$ s a bolt comes loose from the ceiling, 8.0 m above the floor, and falls freely. Relative to the floor, what are the bolt's velocity and acceleration 1.0 s after it comes loose? Use $g = 10$ m/s² and take up as positive.
+    A tall freight elevator's floor is at height $y_E = 2t + \tfrac16t^3$ (meters, seconds). At $t = 2$ s a bolt comes loose from the ceiling, 8.0 m above the floor, and falls freely. 1.0 s after it comes loose, what is the bolt's velocity relative to the floor, and how much has the gap between the bolt and the floor closed? Use $g = 10$ m/s² and take up as positive.
   choices:
-    - { id: a, text: "−12.5 m/s and −13 m/s²" }
-    - { id: b, text: "−12 m/s and −12 m/s²" }
-    - { id: c, text: "−6.0 m/s and −10 m/s²" }
-    - { id: d, text: "−10 m/s and −10 m/s²" }
+    - { id: a, text: "−12.5 m/s; 6.2 m" }
+    - { id: b, text: "−12 m/s; 6.0 m" }
+    - { id: c, text: "−6.0 m/s; 1.0 m" }
+    - { id: d, text: "−10 m/s; 5.0 m" }
   answer: a
   explanation: |
-    The floor's velocity is $v_E = dy_E/dt = 2 + \tfrac12t^2$ and its acceleration is $a_E = t$. At release the bolt has the elevator's velocity, $v_E(2) = 4$ m/s, and then falls freely, so 1.0 s later it is moving at $4 - 10 = -6$ m/s. The floor is then moving at $v_E(3) = 6.5$ m/s, so relative to the floor the bolt moves at $-6 - 6.5 = -12.5$ m/s. Its relative acceleration is $-10 - a_E(3) = -13$ m/s². (The gap closes at $12\tau + \tfrac12\tau^2$, where $\tau$ is the time since release, so in that second it closes by $\int_0^1 (12\tau + \tfrac12\tau^2)\,d\tau = 6.2$ m, less than 8.0 m: the bolt hasn't landed yet.)
-    (B) keeps the floor's acceleration at its value at release, 2 m/s², as if it were constant. (C) is the bolt's velocity and acceleration relative to the ground. (D) ignores the elevator's acceleration, treating the floor as an inertial frame.
+    The floor's velocity is $v_E = dy_E/dt = 2 + \tfrac12t^2$. At release the bolt has the elevator's velocity, $v_E(2) = 4$ m/s, and then falls freely: $v_b = 4 - 10\tau$, where $\tau$ is the time since release. The floor moves at $v_E(2 + \tau) = 4 + 2\tau + \tfrac12\tau^2$. The bolt's velocity relative to the floor is $v_b - v_E = -(12\tau + \tfrac12\tau^2)$, which is $-12.5$ m/s at $\tau = 1$ s. The gap closes by $\int_0^1 (12\tau + \tfrac12\tau^2)\,d\tau = 6 + \tfrac16 = 6.2$ m, less than 8.0 m, so the bolt hasn't landed yet.
+    (B) treats the floor's acceleration as constant at its value at release, 2 m/s². (C) gives the bolt's velocity and displacement relative to the ground (it has moved 1.0 m down), not relative to the floor. (D) ignores the elevator's acceleration, as if the floor kept moving at 4 m/s.
 
 # ---------------------------------------------------------------------------
 # 1.5 Motion in two dimensions
@@ -1810,42 +1812,42 @@
   chapter: 1
   sections: ["1.5"]
   cedTopics: ["1.2", "1.5"]
-  difficulty: 2
+  difficulty: 1
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle's position is $\vec{r}(t) = (4t - t^3)\,\hat{\imath} + (3t^2)\,\hat{\jmath}$, in meters with $t$ in seconds. What is the magnitude of its acceleration at $t = 1$ s?
+    A particle's position is $\vec{r}(t) = (2t^3 - 3t)\,\hat{\imath} + (4 - 2t^2)\,\hat{\jmath}$, in meters with $t$ in seconds. What is the magnitude of its acceleration at $t = 1$ s?
   choices:
-    - { id: a, text: "8.5 m/s²" }
-    - { id: b, text: "0 m/s²" }
-    - { id: c, text: "12 m/s²" }
-    - { id: d, text: "6.1 m/s²" }
+    - { id: a, text: "12.6 m/s²" }
+    - { id: b, text: "8.0 m/s²" }
+    - { id: c, text: "16 m/s²" }
+    - { id: d, text: "5.0 m/s²" }
   answer: a
   explanation: |
-    $\vec{v} = (4 - 3t^2)\,\hat{\imath} + 6t\,\hat{\jmath}$ and $\vec{a} = (-6t)\,\hat{\imath} + 6\,\hat{\jmath}$, which is $-6\,\hat\imath + 6\,\hat\jmath$ m/s² at 1 s. Its magnitude is $\sqrt{36 + 36} = 8.5$ m/s².
-    (B) adds the components with their signs, and (C) adds their sizes; components combine with the Pythagorean theorem. (D) stops after one derivative: it is the speed at 1 s, $\sqrt{1^2 + 6^2}$.
+    $\vec{v} = (6t^2 - 3)\,\hat{\imath} - (4t)\,\hat{\jmath}$ and $\vec{a} = (12t)\,\hat{\imath} - 4\,\hat{\jmath}$, which is $12\,\hat\imath - 4\,\hat\jmath$ m/s² at 1 s. Its magnitude is $\sqrt{144 + 16} = 12.6$ m/s².
+    (B) adds the components with their signs, and (C) adds their sizes; components combine with the Pythagorean theorem. (D) stops after one derivative: it is the speed at 1 s, $|3\,\hat\imath - 4\,\hat\jmath|$.
 
 
-- id: apphysc-mech-01-perpendicular-v-a
+- id: apphysc-mech-01-speeding-circle-accel
   type: mcq
   subject: apphysc-mech
   chapter: 1
   sections: ["1.5"]
   cedTopics: ["1.5"]
-  difficulty: 2
+  difficulty: 3
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A particle's position is $\vec r(t) = (2\cos 3t)\,\hat\imath + (2\sin 3t)\,\hat\jmath$, in meters with $t$ in seconds. Which describes its acceleration at every instant?
+    A particle's position is $\vec r(t) = 2\cos(t^2)\,\hat\imath + 2\sin(t^2)\,\hat\jmath$, in meters with $t$ in seconds, so it moves around a circle and speeds up. What is the magnitude of its acceleration at $t = 1$ s?
   choices:
-    - { id: a, text: "18 m/s², directed toward the origin" }
-    - { id: b, text: "6 m/s², directed toward the origin" }
-    - { id: c, text: "18 m/s², directed along the velocity" }
-    - { id: d, text: "0 m/s², since the speed is constant" }
+    - { id: a, text: "8.9 m/s², not pointing straight at the origin" }
+    - { id: b, text: "8.0 m/s², pointing straight at the origin" }
+    - { id: c, text: "4.0 m/s², pointing along the velocity" }
+    - { id: d, text: "12 m/s², not pointing straight at the origin" }
   answer: a
   explanation: |
-    $\vec v = (-6\sin 3t)\,\hat\imath + (6\cos 3t)\,\hat\jmath$, a constant speed of 6 m/s. $\vec a = (-18\cos 3t)\,\hat\imath + (-18\sin 3t)\,\hat\jmath = -9\,\vec r$: magnitude 18 m/s², pointing opposite $\vec r$, toward the origin. It is perpendicular to $\vec v$, which is why the speed doesn't change.
-    (B) is the speed, from differentiating once. (C) gets the direction wrong: an acceleration along $\vec v$ would change the speed. (D) forgets that turning is an acceleration.
+    By the chain rule, $\vec v = 4t\big(-\sin(t^2)\,\hat\imath + \cos(t^2)\,\hat\jmath\big)$, a speed of $4t$. Differentiating again with the product rule, $\vec a = 4\big(-\sin(t^2)\,\hat\imath + \cos(t^2)\,\hat\jmath\big) - 8t^2\big(\cos(t^2)\,\hat\imath + \sin(t^2)\,\hat\jmath\big)$. The first part, 4 m/s², is along the velocity (the speed is increasing); the second, $8t^2 = 8$ m/s² at 1 s, points toward the origin. They're perpendicular, so $|\vec a| = \sqrt{4^2 + 8^2} = 8.9$ m/s².
+    (B) keeps only the part toward the origin, as if the speed were constant. (C) keeps only the part along the velocity, which forgets that turning is an acceleration. (D) adds the two parts as numbers instead of as perpendicular vectors.
 
 - id: apphysc-mech-01-rate-of-speed-change
   type: mcq
@@ -1853,21 +1855,21 @@
   chapter: 1
   sections: ["1.5"]
   cedTopics: ["1.5"]
-  difficulty: 3
+  difficulty: 2
   group: rate-of-speed
   calculation: true
   authors: ["Claude"]
   prompt: |
-    A projectile is launched at 50 m/s at 53° above horizontal. Air resistance is negligible. At the instant after launch, at what rate is its **speed** changing, $d|\vec v|/dt$? Use $g = 10$ m/s² (sin 53° = 0.8, cos 53° = 0.6).
+    A drone's velocity is $\vec v(t) = (3t)\,\hat\imath + (4t^2)\,\hat\jmath$, in m/s with $t$ in seconds. At $t = 1$ s, at what rate is its **speed** changing, $d|\vec v|/dt$?
   choices:
-    - { id: a, text: "−10 m/s²" }
-    - { id: b, text: "−6 m/s²" }
-    - { id: c, text: "0 m/s²" }
-    - { id: d, text: "−8 m/s²" }
+    - { id: a, text: "8.5 m/s²" }
+    - { id: b, text: "11 m/s²" }
+    - { id: c, text: "5.0 m/s²" }
+    - { id: d, text: "8.2 m/s²" }
   answer: d
   explanation: |
-    $|\vec v| = \sqrt{v_x^2 + v_y^2}$, so $\dfrac{d|\vec v|}{dt} = \dfrac{v_x a_x + v_y a_y}{|\vec v|} = \dfrac{\vec v\cdot\vec a}{|\vec v|}$. At launch $\vec v = 30\,\hat\imath + 40\,\hat\jmath$ m/s and $\vec a = -10\,\hat\jmath$ m/s², so $d|\vec v|/dt = (40)(-10)/50 = -8$ m/s². That's the component of $\vec g$ along the velocity, $-g\sin 53°$.
-    (A) takes the whole acceleration as the rate of change of speed. (B) uses $\cos 53°$, the component of $\vec g$ perpendicular to the velocity, which turns it instead. (C) is the value at the top, not at launch.
+    $|\vec v| = \sqrt{v_x^2 + v_y^2}$, so $\dfrac{d|\vec v|}{dt} = \dfrac{v_x a_x + v_y a_y}{|\vec v|} = \dfrac{\vec v\cdot\vec a}{|\vec v|}$. At 1 s, $\vec v = 3\,\hat\imath + 4\,\hat\jmath$ m/s (speed 5 m/s) and $\vec a = 3\,\hat\imath + (8t)\,\hat\jmath = 3\,\hat\imath + 8\,\hat\jmath$ m/s², so $d|\vec v|/dt = (9 + 32)/5 = 8.2$ m/s². That's the part of $\vec a$ along the velocity; the rest turns the drone.
+    (A) is the magnitude of the whole acceleration, $\sqrt{73}$, which also includes the turning part. (B) adds the acceleration's components, $3 + 8$. (C) is the speed at 1 s divided by 1 s, an average rate from rest.
 
 - id: apphysc-mech-01-wavy-path-max-speed
   type: mcq
